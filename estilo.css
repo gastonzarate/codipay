@@ -76,7 +76,8 @@
 	box-sizing: border-box;
 	font-family: arimo;
 	font-size: 24px;
-
+	margin: 0;
+	padding: 0;
 }
 
 body{
@@ -166,7 +167,7 @@ body{
 }
 
 .btn-integraciones{
-	width: 15%;
+	width: 14%;
 	min-width: 200px;
 	border-radius: 18px;
 	font-size: 1.3rem;
@@ -192,9 +193,8 @@ body{
 }
 
 .panel{
+	height: 86%;
 	background-color: #666666;
-	margin: 0;
-	padding: 0;
 	text-align: center;
 	color: #FFF;
 	font-family: spartan;
@@ -202,21 +202,14 @@ body{
 	border-radius: 0;
 	border-bottom: 1px solid #FAFAF0;
 	border-right: 1px solid #FAFAF0;
-}
-
-.panel-alto{
-	height: 86.3%;
-	border-bottom: 2px solid #FAFAF0;
+	margin:0;
+	padding:0;
 }
 
 .panel-alto-mitad{
-	height: 43.10%;
+	height: 50%;
 }
 
-.sin-padding{
-	margin: 0;
-	padding: 0;
-}
 
 .btn-panel{
 	margin-right: auto;
@@ -274,8 +267,7 @@ body{
 }
 
 .elementoIzquierda{
-	padding-left: auto;
-	margin-left: auto;
+
 }
 
 .displayCarac2{
@@ -284,4 +276,5 @@ body{
 	padding: 0;
 	margin:0;
 	padding-top: 5%;
+
 }
