@@ -1,0 +1,100 @@
+/* Se cargan las fuentes */
+@font-face{
+	font-family: 'spartan';
+	src: url('fonts/LeagueSpartan-Bold.otf');
+}
+
+@font-face{
+	font-family: 'arimo';
+	src: url('fonts/Arimo-Regular.ttf');
+}
+
+@font-face{
+	font-family: 'opensans';
+	src: url('fonts/OpenSans-Regular.ttf');
+}
+
+/* Escritorio grande */
+@media (min-width: 980px){
+	.ese-icono{
+		position: relative;
+		top:25%;
+	}
+
+	.titulo{
+		font-size: 5rem;
+	}
+}
+/* Escritorio pequeño o tablet*/
+@media (min-width: 768px) and (max-width: 979px){
+	.ese-icono{
+		position: relative;
+		top:17%;
+	}
+
+	.titulo{
+		font-size: 4rem;
+	}
+}
+/* Tablet o smartphone */
+@media (min-width: 481px) and(max-width: 767px){
+	.ese-icono{
+		position: relative;
+		top:13%;
+	}
+
+	.titulo{
+		font-size: 3rem;
+	}
+
+}
+/* Smartphone */
+@media (max-width: 480px){
+	.ese-icono{
+		position: relative;
+		top:10%;
+	}
+
+	.titulo{
+		font-size: 2rem;
+	}
+
+}
+
+* {
+	background-color: #FAFAF0;
+	box-sizing: border-box;
+	font-family: arimo;
+	font-size: 24px;
+}
+
+
+.text-center{
+	display: flex;
+    justify-content: center;
+    align-content: center;
+    flex-direction: column;
+    height: 100%;
+	
+}
+
+.titulo{
+	font-family: spartan;
+	font-size: 5rem; 
+}
+
+.btn-ancho{
+	margin-top: 4%;
+	width: 14%;
+	min-width: 130px;
+	margin-left: auto;
+	margin-right: auto; 
+	font-family: opensans;
+	background-color: #E00943;
+	border: none;
+	border-radius: 10px;
+}
+
+.btn-ancho:hover{
+	background-color: #313130;
+}
