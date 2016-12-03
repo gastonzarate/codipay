@@ -264,15 +264,25 @@ body{
 .subtitulo{
 
 	font-family: spartan;
-	font-size: 2rem;
+	font-size: 1.8rem;
 }
 
 .descripcion{
 
-	font-size: 1.5rem;
+	font-size: 1.3rem;
 }
 
-.imagenIzquierda{
+.elementoIzquierda{
 
+	padding-left: 17%
 	
+}
+
+.displayCarac2{
+
+	height: 50%;
+	padding: 0;
+	margin:0;
+	padding-top: 5%;
+
 }
