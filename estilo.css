@@ -247,3 +247,29 @@ body{
 .btn{
 	font-family: opensans;
 }
+
+.displayCarac{
+
+	height: 50%;
+	background-color: #FFF;	
+	padding: 0;
+	margin:0;
+	padding-top: 5%;
+
+}
+
+.subtitulo{
+
+	font-family: spartan;
+	font-size: 2rem;
+}
+
+.descripcion{
+
+	font-size: 1.5rem;
+}
+
+.imagenIzquierda{
+
+	
+}
