@@ -170,10 +170,13 @@ body{
 	font-family: spartan;
 	font-size: 2rem;
 	border-radius: 0;
+	border-bottom: 1px solid #FAFAF0;
+	border-right: 1px solid #FAFAF0;
 }
 
 .panel-alto{
 	height: 86.5%;
+	border-bottom: 2px solid #FAFAF0;
 }
 
 .panel-alto-mitad{
@@ -183,4 +186,26 @@ body{
 .sin-padding{
 	margin: 0;
 	padding: 0;
+}
+
+.btn-info{
+	margin-right: auto;
+	margin-left: auto;
+	width: 15%;
+	min-width: 100px;
+	border-radius: 18px;
+	background-color: #666666;
+	border: 3px solid #FAFAF0;
+	font-size: 1.3rem;
+	margin-top: 6%;
+}
+
+.btn-info:hover{
+	color: #FFF;
+	border-color: #FFF;
+	background-color: #E00943;
+}
+
+.btn{
+	font-family: opensans;
 }
