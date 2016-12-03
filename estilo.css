@@ -76,6 +76,7 @@
 	box-sizing: border-box;
 	font-family: arimo;
 	font-size: 24px;
+
 }
 
 body{
@@ -273,7 +274,8 @@ body{
 }
 
 .elementoIzquierda{
-
+	padding-left: auto;
+	margin-left: auto;
 }
 
 .displayCarac2{
@@ -282,5 +284,4 @@ body{
 	padding: 0;
 	margin:0;
 	padding-top: 5%;
-
 }
