@@ -175,7 +175,7 @@ body{
 }
 
 .panel-alto{
-	height: 86.5%;
+	height: 86.3%;
 	border-bottom: 2px solid #FAFAF0;
 }
 
@@ -204,6 +204,16 @@ body{
 	color: #FFF;
 	border-color: #FFF;
 	background-color: #E00943;
+}
+
+.btn-info:active{
+	background-color: #666666;
+	border: 3px solid #FAFAFA;
+}
+
+.btn-info:focus{
+	background-color: #666666;
+	border: 3px solid #FAFAF0;
 }
 
 .btn{
