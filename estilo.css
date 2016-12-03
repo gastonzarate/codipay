@@ -103,12 +103,23 @@ body{
 	margin-right: auto; 
 	font-family: opensans;
 	background-color: #E00943;
-	border: none;
 	border-radius: 10px;
+	color: #FFF;
 }
 
 .btn-ancho:hover{
 	background-color: #313130;
+	color: #FFF;
+}
+
+.btn-ancho:active{
+	color: #E00943;
+	background-color: #666666;
+}
+
+.btn-ancho:focus{
+	color: #FFF;
+	background-color: #E00943;
 }
 
 .menu{
@@ -188,7 +199,7 @@ body{
 	padding: 0;
 }
 
-.btn-info{
+.btn-panel{
 	margin-right: auto;
 	margin-left: auto;
 	width: 15%;
@@ -200,20 +211,22 @@ body{
 	margin-top: 6%;
 }
 
-.btn-info:hover{
+.btn-panel:hover{
 	color: #FFF;
 	border-color: #FFF;
 	background-color: #E00943;
 }
 
-.btn-info:active{
+.btn-panel:active{
+	color: #FFF;
 	background-color: #666666;
-	border: 3px solid #FAFAFA;
 }
 
-.btn-info:focus{
+.btn-panel:focus{
+	color: #FFF;
 	background-color: #666666;
 	border: 3px solid #FAFAF0;
+
 }
 
 .btn{
