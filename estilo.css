@@ -51,10 +51,14 @@
 		font-size: 1.3rem;
 	}
 	.carac1Imagen{
-		padding-top: 5px;
+		padding-top: 10px;
 	}
 	.carac2Imagen{
-		padding-top: 5px;
+		padding-top: 10px;
+	}
+
+	.pantalla-integraciones{
+		height: 85%;
 	}
 }
 /* Escritorio pequeño o tablet*/
@@ -93,6 +97,10 @@
 		padding-top: 10px;
 	}
 
+	.pantalla-integraciones{
+		height: 75%;
+	}
+
 }
 /* Tablet o smartphone */
 @media (min-width: 481px) and (max-width: 767px){
@@ -129,6 +137,10 @@
 		padding-top: 30px;
 	}
 
+	.pantalla-integraciones{
+		height: 65%;
+	}
+
 }
 /* Smartphone */
 @media (max-width: 480px){
@@ -162,6 +174,9 @@
 	.carac2Imagen{
 		padding-top: 80px;
 	}
+	.pantalla-integraciones{
+		height: 45%;
+	}
 }
 
 * {
@@ -174,6 +189,10 @@
 
 body{
 	background-color: #FAFAF0;
+}
+
+.fondo-blanco{
+	background-color: #FFF;
 }
 
 .text-center{
@@ -235,6 +254,10 @@ body{
 	text-align: center;
 }
 
+#boton-integracion{
+	margin-top: 10%;
+	margin-bottom: 5%;
+}
 
 .integraciones{
 	height: 14%;
@@ -363,4 +386,9 @@ body{
 .carac2Texto{
 	text-align: right;
 	padding-top: 3%;
+}
+.pantalla-integraciones{
+	background-color: #FFF;
+	text-align: center;
+	padding-top: 5%;	
 }
