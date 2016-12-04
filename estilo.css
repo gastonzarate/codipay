@@ -36,6 +36,16 @@
 	p{
 		font-size: 2.3rem;
 	}
+
+	.sub{
+		font-size: 3rem;
+	}
+
+
+	.btn-integraciones{
+		font-size: 1.5rem;
+		min-width: 150px;
+	}
 }
 /* Escritorio pequeño o tablet*/
 @media (min-width: 768px) and (max-width: 979px){
@@ -47,6 +57,21 @@
 	p{
 		font-size: 2.1rem;
 	}
+
+	.sub{
+		font-size: 2.2rem;
+	}
+
+
+	.btn-integraciones{
+		font-size: 1.4rem;
+		min-width: 150px;
+	}
+
+	.panel{
+		max-height: 88%;		
+	}
+
 }
 /* Tablet o smartphone */
 @media (min-width: 481px) and (max-width: 767px){
@@ -54,8 +79,23 @@
 	.titulo{
 		font-size: 4rem;
 	}
+
 	p{
 		font-size: 2rem;
+	}
+
+	.sub{
+		font-size: 2rem;
+	}
+
+
+	.btn-integraciones{
+		font-size: 1.2rem;
+		min-width: 130px;
+	}
+
+	.panel{
+		max-height: 44%; 
 	}
 
 }
@@ -70,6 +110,18 @@
 		font-size: 1.9rem;
 	}
 
+	.sub{
+		font-size: 1.8rem;
+	}
+
+	.btn-integraciones{
+		font-size: 1rem;
+		min-width: 105px;
+	}
+
+	.panel{
+		max-height: 44%;
+	}
 }
 
 * {
@@ -96,6 +148,12 @@ body{
 .titulo{
 	font-family: spartan;
 }
+
+
+.subitulo{
+	font-size: 1.3rem;
+}
+
 
 .btn-ancho{
 	margin-top: 4%;
@@ -150,20 +208,18 @@ body{
 	padding-top: 2%;
 	color: #FFF;
 	text-align: center;
-	display: inline;
 }
 
 
 .integraciones p{
 	display: inline;
-	margin-right: 4%;
+	margin-right: 3%;
+	margin-left: 1%;
 }
 
 .btn-integraciones{
 	width: 14%;
-	min-width: 200px;
 	border-radius: 18px;
-	font-size: 1.3rem;
 	background-color: #D9D9D9;
 	border: 3px solid #FAFAF0;		
 }
@@ -238,14 +294,9 @@ body{
 	font-family: opensans;
 }
 
-
-
-
-
 .subtitulo{
 
 	font-family: spartan;
-	font-size: 1.8rem;
 	line-height: 150%;
 
 }
@@ -273,10 +324,8 @@ body{
 }
 
 .pantallaCarac2{
-
 	height: 50%;
 	background-color: #FAFAF0;
 
 }
-
 
