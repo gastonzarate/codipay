@@ -207,7 +207,7 @@ body{
 }
 
 .panel-alto-mitad{
-	height: 50%;
+	height: 43%;
 }
 
 
@@ -245,36 +245,45 @@ body{
 	font-family: opensans;
 }
 
-.displayCarac{
 
-	height: 50%;
-	background-color: #FFF;	
-	padding: 0;
-	margin:0;
-	padding-top: 5%;
 
-}
+
 
 .subtitulo{
 
 	font-family: spartan;
 	font-size: 1.8rem;
+	line-height: 150%;
+
 }
 
 .descripcion{
 
 	font-size: 1.3rem;
+	line-height: 150%;
+	
 }
 
-.elementoIzquierda{
-
-}
-
-.displayCarac2{
-
-	height: 50%;
+.pantallaCarac{
+	height: 100%;
+	background-color: #FFFFFF;	
 	padding: 0;
 	margin:0;
-	padding-top: 5%;
+	display: inline;
+}
+
+.pantallaCarac1{
+
+	height: 50%;
+	background-color: #FFFFFF;
 
 }
+
+.pantallaCarac2{
+
+	height: 50%;
+	background-color: #FAFAF0;
+
+}
+
+
