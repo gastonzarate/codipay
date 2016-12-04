@@ -308,24 +308,34 @@ body{
 	
 }
 
-.pantallaCarac{
-	height: 100%;
-	background-color: #FFFFFF;	
-	padding: 0;
-	margin:0;
-	display: inline;
-}
-
-.pantallaCarac1{
-
+.carac1{
 	height: 50%;
 	background-color: #FFFFFF;
 
 }
 
-.pantallaCarac2{
+.carac2{
 	height: 50%;
 	background-color: #FAFAF0;
-
 }
 
+.carac1Imagen{
+	padding-top: 3%;
+	margin-left: auto;
+}
+
+.carac1Texto{
+	text-align: left;
+	padding-top: 3%;
+}
+
+
+.carac2Imagen{
+	padding-top: 3%;
+	margin-right: auto;
+}
+
+.carac2Texto{
+	text-align: right;
+	padding-top: 3%;
+}
