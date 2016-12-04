@@ -41,10 +41,20 @@
 		font-size: 3rem;
 	}
 
-
 	.btn-integraciones{
 		font-size: 1.5rem;
 		min-width: 150px;
+	}
+
+	
+	.descripcion{
+		font-size: 1.3rem;
+	}
+	.carac1Imagen{
+		padding-top: 5px;
+	}
+	.carac2Imagen{
+		padding-top: 5px;
 	}
 }
 /* Escritorio pequeño o tablet*/
@@ -70,6 +80,17 @@
 
 	.panel{
 		max-height: 88%;		
+	}
+
+
+	.descripcion{
+		font-size: 1.3rem;
+	}
+	.carac1Imagen{
+		padding-top: 10px;
+	}
+	.carac2Imagen{
+		padding-top: 10px;
 	}
 
 }
@@ -98,6 +119,16 @@
 		max-height: 44%; 
 	}
 
+	.descripcion{
+		font-size: 1.2rem;
+	}
+	.carac1Imagen{
+		padding-top: 30px;
+	}
+	.carac2Imagen{
+		padding-top: 30px;
+	}
+
 }
 /* Smartphone */
 @media (max-width: 480px){
@@ -121,6 +152,15 @@
 
 	.panel{
 		max-height: 44%;
+	}
+	.descripcion{
+		font-size: 1rem;
+	}
+	.carac1Imagen{
+		padding-top: 80px;
+	}
+	.carac2Imagen{
+		padding-top: 80px;
 	}
 }
 
@@ -148,12 +188,6 @@ body{
 .titulo{
 	font-family: spartan;
 }
-
-
-.subitulo{
-	font-size: 1.3rem;
-}
-
 
 .btn-ancho{
 	margin-top: 4%;
@@ -294,24 +328,17 @@ body{
 	font-family: opensans;
 }
 
-.subtitulo{
-
+.sub{
 	font-family: spartan;
-	line-height: 150%;
-
 }
 
 .descripcion{
-
-	font-size: 1.3rem;
 	line-height: 150%;
-	
 }
 
 .carac1{
 	height: 50%;
 	background-color: #FFFFFF;
-
 }
 
 .carac2{
@@ -320,7 +347,6 @@ body{
 }
 
 .carac1Imagen{
-	padding-top: 3%;
 	margin-left: auto;
 }
 
@@ -331,7 +357,6 @@ body{
 
 
 .carac2Imagen{
-	padding-top: 3%;
 	margin-right: auto;
 }
 
