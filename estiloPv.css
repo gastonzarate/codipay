@@ -1,0 +1,51 @@
+@font-face{
+	font-family: 'spartan';
+	src: url('fonts/LeagueSpartan-Bold.otf');
+}
+
+@font-face{
+	font-family: 'arimo';
+	src: url('fonts/Arimo-Regular.ttf');
+}
+
+body{
+	background-color: #FAFAF0;
+	font-family: 'arimo';
+
+}
+
+.titulo{
+
+	font-family: 'spartan';
+	font-size: 4.5rem;
+}
+
+.texto{
+
+	color: #666666;
+	font-size: 2rem;
+}
+
+.llamativo{
+
+	color: #FF0A49;
+	margin-top: 3%;
+	font-size: 1.8rem;
+
+}
+
+span{
+
+	font-weight: bold;
+}
+
+.casiFooter{
+
+	margin-top: 5%;
+}
+
+.imagenEmail{
+
+	margin-top: 7%;
+	margin-bottom: 7%;
+}
