@@ -1,0 +1,123 @@
+/* Se cargan las fuentes */
+@font-face{
+	font-family: 'spartan';
+	src: url('fonts/LeagueSpartan-Bold.otf');
+}
+
+@font-face{
+	font-family: 'arimo';
+	src: url('fonts/Arimo-Regular.ttf');
+}
+
+@font-face{
+	font-family: 'opensans';
+	src: url('fonts/OpenSans-Regular.ttf');
+}
+
+@font-face{
+	font-family: 'bookman';
+	src: url('fonts/bookmanoldstyle.ttf');
+}
+
+
+@font-face{
+	font-family: 'narrow';
+	src: url('fonts/ArchivoNarrow-Bold.ttf');
+}
+
+
+/* Escritorio grande */
+@media (min-width: 980px){
+	
+	.titulo{
+		font-size: 5rem;
+	}
+
+	p{
+		font-size: 2.3rem;
+	}
+
+}
+/* Escritorio pequeño o tablet*/
+@media (min-width: 768px) and (max-width: 979px){
+	
+	.titulo{
+		font-size: 4.5rem;
+	}
+
+	p{
+		font-size: 2.1rem;
+	}
+
+}
+/* Tablet o smartphone */
+@media (min-width: 481px) and (max-width: 767px){
+	
+	.titulo{
+		font-size: 4rem;
+	}
+
+	p{
+		font-size: 2rem;
+	}
+
+
+}
+/* Smartphone */
+@media (max-width: 480px){
+	
+	.titulo{
+		font-size: 3.5rem;
+	}
+
+	p{
+		font-size: 1.9rem;
+	}
+}
+
+* {
+	box-sizing: border-box;
+	font-family: arimo;
+	font-size: 24px;
+	margin: 0;
+	padding: 0;
+}
+
+body{
+	background-color: #FAFAF0;
+}
+
+.titulo{
+	font-family: spartan;
+}
+
+.gracias{
+	font-weight: bold;
+	color: #636363;
+}
+
+.estas{
+	color: #636363;
+}
+
+.comparte{
+	font-weight: bold;
+	color: #636363;
+}
+
+.comparte b{
+	color: #E00943;
+}
+
+.pide{
+	color: #636363;	
+}
+
+.compartir{
+	color: #636363;
+	font-weight: bold;
+}
+.pantalla{
+	height: 100%;
+	text-align: center;;
+}

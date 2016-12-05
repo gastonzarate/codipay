@@ -1,0 +1,54 @@
+<<!DOCTYPE html>
+<html lang="es">	
+	<head>
+		<meta charset="UTF-8">
+		<meta http-equiv="X-UA-Compatible" content="IE=edge">
+    	<meta name="viewport" content="width=device-width, initial-scale=1">
+		<link href="css/bootstrap.min.css" rel="stylesheet">
+		<link rel="stylesheet" href="estilo-agradecimiento.css">
+		<script src="jquery-3.1.1.js"></script>
+		<script src="js/bootstrap.min.js"></script>
+
+		<!-- Facebook compartir info -->
+		<meta property="og:url"           content="http://www.your-domain.com/your-page.html" />
+		<meta property="og:type"          content="website" />
+		<meta property="og:title"         content="Your Website Title" />
+		<meta property="og:description"   content="Your description" />
+		<meta property="og:image"         content="http://www.your-domain.com/path/image.jpg" />
+
+
+		<title></title>
+	</head>
+
+	<body>
+	<!--Script Facebook -->
+	<div id="fb-root">
+	</div>
+	<script>(function(d, s, id) {
+  		var js, fjs = d.getElementsByTagName(s)[0];
+  		if (d.getElementById(id)) return;
+  		js = d.createElement(s); js.id = id;
+  		js.src = "//connect.facebook.net/es_ES/sdk.js#xfbml=1&version=v2.8";
+  		fjs.parentNode.insertBefore(js, fjs);
+		}(document, 'script', 'facebook-jssdk'));
+	</script>
+
+	<div class="container">
+		<section class="row">
+			<div class="col-md-12 pantalla">
+				<p class="gracias">Gracias por tu solicitud de acceso anticipado.</p>
+				<p class="estas">Estás en la posición #{{%posicion}} en nuestra lista de espera</p>
+				<h1 class="titulo">¿Quieres ganar un acceso premium?</h1>
+				<p class="comparte">Comparte con tus amigos: <b>Recomiendanos 3 contactos</b> y obtendrán <b>3 meses de acceso premium cada uno.</b></p>
+				<p class="pide">Pide a tus amigos solicitar acceso anticipado con ésta URL única</p>
+				<p class="comparte"><b>{{%url}}</b></p>
+				<p class="pide">Tambien puede hacerlo compartiendo a través de tu correo electronico o redes sociales.</p>
+				<p class="compartir">Compartir</p>
+				<div class="fb-share-button" data-href="https://developers.facebook.com/docs/plugins/" data-layout="button" data-size="large" data-mobile-iframe="true"><a class="fb-xfbml-parse-ignore" target="_blank" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fdevelopers.facebook.com%2Fdocs%2Fplugins%2F&amp;src=sdkpreparse">Compartir</a></div>
+				<a href="https://twitter.com/share" class="twitter-share-button">Tweet</a>
+				<script>!function(d,s,id){var js,fjs=d.getElementsByTagName(s)[0],p=/^http:/.test(d.location)?'http':'https';if(!d.getElementById(id)){js=d.createElement(s);js.id=id;js.src=p+'://platform.twitter.com/widgets.js';fjs.parentNode.insertBefore(js,fjs);}}(document, 'script', 'twitter-wjs');</script>
+				</div>
+		</section>
+	</div>
+	</body>
+</html>
