@@ -154,7 +154,6 @@
 		height: 65%;
 	}
 
-
 	.libro{
 		height: 85%;
 	}
@@ -191,10 +190,10 @@
 		font-size: 1rem;
 	}
 	.carac1Imagen{
-		padding-top: 80px;
+		padding-top: 10px;
 	}
 	.carac2Imagen{
-		padding-top: 80px;
+		padding-top: 10px;
 	}
 	.pantalla-integraciones{
 		height: 45%;
@@ -219,6 +218,7 @@
 
 body{
 	background-color: #FAFAF0;
+	min-width: 355px;
 }
 
 .pie{
@@ -446,6 +446,7 @@ a:hover{
 .carac1{
 	height: 50%;
 	background-color: #FFFFFF;
+	min-height: 250px;
 }
 
 .libro{
@@ -455,10 +456,13 @@ a:hover{
 .carac2{
 	height: 50%;
 	background-color: #FAFAF0;
+	min-height: 300px;
 }
 
 .carac1Imagen{
 	margin-left: auto;
+	max-width: 100%;
+	max-height: 100%;
 }
 
 .carac1Texto{
@@ -469,6 +473,8 @@ a:hover{
 
 .carac2Imagen{
 	margin-right: auto;
+	max-width: 100%;
+	max-height: 100%;
 }
 
 .carac2Texto{
