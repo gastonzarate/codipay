@@ -60,6 +60,11 @@
 	.pantalla-integraciones{
 		height: 85%;
 	}
+
+
+	.libro{
+		height: 100%;
+	}
 }
 /* Escritorio pequeño o tablet*/
 @media (min-width: 768px) and (max-width: 979px){
@@ -99,6 +104,10 @@
 
 	.pantalla-integraciones{
 		height: 75%;
+	}
+
+	.libro{
+		height: 100%;
 	}
 
 }
@@ -141,6 +150,11 @@
 		height: 65%;
 	}
 
+
+	.libro{
+		height: 85%;
+	}
+
 }
 /* Smartphone */
 @media (max-width: 480px){
@@ -177,6 +191,10 @@
 	.pantalla-integraciones{
 		height: 45%;
 	}
+
+	.libro{
+		height: 65%;
+	}
 }
 
 * {
@@ -190,6 +208,7 @@
 body{
 	background-color: #FAFAF0;
 }
+
 
 .fondo-blanco{
 	background-color: #FFF;
@@ -361,6 +380,10 @@ body{
 
 .carac1{
 	height: 50%;
+	background-color: #FFFFFF;
+}
+
+.libro{
 	background-color: #FFFFFF;
 }
 
