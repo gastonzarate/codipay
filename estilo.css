@@ -221,6 +221,18 @@ body{
 	background-color: #FAFAF0;
 }
 
+.pie{
+	background-color: #31312f;
+	text-align: center;
+	color: #FFF;
+	height: 60px;
+	padding-top: 10px;
+}
+
+.pie h2{
+	font-size: 1.3rem;
+	font-weight: bold;
+}
 .nombre{
 	margin-top: 8%;
 	font-family: spartan;
@@ -243,6 +255,7 @@ body{
 
 .centro-texto{
 	text-align: center;
+	padding-bottom: 30px;
 }
 
 .imagen{
@@ -274,10 +287,13 @@ body{
 	min-width: 130px;
 	margin-left: auto;
 	margin-right: auto; 
-	font-family: opensans;
 	background-color: #E00943;
 	border-radius: 10px;
 	color: #FFF;
+}
+
+.min{
+	min-width: 230px;
 }
 
 .btn-ancho:hover{
