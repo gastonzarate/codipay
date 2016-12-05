@@ -61,9 +61,9 @@
 		height: 85%;
 	}
 
-
 	.libro{
 		height: 100%;
+		padding-top: 40px;
 	}
 }
 /* Escritorio pequeño o tablet*/
@@ -108,6 +108,10 @@
 
 	.libro{
 		height: 100%;
+	}
+
+	.centro-texto{
+		margin-top: 50px;
 	}
 
 }
@@ -155,6 +159,10 @@
 		height: 85%;
 	}
 
+	.centro-texto{
+		margin-top: 50px;
+	}
+
 }
 /* Smartphone */
 @media (max-width: 480px){
@@ -195,6 +203,10 @@
 	.libro{
 		height: 65%;
 	}
+
+	.centro-texto{
+		margin-top: 40px;
+	}
 }
 
 * {
@@ -207,6 +219,26 @@
 
 body{
 	background-color: #FAFAF0;
+}
+
+.nombre{
+	margin-top: 8%;
+	font-family: spartan;
+	font-size: 1.5rem;
+}
+
+.dicho{
+	margin-top: 5%;
+	margin-left: auto;
+	margin-right: auto;
+	font-size: 1.5rem;
+	font-weight: 500;
+	max-width: 60%;
+}
+
+.puesto{
+	color: 828280;
+	font-size: 1.6rem;
 }
 
 .centro-texto{
