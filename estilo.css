@@ -221,6 +221,16 @@ body{
 	min-width: 355px;
 }
 
+
+ .white-popup { 
+ 	position : relative ; 
+ 	background : #FFF ;
+ 	color: 000; 
+ 	padding : 20px ; 
+ 	width : auto ; 
+ 	max-width : 500px ; 
+ 	margin : 20px auto ; } 
+
 .pie{
 	background-color: #31312f;
 	text-align: center;
