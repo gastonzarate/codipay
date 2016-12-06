@@ -221,6 +221,29 @@ body{
 	min-width: 355px;
 }
 
+.campo-form{
+	border: 3px solid #666666;
+	border-radius: 30px;
+	margin-left: auto;
+	margin-right: auto; 
+	max-width: 230px;
+}
+
+.fom{
+	border-radius: 30px;	
+	background-color: #E00943;
+	color: #FFF;
+}
+
+.fom-text{
+	color: 828280;
+	font-size: 1.3rem;
+}
+
+.fom:hover{
+	background-color: #313130;
+	color: #FFF;
+}
 
  .white-popup { 
  	position : relative ; 
@@ -228,8 +251,10 @@ body{
  	color: 000; 
  	padding : 20px ; 
  	width : auto ; 
- 	max-width : 500px ; 
- 	margin : 20px auto ; } 
+ 	max-width : 500px; 
+ 	margin : 20px auto ; 
+ 	text-align: center;
+ } 
 
 .pie{
 	background-color: #31312f;
@@ -305,8 +330,8 @@ a:hover{
 	min-width: 130px;
 	margin-left: auto;
 	margin-right: auto; 
-	background-color: #E00943;
 	border-radius: 10px;
+	background-color: #E00943;
 	color: #FFF;
 }
 
