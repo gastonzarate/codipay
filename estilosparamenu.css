@@ -1,0 +1,36 @@
+
+@font-face{
+	font-family: 'spartan';
+	src: url('fonts/LeagueSpartan-Bold.otf');
+}
+
+@font-face{
+	font-family: 'arimo';
+	src: url('fonts/Arimo-Regular.ttf');
+}
+
+ul{
+	float: right;
+	list-style:none;
+	padding: 0;
+	padding-top: 3%;
+	background: #31312F;	
+	
+	margin:0;
+
+}
+
+li{
+	
+	color:#FAFAF0;
+	padding-bottom: 10px;
+	padding-top: 10px;
+	padding-left: 150px;
+	font-family: 'arimo';
+	padding-right: 30px;
+}
+
+li:hover{
+
+	background-color: #666666;
+}
