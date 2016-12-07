@@ -13,8 +13,8 @@ class Cliente(models.Model):
 
 
     class Admin:
-        list_display = ('nombre','email','fecha','habilitado','cantidad_referencias')
-        list_filter = ('fecha','habilitado')
+        list_display = ('nombre','email','fecha','habilitado','cantidad_referencias','premium')
+        list_filter = ('fecha','habilitado','premium')
         ordering = ('-fecha')
         search_fields = ('email','nombre')
 

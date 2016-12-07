@@ -1,8 +1,6 @@
 from django.shortcuts import render
 from django.shortcuts import render_to_response
-from django.shortcuts import HttpResponse
 from inicio.forms import FormularioContacto
-from django.http import HttpResponseRedirect
 from inicio.models import Cliente
 from inicio.models import Pagina
 from django.core.mail import send_mail
@@ -27,7 +25,7 @@ def Inicio(request,codigo):
                     url = Pagina.url + "/cod/" + cliente.codigo
                     return render_to_response('agradecimiento.html',{'url':url,'posicion':posicion, 'referencia': cliente.cantidad_referencias})
                 else:
-                    enviar(cliente)
+                    emailVerificacion(cliente)
                     return render_to_response('verificacion.html',{'email':cliente.email})
             else:
                 cliente = Cliente(nombre=nombre,email=email,codigo=hash(email),verificacion=hash(email+random.randrange(1000)))
@@ -36,14 +34,13 @@ def Inicio(request,codigo):
                 clienteReferencia = Cliente.objects.filter(codigo=codigo)
                 if clienteReferencia.len() == 1:
                     clienteReferencia = clienteReferencia[0]
-                    enviar(cliente, clienteReferencia.codigo)
+                    emailVerificacion(cliente, clienteReferencia.codigo)
                 else:
-                    enviar(cliente)
+                    emailVerificacion(cliente)
                 return render_to_response('verificacion.html', {'email': cliente.email})
 
     else:
         form = FormularioContacto()
-        #form = FormularioContacto(initial={'codigo': codigo})
     return render_to_response('inicio.html',{'form':form})
 
 
@@ -51,20 +48,26 @@ def Agradecimiento(request,verificacion,codigoReferencia=-1):
     cliente = Cliente.objects.filter(verificacion=verificacion)[0]
     cliente.habilitado = True
     cliente.premium = True
+    emailPremium(cliente)
     cliente.save()
     posicion = Cliente.objects.all().len()
 
     if codigoReferencia != -1:
         clienteReferencia = Cliente.objects.filter(codigo=codigoReferencia)[0]
-        clienteReferencia.premium = True
         clienteReferencia.cantidad_referencias += 1
+        if clienteReferencia.cantidad_referencias==3:
+            clienteReferencia.premium = True
+            emailPremium(clienteReferencia)
         clienteReferencia.save()
     return render_to_response('agradecimiento.html',{'url':Pagina.url + '/cod/' + cliente.codigo,'posicion':posicion,'referencias': cliente.cantidad_referencias})
 
-def enviar(cliente, codigo = -1):
+def emailVerificacion(cliente, codigo = -1):
     redaccion_email = ""
     if codigo == -1:
         redaccion_email = " Algo"
     else:
         redaccion_email = "Otro algo"
     send_mail()
+
+def emailPremium(cliente):
+    redaccion_email = ""

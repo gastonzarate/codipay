@@ -15,13 +15,13 @@ Including another URLconf
 """
 from django.conf.urls import url
 from django.contrib import admin
+from inicio.views import Inicio,Agradecimiento
 
 urlpatterns = [
     url(r'^admin/', admin.site.urls),
-    url(r'^$',  'inicio.views.Inicio', name='inicio'),
-    url(r'^/cod/(/d)',  'inicio.views.Inicio'),
-    url(r'^verificacion/',  'inicio.views.VerificacionCorreo',name='verificacion'),
-    url(r'^agradecimiento/cod/(/d)/ref/(/d)', 'inicio.views.Agradecimiento',name='agradecimiento'),
-    url(r'^agradecimiento/cod/(/d)/', 'inicio.views.Agradecimiento',name='agradecimiento'),
+    url(r'^$',  Inicio, name='inicio'),
+    url(r'^cod/(\d{1,50})/$',  Inicio),
+    url(r'^agradecimiento/cod/(\d{1,50})/ref/(\d{1,50})/$', Agradecimiento,name='agradecimiento'),
+    url(r'^agradecimiento/cod/(\d{1,50})/$', Agradecimiento,name='agradecimiento'),
 ]
 
