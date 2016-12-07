@@ -19,8 +19,9 @@ from django.contrib import admin
 urlpatterns = [
     url(r'^admin/', admin.site.urls),
     url(r'^$',  'inicio.views.Inicio', name='inicio'),
-    url(r'^/d',  'inicio.views.Inicio'),
+    url(r'^/cod/(/d)',  'inicio.views.Inicio'),
     url(r'^verificacion/',  'inicio.views.VerificacionCorreo',name='verificacion'),
-    url(r'^agradecimiento/', 'inicio.views.Agradecimiento'),
+    url(r'^agradecimiento/cod/(/d)/ref/(/d)', 'inicio.views.Agradecimiento',name='agradecimiento'),
+    url(r'^agradecimiento/cod/(/d)/', 'inicio.views.Agradecimiento',name='agradecimiento'),
 ]
 
