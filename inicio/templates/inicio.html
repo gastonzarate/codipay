@@ -34,15 +34,18 @@
 			<h1 class="sub">Descubre el poder de una herramienta optimizada para la conversión</h1>
 			<p class="fom-text">Solicita hoy mismo tu acceso anticipado de forma gratuita. El acceso a nuestra versión BETA privada es sólo por invitación. Solicita acceso ahora.</p>
 			
-			<form role="form">
-			  <div class="form-group">
+			<form role="form" method="post" action=".">
+			  <!--<div class="form-group">
 			    <input type="text" class="form-control campo-form" id="nombre" placeholder="Nombre">
 			  </div>
 			  
 			  <div class="form-group">
 			    <input type="email" class="form-control campo-form" id="email" placeholder="Email">
 			  </div>
-			  
+			  -->
+				<ul>
+					{{form.as_ul()}}
+				</ul>
 			  <button type="submit" class="btn min fom">SOLICITAR ACCESO ANTICIPADO</button>
 			</form>
 
