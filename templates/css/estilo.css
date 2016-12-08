@@ -18,6 +18,11 @@
 /* Escritorio grande */
 @media (min-width: 980px){
 	
+
+	.titulo-carac{
+		font-size: 1.6rem;
+	}
+
 	.titulo{
 		font-size: 5rem;
 	}
@@ -38,12 +43,6 @@
 	
 	.descripcion{
 		font-size: 1.3rem;
-	}
-	.carac1Imagen{
-		padding-top: 10px;
-	}
-	.carac2Imagen{
-		padding-top: 10px;
 	}
 
 	.pantalla-integraciones{
@@ -84,13 +83,6 @@
 	.descripcion{
 		font-size: 1.3rem;
 	}
-	.carac1Imagen{
-		padding-top: 10px;
-	}
-	.carac2Imagen{
-		padding-top: 10px;
-	}
-
 	.pantalla-integraciones{
 		height: 75%;
 	}
@@ -132,12 +124,6 @@
 	.descripcion{
 		font-size: 1.2rem;
 	}
-	.carac1Imagen{
-		padding-top: 30px;
-	}
-	.carac2Imagen{
-		padding-top: 30px;
-	}
 
 	.pantalla-integraciones{
 		height: 65%;
@@ -178,12 +164,6 @@
 	.descripcion{
 		font-size: 1rem;
 	}
-	.carac1Imagen{
-		padding-top: 10px;
-	}
-	.carac2Imagen{
-		padding-top: 10px;
-	}
 	.pantalla-integraciones{
 		height: 45%;
 	}
@@ -195,12 +175,14 @@
 	.centro-texto{
 		margin-top: 40px;
 	}
+
 }
 
  /* Por defecto */
 * {
 	box-sizing: border-box;
 	font-family: arimo;
+	font-color: #313130;
 	font-size: 24px;
 	margin: 0;
 	padding: 0;
@@ -226,6 +208,14 @@ a:hover{
     flex-direction: column;	
 }
 
+.text-izquierda{
+	height: 100%;
+	display: flex;
+    justify-content: center;
+    text-align: left;
+    flex-direction: column;	
+}
+
 .btn{
 	font-family: opensans;
 }
@@ -248,13 +238,10 @@ section.row, header.row, footer.row{
 
 
 .iconoMenu{
-
 	color: #313130;
-
 }
 
 .iconoMenu:hover{
-
 	color: #1BDAB0;
 }
 
@@ -444,8 +431,8 @@ section.row, header.row, footer.row{
 
 .btn-panel:hover{
 	color: #FFF;
-	border-color: #FFF;
-	background-color: #E00943;
+	border-color: #1BDAB0;
+	background-color: #1BDAB0;
 }
 
 .btn-panel:active{
@@ -461,6 +448,9 @@ section.row, header.row, footer.row{
 }
 
 /* Pantalla 3 */
+.titulo-carac{
+	font-family: spartan;
+}
 
 .carac1{
 	height: 50%;
@@ -473,27 +463,24 @@ section.row, header.row, footer.row{
 	background-color: #FAFAF0;
 	min-height: 300px;
 }
-
+.alto{
+	height: 100%;
+}
 .carac1Imagen{
 	margin-left: auto;
-	max-width: 100%;
-	max-height: 100%;
+	max-width: 80%;
+	max-height: 80%;
 }
 
-.carac1Texto{
-	text-align: left;
-	padding-top: 3%;
-}
+.vertical-align{ 
+	display: flex; 
+	align-items: center; 
+} 
 
 .carac2Imagen{
 	margin-right: auto;
 	max-width: 100%;
 	max-height: 100%;
-}
-
-.carac2Texto{
-	text-align: right;
-	padding-top: 3%;
 }
 
 .descripcion{
@@ -531,7 +518,7 @@ section.row, header.row, footer.row{
 }
 
 .puesto{
-	color: 828280;
+	color: #828280;
 	font-size: 1.6rem;
 }
 
