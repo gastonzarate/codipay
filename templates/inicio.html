@@ -17,11 +17,16 @@
 
 	<body>
 		
-		<header class="row">
+		<header class="row">		
 			<div class="col-md-12">
-				<a href=""><i class="glyphicon glyphicon-menu-hamburger menu iconoMenu"></i></a>
-			
+				<div class="row">
+					<div class=col-md-12="">
+						<a href="" ><i class="glyphicon glyphicon-menu-hamburger menu iconoMenu"></i></a>		
+					</div>
+				</div>
+				
 				<section class="text-center pantalla1">
+					
 					<h1 class="titulo">The Growth Marketing Platform</h1>
 					<p>Construye de forma ágil y fácil landing pages poderosas</br> optimizadas para la conversión.</p>
 					<a href="#popup" class="open-popup-link"><button type="button" class="btn btn-ancho min ">SOLICITAR ACCESO ANTICIPADO</button></a>
@@ -44,26 +49,27 @@
 			  <div class="form-group">
 			    <input type="email" class="form-control campo-form" id="email" placeholder="Email">
 			  </div>
-			 
+			 	<!--
 				<ul>
 					{{form.as_ul()}}
 				</ul>
+				-->
 			  <button type="submit" class="btn min fom">SOLICITAR ACCESO ANTICIPADO</button>
 			</form>
 
  		</div> 
 
 		<section class="row" id="pantalla2">
-			<div class="integraciones">
+			<div class="integraciones  ">
 
 					<div class="col-xs-3">
-						<img src="Images/activecampaign.png" class="image-responsive activeCampaign "/>
+						<img src="Images/activecampaign.png" class="img-responsive activeCampaign "/>
 					</div>
 					<div class="col-xs-3">
-					<img src="Images/googleAnalitycs.png" class="image-responsive analitycs"/> 
+					<img src="Images/googleAnalitycs.png" class="img-responsive analitycs"/> 
 					</div>
 					<div class="col-xs-3">
-					<img src="Images/mailChimp.png" class="image-responsive mailChimp"/> 
+					<img src="Images/mailChimp.png" class="img-responsive mailChimp"/> 
 					</div>
 					<div class="col-xs-3">
 					<a href="#integraciones"><button class="btn btn-integraciones">Ver integraciones</button></a>
@@ -96,6 +102,7 @@
 				<a href="#metricas"><button class="btn btn-panel">Ver más</button></a>
 			</section>	
 		</section>
+
 		<section class="row" id="landing">
 			<div class="col-md-6 col-xs-6 carac1">
 				<div class="col-md-offset-6 col-md-6 alto vertical-align">
@@ -109,48 +116,64 @@
 				</div>
 			</div>
 		</section>
+		
 		<section class="row" id="conversiones">
 			<div class="col-md-6 col-xs-6 carac2 carac2Texto">
-				<h2 class="titulo-carac">Incrementa tus conversiones</h2>
-				<p class="descripcion">Hemos diseñado y desarrolado cada pagina de aterrizaje pensando siempre en lo que a ti te hace feliz, por eso las hemos optimizado para las conversiones. Cada color,diseño, botón y funcionalidad, tiene todo lo que necesitas para hacer  que metas goles y crezcas tu negocio</p>	
+				<div class="col-md-offset-4 col-md-8 text-derecha"> 	
+					<h2 class="titulo-carac">Incrementa tus conversiones</h2>
+					<p class="descripcion">Hemos diseñado y desarrolado cada pagina de aterrizaje pensando siempre en lo que a ti te hace feliz, por eso las hemos optimizado para las conversiones. Cada color,diseño, botón y funcionalidad, tiene todo lo que necesitas para hacer  que metas goles y crezcas tu negocio</p>	
+				</div>
 			</div>
-			<div class="col-md-6 col-xs-6 carac2 carac2Imagen ">
-				<img src="Images/Icono_2.png" alt="Estadisticas de negocio" class="img-responsive carac2Imagen"/>
+			
+			<div class="col-md-6 col-xs-6 carac2">
+				<div class="col-md-6 alto vertical-align">
+					<img src="Images/Icono_2.png" alt="Estadisticas de negocio" class="img-responsive carac2Imagen"/>
+				</div>
 			</div>	
 		</section>
+		
 		<section class="row" id="metricas">
 			<div class="col-md-6 col-xs-6 carac1">
-				<img src="Images/Icono_3.png" alt="Estadisticas de negocio" class="img-responsive carac1Imagen"/>
+				<div class="col-md-offset-6 col-md-6 alto vertical-align">
+					<img src="Images/Icono_3.png" alt="Estadisticas de negocio" class="img-responsive carac1Imagen"/>
+				</div>
 			</div>
 			<div class="col-md-6 col-xs-6 carac1 carac1Texto">
-				<h2 class="titulo-carac">Controla tus metricas</h2>
-				<p class="descripcion">Entender que estás haciendo bien y que no estás haciendo tan bien puede marcar la diferencia entre el éxito y el fracaso de tu estrategia digital. Desarrollamos dashboard para que puedas tener acceso a la información relevante que te ayudará a obtener los Insights necesarios para optimizar tu negocio.</p>	
+				<div class="col-md-8 text-izquierda"> 
+					<h2 class="titulo-carac">Controla tus metricas</h2>
+					<p class="descripcion">Entender que estás haciendo bien y que no estás haciendo tan bien puede marcar la diferencia entre el éxito y el fracaso de tu estrategia digital. Desarrollamos dashboard para que puedas tener acceso a la información relevante que te ayudará a obtener los Insights necesarios para optimizar tu negocio.</p>	
+				</div>
 			</div>
 		</section>
+
 		<section class="row" id="growth">
 			<div class="col-md-6 col-xs-6 carac2 carac2Texto">
-				<h2 class="titulo-carac">Growth Marketing School</h2>
-				<p class="descripcion">Como profesionales del Marketing y la Estrategia Digital sabemos lo importante que es desarrollar la capacidad de aprender a aprender, en un entorno en constante movimiento; por eso queremos compartir contigo todo lo que hemos aprendido durante todos éstos años y lo que continuamos aprendiendo aún, lo haremos a traves de nuestra  academia de entrenamiento gratuita para los marketers que hacen que las cosas sucedan</p>	
+				<div class="col-md-offset-4 col-md-8 text-derecha"> 	
+					<h2 class="titulo-carac">Growth Marketing School</h2>
+					<p class="descripcion">Como profesionales del Marketing y la Estrategia Digital sabemos lo importante que es desarrollar la capacidad de aprender a aprender, en un entorno en constante movimiento; por eso queremos compartir contigo todo lo que hemos aprendido durante todos éstos años y lo que continuamos aprendiendo aún, lo haremos a traves de nuestra  academia de entrenamiento gratuita para los marketers que hacen que las cosas sucedan</p>
+				</div>	
 			</div>
 			<div class="col-md-6 col-xs-6 carac2 carac2Imagen">
-				<img src="Images/Icono_4.png" alt="Estadisticas de negocio" class="img-responsive  carac2Imagen"/>
+				<div class="col-md-6 alto vertical-align">
+					<img src="Images/Icono_4.png" alt="Estadisticas de negocio" class="img-responsive  carac2Imagen"/>
+				</div>
 			</div>	
 		</section>
 		
 		<section class="row fondo-blanco" id="integraciones">
 			<div class="col-md-12 pantalla-integraciones">
 				<h2 class="sub">Integraciones</h2>
-				<p class="descripcion">Ahorra tiempo y dinero integrando Codi con tus herramietas favoritas.</p>
+				<p class="descripcion">Ahorra tiempo y dinero integrando <b>Codi</b> con tus herramietas favoritas.</p>
 				<img src="Images/Integraciones.jpg" alt="Integraciones" class="img-responsive center-block">
 			</div>	
-			<button type="button" class="btn btn-ancho center-block" id="boton-integracion">SOLICITAR ACCESO ANTICIPADO</button>
+			<a href="#popup" class="open-popup-link"><button type="button" class="btn btn-ancho center-block" id="boton-integracion">SOLICITAR ACCESO ANTICIPADO</button></a>
 		</section>
 
 		<section class="row">
-			<div class="col-md-6 col-xs-6 libro">
-				<img src="Images/Libro.jpg" alt="Estrategia y marketing digital para profesionales emprendedores y pymes libro" class="img-responsive center-block">
+			<div class="col-md-6 col-xs-6 libro vertical-align">
+				<img src="Images/Libro.png" alt="Estrategia y marketing digital para profesionales emprendedores y pymes libro" class="img-responsive center-block">
 			</div>
-			<div class="col-md-6 col-xs-6 libro carac1Texto">
+			<div class="col-md-4 col-xs-4 libro carac1Texto text-izquierda">
 				<h2 class="sub">Descarga Gratis</h2>
 				<p class="descripcion">Orienta tu estrategia digital hacia la conversión y optimiza tu negocio para hacerlo crecer de forma exponencial.</p>
 				<button type="button" class="btn btn-ancho">DESCARGAR</button>
@@ -183,6 +206,10 @@
 		
 		<footer class="row">
 			<div class="col-md-12 pie ">
+				<h2>Afiliados</h2>
+				<h2>Press Kit</h2>
+				<h2>Blog</h2>
+				<h2>Contacto</h2>
 				<h2>Corporyght 2016</h2>
 			</div>
 		</footer>

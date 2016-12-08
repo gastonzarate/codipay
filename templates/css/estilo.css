@@ -216,6 +216,14 @@ a:hover{
     flex-direction: column;	
 }
 
+.text-derecha{
+	height: 100%;
+	display: flex;
+    justify-content: center;
+    text-align: right;
+    flex-direction: column;	
+}
+
 .btn{
 	font-family: opensans;
 }
@@ -225,6 +233,10 @@ section.row, header.row, footer.row{
 	max-width: 100%;
 	margin: 0;
 }
+.align-top{ 
+	display: flex; 
+	vertical-align: top; 
+} 
 
 /* Pantalla 1 */
 
@@ -238,7 +250,9 @@ section.row, header.row, footer.row{
 
 
 .iconoMenu{
-	color: #313130;
+	color: #313130; 
+	margin-right: auto;
+	padding-top: 1%;
 }
 
 .iconoMenu:hover{
@@ -247,7 +261,7 @@ section.row, header.row, footer.row{
 
 .pantalla1{
 
-	height: 93%;
+	height: 86%;
 }
 
 .titulo{
@@ -348,7 +362,7 @@ section.row, header.row, footer.row{
 /* Pantalla 2 Integraciones*/
 .Integraciones {
 	margin: 0;
-	padding: 15px 0 0 0;	
+	padding: 0;	
 }
 
 .analitycs{
@@ -479,8 +493,8 @@ section.row, header.row, footer.row{
 
 .carac2Imagen{
 	margin-right: auto;
-	max-width: 100%;
-	max-height: 100%;
+	max-width: 80%;
+	max-height: 80%;
 }
 
 .descripcion{
@@ -500,9 +514,15 @@ section.row, header.row, footer.row{
 }
 
 
+/* Pantalla 4 */
+.descripcion b{
+	font-size: 1.3rem;
+}
+
 /* Pantalla 5 */
 .fondo-blanco{
 	background-color: #FFF;
+	padding: 30px;
 }
 
 .imagen{
@@ -537,14 +557,13 @@ section.row, header.row, footer.row{
 	background-color: #31312f;
 	text-align: center;
 	color: #FFF;
-	height: 60px;
+	height: auto;
 	padding-top: 10px;
 }
 
 
 .pie h2{
 	font-size: 1.3rem;
-	font-weight: bold;
 }
 
 .centro-texto{
