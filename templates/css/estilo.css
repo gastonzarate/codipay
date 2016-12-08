@@ -199,6 +199,7 @@ a{
 
 a:hover{
 	color: #FFF;
+	text-decoration: none;
 }
 
 .text-center{
@@ -250,7 +251,7 @@ section.row, header.row, footer.row{
 
 
 .iconoMenu{
-	color: #313130; 
+	color: #FFF; 
 	margin-right: auto;
 	padding-top: 1%;
 }
@@ -266,6 +267,12 @@ section.row, header.row, footer.row{
 
 .titulo{
 	font-family: spartan;
+	color: #FFF;
+}
+
+.subtitulo{
+
+	color: #FFF;
 }
 
 .btn-ancho{
@@ -276,9 +283,10 @@ section.row, header.row, footer.row{
 	margin-left: auto;
 	margin-right: auto; 
 	border-radius: 20px;
-	background-color: #E00943;
+	background-color: #FF0A49;
 	color: #FFF;
 	font-weight: bold;
+
 }
 
 .min{
@@ -302,7 +310,7 @@ section.row, header.row, footer.row{
 
 
 .icono{
-	color: #212120;
+	color: #FFF;
 	padding-bottom: 1%; 
 }
 
@@ -360,10 +368,6 @@ section.row, header.row, footer.row{
 
 
 /* Pantalla 2 Integraciones*/
-.Integraciones {
-	margin: 0;
-	padding: 0;	
-}
 
 .analitycs{
 	max-width: 130px;
@@ -399,8 +403,8 @@ section.row, header.row, footer.row{
 
 .integraciones{
 	height: 14%;
-	background-color: #D9D9D9;
-	padding-top: 2%;
+	background-color: #FFF;
+	
 	color: #FFF;
 	text-align: center;
 }
@@ -569,4 +573,15 @@ section.row, header.row, footer.row{
 .centro-texto{
 	text-align: center;
 	padding-bottom: 30px;
+}
+
+header.row{
+
+	background: url("Images/fondo.jpg");
+	background-size: 100%;
+}
+
+.imgFondo{
+
+	background-color: rgba(0,0,0,0.3);
 }
