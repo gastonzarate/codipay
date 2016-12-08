@@ -326,13 +326,15 @@ a:hover{
 
 .btn-ancho{
 	margin-top: 4%;
-	width: 14%;
-	min-width: 130px;
+	min-height: 40px;
+	width: 20%;
+	min-width: 150px;
 	margin-left: auto;
 	margin-right: auto; 
-	border-radius: 10px;
+	border-radius: 20px;
 	background-color: #E00943;
 	color: #FFF;
+	font-weight: bold;
 }
 
 .min{
@@ -340,7 +342,7 @@ a:hover{
 }
 
 .btn-ancho:hover{
-	background-color: #313130;
+	background-color: #1BDAB0;
 	color: #FFF;
 }
 
@@ -356,16 +358,30 @@ a:hover{
 
 .menu{
 	margin-top: 1%;
+	margin-right: 0;
+	padding-right: 1%;
 	position: relative;
 	float: right;
 }
 
 .icono{
-	color: #515151;
+	color: #212120;
+	padding-bottom: 1%; 
+}
+
+.iconoMenu{
+
+	color: #1BDAB0;
+
+}
+
+.iconoMenu:hover{
+
+	color:212120;
 }
 
 .icono:hover{
-	color: #E00943;
+	color: #1BDAB0;
 }
 
 .ese-icono{
@@ -402,7 +418,8 @@ a:hover{
 
 .btn-integraciones:hover{
 	color: #FFF;
-	background-color: #E00943;
+	background-color: #313130;
+	border-color: #313130;
 }
 
 .btn-integraciones:focus{
@@ -485,7 +502,7 @@ a:hover{
 }
 
 .libro{
-	background-color: #FFFFFF;
+
 }
 
 .carac2{
