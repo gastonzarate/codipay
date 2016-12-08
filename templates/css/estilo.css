@@ -14,17 +14,6 @@
 	src: url('fonts/OpenSans-Regular.ttf');
 }
 
-@font-face{
-	font-family: 'bookman';
-	src: url('fonts/bookmanoldstyle.ttf');
-}
-
-
-@font-face{
-	font-family: 'narrow';
-	src: url('fonts/ArchivoNarrow-Bold.ttf');
-}
-
 
 /* Escritorio grande */
 @media (min-width: 980px){
@@ -208,6 +197,7 @@
 	}
 }
 
+ /* Por defecto */
 * {
 	box-sizing: border-box;
 	font-family: arimo;
@@ -221,49 +211,6 @@ body{
 	min-width: 355px;
 }
 
-.campo-form{
-	border: 3px solid #666666;
-	border-radius: 30px;
-	margin-left: auto;
-	margin-right: auto; 
-	max-width: 230px;
-}
-
-.fom{
-	border-radius: 30px;	
-	background-color: #E00943;
-	color: #FFF;
-}
-
-.fom-text{
-	color: #828280;
-	font-size: 1.3rem;
-}
-
-.fom:hover{
-	background-color: #313130;
-	color: #FFF;
-}
-
- .white-popup { 
- 	position : relative ; 
- 	background : #FFF ;
- 	color: 000; 
- 	padding : 20px ; 
- 	width : auto ; 
- 	max-width : 500px; 
- 	margin : 20px auto ; 
- 	text-align: center;
- } 
-
-.pie{
-	background-color: #31312f;
-	text-align: center;
-	color: #FFF;
-	height: 60px;
-	padding-top: 10px;
-}
-
 a{
 	color: #FFF;
 }
@@ -272,51 +219,43 @@ a:hover{
 	color: #FFF;
 }
 
-.pie h2{
-	font-size: 1.3rem;
-	font-weight: bold;
-}
-.nombre{
-	margin-top: 8%;
-	font-family: spartan;
-	font-size: 1.5rem;
-}
-
-.dicho{
-	margin-top: 5%;
-	margin-left: auto;
-	margin-right: auto;
-	font-size: 1.5rem;
-	font-weight: 500;
-	max-width: 60%;
-}
-
-.puesto{
-	color: 828280;
-	font-size: 1.6rem;
-}
-
-.centro-texto{
-	text-align: center;
-	padding-bottom: 30px;
-}
-
-.imagen{
-	width: 110px;
-	height: 110px;
-	border: 3px solid #2ED9AF;
-}
-
-.fondo-blanco{
-	background-color: #FFF;
-}
-
 .text-center{
 	display: flex;
     justify-content: center;
     align-content: center;
-    flex-direction: column;
-	
+    flex-direction: column;	
+}
+
+.btn{
+	font-family: opensans;
+}
+
+section.row, header.row, footer.row{
+
+	max-width: 100%;
+	margin: 0;
+}
+
+/* Pantalla 1 */
+
+
+.menu{
+	margin-top: 1%;
+	padding-right: 1%;
+	position: relative;
+	float: right;
+}
+
+
+.iconoMenu{
+
+	color: #313130;
+
+}
+
+.iconoMenu:hover{
+
+	color: #1BDAB0;
 }
 
 .pantalla1{
@@ -360,29 +299,12 @@ a:hover{
 	background-color: #E00943;
 }
 
-.menu{
-	margin-top: 1%;
-	padding-right: 1%;
-	position: relative;
-	float: right;
-}
 
 .icono{
 	color: #212120;
 	padding-bottom: 1%; 
 }
 
-
-.iconoMenu{
-
-	color: #313130;
-
-}
-
-.iconoMenu:hover{
-
-	color: #1BDAB0;
-}
 
 .icono:hover{
 	color: #1BDAB0;
@@ -394,24 +316,67 @@ a:hover{
 	height: 7%;
 }
 
-#boton-integracion{
-	margin-top: 10%;
-	margin-bottom: 5%;
+/* Popup Registro*/
+
+.white-popup { 
+ 	position : relative ; 
+ 	background : #FFF ;
+ 	color: 000; 
+ 	padding : 20px ; 
+ 	width : auto ; 
+ 	max-width : 500px; 
+ 	margin : 20px auto ; 
+ 	text-align: center;
+} 
+
+.campo-form{
+	border: 3px solid #666666;
+	border-radius: 30px;
+	margin-left: auto;
+	margin-right: auto; 
+	max-width: 230px;
 }
 
-.integraciones{
-	height: 14%;
-	background-color: #D9D9D9;
-	padding-top: 2%;
+.sub{
+	font-family: spartan;
+}
+
+.fom{
+	border-radius: 30px;	
+	background-color: #E00943;
 	color: #FFF;
-	text-align: center;
+}
+
+.fom:hover{
+	background-color: #313130;
+	color: #FFF;
+}
+
+.fom-text{
+	color: #828280;
+	font-size: 1.3rem;
 }
 
 
-.integraciones p{
-	display: inline;
-	margin-right: 3%;
-	margin-left: 1%;
+/* Pantalla 2 Integraciones*/
+.Integraciones {
+	margin: 0;
+	padding: 15px 0 0 0;	
+}
+
+.analitycs{
+	max-width: 130px;
+	max-height: 72px;
+}
+
+.activeCampaign{
+	max-width: 130px;
+	max-height: 72px;	
+}
+
+.mailChimp{
+	max-width: 130px;
+	max-height: 72px;	
 }
 
 .btn-integraciones{
@@ -431,13 +396,21 @@ a:hover{
 	color: #FFF;
 }
 
-.tumblr{
-	font-family: bookman;	
+.integraciones{
+	height: 14%;
+	background-color: #D9D9D9;
+	padding-top: 2%;
+	color: #FFF;
+	text-align: center;
 }
 
-.dropbox{
-	font-family: narrow;
+.integraciones p{
+	display: inline;
+	margin-right: 3%;
+	margin-left: 1%;
 }
+
+/* Pantalla 2 Caracteristicas*/
 
 .panel{
 	height: 88%;
@@ -456,7 +429,6 @@ a:hover{
 .panel-alto-mitad{
 	height: 44%;
 }
-
 
 .btn-panel{
 	margin-right: auto;
@@ -488,26 +460,12 @@ a:hover{
 
 }
 
-.btn{
-	font-family: opensans;
-}
-
-.sub{
-	font-family: spartan;
-}
-
-.descripcion{
-	line-height: 150%;
-}
+/* Pantalla 3 */
 
 .carac1{
 	height: 50%;
 	background-color: #FFFFFF;
 	min-height: 250px;
-}
-
-.libro{
-
 }
 
 .carac2{
@@ -527,7 +485,6 @@ a:hover{
 	padding-top: 3%;
 }
 
-
 .carac2Imagen{
 	margin-right: auto;
 	max-width: 100%;
@@ -538,46 +495,72 @@ a:hover{
 	text-align: right;
 	padding-top: 3%;
 }
+
+.descripcion{
+	line-height: 150%;
+}
+
+/* Pantalla 4*/
 .pantalla-integraciones{
 	background-color: #FFF;
 	text-align: center;
 	padding-top: 5%;	
 }
 
-section.row, header.row, footer.row{
-
-	max-width: 100%;
-	margin: 0;
+#boton-integracion{
+	margin-top: 10%;
+	margin-bottom: 5%;
 }
 
-.analitycs{
 
-	max-width: 130px;
-	max-height: 72px;
+/* Pantalla 5 */
+.fondo-blanco{
+	background-color: #FFF;
 }
 
-.activeCampaign{
-
-	max-width: 130px;
-	max-height: 72px;	
+.imagen{
+	width: 110px;
+	height: 110px;
+	border: 3px solid #2ED9AF;
 }
 
-.mailChimp{
-
-	max-width: 130px;
-	max-height: 72px;	
+.nombre{
+	margin-top: 8%;
+	font-family: spartan;
+	font-size: 1.5rem;
 }
 
-.listaIntegraciones li{
-
-	list-style: none;
-	display: inline;
+.puesto{
+	color: 828280;
+	font-size: 1.6rem;
 }
 
-.Integraciones {
-
-	margin: 0;
-	padding: 15px 0 0 0;
-	
+.dicho{
+	margin-top: 5%;
+	margin-left: auto;
+	margin-right: auto;
+	font-size: 1.5rem;
+	font-weight: 500;
+	max-width: 60%;
 }
 
+/* Footer */
+
+.pie{
+	background-color: #31312f;
+	text-align: center;
+	color: #FFF;
+	height: 60px;
+	padding-top: 10px;
+}
+
+
+.pie h2{
+	font-size: 1.3rem;
+	font-weight: bold;
+}
+
+.centro-texto{
+	text-align: center;
+	padding-bottom: 30px;
+}
