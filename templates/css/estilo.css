@@ -236,7 +236,7 @@ body{
 }
 
 .fom-text{
-	color: 828280;
+	color: #828280;
 	font-size: 1.3rem;
 }
 
@@ -316,8 +316,12 @@ a:hover{
     justify-content: center;
     align-content: center;
     flex-direction: column;
-    height: 95%;
 	
+}
+
+.pantalla1{
+
+	height: 93%;
 }
 
 .titulo{
@@ -358,7 +362,6 @@ a:hover{
 
 .menu{
 	margin-top: 1%;
-	margin-right: 0;
 	padding-right: 1%;
 	position: relative;
 	float: right;
@@ -369,15 +372,16 @@ a:hover{
 	padding-bottom: 1%; 
 }
 
+
 .iconoMenu{
 
-	color: #1BDAB0;
+	color: #313130;
 
 }
 
 .iconoMenu:hover{
 
-	color:212120;
+	color: #1BDAB0;
 }
 
 .icono:hover{
@@ -387,6 +391,7 @@ a:hover{
 .ese-icono{
 	display: block;
 	text-align: center;
+	height: 7%;
 }
 
 #boton-integracion{
@@ -538,3 +543,41 @@ a:hover{
 	text-align: center;
 	padding-top: 5%;	
 }
+
+section.row, header.row, footer.row{
+
+	max-width: 100%;
+	margin: 0;
+}
+
+.analitycs{
+
+	max-width: 130px;
+	max-height: 72px;
+}
+
+.activeCampaign{
+
+	max-width: 130px;
+	max-height: 72px;	
+}
+
+.mailChimp{
+
+	max-width: 130px;
+	max-height: 72px;	
+}
+
+.listaIntegraciones li{
+
+	list-style: none;
+	display: inline;
+}
+
+.Integraciones {
+
+	margin: 0;
+	padding: 15px 0 0 0;
+	
+}
+
