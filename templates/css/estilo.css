@@ -45,9 +45,7 @@
 		font-size: 1.3rem;
 	}
 
-	.pantalla-integraciones{
-		height: 85%;
-	}
+	
 
 	.libro{
 		height: 100%;
@@ -83,9 +81,7 @@
 	.descripcion{
 		font-size: 1.3rem;
 	}
-	.pantalla-integraciones{
-		height: 75%;
-	}
+
 
 	.libro{
 		height: 100%;
@@ -125,9 +121,6 @@
 		font-size: 1.2rem;
 	}
 
-	.pantalla-integraciones{
-		height: 65%;
-	}
 
 	.libro{
 		height: 85%;
@@ -164,9 +157,7 @@
 	.descripcion{
 		font-size: 1rem;
 	}
-	.pantalla-integraciones{
-		height: 45%;
-	}
+
 
 	.libro{
 		height: 65%;
@@ -199,6 +190,7 @@ a{
 
 a:hover{
 	color: #FFF;
+	text-decoration: none;
 }
 
 .text-center{
@@ -250,7 +242,8 @@ section.row, header.row, footer.row{
 
 
 .iconoMenu{
-	color: #313130; 
+	color: #FFF; 
+	float: right;
 	margin-right: auto;
 	padding-top: 1%;
 }
@@ -260,12 +253,19 @@ section.row, header.row, footer.row{
 }
 
 .pantalla1{
-
+	padding-top: 5%;
 	height: 86%;
 }
 
 .titulo{
 	font-family: spartan;
+	color: #FFF;
+	line-height: 130%;
+}
+
+.subtitulo{
+
+	color: #FFF;
 }
 
 .btn-ancho{
@@ -275,18 +275,20 @@ section.row, header.row, footer.row{
 	min-width: 150px;
 	margin-left: auto;
 	margin-right: auto; 
-	border-radius: 20px;
-	background-color: #E00943;
+	border-radius: 26px;
+	background-color: #FF0A40;
 	color: #FFF;
 	font-weight: bold;
+	height: 50px;
+
 }
 
 .min{
-	min-width: 230px;
+	min-width: 260px;
 }
 
 .btn-ancho:hover{
-	background-color: #1BDAB0;
+	background-color: #030320;
 	color: #FFF;
 }
 
@@ -302,7 +304,7 @@ section.row, header.row, footer.row{
 
 
 .icono{
-	color: #212120;
+	color: #FFF;
 	padding-bottom: 1%; 
 }
 
@@ -326,16 +328,19 @@ section.row, header.row, footer.row{
  	padding : 20px ; 
  	width : auto ; 
  	max-width : 500px; 
+ 	min-height: 300px;
  	margin : 20px auto ; 
  	text-align: center;
 } 
 
 .campo-form{
 	border: 3px solid #666666;
-	border-radius: 30px;
+	border-radius: 26px;
 	margin-left: auto;
 	margin-right: auto; 
-	max-width: 230px;
+	height: 50px;
+	min-width: 260px;
+	max-width: 260px;
 }
 
 .sub{
@@ -346,24 +351,26 @@ section.row, header.row, footer.row{
 	border-radius: 30px;	
 	background-color: #E00943;
 	color: #FFF;
+	border-radius: 26px;
+	height: 50px;
 }
 
 .fom:hover{
-	background-color: #313130;
+	background-color: #030320;
 	color: #FFF;
 }
 
 .fom-text{
+	padding-bottom: 30px;
 	color: #828280;
 	font-size: 1.3rem;
+	max-width: 70%;
+	margin-right: auto;
+	margin-left: auto;
 }
 
 
 /* Pantalla 2 Integraciones*/
-.Integraciones {
-	margin: 0;
-	padding: 0;	
-}
 
 .analitycs{
 	max-width: 130px;
@@ -399,8 +406,8 @@ section.row, header.row, footer.row{
 
 .integraciones{
 	height: 14%;
-	background-color: #D9D9D9;
-	padding-top: 2%;
+	background-color: #FFF;
+	
 	color: #FFF;
 	text-align: center;
 }
@@ -435,7 +442,7 @@ section.row, header.row, footer.row{
 	margin-right: auto;
 	margin-left: auto;
 	width: 15%;
-	min-width: 100px;
+	min-width: 150px;
 	border-radius: 18px;
 	background-color: #666666;
 	border: 3px solid #FAFAF0;
@@ -506,12 +513,9 @@ section.row, header.row, footer.row{
 	background-color: #FFF;
 	text-align: center;
 	padding-top: 5%;	
+	height: 95%;
 }
 
-#boton-integracion{
-	margin-top: 10%;
-	margin-bottom: 5%;
-}
 
 
 /* Pantalla 4 */
@@ -570,3 +574,23 @@ section.row, header.row, footer.row{
 	text-align: center;
 	padding-bottom: 30px;
 }
+
+header.row{
+
+	background: url("Images/imagen_principal.png") no-repeat;
+	background-size: 100%;
+}
+
+.btn-descargar{
+
+	margin: 0;
+}
+
+.codiLogo{
+	position: absolute;
+	height: 60px;
+	width: 60px;
+	margin-top: 1%;
+	margin-left: 1%;
+}
+
