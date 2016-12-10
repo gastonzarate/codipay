@@ -2,15 +2,6 @@
 <project version="4">
   <component name="ChangeListManager">
     <list default="true" id="0e5cd5e0-dcbd-4a0e-99a7-f58c3ed43350" name="Default" comment="">
-      <change type="DELETED" beforePath="$PROJECT_DIR$/templates/Images/Libro.jpg" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/templates/Images/Libro.png" afterPath="" />
-      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/templates/Images/Icono_1.png" afterPath="$PROJECT_DIR$/templates/Images/Icono_1.png" />
-      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/templates/Images/Icono_2.png" afterPath="$PROJECT_DIR$/templates/Images/Icono_2.png" />
-      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/templates/Images/Icono_3.png" afterPath="$PROJECT_DIR$/templates/Images/Icono_3.png" />
-      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/templates/Images/Icono_4.png" afterPath="$PROJECT_DIR$/templates/Images/Icono_4.png" />
-      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/inicio/models.py" afterPath="$PROJECT_DIR$/inicio/models.py" />
-      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/inicio/views.py" afterPath="$PROJECT_DIR$/inicio/views.py" />
-      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/landingpage/urls.py" afterPath="$PROJECT_DIR$/landingpage/urls.py" />
       <change type="MODIFICATION" beforePath="$PROJECT_DIR$/templates/inicio.html" afterPath="$PROJECT_DIR$/templates/inicio.html" />
     </list>
     <option name="EXCLUDED_CONVERTED_TO_IGNORED" value="true" />
