@@ -626,3 +626,21 @@ header.row{
 
 	height: 60%;
 }
+
+.btn-contacto{
+
+	margin-right: auto;
+	margin-left: auto;
+	width: 15%;
+	min-width: 100px;
+	border-radius: 18px;
+	background-color: #FF0A40;
+	border: 3px solid #FAFAF0;
+	font-size: 1.3rem;
+	color: #FFF;
+}
+
+.btn-contacto:hover{
+	background-color: #030320;
+	color: #FFF;
+}
