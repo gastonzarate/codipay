@@ -6,18 +6,42 @@
 		<meta http-equiv="X-UA-Compatible" content="IE=edge">
     	<meta name="viewport" content="width=device-width, initial-scale=1">
 		<link href="css/bootstrap.min.css" rel="stylesheet">
-		<link rel="stylesheet" href="estiloPv.css">
+		<link rel="stylesheet" href="css/estiloPv.css">
 		
 
 </head>
 <body>
 	<div class="container text-center">
-		<img src="images/emailNuevo.png" alt="Nuevo mensaje en tu bandeja de entrada" class="image-responsive imagenEmail"/>
+		<img src="Images/emailNuevo.PNG" alt="Nuevo mensaje en tu bandeja de entrada" class="image-responsive imagenEmail"/>
 		<h1 class="titulo">Verifica tu correo</h1>
 		<h3 class="texto">Acabamos de enviar un mensaje de verificacion a {{email}}</h3>
 		<p class="llamativo">Consulta tu correo y haz click en el enlace para confirmar tu solicitud de acceso anticipado.</p>
-		<p class="texto">Si no confirmas a traves de tu correo tu solicitud de acceso no sera tomada en cuenta.</p>
+		<p class="texto">Te recomendamos verificar tu correo para que la solicitud de acceso sea tomada en cuenta.</p>
 		<p class="texto casiFooter"><span>¿Tienes algun problema?</span> Ponte en contacto con nosotros: <span>Contactar</span></p>
 	</div>
+
+	<div id= "popup" class= "white-popup mfp-hide" > 
+			
+			<h1 class="sub">Contacto</h1>
+			<p class="fom-text">Responderemos a la brevedad</p>
+			
+			<form role="form" method="post" action=".">
+			 <div class="form-group">
+			    <input type="text" class="form-control campo-form" id="nombre" placeholder="Nombre">
+			  </div>
+			  
+			  <div class="form-group">
+			    <input type="email" class="form-control campo-form" id="email" placeholder="Email">
+			  </div>
+			 	<!--
+				<ul>
+					{{form.as_ul()}}
+				</ul>
+				-->
+			  <button type="submit" class="btn min fom">SOLICITAR ACCESO ANTICIPADO</button>
+			</form>
+
+ 		</div> 
+
 </body>
 </html>

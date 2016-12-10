@@ -30,7 +30,7 @@ body{
 
 	color: #FF0A49;
 	margin-top: 3%;
-	font-size: 1.8rem;
+	font-size: 1.5rem;
 
 }
 
@@ -44,8 +44,14 @@ span{
 	margin-top: 5%;
 }
 
-.imagenEmail{
+p.texto{
+	font-size: 1.5rem;
+}
 
+
+.imagenEmail{
+	max-width: 100px;
+	max-height: 100px;
 	margin-top: 7%;
 	margin-bottom: 7%;
 }
