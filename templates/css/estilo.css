@@ -46,15 +46,21 @@
 	}
 
 	
-
+/*
 	.libro{
-		height: 100%;
 		padding-top: 40px;
 	}
+*/
 }
 /* Escritorio pequeño o tablet*/
 @media (min-width: 768px) and (max-width: 979px){
 	
+
+
+	.titulo-carac{
+		font-size: 1.6rem;
+	}
+
 	.titulo{
 		font-size: 4.5rem;
 	}
@@ -82,11 +88,6 @@
 		font-size: 1.3rem;
 	}
 
-
-	.libro{
-		height: 100%;
-	}
-
 	.centro-texto{
 		margin-top: 50px;
 	}
@@ -95,6 +96,10 @@
 /* Tablet o smartphone */
 @media (min-width: 481px) and (max-width: 767px){
 	
+	.titulo-carac{
+		font-size: 1.4rem;
+	}
+
 	.titulo{
 		font-size: 4rem;
 	}
@@ -122,9 +127,6 @@
 	}
 
 
-	.libro{
-		height: 85%;
-	}
 
 	.centro-texto{
 		margin-top: 50px;
@@ -134,6 +136,11 @@
 /* Smartphone */
 @media (max-width: 480px){
 	
+
+	.titulo-carac{
+		font-size: 1.2rem;
+	}
+
 	.titulo{
 		font-size: 3.5rem;
 	}
@@ -159,9 +166,6 @@
 	}
 
 
-	.libro{
-		height: 65%;
-	}
 
 	.centro-texto{
 		margin-top: 40px;
@@ -201,7 +205,6 @@ a:hover{
 }
 
 .text-izquierda{
-	height: 100%;
 	display: flex;
     justify-content: center;
     text-align: left;
@@ -391,7 +394,8 @@ section.row, header.row, footer.row{
 	width: 14%;
 	border-radius: 18px;
 	background-color: #D9D9D9;
-	border: 3px solid #FAFAF0;		
+	border: 3px solid #FAFAF0;
+
 }
 
 .btn-integraciones:hover{
@@ -513,7 +517,7 @@ section.row, header.row, footer.row{
 	background-color: #FFF;
 	text-align: center;
 	padding-top: 5%;	
-	height: 95%;
+
 }
 
 
@@ -577,8 +581,10 @@ section.row, header.row, footer.row{
 
 header.row{
 
-	background: url("Images/imagen_principal.png") no-repeat;
-	background-size: 100%;
+	background: url("Images/imagen_principal.png") no-repeat center center fixed;
+	background-size: cover;
+
+
 }
 
 .btn-descargar{
@@ -594,3 +600,29 @@ header.row{
 	margin-left: 1%;
 }
 
+.pantalla{
+
+	height: 100%;
+	min-height: 100%;
+	max-height: 100%;
+}
+
+.ebook{
+
+	height: 100%;
+}
+
+.integra{
+
+	height: 100%;
+}
+
+.div-btn-int{
+
+	min-width: 150px;
+}
+
+.campoconsulta{
+
+	height: 60%;
+}

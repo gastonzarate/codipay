@@ -62,17 +62,17 @@
 		<section class="row" id="pantalla2">
 			<div class="integraciones vertical-align">
 
-					<div class="col-xs-2 col-xs-offset-1">
+					<div class="col-xs-2 col-xs-offset-1 hidden-xs">
 						<img src="Images/activecampaign.png" class="img-responsive activeCampaign "/>
 					</div>
-					<div class="col-xs-2 col-xs-offset-1">
+					<div class="col-xs-2 col-xs-offset-1 hidden-xs">
 					<img src="Images/googleanalitycs.png" class="img-responsive analitycs"/> 
 					</div>
-					<div class="col-xs-2 col-xs-offset-1">
+					<div class="col-xs-2 col-xs-offset-1 hidden-xs">
 					<img src="Images/mailchimp.png" class="img-responsive mailChimp"/> 
 					</div>
-					<div class="col-xs-3">
-					<a href="#integraciones"><button class="btn btn-integraciones">Ver integraciones</button></a>
+					<div class="col-xs-3 center-block div-btn-int">
+					<a href="#integraciones "><button class="btn btn-integraciones">Ver integraciones</button></a>
 					</div>
 				</ul>
 			</div>
@@ -160,21 +160,21 @@
 			</div>	
 		</section>
 		
-		<section class="row fondo-blanco" id="integraciones">
+		<section class="row fondo-blanco integra vertical-align" id="integraciones">
 			<div class="col-md-12 pantalla-integraciones">
-				<h2 class="sub">Constructores de Sueños:</h2>
+				<h2 class="sub">Constructores de Sueños</h2>
 				<p class="descripcion">No somos una compañía de multinivel ni esperamos serlo, somos una plataforma tecnológica pensada para ayudar a empresarios, compañías y organizaciones a crecer sus equipos y negocios a nivel global.</p>
 				<img src="Images/Integraciones.jpg" alt="Integraciones" class="img-responsive center-block">
-				<a href="#popup" class="open-popup-link"><button type="button" class="btn btn-ancho" id="boton-integracion">SOLICITAR ACCESO ANTICIPADO</button></a>
+				<a href="#popup" class="open-popup-link"><button type="button" class="btn btn-ancho min" id="boton-integracion">SOLICITAR ACCESO ANTICIPADO</button></a>
 			</div>	
 			
 		</section>
 
-		<section class="row">
+		<section class="row ebook vertical-align">
 			<div class="col-md-6 col-xs-6 libro vertical-align">
 				<img src="Images/Libro.png" alt="Estrategia y marketing digital para profesionales emprendedores y pymes libro" class="img-responsive center-block">
 			</div>
-			<div class="col-md-4 col-xs-4 libro carac1Texto text-izquierda">
+			<div class="col-md-4 col-xs-4 libro  text-izquierda">
 				<h2 class="sub">Descarga Gratis</h2>
 				<p class="descripcion">Descubre cómo crecer exponencialmente tu negocio y organización de network marketing y venta directa a través de la prospección, segmentación, seguimiento, activación y duplicación masiva y automatizada.</p>
 				<button type="button" class="btn btn-ancho btn-descargar">DESCARGAR</button>
@@ -204,13 +204,29 @@
 				<p class="puesto">C?? - Grow Marketing Manager</p>
 			</div>
 		</section>	
-		
+	
+		<div id= "popupContacto" class= "white-popup mfp-hide text-center"> 
+			
+			<h1 class="sub">¿En que podemos ayudarte?</h1>
+			
+			<form role="form" method="post" action=".">
+			 <div class="form-group">
+				<input type="text" class="form-control campoconsulta">
+			    <input type="email" class="form-control campo-form-contacto" id="email" placeholder="Email de contacto">
+			  </div>
+			 	<!--
+				<ul>
+					{{form.as_ul()}}
+				</ul>
+				-->
+			  <button type="submit" class="btn">ENVIAR</button>
+			</form>
+
+ 		</div>
+	
 		<footer class="row">
 			<div class="col-md-12 pie ">
-				<h2>Afiliados</h2>
-				<h2>Press Kit</h2>
-				<h2>Blog</h2>
-				<h2>Contacto</h2>
+				<a href="#popupContacto" class="open-popup-contacto"><h2>Contacto</h2></a>
 				<h2>Corporyght 2016</h2>
 			</div>
 		</footer>
