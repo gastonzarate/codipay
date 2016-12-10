@@ -260,6 +260,7 @@ section.row, header.row, footer.row{
 .titulo{
 	font-family: spartan;
 	color: #FFF;
+	line-height: 130%;
 }
 
 .subtitulo{
@@ -275,7 +276,7 @@ section.row, header.row, footer.row{
 	margin-left: auto;
 	margin-right: auto; 
 	border-radius: 26px;
-	background-color: #FF0A49;
+	background-color: #FF0A40;
 	color: #FFF;
 	font-weight: bold;
 	height: 50px;
@@ -287,8 +288,8 @@ section.row, header.row, footer.row{
 }
 
 .btn-ancho:hover{
-	background-color: #FFF;
-	color: #FF0A49;
+	background-color: #030320;
+	color: #FFF;
 }
 
 .btn-ancho:active{
@@ -355,7 +356,7 @@ section.row, header.row, footer.row{
 }
 
 .fom:hover{
-	background-color: #313130;
+	background-color: #030320;
 	color: #FFF;
 }
 
@@ -576,7 +577,7 @@ section.row, header.row, footer.row{
 
 header.row{
 
-	background: url("Images/fondo2.jpg") no-repeat;
+	background: url("Images/imagen_principal.png") no-repeat;
 	background-size: 100%;
 }
 
