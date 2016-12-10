@@ -21,7 +21,6 @@ urlpatterns = [
     url(r'^admin/', admin.site.urls),
     url(r'^$',  Inicio, name='inicio'),
     url(r'^cod/(\d{1,50})/$',  Inicio),
-    url(r'^agradecimiento/cod/(\d{1,50})/ref/(\d{1,50})/$', Agradecimiento,name='agradecimiento'),
     url(r'^agradecimiento/cod/(\d{1,50})/$', Agradecimiento,name='agradecimiento'),
 ]
 
