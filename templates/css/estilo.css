@@ -289,6 +289,49 @@ section.row, header.row, footer.row{
 
 /* Pantalla 1 */
 
+.btn-menu{
+	background: none;
+	border: none;	
+	padding-top: 1%;
+}
+
+nav{
+	margin-left: auto;
+}
+
+ul.menus{
+	position: absolute;
+	z-index: 11;
+	top: 0;
+	right: 0;
+	list-style:none;
+	background: #31312F;	
+	height: 99.5%;
+}
+
+.menus li{
+	font-size: 1.5rem;
+	color:#FAFAF0;
+	padding-bottom: 10px;
+	padding-top: 10px;
+	padding-left: 10px;
+	font-family: 'arimo';
+	padding-right: 10px;
+}
+
+.menus li:nth-child(2){
+	background-color: #666666;
+}
+
+.text-li{
+	font-size: 1.6rem;
+}
+
+.menus li:hover{
+
+	background-color: #666666;
+}
+
 
 .menu{
 	margin-top: 1%;
@@ -296,13 +339,12 @@ section.row, header.row, footer.row{
 	position: relative;
 	float: right;
 }
-
+header div div{
+	min-height: 7%;
+}
 
 .iconoMenu{
 	color: #FFF; 
-	float: right;
-	margin-right: auto;
-	padding-top: 1%;
 }
 
 .iconoMenu:hover{
@@ -574,7 +616,9 @@ section.row, header.row, footer.row{
 
 }
 
-
+nav{
+	max-width: 30px;
+}
 
 /* Pantalla 4 */
 .descripcion b{
@@ -635,7 +679,7 @@ section.row, header.row, footer.row{
 
 header.row{
 
-	background: url("Images/imagen_principal.png") no-repeat center center fixed;
+	background: url("Images/Imagen_principal.png") no-repeat center center fixed;
 	background-size: cover;
 
 

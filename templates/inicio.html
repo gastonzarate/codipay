@@ -10,7 +10,7 @@
 		<script src="js/bootstrap.min.js"></script>
 		<script src="js/jquery.magnific-popup.js"></script>		
 		<script src="js/inicio.js"></script>
-		<link rel="icon" type="image/png" href="Images/favicon.png" />
+		<link rel="icon" type="image/png" href="Images/Favicon.png" />
 
 		
 		
@@ -21,11 +21,20 @@
 		<header class="row">		
 			<div class="col-md-12 imgFondo">
 				<div class="row">
-				<img src="Images/codiLogo.png" class="codiLogo img-responsive"/>
+					<img src="Images/codiLogo.png" class="codiLogo img-responsive"/>
 					<div class="col-md-12">
-						<a href="" ><i class="glyphicon glyphicon-menu-hamburger menu iconoMenu"></i></a>		
+						<button type="button" class="btn-menu menu collapse in" id="btn-menu-ent" data-toggle="collapse" data-target="#menu,#btn-menu-ent,#btn-menu-sal"><i class="glyphicon glyphicon-menu-hamburger menu iconoMenu"></i></button>
 					</div>
 				</div>
+				<nav id="menu" class="collapse">
+					<ul class="menus">
+	    			<li class="text-li" class="text-center"><button type="button" class="btn-menu collapse" id="btn-menu-sal" data-toggle="collapse" data-target="#menu,#btn-menu-sal,#btn-menu-ent"><i class="glyphicon glyphicon-menu-hamburger icono"></i> </button></li>
+				    <li> Inicio </li>
+				    <li><a class="text-li" href="#pantalla2">Caracteristicas</a> </li>
+				    <li><a class="text-li" href="#integraciones">Integraciones</a></li>
+				    <li><a class="text-li" href="#contacto"> Contacto </a></li>
+				  </ul>		
+				</nav>
 				
 				<section class="text-center pantalla1">
 					
@@ -177,7 +186,7 @@
 
 		<section class="row ebook vertical-align">
 			<div class="col-md-6 col-xs-6 libro vertical-align">
-				<img src="Images/Libro.jpg" alt="Estrategia y marketing digital para profesionales emprendedores y pymes libro" class="img-responsive center-block img-libro">
+				<img src="Images/libro.jpg" alt="Estrategia y marketing digital para profesionales emprendedores y pymes libro" class="img-responsive center-block img-libro">
 			</div>
 			<div class="col-md-4 col-xs-4 libro  text-izquierda">
 				<h2 class="sub">Descarga Gratis</h2>
@@ -231,7 +240,7 @@
 
  		</div>
 	
-		<footer class="row">
+		<footer class="row" id="contacto">
 			<div class="col-md-12 pie ">
 				<a href="#popupContacto" class="open-popup-contacto"><h2>Contacto</h2></a>
 				<h2>Copyright 2016</h2>
