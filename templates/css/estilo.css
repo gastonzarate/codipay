@@ -135,7 +135,7 @@
 
 }
 /* Smartphone */
-@media (max-width: 480px){
+@media (min-width: 360px) and (max-width: 480px){
 	
 
 	.titulo-carac{
@@ -152,6 +152,52 @@
 
 	.sub{
 		font-size: 1.8rem;
+	}
+
+	.btn-integraciones{
+		font-size: 1rem;
+		min-width: 105px;
+	}
+
+	.panel{
+		max-height: 44%;
+	}
+	.descripcion{
+		font-size: 1rem;
+	}
+
+
+
+	.centro-texto{
+		margin-top: 40px;
+	}
+
+	.img-libro{
+
+		max-height: 300px;
+	}
+
+
+
+}
+
+@media (max-width: 359px){
+	
+
+	.titulo-carac{
+		font-size: 1.1rem;
+	}
+
+	.titulo{
+		font-size: 3.1rem;
+	}
+
+	p{
+		font-size: 1.7rem;
+	}
+
+	.sub{
+		font-size: 1.6rem;
 	}
 
 	.btn-integraciones{
@@ -418,7 +464,7 @@ section.row, header.row, footer.row{
 
 .integraciones{
 	height: 14%;
-	background-color: #000;
+	background-color: #D9D9D9;
 	
 	color: #FFF;
 	text-align: center;
@@ -632,7 +678,7 @@ header.row{
 
 .campoconsulta{
 
-	height: 60%;
+	height: 100px;
 }
 
 .btn-contacto{
