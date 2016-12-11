@@ -132,6 +132,7 @@
 		margin-top: 50px;
 	}
 
+
 }
 /* Smartphone */
 @media (max-width: 480px){
@@ -170,6 +171,13 @@
 	.centro-texto{
 		margin-top: 40px;
 	}
+
+	.img-libro{
+
+		max-height: 300px;
+	}
+
+
 
 }
 
@@ -649,3 +657,10 @@ footer{
 
 	background-color: #31312f;
 	}
+
+.img-libro{
+
+	height: 500px;
+
+	width: 300px;	
+}
