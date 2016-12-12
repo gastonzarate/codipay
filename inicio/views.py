@@ -1,9 +1,12 @@
 from django.shortcuts import render
+from django.template.loader import get_template
+from django.template import Context
 from django.shortcuts import render_to_response
 from inicio.forms import FormularioContacto
 from inicio.models import Cliente,Pagina,Grupo
-from django.core.mail import send_mail
+from django.core.mail import EmailMessage
 import random
+from landingpage import settings
 
 # Create your views here.
 def Inicio(request,codigo):
@@ -32,9 +35,9 @@ def Inicio(request,codigo):
 
                 if clienteReferencia.len() == 1:
                     clienteReferencia = clienteReferencia[0]
-                    cliente.grupo =  clienteReferencia.grupo
+                    cliente.grupo = clienteReferencia.grupo
 
-                    emailVerificacion(cliente, clienteReferencia.codigo)
+                    emailVerificacion(cliente)
                 else:
 
                     grupo = Grupo(cantidad_integrantes=0)
@@ -77,13 +80,19 @@ def Agradecimiento(request,verificacion):
 
     return render_to_response('agradecimiento.html',{'url':Pagina.url + '/cod/' + cliente.codigo,'posicion':posicion,'referencias': grupo.cantidad_integrantes})
 
-def emailVerificacion(cliente, codigo = -1):
-    redaccion_email = ""
-    if codigo == -1:
-        redaccion_email = " Algo"
-    else:
-        redaccion_email = "Otro algo"
-    send_mail()
+def emailVerificacion(cliente):
+    mensaje = get_template("email_verificacion.html").render(Context({'nombre':cliente.nombre,
+                                                                          'url':Pagina.url+"/agradecimiento/cod/"+cliente.verificacion}))
+    enviarEmail(cliente,"Verificacion de Correo Codi",mensaje)
 
 def emailPremium(cliente):
-    redaccion_email = ""
+    mensaje = get_template("email_verificacion.html").render(Context({'nombre':cliente.nombre,
+                                                                          'url':Pagina.url+"/cod/"+cliente.codigo}))
+    enviarEmail(cliente,"Felicitaciones ya podras accedear a nuestra Codi",)
+
+
+def enviarEmail(cliente,asunto,mensaje):
+    msg = EmailMessage(asunto, mensaje, settings.EMAIL_HOST_USER, [cliente.email])
+    msg.content_subtype = "html"
+    msg.send(fail_silently=False)
+

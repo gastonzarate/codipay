@@ -125,3 +125,10 @@ USE_TZ = True
 # https://docs.djangoproject.com/en/1.10/howto/static-files/
 
 STATIC_URL = '/static/'
+
+#STMP configacion email SendGrid
+EMAIL_HOST = 'smtp.sendgrid.net'
+EMAIL_HOST_USER = 'hola@codilife.com'
+EMAIL_HOST_PASSWORD = 'jodetenani1234'
+EMAIL_PORT = 587
+EMAIL_USE_TLS = True
