@@ -9,7 +9,7 @@ import random
 from landingpage import settings
 
 # Create your views here.
-def Inicio(request,codigo):
+def Inicio(request,codigo=-1):
     codigo = int(codigo)
 
     if request.method=='POST':
@@ -31,7 +31,10 @@ def Inicio(request,codigo):
             else:
                 cliente = Cliente(nombre=nombre,email=email,codigo=hash(email),verificacion=hash(email+random.randrange(1000)))
 
-                clienteReferencia = Cliente.objects.filter(codigo=codigo)
+                if(codigo !=-1):
+                    clienteReferencia = Cliente.objects.filter(codigo=codigo)
+                else:
+                    clienteReferencia = []
 
                 if clienteReferencia.len() == 1:
                     clienteReferencia = clienteReferencia[0]
@@ -86,9 +89,9 @@ def emailVerificacion(cliente):
     enviarEmail(cliente,"Verificacion de Correo Codi",mensaje)
 
 def emailPremium(cliente):
-    mensaje = get_template("email_verificacion.html").render(Context({'nombre':cliente.nombre,
+    mensaje = get_template("email_premium.html").render(Context({'nombre':cliente.nombre,
                                                                           'url':Pagina.url+"/cod/"+cliente.codigo}))
-    enviarEmail(cliente,"Felicitaciones ya podras accedear a nuestra Codi",)
+    enviarEmail(cliente,"Felicitaciones ya podras accedear a nuestra Codi",mensaje)
 
 
 def enviarEmail(cliente,asunto,mensaje):
