@@ -2,9 +2,9 @@ $(document).ready(function(){
     $ ('.open-popup-link').magnificPopup({ type : 'inline' , midClick : true});
     $ ('.open-popup-contacto').magnificPopup({ type : 'inline' , midClick : true});
     
-    let estaMaximo = false;
+    let estaMaximo = $(window).width() > 768;
 
-    moverSinPreguntar(768);
+    moverPrimeraVez(768);
     
 
     $(window).resize(function(){
@@ -29,15 +29,10 @@ $(document).ready(function(){
 		}
 	};
 
-	function moverSinPreguntar(num){
-		if ($(window).width() < num){
+	function moverPrimeraVez(num){
+		if (estaMaximo!=true){
 			$("#mark").insertAfter("#mork");
 			$("#mork").insertAfter("#panel-raro");
-			estaMaximo = false;
-		}else{
-			$("#mork").insertAfter("#mark");
-			$("#mark").insertBefore("#panel-raro");
-			estaMaximo=true;
 		}
 	};
 });
