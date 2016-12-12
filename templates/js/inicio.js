@@ -11,7 +11,13 @@ $(document).ready(function(){
 		mover(768);
 	});
 
-	
+	$('.collapse').on('show.bs.collapse hide.bs.collapse', function(e) {
+        e.preventDefault();
+    });
+    $('[data-toggle="collapse"]').on('click', function(e) {
+        e.preventDefault();
+        $($(this).data('target')).toggleClass('in');
+    });
 
 	function mover(num){
 		if ($(window).width() < num){
@@ -35,4 +41,5 @@ $(document).ready(function(){
 			$("#mork").insertAfter("#panel-raro");
 		}
 	};
+
 });
