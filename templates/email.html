@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html>
+	<head>
+		<title>Confirma tu correo</title>
+		<meta charset="UTF-8">
+		<meta http-equiv="X-UA-Compatible" content="IE=edge">
+    	<meta name="viewport" content="width=device-width, initial-scale=1">
+		<link href="css/bootstrap.min.css" rel="stylesheet">
+		<link rel="stylesheet" href="css/estiloemail.css">
+
+	</head>
+<body>
+		<header class="row ">
+			<div class="cabecera col-md-12">
+				<img src="Images/logo.png" class="logo">
+			</div>
+
+		</header>
+		<div class="row fondo">
+			<div class="col-xs-8 col-xs-offset-2 col-md-4 col-md-offset-4">
+
+					<h1 class="titulo">Confirma tu correo</h1>
+					<span><p class="subtitulo">Ya casi terminas, solo un paso mas!</p></span>
+					<span><p class="persona">Hola {{nombre}},</p></span>
+					<p>¡Gracias por solicitar acceso anticipado a CODI!</p>	
+					<p>Dentro de poco podrás usar nuestra <span>poderosa herramienta de prospeccion</span> para hacer <span>crecer tu negocio</span>, de momento confirma tu correo para que tu solicitud sea tomada en cuenta.</p>
+					<p>Para confirmar tu suscripcion, haz clic en el boton "Confirmar" que aparece en este correo. Recibiras un correo electronico confirmando la aprobacion de tu solicitud. </p>
+					<p>Saludos!</p>
+
+					<button class="btnConfirmar btn-ancho">CONFIRMAR</button>
+			</div>
+		</div>
+
+		<footer class="row">
+			<div class="text-center col-md-12">
+				<p class="contacto">¿Seguimos en contacto?</p>
+				<div class="Compartir text-center">
+
+						<a href="https://plus.google.com/share?url={{url}}" target="_blank"><img src="images/mail.png" class="image-responsive"></a>
+						<a href="https://www.linkedin.com/cws/share?url={{url}}" target="_blank"><img src="images/linkedin.png" class="image-responsive"></a>
+						<a href="https://www.facebook.com/sharer/sharer.php?u={{url}}" target="_blank"><img src="images/facebook.png" class="image-responsive"></a>
+						<a href="http://www.twitter.com/home?status={{url}}" target="_blank"><img src="images/twitter.png" class="image-responsive"></a>
+						<a href="https://plus.google.com/share?url={{url}}" target="_blank"><img src="images/googleplus.png" class="image-responsive"></a>
+						
+				</div>
+			</div>
+		</footer>
+	
+</body>
+</html>
