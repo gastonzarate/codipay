@@ -56,7 +56,7 @@ def Inicio(request,codigo=-1):
 
     else:
         form = FormularioContacto()
-    return render_to_response('inicio.html',{'form':form},context=RequestContext(request))
+    return render_to_response('inicio.html',RequestContext(request,{'form':form}))
 
 
 def Agradecimiento(request,verificacion):
