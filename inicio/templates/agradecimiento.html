@@ -30,17 +30,17 @@
 			</div>
 			<div class="text-center">
 				<p class="estiloTexto inviShare">Pide a tus amigos solicitar acceso anticipado con esta URL única:</p>
-				<span><a href="http://bit.ly/2goLUpm">{{url}}</a></span>
+				<span><a href="{{url}}">{{url}}</a></span>
 				<p class="estiloTexto textoRedes">También puedes hacerlo compartiendo a través de tu correo electrónico o redes sociales.</p>
 				<h5 class="estiloTexto textoNegrita">Compartir</h5>
 			</div>
 			<div class="Compartir text-center">
 
-				<a href="https://plus.google.com/share?url={{url}}" target="_blank"><img src="images/mail.png" class="image-responsive"></a>
-				<a href="https://www.linkedin.com/cws/share?url={{url}}" target="_blank"><img src="images/linkedin.png" class="image-responsive"></a>
-				<a href="https://www.facebook.com/sharer/sharer.php?u={{url}}" target="_blank"><img src="images/facebook.png" class="image-responsive"></a>
-				<a href="http://www.twitter.com/home?status={{url}}" target="_blank"><img src="images/twitter.png" class="image-responsive"></a>
-				<a href="https://plus.google.com/share?url={{url}}" target="_blank"><img src="images/googleplus.png" class="image-responsive"></a>
+				<a href="https://plus.google.com/share?url={{url}}" target="_blank"><img src="{% static "images/mail.png" %}" class="image-responsive"></a>
+				<a href="https://www.linkedin.com/cws/share?url={{url}}" target="_blank"><img src="{% static "images/linkedin.png" %}" class="image-responsive"></a>
+				<a href="https://www.facebook.com/sharer/sharer.php?u={{url}}" target="_blank"><img src="{% static "images/facebook.png" %}" class="image-responsive"></a>
+				<a href="http://www.twitter.com/home?status={{url}}" target="_blank"><img src="{% static "images/twitter.png" %}" class="image-responsive"></a>
+				<a href="https://plus.google.com/share?url={{url}}" target="_blank"><img src="{% static "images/googleplus.png" %}" class="image-responsive"></a>
 				<p class="estiloTexto textoNegrita">Hasta ahora tienes {{referencias}} referencias</p>
 			
 			</div>

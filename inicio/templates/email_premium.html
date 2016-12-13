@@ -5,14 +5,14 @@
 		<meta charset="UTF-8">
 		<meta http-equiv="X-UA-Compatible" content="IE=edge">
     	<meta name="viewport" content="width=device-width, initial-scale=1">
-		<link href="css/bootstrap.min.css" rel="stylesheet">
-		<link rel="stylesheet" href="css/estiloemailfinal.css">
+		<link href="{% static "css/bootstrap.min.css" %}" rel="stylesheet">
+		<link rel="stylesheet" href="{% static "css/estiloemailfinal.css" %}">
 
 	</head>
 <body>
 		<header class="row ">
 			<div class="cabecera col-md-12">
-				<img src="Images/logo.png" class="logo">
+				<img src="{% static "Images/logo.png" %}" class="logo">
 			</div>
 
 		</header>
@@ -35,13 +35,12 @@
 			<div class="text-center col-md-12">
 				<p class="contacto">¿Seguimos en contacto?</p>
 				<div class="Compartir text-center">
-
-						<a href="https://plus.google.com/share?url={{url}}" target="_blank"><img src="images/mail.png" class="image-responsive"></a>
-						<a href="https://www.linkedin.com/cws/share?url={{url}}" target="_blank"><img src="images/linkedin.png" class="image-responsive"></a>
-						<a href="https://www.facebook.com/sharer/sharer.php?u={{url}}" target="_blank"><img src="images/facebook.png" class="image-responsive"></a>
-						<a href="http://www.twitter.com/home?status={{url}}" target="_blank"><img src="images/twitter.png" class="image-responsive"></a>
-						<a href="https://plus.google.com/share?url={{url}}" target="_blank"><img src="images/googleplus.png" class="image-responsive"></a>
-						
+					<a href="https://plus.google.com/share?url={{url}}" target="_blank"><img src="{% static "images/mail.png" %}" class="image-responsive"></a>
+					<a href="https://www.linkedin.com/cws/share?url={{url}}" target="_blank"><img src="{% static "images/linkedin.png" %}" class="image-responsive"></a>
+					<a href="https://www.facebook.com/sharer/sharer.php?u={{url}}" target="_blank"><img src="{% static "images/facebook.png" %}" class="image-responsive"></a>
+					<a href="http://www.twitter.com/home?status={{url}}" target="_blank"><img src="{% static "images/twitter.png" %}" class="image-responsive"></a>
+					<a href="https://plus.google.com/share?url={{url}}" target="_blank"><img src="{% static "images/googleplus.png" %}" class="image-responsive"></a>
+									
 				</div>
 			</div>
 		</footer>

@@ -12,7 +12,7 @@
 		<script src="{% static "js/bootstrap.min.js" %}"></script>
 		<script src="{% static "js/jquery.magnific-popup.js" %}"></script>		
 		<script src="{% static "js/inicio.js"  %}"></script>
-		<link rel="icon" type="image/png" href="Images/Favicon.png" %}" />
+		<link rel="icon" type="image/png" href="{% static "Images/Favicon.png" %}" />
 
 		
 		
@@ -23,7 +23,7 @@
 		<header class="row">		
 			<div class="col-md-12 imgFondo">
 				<div class="row">
-					<img src="Images/codiLogo.png" class="codiLogo img-responsive"/>
+					<img src="{% static "Images/codiLogo.png" %}" class="codiLogo img-responsive"/>
 					<div class="col-md-12">
 						<button type="button" class="btn-menu menu collapse in" id="btn-menu-ent" data-toggle="collapse" data-target="#menu,#btn-menu-ent,#btn-menu-sal"><i class="glyphicon glyphicon-menu-hamburger menu iconoMenu"></i></button>
 					</div>
@@ -71,13 +71,13 @@
 			<div class="integraciones vertical-align">
 
 					<div class="col-xs-2 col-xs-offset-1 hidden-xs">
-						<img src="Images/amway.png" class="img-responsive activeCampaign "/>
+						<img src="{% static "Images/amway.png" %}" class="img-responsive activeCampaign "/>
 					</div>
 					<div class="col-xs-2 col-xs-offset-1 hidden-xs">
-					<img src="Images/herbalife.png" class="img-responsive analitycs"/> 
+					<img src="{% static "Images/herbalife.png" %}" class="img-responsive analitycs"/> 
 					</div>
 					<div class="col-xs-2 col-xs-offset-1 hidden-xs">
-					<img src="Images/tupperware.png" class="img-responsive mailChimp"/> 
+					<img src="{% static "Images/tupperware.png" % }" class="img-responsive mailChimp"/> 
 					</div>
 					<div class="col-xs-3 center-block div-btn-int">
 					<a href="#integraciones "><button class="btn btn-integraciones">Ver integraciones</button></a>
@@ -118,7 +118,7 @@
 		<section class="row" id="landing">
 			<div class="col-md-6 col-xs-6 carac1">
 				<div class="col-md-offset-6 col-md-6 alto vertical-align">
-					<img src="Images/Icono_1.png" alt="Estadisticas de negocio" class="img-responsive carac1Imagen "/>
+					<img src="{% static "Images/Icono_1.png" %}" alt="Estadisticas de negocio" class="img-responsive carac1Imagen "/>
 				</div>
 			</div>
 			<div class="col-md-6 col-xs-6 carac1">
@@ -139,7 +139,7 @@
 			
 			<div class="col-md-6 col-xs-6 carac2">
 				<div class="col-md-6 alto vertical-align">
-					<img src="Images/Icono_2.png" alt="Estadisticas de negocio" class="img-responsive carac2Imagen"/>
+					<img src="{% static "Images/Icono_2.png" %}" alt="Estadisticas de negocio" class="img-responsive carac2Imagen"/>
 				</div>
 			</div>	
 		</section>
@@ -147,7 +147,7 @@
 		<section class="row" id="metricas">
 			<div class="col-md-6 col-xs-6 carac1">
 				<div class="col-md-offset-6 col-md-6 alto vertical-align">
-					<img src="Images/Icono_3.png" alt="Estadisticas de negocio" class="img-responsive carac1Imagen"/>
+					<img src="{% static "Images/Icono_3.png" %}" alt="Estadisticas de negocio" class="img-responsive carac1Imagen"/>
 				</div>
 			</div>
 			<div class="col-md-6 col-xs-6 carac1 carac1Texto">
@@ -167,7 +167,7 @@
 			</div>
 			<div class="col-md-6 col-xs-6 carac2 carac2Imagen">
 				<div class="col-md-6 alto vertical-align">
-					<img src="Images/Icono_4.png" alt="Estadisticas de negocio" class="img-responsive  carac2Imagen"/>
+					<img src="{% static "Images/Icono_4.png" %}" alt="Estadisticas de negocio" class="img-responsive  carac2Imagen"/>
 				</div>
 			</div>	
 		</section>
@@ -178,31 +178,31 @@
 				<p class="descripcion">No somos una compañía de multinivel ni esperamos serlo, somos una plataforma tecnológica pensada para ayudar a empresarios, compañías y organizaciones a crecer sus equipos y negocios a nivel global.</p>
 				<div class="conjuntoIntegraciones">
 
-				<img src="Images/integraciones/1.png" class="imgintegracion img-responsive" alt="integracion">
-				<img src="Images/integraciones/2.jpg" class="imgintegracion img-responsive" alt="integracion">
-				<img src="Images/integraciones/3.png" class="imgintegracion img-responsive" alt="integracion">
-				<img src="Images/integraciones/4.png" class="imgintegracion img-responsive" alt="integracion">
-				<img src="Images/integraciones/5.png" class="imgintegracion img-responsive" alt="integracion">
-				<img src="Images/integraciones/6.png" class="imgintegracion img-responsive" alt="integracion">
-				<img src="Images/integraciones/7.png" class="imgintegracion img-responsive" alt="integracion">
-				<img src="Images/integraciones/8.png" class="imgintegracion img-responsive" alt="integracion">
-				<img src="Images/integraciones/9.png" class="imgintegracion img-responsive" alt="integracion">
-				<img src="Images/integraciones/10.png" class="imgintegracion img-responsive" alt="integracion">
-				<img src="Images/integraciones/11.png" class="imgintegracion img-responsive" alt="integracion">
-				<img src="Images/integraciones/12.png" class="imgintegracion img-responsive" alt="integracion">
-				<img src="Images/integraciones/13.png" class="imgintegracion img-responsive" alt="integracion">
-				<img src="Images/integraciones/14.png" class="imgintegracion img-responsive" alt="integracion">
-				<img src="Images/integraciones/15.png" class="imgintegracion img-responsive" alt="integracion">
-				<img src="Images/integraciones/16.png" class="imgintegracion img-responsive" alt="integracion">
-				<img src="Images/integraciones/17.png" class="imgintegracion img-responsive" alt="integracion">
-				<img src="Images/integraciones/18.png" class="imgintegracion img-responsive" alt="integracion">
-				<img src="Images/integraciones/19.png" class="imgintegracion img-responsive" alt="integracion">
-				<img src="Images/integraciones/20.jpg" class="imgintegracion img-responsive" alt="integracion">
-				<img src="Images/integraciones/21.jpg" class="imgintegracion img-responsive" alt="integracion">
-				<img src="Images/integraciones/22.png" class="imgintegracion img-responsive" alt="integracion">
-				<img src="Images/integraciones/23.png" class="imgintegracion img-responsive" alt="integracion">
-				<img src="Images/integraciones/24.png" class="imgintegracion img-responsive" alt="integracion">
-				<img src="Images/integraciones/25.png" class="imgintegracion img-responsive" alt="integracion">
+				<img src="{% static "Images/integraciones/1.png" %}" class="imgintegracion img-responsive" alt="integracion">
+				<img src="{% static "Images/integraciones/2.jpg" %}" class="imgintegracion img-responsive" alt="integracion">
+				<img src="{% static "Images/integraciones/3.png" %}" class="imgintegracion img-responsive" alt="integracion">
+				<img src="{% static "Images/integraciones/4.png" %}" class="imgintegracion img-responsive" alt="integracion">
+				<img src="{% static "Images/integraciones/5.png" %}" class="imgintegracion img-responsive" alt="integracion">
+				<img src="{% static "Images/integraciones/6.png" %}" class="imgintegracion img-responsive" alt="integracion">
+				<img src="{% static "Images/integraciones/7.png" %}" class="imgintegracion img-responsive" alt="integracion">
+				<img src="{% static "Images/integraciones/8.png" %}" class="imgintegracion img-responsive" alt="integracion">
+				<img src="{% static "Images/integraciones/9.png" %}" class="imgintegracion img-responsive" alt="integracion">
+				<img src="{% static "Images/integraciones/10.png" %}" class="imgintegracion img-responsive" alt="integracion">
+				<img src="{% static "Images/integraciones/11.png" %}" class="imgintegracion img-responsive" alt="integracion">
+				<img src="{% static "Images/integraciones/12.png" %}" class="imgintegracion img-responsive" alt="integracion">
+				<img src="{% static "Images/integraciones/13.png" %}" class="imgintegracion img-responsive" alt="integracion">
+				<img src="{% static "Images/integraciones/14.png" %}" class="imgintegracion img-responsive" alt="integracion">
+				<img src="{% static "Images/integraciones/15.png" %}" class="imgintegracion img-responsive" alt="integracion">
+				<img src="{% static "Images/integraciones/16.png" %}" class="imgintegracion img-responsive" alt="integracion">
+				<img src="{% static "Images/integraciones/17.png" %}" class="imgintegracion img-responsive" alt="integracion">
+				<img src="{% static "Images/integraciones/18.png" %}" class="imgintegracion img-responsive" alt="integracion">
+				<img src="{% static "Images/integraciones/19.png" %}" class="imgintegracion img-responsive" alt="integracion">
+				<img src="{% static "Images/integraciones/20.jpg" %}" class="imgintegracion img-responsive" alt="integracion">
+				<img src="{% static "Images/integraciones/21.jpg" %}" class="imgintegracion img-responsive" alt="integracion">
+				<img src="{% static "Images/integraciones/22.png" %}" class="imgintegracion img-responsive" alt="integracion">
+				<img src="{% static "Images/integraciones/23.png" %}" class="imgintegracion img-responsive" alt="integracion">
+				<img src="{% static "Images/integraciones/24.png" %}" class="imgintegracion img-responsive" alt="integracion">
+				<img src="{% static "Images/integraciones/25.png" %}" class="imgintegracion img-responsive" alt="integracion">
 
 				</div>
 				<a href="#popup" class="open-popup-link"><button type="button" class="btn btn-ancho min" id="boton-integracion">SOLICITAR ACCESO ANTICIPADO</button></a>
@@ -212,7 +212,7 @@
 
 		<section class="row ebook vertical-align">
 			<div class="col-md-6 col-xs-6 libro vertical-align">
-				<img src="Images/libro.jpg" alt="Estrategia y marketing digital para profesionales emprendedores y pymes libro" class="img-responsive center-block img-libro">
+				<img src="{% static "Images/libro.jpg" %}" alt="Estrategia y marketing digital para profesionales emprendedores y pymes libro" class="img-responsive center-block img-libro">
 			</div>
 			<div class="col-md-4 col-xs-4 libro  text-izquierda">
 				<h2 class="sub">Descarga Gratis</h2>
@@ -224,21 +224,21 @@
 		<section class="row fondo-blanco">
 						
 			<div class="col-md-4 col-sm-4 centro-texto">
-				<img src="Images/javier.jpg" alt="Javier Vidal" class="img-circle imagen center-block">
+				<img src="{% static "Images/javier.jpg" %}" alt="Javier Vidal" class="img-circle imagen center-block">
 				<p class="descripcion dicho">"La verdad es que agradezco el honor de poder zer lo que fui y sere alguna vez, porque azi soy o creo que zoy."</p>
 				<h5 class="nombre">Javier Vidal</h5>
 				<p class="puesto">CEE - Centinela Entrenado Especializado</p>
 			</div>
 			
 			<div class="col-md-4 col-sm-4 centro-texto">
-				<img src="Images/samir.jpg" alt="Samir Angulo" class="img-circle imagen  center-block">
+				<img src="{% static "Images/samir.jpg" %}" alt="Samir Angulo" class="img-circle imagen  center-block">
 				<p class="descripcion dicho">"Lorem ipsum dolor sit amet, consectetuer adipiscing elit. Aenean commodo ligula eget dolor. Aenean massa"</p>
 				<h5 class="nombre">Samir Angulo</h5>
 				<p class="puesto">CEO - Grow Marketing Manager</p>
 			</div>
 					
 			<div class="col-md-4 col-sm-4 centro-texto">
-				<img src="Images/gaston.jpg" alt="Gaston Zarate" class="img-circle imagen  center-block">
+				<img src="{% static "Images/gaston.jpg" %}" alt="Gaston Zarate" class="img-circle imagen  center-block">
 				<p  class="descripcion dicho">"Lorem ipsum dolor sit amet, consectetuer adipiscing elit. Aenean commodo ligula eget dolor. Aenean massa"</p>
 				<h5 class="nombre">Gaston Zarate</h5>
 				<p class="puesto">C?? - Grow Marketing Manager</p>
