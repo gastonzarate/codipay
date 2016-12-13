@@ -1,10 +1,11 @@
 from django.shortcuts import render
 from django.template.loader import get_template
-from django.template import Context
+from django.template import Context, RequestContext
 from django.shortcuts import render_to_response
 from inicio.forms import FormularioContacto
 from inicio.models import Cliente,Pagina,Grupo
 from django.core.mail import EmailMessage
+
 import random
 from landingpage import settings
 
@@ -24,10 +25,11 @@ def Inicio(request,codigo=-1):
                 cliente = cliente[0]
                 if cliente.habilitado:
                     url = Pagina.url + "/cod/" + cliente.codigo
-                    return render_to_response('agradecimiento.html',{'url':url,'posicion':posicion, 'referencia': cliente.grupo.cantidad_integrantes})
+                    return render_to_response('agradecimiento.html',RequestContext(request,{'url':url,'posicion':posicion,
+                                                                                            'referencia': cliente.grupo.cantidad_integrantes}))
                 else:
                     emailVerificacion(cliente)
-                    return render_to_response('verificacion.html',{'email':cliente.email})
+                    return render_to_response('verificacion.html',RequestContext(request,{'email':cliente.email}))
             else:
                 cliente = Cliente(nombre=nombre,email=email,codigo=hash(email),verificacion=hash(email+random.randrange(1000)))
 
@@ -50,11 +52,11 @@ def Inicio(request,codigo=-1):
                     emailVerificacion(cliente)
                 cliente.save()
 
-                return render_to_response('verificacion.html', {'email': cliente.email})
+                return render_to_response('verificacion.html', RequestContext(request,{'email': cliente.email}))
 
     else:
         form = FormularioContacto()
-    return render_to_response('inicio.html',{'form':form})
+    return render_to_response('inicio.html',{'form':form},context=RequestContext(request))
 
 
 def Agradecimiento(request,verificacion):

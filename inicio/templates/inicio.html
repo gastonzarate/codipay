@@ -54,14 +54,17 @@
 			<h1 class="sub">Descubre el poder de una herramienta optimizada para la conversión</h1>
 			<p class="fom-text ">Solicita hoy mismo tu acceso anticipado de forma gratuita. El acceso a nuestra versión BETA privada  es sólo por invitación. Solicita acceso ahora.</p>
 			<form role="form" method="post" action=".">
+			{% csrf_token %}
+
 			 <div class="form-group">
-			    <input type="text" class="form-control campo-form" id="nombre" placeholder="Nombre">
+			 	{{form.nombre}}
+			 	{{form.nombre.errors}}
 			  </div>
 			  
 			  <div class="form-group">
-			    <input type="email" class="form-control campo-form" id="email" placeholder="Email">
-			  </div>
-				{{form.as_ul}}				
+			  	{{form.email}}
+			  	{{form.email.errors}}
+			  </div>				
 			  <button type="submit" class="btn min fom">SOLICITAR ACCESO ANTICIPADO</button>
 			</form>
 
@@ -77,7 +80,7 @@
 					<img src="{% static "Images/herbalife.png" %}" class="img-responsive analitycs"/> 
 					</div>
 					<div class="col-xs-2 col-xs-offset-1 hidden-xs">
-					<img src="{% static "Images/tupperware.png" % }" class="img-responsive mailChimp"/> 
+					<img src="{% static "Images/tupperware.png" %}" class="img-responsive mailChimp"/> 
 					</div>
 					<div class="col-xs-3 center-block div-btn-int">
 					<a href="#integraciones "><button class="btn btn-integraciones">Ver integraciones</button></a>

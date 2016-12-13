@@ -14,14 +14,5 @@ class Cliente(models.Model):
     verificacion = models.BigIntegerField(unique=True)
     grupo = models.ForeignKey(Grupo)
 
-
-    class Admin:
-        list_display = ('nombre','email','fecha','habilitado','cantidad_referencias','premium')
-        list_filter = ('fecha','habilitado','premium')
-        ordering = ('-fecha')
-        search_fields = ('email','nombre')
-
 class Pagina(models.Model):
     url = models.CharField(max_length=100,unique=True,)
-    class Admin:
-        pass
