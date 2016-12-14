@@ -1,5 +1,6 @@
 from django.contrib import admin
-from inicio.models import Pagina,Grupo,Cliente
+from inicio.models import Grupo,Cliente
+
 # Register your models here.
 class AdminCliente(admin.ModelAdmin):
     list_display = ('nombre', 'email', 'fecha', 'habilitado', 'premium', 'grupo')
@@ -10,12 +11,9 @@ class AdminCliente(admin.ModelAdmin):
     class Meta:
         model = Cliente
 
-class AdminPagina(admin.ModelAdmin):
-    pass
 
 class AdminGrupo(admin.ModelAdmin):
     pass
 
 admin.site.register(Cliente,AdminCliente)
-admin.site.register(Pagina,AdminPagina)
 admin.site.register(Grupo,AdminGrupo)

@@ -13,6 +13,3 @@ class Cliente(models.Model):
     premium = models.BooleanField(default=False)
     verificacion = models.BigIntegerField(unique=True)
     grupo = models.ForeignKey(Grupo)
-
-class Pagina(models.Model):
-    url = models.CharField(max_length=100,unique=True,)

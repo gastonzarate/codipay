@@ -53,7 +53,7 @@
 			<h1 class="sub">Descubre el poder de una herramienta optimizada para la conversión</h1>
 			<p class="fom-text ">Solicita hoy mismo tu acceso anticipado de forma gratuita. El acceso a nuestra versión BETA privada  es sólo por invitación. Solicita acceso ahora.</p>
 			<form role="form" method="post" action=".">{% csrf_token %}
-
+			
 			 <div class="form-group">
 			 	{{form.nombre}}
 			 	{{form.nombre.errors}}
@@ -250,12 +250,12 @@
 			
 			<h1 class="sub">¿En que podemos ayudarte?</h1>
 			
-			<form role="form" method="post" action=".">
+			<form role="form" method="post" action=".">{% csrf_token %}
 			 <div class="form-group">
-				<input type="text" class="form-control campoconsulta ">
+				{{form_con.consulta}}
 			  </div>
 			  <div class="form-group">
-			    <input type="email" class="form-control " id="email" placeholder="Email de contacto">
+			    {{form_con.email}}
 			  </div>
 			  <button type="submit" class="btn btn-contacto">ENVIAR</button>
 			</form>
