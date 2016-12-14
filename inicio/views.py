@@ -5,7 +5,7 @@ from inicio.forms import FormularioContacto,FormularioConsulta
 from inicio.models import Cliente,Grupo
 from django.core.mail import send_mail
 import random
-from landingpage import settings
+from landing import settings
 
 
 URL = "www.codilife.com"
