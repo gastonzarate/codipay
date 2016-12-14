@@ -426,7 +426,7 @@ header div div{
 
 
 .icono:hover{
-	color: #1BDAB0;
+	color: #10AFE0;
 }
 
 .ese-icono{
@@ -440,8 +440,11 @@ header div div{
 .white-popup { 
  	position : relative ; 
  	background : #FFF ;
- 	color: 000; 
- 	padding : 20px ; 
+ 	color: #000; 
+ 	padding-top : 20px;
+ 	padding-bottom: 40px;
+ 	padding-left: 20px;
+ 	padding-right: 20px; 
  	width : auto ; 
  	max-width : 500px; 
  	min-height: 300px;
