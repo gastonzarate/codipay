@@ -20,28 +20,28 @@
 
 	<body>	
 		<header class="row">		
-			<div class="col-md-12 imgFondo">
+			<div class="col-md-12 col-sm-12 imgFondo">
 				<div class="row">
 					<img src="{% static "Images/codiLogo.png" %}" class="codiLogo img-responsive"/>
-					<div class="col-md-12">
+					<div class="col-md-12 col-sm-12">
 						<button type="button" class="btn-menu menu collapse in" id="btn-menu-ent" data-toggle="collapse" data-target="#menu,#btn-menu-ent,#btn-menu-sal"><i class="glyphicon glyphicon-menu-hamburger menu iconoMenu"></i></button>
 					</div>
 				</div>
 				<nav id="menu" class="collapse">
 					<ul class="menus">
-	    			<li class="text-li" class="text-center"><button type="button" class="btn-menu collapse" id="btn-menu-sal" data-toggle="collapse" data-target="#menu,#btn-menu-sal,#btn-menu-ent"><i class="glyphicon glyphicon-menu-hamburger icono"></i> </button></li>
+	    			<li class="text-li" class="text-center"><button type="button" class="btn-menu collapse" id="btn-menu-sal" data-toggle="collapse" data-target="#menu,#btn-menu-sal,#btn-menu-ent"><i class="glyphicon glyphicon-remove icono"></i> </button></li>
 				    <li> Inicio </li>
 				    <li><a class="text-li" href="#pantalla2">Caracteristicas</a> </li>
-				    <li><a class="text-li" href="#integraciones">Integraciones</a></li>
-				    <li><a class="text-li" href="#contacto"> Contacto </a></li>
+				    <li><a class="text-li" href="#integraciones">Compañias</a></li>
+				    <li><a class="text-li open-popup-contacto" href="#popupContacto"> Contacto </a></li>
 				  </ul>		
 				</nav>
 				
 				<section class="text-center pantalla1">
-					
+
 					<h1 class="titulo text-center">Crece Tu Negocio de Network </br> Marketing y Venta Directa de </br>Forma Exponencial</h1>
 					<p class="subtitulo">Descubre nuestra poderosa herramienta de prospección masiva y automatizada.</br> Construye de forma ágil y fácil landing pages optimizadas para la conversión.</p>
-					<a href="#popup" class="open-popup-link"><button type="button" class="btn btn-ancho min ">SOLICITAR ACCESO ANTICIPADO</button></a>
+					<p><a href="#popup" class="open-popup-link"><button type="button" class="btn btn-ancho min ">SOLICITAR ACCESO ANTICIPADO</button></a></p>
 				</section>
 
 				<a href="#pantalla2" class="ese-icono"><i class="glyphicon glyphicon-chevron-down icono"></i></a>
@@ -52,8 +52,8 @@
 			
 			<h1 class="sub">Descubre el poder de una herramienta optimizada para la conversión</h1>
 			<p class="fom-text ">Solicita hoy mismo tu acceso anticipado de forma gratuita. El acceso a nuestra versión BETA privada  es sólo por invitación. Solicita acceso ahora.</p>
-			<form role="form" method="post" action=".">{% csrf_token %}
-			
+			<form role="form" method="post" action=".">
+
 			 <div class="form-group">
 			 	{{form.nombre}}
 			 	{{form.nombre.errors}}
@@ -81,7 +81,7 @@
 					<img src="{% static "Images/tupperware.png" %}" class="img-responsive mailChimp"/> 
 					</div>
 					<div class="col-xs-3 center-block div-btn-int">
-					<a href="#integraciones "><button class="btn btn-integraciones">Ver integraciones</button></a>
+					<a href="#integraciones "><button class="btn btn-integraciones">+1300 compañias</button></a>
 					</div>
 				</ul>
 			</div>
@@ -91,119 +91,148 @@
 
 			<section class="col-md-8 col-sm-6">
 				<div class="row">
-					<div class="col-md-12 panel panel-alto-mitad text-center">
-						<h2 class="sub">Crea poderosas landing pages</h2>
-						<a href="#landing"><button  class="btn btn-panel">Ver más</button></a>
+					<div class="col-md-12 col-sm-12 panel panel-alto-mitad text-center">
+						<h2 class="sub">Prospecta masivamenta</h2>
+						<p><a href="#landing"><button  class="btn btn-panel">Ver más</button></a></p>
 					</div>
 				</div>
 				<div class="row">
 
 					<div id="mark" class="col-md-6 col-sm-6 panel panel-alto-mitad text-center">
 						<h2 class="sub">Growth Marketing </br>Academy</h2>	
-						<a href="#growth"><button class="btn btn-panel">Ver más</button></a>
+						<p><a href="#growth"><button class="btn btn-panel">Ver más</button></a></p>
 					</div>
 				
 					<div class="col-md-6 col-sm-6 panel panel-alto-mitad text-center" id="panel-raro">
 						<h2 class="sub">Incrementa tus </br>conversiones</h2>
-						<a href="#conversiones"><button class="btn btn-panel">Ver más</button></a>
+						<p><a href="#conversiones"><button class="btn btn-panel">Ver más</button></a></p>
 					</div>
 				</div>
 			</section>
 
 			<section id="mork" class="col-md-4 col-sm-6 panel text-center">
 				<h2 class="sub">Controla tus métricas</h2>
-				<a href="#metricas"><button class="btn btn-panel">Ver más</button></a>
+				<p><a href="#metricas"><button class="btn btn-panel">Ver más</button></a></p>
 			</section>	
 		</section>
 			
 		<section class="row" id="landing">
-			<div class="col-md-6 col-xs-6 carac1">
-				<div class="col-md-offset-6 col-md-6 alto vertical-align">
+			<div class="col-md-6 col-sm-6 col-xs-12 carac1">
+				<div class="col-md-offset-6 col-md-6 col-sm-offset-6 col-sm-6 col-xs-12 alto vertical-align">
 					<img src="{% static "Images/Icono_1.png" %}" alt="Estadisticas de negocio" class="img-responsive carac1Imagen "/>
 				</div>
 			</div>
-			<div class="col-md-6 col-xs-6 carac1">
-				<div class="col-md-8 text-izquierda"> 
+			<div class="col-md-6 col-sm-6 col-xs-12 carac1">
+				<div class="col-md-8 col-sm-8 text-izquierda"> 
 					<h2 class="titulo-carac">Prospecta masivamente</h2>
 					<p class="descripcion">Crea poderosas landing pages para la captación masiva de prospectos y clientes potenciales en todos los dispositivos (Smartphone, Celular y Tablets). Muéstrate al mundo como un networker profesional con una presencia online destacada y optimizada para la conversión.</p>	
 				</div>
 			</div>
 		</section>
 		
-		<section class="row" id="conversiones">
-			<div class="col-md-6 col-xs-6 carac2 carac2Texto">
-				<div class="col-md-offset-4 col-md-8 text-derecha"> 	
+		<div id="conversiones"></div>
+		<section class="row hidden-xs" >
+			<div class="col-md-6 col-sm-6 col-xs-12 carac2">
+				<div class="col-md-offset-4 col-md-8 col-sm-8 col-sm-offset-4 text-derecha"> 	
 					<h2 class="titulo-carac">Incrementa tus conversiones</h2>
 					<p class="descripcion">Hemos construido todo un sistema de herramientas pensadas para hacer crecer tu negocio y organización de forma exponencial. Cada funcionalidad está diseñada y desarrollado para que alcances tus objetivos de prospección, segmentación, seguimiento y activación masiva.</p>	
 				</div>
 			</div>
 			
-			<div class="col-md-6 col-xs-6 carac2">
+			<div class="col-md-6 col-sm-6 col-xs-12 carac2">
+				<div class="col-md-6 col-sm-6 alto vertical-align">
+					<img src="{% static "Images/Icono_2.png" %}" alt="Estadisticas de negocio" class="img-responsive carac2Imagen"/>
+				</div>
+			</div>	
+		</section>
+		<section class="row hidden-lg hidden-md hidden-sm" >
+			<div class="col-md-6 col-xs-12 carac2">
 				<div class="col-md-6 alto vertical-align">
 					<img src="{% static "Images/Icono_2.png" %}" alt="Estadisticas de negocio" class="img-responsive carac2Imagen"/>
+				</div>
+			</div>
+			
+			<div class="col-md-6 col-xs-12 carac2">
+				
+				<div class="col-md-offset-4 col-md-8 text-izquierda"> 	
+					<h2 class="titulo-carac">Incrementa tus conversiones</h2>
+					<p class="descripcion">Hemos construido todo un sistema de herramientas pensadas para hacer crecer tu negocio y organización de forma exponencial. Cada funcionalidad está diseñada y desarrollado para que alcances tus objetivos de prospección, segmentación, seguimiento y activación masiva.</p>	
 				</div>
 			</div>	
 		</section>
 		
 		<section class="row" id="metricas">
-			<div class="col-md-6 col-xs-6 carac1">
-				<div class="col-md-offset-6 col-md-6 alto vertical-align">
+			<div class="col-md-6 col-sm-6 col-xs-12 carac1">
+				<div class="col-md-offset-6 col-md-6 col-sm-offset-6 col-sm-6 alto vertical-align">
 					<img src="{% static "Images/Icono_3.png" %}" alt="Estadisticas de negocio" class="img-responsive carac1Imagen"/>
 				</div>
 			</div>
-			<div class="col-md-6 col-xs-6 carac1 carac1Texto">
-				<div class="col-md-8 text-izquierda"> 
+			<div class="col-md-6 col-sm-6 col-xs-12 carac1">
+				<div class="col-md-8 col-sm-8 text-izquierda"> 
 					<h2 class="titulo-carac">Controla tus metricas</h2>
 					<p class="descripcion">Entender qué estás haciendo bien y qué no estás haciendo tan bien, puede marcar la diferencia entre el éxito y el fracaso de tu estrategia digital, por tal razón desarrollamos un Dashboard para que de forma rápida y sencilla puedas tener acceso a información relevante que te ayude a tomar decisiones acertadas para la optimización de tu negocio y estrategia digital.</p>	
 				</div>
 			</div>
 		</section>
-
-		<section class="row" id="growth">
-			<div class="col-md-6 col-xs-6 carac2 carac2Texto">
-				<div class="col-md-offset-4 col-md-8 text-derecha"> 	
+		<div id="growth"></div>
+		<section class="row hidden-xs">
+			<div class="col-md-6 col-sm-6 col-xs-12 carac2">
+				<div class="col-md-offset-4 col-md-8 col-sm-8 col-sm-offset-4 text-derecha"> 	
 					<h2 class="titulo-carac">Growth Marketing Academy</h2>
 					<p class="descripcion">Como networkers y profesionales del marketing y la estrategia digital sabemos lo importante que es cultivar la capacidad de aprender a aprender en una industria y entorno en constante movimiento; por eso decidimos compartir contigo todo lo que hemos aprendido durante todos éstos años, y lo que aprendemos día a día para tomar acción y hacer que las cosas sucedan</p>
 				</div>	
 			</div>
-			<div class="col-md-6 col-xs-6 carac2 carac2Imagen">
-				<div class="col-md-6 alto vertical-align">
+			<div class="col-md-6 col-sm-6 col-xs-12 carac2">
+				<div class="col-md-6 col-sm-6 alto vertical-align">
 					<img src="{% static "Images/Icono_4.png" %}" alt="Estadisticas de negocio" class="img-responsive  carac2Imagen"/>
 				</div>
 			</div>	
 		</section>
-		
-		<section class="row fondo-blanco integra vertical-align" id="integraciones">
-			<div class="col-md-12 pantalla-integraciones">
-				<h2 class="sub">Constructores de Sueños</h2>
-				<p class="descripcion">No somos una compañía de multinivel ni esperamos serlo, somos una plataforma tecnológica pensada para ayudar a empresarios, compañías y organizaciones a crecer sus equipos y negocios a nivel global.</p>
-				<div class="conjuntoIntegraciones">
 
-				<img src="{% static "Images/integraciones/1.png" %}" class="imgintegracion img-responsive" alt="integracion">
-				<img src="{% static "Images/integraciones/2.jpg" %}" class="imgintegracion img-responsive" alt="integracion">
-				<img src="{% static "Images/integraciones/3.png" %}" class="imgintegracion img-responsive" alt="integracion">
-				<img src="{% static "Images/integraciones/4.png" %}" class="imgintegracion img-responsive" alt="integracion">
-				<img src="{% static "Images/integraciones/5.png" %}" class="imgintegracion img-responsive" alt="integracion">
-				<img src="{% static "Images/integraciones/6.png" %}" class="imgintegracion img-responsive" alt="integracion">
-				<img src="{% static "Images/integraciones/7.png" %}" class="imgintegracion img-responsive" alt="integracion">
-				<img src="{% static "Images/integraciones/8.png" %}" class="imgintegracion img-responsive" alt="integracion">
-				<img src="{% static "Images/integraciones/9.png" %}" class="imgintegracion img-responsive" alt="integracion">
-				<img src="{% static "Images/integraciones/10.png" %}" class="imgintegracion img-responsive" alt="integracion">
-				<img src="{% static "Images/integraciones/11.png" %}" class="imgintegracion img-responsive" alt="integracion">
-				<img src="{% static "Images/integraciones/12.png" %}" class="imgintegracion img-responsive" alt="integracion">
-				<img src="{% static "Images/integraciones/13.png" %}" class="imgintegracion img-responsive" alt="integracion">
-				<img src="{% static "Images/integraciones/14.png" %}" class="imgintegracion img-responsive" alt="integracion">
-				<img src="{% static "Images/integraciones/15.png" %}" class="imgintegracion img-responsive" alt="integracion">
-				<img src="{% static "Images/integraciones/16.png" %}" class="imgintegracion img-responsive" alt="integracion">
-				<img src="{% static "Images/integraciones/17.png" %}" class="imgintegracion img-responsive" alt="integracion">
-				<img src="{% static "Images/integraciones/18.png" %}" class="imgintegracion img-responsive" alt="integracion">
-				<img src="{% static "Images/integraciones/19.png" %}" class="imgintegracion img-responsive" alt="integracion">
-				<img src="{% static "Images/integraciones/20.jpg" %}" class="imgintegracion img-responsive" alt="integracion">
-				<img src="{% static "Images/integraciones/21.jpg" %}" class="imgintegracion img-responsive" alt="integracion">
-				<img src="{% static "Images/integraciones/22.png" %}" class="imgintegracion img-responsive" alt="integracion">
-				<img src="{% static "Images/integraciones/23.png" %}" class="imgintegracion img-responsive" alt="integracion">
-				<img src="{% static "Images/integraciones/24.png" %}" class="imgintegracion img-responsive" alt="integracion">
-				<img src="{% static "Images/integraciones/25.png" %}" class="imgintegracion img-responsive" alt="integracion">
+		<section class="row hidden-sm hidden-md hidden-lg">
+			<div class="col-md-6 col-xs-12 carac2">
+				<div class="col-md-6 alto vertical-align">
+					<img src="{% static "Images/Icono_4.png" %}" alt="Estadisticas de negocio" class="img-responsive  carac2Imagen"/>
+				</div>
+			</div>
+			<div class="col-md-6 col-xs-12 carac2">
+				<div class="col-md-offset-4 col-md-8 text-izquierda"> 	
+					<h2 class="titulo-carac">Growth Marketing Academy</h2>
+					<p class="descripcion">Como networkers y profesionales del marketing y la estrategia digital, sabemos lo importante que es cultivar la capacidad de aprender a aprender en una industria y entorno en constante movimiento; por eso decidimos compartir contigo todo lo que hemos aprendido durante todos éstos años, y lo que aprendemos día a día para tomar acción y hacer que las cosas sucedan</p>
+				</div>	
+			</div>	
+		</section>
+		
+		<section class="row fondo-blanco " id="integraciones">
+			<div class="col-md-12 col-sm-12 pantalla-integraciones center-block">
+				<h2 class="sub">Más de 1.300 compañias</h2>
+				<p class="descripcion center-block">No somos una compañía de multinivel ni esperamos serlo, somos una plataforma tecnológica pensada para ayudar a empresarios, compañías y organizaciones a crecer sus equipos y negocios a nivel global.</p>
+				<div class="conjuntoIntegraciones center-block">
+
+					<img src="{% static "Images/integraciones/1.png" %}" class="imgintegracion img-responsive" alt="integracion">
+					<img src="{% static "Images/integraciones/2.jpg" %}" class="imgintegracion img-responsive" alt="integracion">
+					<img src="{% static "Images/integraciones/3.png" %}" class="imgintegracion img-responsive" alt="integracion">
+					<img src="{% static "Images/integraciones/4.png" %}" class="imgintegracion img-responsive" alt="integracion">
+					<img src="{% static "Images/integraciones/5.png" %}" class="imgintegracion img-responsive" alt="integracion">
+					<img src="{% static "Images/integraciones/6.png" %}" class="imgintegracion img-responsive" alt="integracion">
+					<img src="{% static "Images/integraciones/7.png" %}" class="imgintegracion img-responsive" alt="integracion">
+					<img src="{% static "Images/integraciones/8.png" %}" class="imgintegracion img-responsive" alt="integracion">
+					<img src="{% static "Images/integraciones/9.png" %}" class="imgintegracion img-responsive" alt="integracion">
+					<img src="{% static "Images/integraciones/10.png" %}" class="imgintegracion img-responsive" alt="integracion">
+					<img src="{% static "Images/integraciones/11.png" %}" class="imgintegracion img-responsive" alt="integracion">
+					<img src="{% static "Images/integraciones/12.png" %}" class="imgintegracion img-responsive" alt="integracion">
+					<img src="{% static "Images/integraciones/13.png" %}" class="imgintegracion img-responsive" alt="integracion">
+					<img src="{% static "Images/integraciones/14.png" %}" class="imgintegracion img-responsive" alt="integracion">
+					<img src="{% static "Images/integraciones/15.png" %}" class="imgintegracion img-responsive" alt="integracion">
+					<img src="{% static "Images/integraciones/16.png" %}" class="imgintegracion img-responsive" alt="integracion">
+					<img src="{% static "Images/integraciones/17.png" %}" class="imgintegracion img-responsive" alt="integracion">
+					<img src="{% static "Images/integraciones/18.png" %}" class="imgintegracion img-responsive" alt="integracion">
+					<img src="{% static "Images/integraciones/19.png" %}" class="imgintegracion img-responsive" alt="integracion">
+					<img src="{% static "Images/integraciones/20.jpg" %}" class="imgintegracion img-responsive" alt="integracion">
+					<img src="{% static "Images/integraciones/21.jpg" %}" class="imgintegracion img-responsive" alt="integracion">
+					<img src="{% static "Images/integraciones/22.png" %}" class="imgintegracion img-responsive" alt="integracion">
+					<img src="{% static "Images/integraciones/23.png" %}" class="imgintegracion img-responsive" alt="integracion">
+					<img src="{% static "Images/integraciones/24.png" %}" class="imgintegracion img-responsive" alt="integracion">
 
 				</div>
 				<a href="#popup" class="open-popup-link"><button type="button" class="btn btn-ancho min" id="boton-integracion">SOLICITAR ACCESO ANTICIPADO</button></a>
@@ -211,61 +240,81 @@
 			
 		</section>
 
-		<section class="row ebook vertical-align">
-			<div class="col-md-6 col-xs-6 libro vertical-align">
+		
+		<section class="row fondo-azul">
+			<div class="pantalla vertical-align">
+				<div class="te-encierro">
+					<div class="col-md-4 col-sm-4 centro-texto">
+						<img src="{% static "Images/javier.jpg" %}" alt="Javier Vidal" class="img-circle imagen center-block">
+						<p class="descripcion dicho">"Desarrollamos Codi con un diseño centrado en la experiencia de usuario. Permite tener un sitio web en menos de 10 minutos y publicarlo en internet de forma intuitiva, sencilla y agradable".</p>
+						<h5 class="nombre">Javier Vidal</h5>
+						<p class="puesto">COO - Codi</p>
+					</div>
+					
+					<div class="col-md-4 col-sm-4 centro-texto">
+						<img src="{% static "Images/samir.jpg" %}" alt="Samir Angulo" class="img-circle imagen  center-block">
+						<p class="descripcion dicho">"Empresarios del siglo XXI no prospectamos con tecnicas del siglo XX. Con Codi podemos automatizar las tareas que son más importantes para el creccimiento de nuestros negocios y equipos a nivel global".</p>
+						<h5 class="nombre">Samir Angulo</h5>
+						<p class="puesto">CEO - Codi</p>
+					</div>
+							
+					<div class="col-md-4 col-sm-4 centro-texto">
+						<img src="{% static "Images/gaston.jpg" %}" alt="Gaston Zarate" class="img-circle imagen center-block">
+						<p  class="descripcion dicho">"Rapido, inteligente y responsivo. Codi se adapta perfectamente a las necesidades profesionales de cada usuario y permite una correcta visualización en todos los tipos de dispositivos".</p>
+						<h5 class="nombre">Gaston Zarate</h5>
+						<p class="puesto">CTO - Codi</p>
+					</div>
+					<div class="col-md-12 col-sm-12 col-xs-12 text-center center-block">
+						<p><a href="#popup" class="open-popup-link"><button type="button" class="btn btn-nos btn-ancho" id="boton-integracion">SOLICITAR GRATIS ACCESO PREMIUM</button></a></p>
+					</div>
+				</div>
+			</div>
+		</section>	
+		
+		<section class="row ebook">
+
+			<div class="col-md-6 col-sm-6 col-xs-12 libro vertical-align">
 				<img src="{% static "Images/libro.jpg" %}" alt="Estrategia y marketing digital para profesionales emprendedores y pymes libro" class="img-responsive center-block img-libro">
 			</div>
-			<div class="col-md-4 col-xs-4 libro  text-izquierda">
+			<div class="col-md-4 col-sm-4 col-xs-12 libro text-izquierda">
 				<h2 class="sub">Descarga Gratis</h2>
 				<p class="descripcion">Descubre cómo crecer exponencialmente tu negocio y organización de network marketing y venta directa a través de la prospección, segmentación, seguimiento, activación y duplicación masiva y automatizada.</p>
-				<button type="button" class="btn btn-ancho btn-descargar">DESCARGAR</button>
+				<button type="button" class="btn btn-ancho btn-descargar">DESCARGAR GRATIS</button>
 			</div>
 		</section>
 		
-		<section class="row fondo-blanco">
-						
-			<div class="col-md-4 col-sm-4 centro-texto">
-				<img src="{% static "Images/javier.jpg" %}" alt="Javier Vidal" class="img-circle imagen center-block">
-				<p class="descripcion dicho">"La verdad es que agradezco el honor de poder zer lo que fui y sere alguna vez, porque azi soy o creo que zoy."</p>
-				<h5 class="nombre">Javier Vidal</h5>
-				<p class="puesto">CEE - Centinela Entrenado Especializado</p>
-			</div>
-			
-			<div class="col-md-4 col-sm-4 centro-texto">
-				<img src="{% static "Images/samir.jpg" %}" alt="Samir Angulo" class="img-circle imagen  center-block">
-				<p class="descripcion dicho">"Lorem ipsum dolor sit amet, consectetuer adipiscing elit. Aenean commodo ligula eget dolor. Aenean massa"</p>
-				<h5 class="nombre">Samir Angulo</h5>
-				<p class="puesto">CEO - Grow Marketing Manager</p>
-			</div>
-					
-			<div class="col-md-4 col-sm-4 centro-texto">
-				<img src="{% static "Images/gaston.jpg" %}" alt="Gaston Zarate" class="img-circle imagen  center-block">
-				<p  class="descripcion dicho">"Lorem ipsum dolor sit amet, consectetuer adipiscing elit. Aenean commodo ligula eget dolor. Aenean massa"</p>
-				<h5 class="nombre">Gaston Zarate</h5>
-				<p class="puesto">C?? - Grow Marketing Manager</p>
-			</div>
-		</section>	
-	
 		<div id= "popupContacto" class= "white-popup mfp-hide text-center"> 
 			
-			<h1 class="sub">¿En que podemos ayudarte?</h1>
+			<h1 class="sub titi">¿En que podemos ayudarte?</h1>
 			
 			<form role="form" method="post" action=".">{% csrf_token %}
 			 <div class="form-group">
+			 	{{form_con.nombre}}
+			 	{{form_con.nombre.errors}}
+		
+			  </div>
+			 
+			 <div class="form-group">
+			 	{{form_con.email}}
+			 	{{form_con.email.errors}}					 	
+			 	
+			  </div>
+			 <div class="form-group">
 				{{form_con.consulta}}
+			 	{{form_con.consulta.errors}}		
 			  </div>
-			  <div class="form-group">
-			    {{form_con.email}}
-			  </div>
+			  
 			  <button type="submit" class="btn btn-contacto">ENVIAR</button>
 			</form>
 
  		</div>
 	
 		<footer class="row" id="contacto">
-			<div class="col-md-12 pie ">
-				<a href="#popupContacto" class="open-popup-contacto"><h2>Contacto</h2></a>
-				<h2>Copyright 2016</h2>
+			<div class="col-md-12 col-sm-12 pie vertical-align">
+				<h2>© Codi.</h2>
+				<h2>|</h2>
+				<a href="#popupContacto" class="open-popup-contacto"><h2 class="nn">Contacto</h2></a>
+				
 			</div>
 		</footer>
 

@@ -17,7 +17,35 @@
 
 /* Escritorio grande */
 @media (min-width: 980px){
-	
+
+	.ebook{
+		display: flex; 
+		align-items: center; 
+	}
+
+	.pantalla{
+		height: 98%;
+	}
+
+
+	.btn-nos{
+		min-width: 500px !important;
+	}
+	.text-derecha{
+		height: 100%;
+		display: flex;
+	    justify-content: center;
+	    text-align: right;
+	    flex-direction: column;	
+	}
+
+	.text-izquierda{
+		height: 100%;
+		display: flex;
+    	justify-content: center;
+    	text-align: left;
+    	flex-direction: column;	
+	}	
 
 	.titulo-carac{
 		font-size: 1.6rem;
@@ -42,7 +70,7 @@
 
 	
 	.descripcion{
-		font-size: 1.3rem;
+		font-size: 1.6rem;
 	}
 
 	
@@ -54,15 +82,42 @@
 }
 /* Escritorio pequeño o tablet*/
 @media (min-width: 768px) and (max-width: 979px){
-	
+	.ebook{
+		display: flex; 
+		align-items: center; 
+	}
 
+	.btn-nos{
+		min-width: 500px !important;
+	}
+
+
+	.pantalla{
+		height: 98%;
+	}
+	
+	.text-derecha{
+		height: 100%;
+		display: flex;
+	    justify-content: center;
+	    text-align: right;
+	    flex-direction: column;	
+	}
+	
+	.text-izquierda{
+		height: 100%;
+		display: flex;
+   	 	justify-content: center;
+   	 	text-align: left;
+    	flex-direction: column;	
+	}
 
 	.titulo-carac{
 		font-size: 1.6rem;
 	}
 
 	.titulo{
-		font-size: 4.5rem;
+		font-size: 4.1rem;
 	}
 
 	p{
@@ -85,7 +140,7 @@
 
 
 	.descripcion{
-		font-size: 1.3rem;
+		font-size: 1.5rem;
 	}
 
 	.centro-texto{
@@ -96,6 +151,36 @@
 /* Tablet o smartphone */
 @media (min-width: 481px) and (max-width: 767px){
 	
+	.ebook{
+		display: flex; 
+		align-items: center; 
+	}
+
+	.btn-nos{
+		min-width: 500px !important;
+	}
+
+	
+	.pantalla{
+		height: 98%;
+	}
+		
+	.text-derecha{
+		height: 100%;
+		display: flex;
+	    justify-content: center;
+	    text-align: right;
+	    flex-direction: column;	
+	}
+	
+	.text-izquierda{
+		height: 100%;
+		display: flex;
+	    justify-content: center;
+	    text-align: left;
+	    flex-direction: column;	
+	}
+
 	.titulo-carac{
 		font-size: 1.4rem;
 	}
@@ -123,7 +208,7 @@
 	}
 
 	.descripcion{
-		font-size: 1.2rem;
+		font-size: 1.4rem;
 	}
 
 
@@ -136,14 +221,58 @@
 }
 /* Smartphone */
 @media (min-width: 360px) and (max-width: 480px){
-	
+	.img-libro{
+		margin-top: 40px;
+		max-width: 60%;
+		max-height: 60%;
+	}
 
+	.ebook{
+		display: block;
+		text-align: center;
+	}
+
+	.btn-nos{
+		min-width: 300px !important;
+		padding-bottom: 55px;
+		margin-bottom: 30px;
+		white-space: normal;
+	}
+
+
+	.pantalla{
+		height: auto;
+	}
+	
+	.text-derecha{
+		height: 100%;
+		display: flex;
+	    justify-content: flex-start;
+	    text-align: right;
+	    flex-direction: column;	
+	}
+
+	.carac2Imagen{
+		margin-left: auto;
+		height: 60%;
+		width: 60%;
+	}
+
+	.carac1Imagen{
+		margin-right: auto;
+		height: 60%;
+		width: 60%;
+	}
 	.titulo-carac{
 		font-size: 1.2rem;
 	}
 
 	.titulo{
-		font-size: 3.5rem;
+		font-size: 2.8rem;
+	}
+
+	.subtitulo{
+		font-size: 1.5rem;
 	}
 
 	p{
@@ -163,7 +292,7 @@
 		max-height: 44%;
 	}
 	.descripcion{
-		font-size: 1rem;
+		font-size: 1.2rem;
 	}
 
 
@@ -186,10 +315,18 @@
 	margin-right: 10px;
 
 	}
+
+
+	.conjuntoIntegraciones{
+		padding-right: 40px;
+	}
 }
 
 @media (max-width: 359px){
-	
+	.pantalla{
+		height: auto;
+	}
+
 
 	.titulo-carac{
 		font-size: 1.1rem;
@@ -216,7 +353,7 @@
 		max-height: 44%;
 	}
 	.descripcion{
-		font-size: 1rem;
+		font-size: 1.2rem;
 	}
 
 
@@ -254,7 +391,7 @@
 }
 
 body{
-	background-color: #FAFAF0;
+	background-color: #FAFAFA;
 	min-width: 355px;
 }
 
@@ -267,6 +404,7 @@ a:hover{
 	text-decoration: none;
 }
 
+
 .text-center{
 	display: flex;
     justify-content: center;
@@ -274,20 +412,6 @@ a:hover{
     flex-direction: column;	
 }
 
-.text-izquierda{
-	display: flex;
-    justify-content: center;
-    text-align: left;
-    flex-direction: column;	
-}
-
-.text-derecha{
-	height: 100%;
-	display: flex;
-    justify-content: center;
-    text-align: right;
-    flex-direction: column;	
-}
 
 .btn{
 	font-family: opensans;
@@ -365,7 +489,7 @@ header div div{
 }
 
 .iconoMenu:hover{
-	color: #1BDAB0;
+	color: #FF0A40;
 }
 
 .pantalla1{
@@ -385,7 +509,7 @@ header div div{
 }
 
 .btn-ancho{
-	margin-top: 4%;
+	margin-top: 2.5%;
 	min-height: 40px;
 	width: 20%;
 	min-width: 150px;
@@ -426,7 +550,7 @@ header div div{
 
 
 .icono:hover{
-	color: #10AFE0;
+	color: #FF0A40;
 }
 
 .ese-icono{
@@ -441,16 +565,17 @@ header div div{
  	position : relative ; 
  	background : #FFF ;
  	color: #000; 
- 	padding-top : 20px;
- 	padding-bottom: 40px;
- 	padding-left: 20px;
- 	padding-right: 20px; 
+ 	padding : 20px 70px 40px 70px;
  	width : auto ; 
- 	max-width : 500px; 
+ 	max-width : 600px; 
  	min-height: 300px;
  	margin : 20px auto ; 
  	text-align: center;
 } 
+
+.titi{
+	margin-bottom: 30px;
+}
 
 .campo-form{
 	border: 3px solid #666666;
@@ -458,8 +583,8 @@ header div div{
 	margin-left: auto;
 	margin-right: auto; 
 	height: 50px;
-	min-width: 260px;
-	max-width: 260px;
+	min-width: 300px;
+	max-width: 300px;
 }
 
 .sub{
@@ -470,6 +595,7 @@ header div div{
 	border-radius: 30px;	
 	background-color: #E00943;
 	color: #FFF;
+	min-width: 300px;
 	border-radius: 26px;
 	height: 50px;
 }
@@ -572,8 +698,8 @@ header div div{
 
 .btn-panel:hover{
 	color: #FFF;
-	border-color: #1BDAB0;
-	background-color: #1BDAB0;
+	border-color: #10AFE0;
+	background-color: #10AFE0;
 }
 
 .btn-panel:active{
@@ -601,7 +727,7 @@ header div div{
 
 .carac2{
 	height: 50%;
-	background-color: #FAFAF0;
+	background-color: #FAFAFA;
 	min-height: 300px;
 }
 .alto{
@@ -622,18 +748,21 @@ header div div{
 	margin-right: auto;
 	max-width: 80%;
 	max-height: 80%;
+
 }
 
 .descripcion{
+	max-width: 750px;
 	line-height: 150%;
 }
 
 /* Pantalla 4*/
 .pantalla-integraciones{
+	height: 92%;
+	max-height: 100%;
 	background-color: #FFF;
 	text-align: center;
-	padding-top: 5%;	
-
+	
 }
 
 nav{
@@ -650,11 +779,15 @@ nav{
 	background-color: #FFF;
 	padding: 30px;
 }
+.fondo-azul{
+	background-color: #030320;
+	color: #FFF;
+}
 
 .imagen{
 	width: 110px;
 	height: 110px;
-	border: 3px solid #2ED9AF;
+	border: 3px solid #FFF;
 }
 
 .nombre{
@@ -663,18 +796,34 @@ nav{
 	font-size: 1.5rem;
 }
 
+.margin-auto{
+	margin-right: auto;
+	margin-left: auto;
+}
+
 .puesto{
-	color: #828280;
 	font-size: 1.6rem;
 }
 
 .dicho{
-	margin-top: 5%;
+	margin-top: 30px;
 	margin-left: auto;
 	margin-right: auto;
 	font-size: 1.5rem;
 	font-weight: 500;
 	max-width: 60%;
+}
+
+.te-encierro{
+	min-width: 100%;
+}
+.btn-nos{
+	background-color: #10AFE0;
+	font-size: 1.8rem;
+	margin-top: 30px;	
+}
+.btn-nos:hover{
+	background-color: #FF0A40;
 }
 
 /* Footer */
@@ -684,13 +833,27 @@ nav{
 	text-align: center;
 	color: #FFF;
 	height: auto;
-	padding-top: 10px;
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: center;
 }
 
+.pie h2, .pie a{
+	padding-right: 10px;
+}
 
 .pie h2{
 	font-size: 1.3rem;
 }
+
+.pie a h2{
+	font-weight: 600;
+}
+
+.pie a:hover{
+	color: #10AFE0;
+}
+
 
 .centro-texto{
 	text-align: center;
@@ -706,23 +869,22 @@ header.row{
 }
 
 .btn-descargar{
-
-	margin: 0;
+	min-width: 250px;
+	margin-top: 30px;
+	margin-left: 0;
 }
 
 .codiLogo{
 	position: absolute;
-	height: 90px;
-	width: 90px;
-	margin-top: 1%;
+	height: 33px;
+	width: 80px;
+	margin-top: 1.8%;
 	margin-left: 1%;
 }
 
 .pantalla{
-
-	height: 100%;
+	margin-top: 4%;
 	min-height: 100%;
-	max-height: 100%;
 }
 
 .ebook{
@@ -730,10 +892,6 @@ header.row{
 	height: 100%;
 }
 
-.integra{
-
-	max-height: 100%;
-}
 
 .div-btn-int{
 
@@ -776,18 +934,20 @@ footer{
 }
 
 .conjuntoIntegraciones{
-
-	display: flex; 
-  flex-wrap: wrap; 
-  justify-content: center;
-  max-height: 100%;
+	max-width: 1200px;
+	min-width: 340px;
+	padding-top: 55px;
+  	display: flex; 
+  	flex-wrap: wrap; 
+  	justify-content: center;
+  	max-height: 90%;
 
 }
 
 .imgintegracion{
 
-	height: 60px;
-	width: 140px;
+	height: 50px;
+	width: 130px;
 	margin-bottom: 25px;
 	margin-left: 25px;
 	margin-right: 25px;
