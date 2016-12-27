@@ -5,7 +5,7 @@ from inicio.forms import FormularioContacto,FormularioConsulta
 from inicio.models import Cliente,Grupo
 from django.core.mail import send_mail
 import random
-from landing import settings
+from django.conf import settings
 
 
 URL = "www.codilife.com"
@@ -26,12 +26,12 @@ def Inicio(request,codigo=-1):
                 cliente = cliente[0]
                 if cliente.habilitado:
                     url = URL + "/cod/" + cliente.codigo
-                    return render(request,'agradecimiento.html',{'url':url,'posicion':posicion, 'referencia': cliente.grupo.cantidad_integrantes})
+                    return render(request, 'agradecimiento.html', {'url':url, 'posicion':posicion, 'referencia': cliente.grupo.cantidad_integrantes})
                 else:
                     emailVerificacion(cliente)
-                    return render(request,'verificar_correo.html',{'email':cliente.email})
+                    return render(request, 'verificar_correo.html', {'email':cliente.email})
             else:
-                cliente = Cliente(nombre=nombre,email=email,codigo=hash(email),verificacion=hash(email+str(random.randrange(1000))))
+                cliente = Cliente(nombre=nombre, email=email, codigo=hash(email), verificacion=hash(email+str(random.randrange(1000))))
 
                 if(codigo !=-1):
                     clienteReferencia = Cliente.objects.filter(codigo=codigo)
