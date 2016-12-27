@@ -1,49 +1,225 @@
-<html>
-	<head>
-		<title>Confirma tu correo</title>
-		<meta charset="UTF-8">
-		<meta http-equiv="X-UA-Compatible" content="IE=edge">
-    	<meta name="viewport" content="width=device-width, initial-scale=1">
-		<link href="{% static "css/bootstrap.min.css" %}" rel="stylesheet">
-		<link rel="stylesheet" href="{% static "css/estiloemail.css" %}">
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+ 
+ <head>
+ 
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+ 
+<title>Confirma tu correo</title>
+ 
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+ 
+</head>
 
-	</head>
-<body>
-		<header class="row ">
-			<div class="cabecera col-md-12">
-				<img src="{% static "Images/logo.png" %}" class="logo">
-			</div>
+ <body style="margin: 0; padding: 0;">
+ 
+ <table border="0" cellpadding="0" cellspacing="0" width="100%">
+ 
+<tr>
+ 
+ <td>
+ 
+  <table align="center" border="0" cellpadding="0" cellspacing="0" width="600" style="border-collapse: collapse;">
+ 	
+ 	<tr>
+ 
+	<td bgcolor="#030320" align="left" style="padding: 0px 0px 0px 0px;" width="30%">
+ 
+	<img src="logo.png" alt="Creating Email Magic" width="80" height="80" style="display: block;" />
+ 
+	</td>
+ 
+	</tr>
+ 
+ 	<tr>
+ 
+	<td bgcolor="#ffffff" style="padding: 40px 23% 40px 23%;">
+	 
+	 <table border="0" cellpadding="0" cellspacing="0" width="100%">
+	 
+		<tr>
+	 
+	 	<td align="left" style="color: #10AFE0; font-size: 26px; font-family: sans-serif;">
+	 	
+		 	<b>Confirma tu correo</b>
+	 
+	 	</td>
+	 
+		</tr>
+	 
+		<tr>
+	 
+	 	<td align="left" style="color: #666666; font-size: 13px;" >
+	 
+	  	  <b>Ya casi terminas, solo un paso mas!</b>
+	 
+	 	</td>
+	 
+		</tr>
+	 
+		<tr>
+	 
+	 	<td align="left" style="padding: 40px 0 30px 0; color: #666666; font-size: 13px;">
+	 
+	  	  <b>Hola {{Nombre}},</b>
+	 
+	 	</td>
+	 
+		</tr>
 
-		</header>
-		<div class="row fondo">
-			<div class="col-xs-8 col-xs-offset-2 col-md-4 col-md-offset-4">
+		<tr>
+	 
+	 	<td align="left" style="color: #666666; font-size: 13px; padding: 0 0 20px 0">
+	 
+	  	  ¡Gracias por solicitar acceso anticipado a CODI!
+	 
+	 	</td>
+	 
+		</tr>
 
-					<h1 class="titulo">Confirma tu correo</h1>
-					<span><p class="subtitulo">Ya casi terminas, solo un paso mas!</p></span>
-					<span><p class="persona">Hola {{nombre}},</p></span>
-					<p>¡Gracias por solicitar acceso anticipado a CODI!</p>	
-					<p>Dentro de poco podrás usar nuestra <span>poderosa herramienta de prospeccion</span> para hacer <span>crecer tu negocio</span>, de momento confirma tu correo para que tu solicitud sea tomada en cuenta.</p>
-					<p>Para confirmar tu suscripcion, haz clic en el boton "Confirmar" que aparece en este correo. Recibiras un correo electronico confirmando la aprobacion de tu solicitud. </p>
-					<p>Saludos!</p>
+		<tr>
+	 
+	 	<td align="left" style="color: #666666; font-size: 13px; padding: 0 0 20px 0">
+	 
+	  	  Dentro de poco podras usar nuestra <b>poderosa herramienta de prospeccion</b> para hacer <b>crecer tu negocio</b>, de momento te pedimos que confirmes tu correo para que tu solicitud sea tomada en cuenta.
+	 
+	 	</td>
+	 
+		</tr>
 
-					<button class="btnConfirmar btn-ancho" href="{{url}}">CONFIRMAR</button>
-			</div>
-		</div>
+		<tr>
+	 
+	 	<td align="left" style="color: #666666; font-size: 13px; padding: 0 0 20px 0">
+	 
+	  	  Para confirmar tu suscripcion, haz click en el boton "Confirmar" que aparece en este correo. Despues de hacer clic en confirmar, inmediatamente recibiras un correo electronico confirmando la aprobacion de tu solicitud.
+	 
+	 	</td>
+	 
+		</tr>
 
-		<footer class="row">
-			<div class="text-center col-md-12">
-				<p class="contacto">¿Seguimos en contacto?</p>
-				<div class="Compartir text-center">
+		<tr>
+	 
+	 	<td align="left" style="color: #666666; font-size: 13px; padding: 0 0 20px 0">
+	 
+	  	  Saludos!
+	 
+	 	</td>
+	 
+		</tr>
+	 
+		<tr>
+	 
+	 	
+	 
+		</tr>
 
-						<a href="https://plus.google.com/share?url={{url}}" target="_blank"><img src="{% static "images/mail.png" %}" class="image-responsive"></a>
-						<a href="https://www.linkedin.com/cws/share?url={{url}}" target="_blank"><img src="{% static "images/linkedin.png" %}" class="image-responsive"></a>
-						<a href="https://www.facebook.com/sharer/sharer.php?u={{url}}" target="_blank"><img src="{% static "images/facebook.png" %}" class="image-responsive"></a>
-						<a href="http://www.twitter.com/home?status={{url}}" target="_blank"><img src="{% static "images/twitter.png" %}" class="image-responsive"></a>
-						<a href="https://plus.google.com/share?url={{url}}" target="_blank"><img src="{% static "images/googleplus.png" %}" class="image-responsive"></a>
-						
-				</div>
-			</div>
-		</footer>
-	
+	 </table>
+	 
+	</td>
+ 
+ 	</tr>
+ 
+ 	<tr>
+ 
+	<td bgcolor="#10AFE0">
+ 
+	 	<table border="0" cellpadding="0" cellspacing="0" width="100%">
+	 
+	 	<tr>
+	 
+			<td align="center">
+	 			<table border="0" cellpadding="0" cellspacing="0">
+	 				<tr>
+	 					<td  style="color: #FFFFFF; font-size: 11px; padding: 0 0 0 0">
+	 						¿Seguimos en contacto?
+	 					</td>
+
+	 				</tr>
+
+
+	 			</table>	
+	 		</td>
+	 		
+	 	</tr>
+	 	<tr>
+	 		<td align="center">
+ 
+			 <table border="0" cellpadding="0" cellspacing="0">
+			 
+			<tr>
+			 
+
+			 <td>
+			 
+			  <a href="http://www.twitter.com/">
+			 
+			   <img src="http://lacocinadefrabisa.lavozdegalicia.es/wp-content/themes/Fooding/images/twitter.png" alt="Twitter" style="display: block;" border="0" />
+			 
+			  </a>
+			 
+			 </td>
+			 
+			 
+			 
+			 <td>
+			 
+			  <a href="http://www.facebook.com/">
+			 
+			   <img src="http://lacocinadefrabisa.lavozdegalicia.es/wp-content/themes/Fooding/images/facebook.png" alt="Facebook" style="display: block;" border="0" />
+			 
+			  </a>
+			 
+			 </td>
+
+			 <td>
+			 
+			  <a href="http://www.instagram.com/">
+			 
+			   <img src="http://lacocinadefrabisa.lavozdegalicia.es/wp-content/themes/Fooding/images/instagram.png" alt="Instagram" style="display: block;" border="0" />
+			 
+			  </a>
+			 
+			 </td>
+			 
+			</tr>
+			 
+			 </table>
+ 		
+	 
+		</td>
+
+		
+	 	</tr>
+	 	<table border="0" cellpadding="0" cellspacing="0" width="100%">
+	 
+	 	<tr>
+	 
+			<td align="center" bgcolor="#030320">
+	 			<table border="0" cellpadding="0" cellspacing="0">
+	 			
+	 				<td height="25px" bgcolor="#030320">
+	 					
+	 				</td>
+
+	 			</table>	
+	 		</td>
+	 	</tr>
+	 
+		</table>
+ 
+		</td>
+ 
+ 		</tr>
+ 
+ 
+	</table>
+ 
+ 	</td>
+ 
+	</tr>
+ 
+ 	</table>
+ 
 </body>
+
 </html>

@@ -1,6 +1,10 @@
 1
 /var/lib/postgresql/data/pgdata
+<<<<<<< HEAD
 1482816340
+=======
+1482871482
+>>>>>>> 913f5e756d61d233c7892eb4ea53ac717c546d54
 5432
 /var/run/postgresql
 *
