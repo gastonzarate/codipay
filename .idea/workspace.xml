@@ -2,11 +2,52 @@
 <project version="4">
   <component name="ChangeListManager">
     <list default="true" id="c8adc77c-2948-4b47-a7d4-e7b4a72b5985" name="Default" comment="">
-      <change type="DELETED" beforePath="$PROJECT_DIR$/web/inicio/templates/verificarcorreo.html" afterPath="" />
-      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/.idea/workspace.xml" afterPath="$PROJECT_DIR$/.idea/workspace.xml" />
+      <change type="DELETED" beforePath="$PROJECT_DIR$/web/landing/static/Images/Integraciones.jpg" afterPath="" />
+      <change type="DELETED" beforePath="$PROJECT_DIR$/web/landing/static/Images/activecampaign.png" afterPath="" />
+      <change type="DELETED" beforePath="$PROJECT_DIR$/web/landing/static/Images/amway.png" afterPath="" />
+      <change type="DELETED" beforePath="$PROJECT_DIR$/web/landing/static/Images/googleAnalitycs.png" afterPath="" />
+      <change type="DELETED" beforePath="$PROJECT_DIR$/web/landing/static/Images/herbalife.png" afterPath="" />
+      <change type="DELETED" beforePath="$PROJECT_DIR$/web/landing/static/Images/integraciones/1.png" afterPath="" />
+      <change type="DELETED" beforePath="$PROJECT_DIR$/web/landing/static/Images/integraciones/10.png" afterPath="" />
+      <change type="DELETED" beforePath="$PROJECT_DIR$/web/landing/static/Images/integraciones/11.png" afterPath="" />
+      <change type="DELETED" beforePath="$PROJECT_DIR$/web/landing/static/Images/integraciones/12.png" afterPath="" />
+      <change type="DELETED" beforePath="$PROJECT_DIR$/web/landing/static/Images/integraciones/13.png" afterPath="" />
+      <change type="DELETED" beforePath="$PROJECT_DIR$/web/landing/static/Images/integraciones/14.png" afterPath="" />
+      <change type="DELETED" beforePath="$PROJECT_DIR$/web/landing/static/Images/integraciones/15.png" afterPath="" />
+      <change type="DELETED" beforePath="$PROJECT_DIR$/web/landing/static/Images/integraciones/16.png" afterPath="" />
+      <change type="DELETED" beforePath="$PROJECT_DIR$/web/landing/static/Images/integraciones/17.png" afterPath="" />
+      <change type="DELETED" beforePath="$PROJECT_DIR$/web/landing/static/Images/integraciones/18.png" afterPath="" />
+      <change type="DELETED" beforePath="$PROJECT_DIR$/web/landing/static/Images/integraciones/19.png" afterPath="" />
+      <change type="DELETED" beforePath="$PROJECT_DIR$/web/landing/static/Images/integraciones/2.jpg" afterPath="" />
+      <change type="DELETED" beforePath="$PROJECT_DIR$/web/landing/static/Images/integraciones/20.jpg" afterPath="" />
+      <change type="DELETED" beforePath="$PROJECT_DIR$/web/landing/static/Images/integraciones/21.jpg" afterPath="" />
+      <change type="DELETED" beforePath="$PROJECT_DIR$/web/landing/static/Images/integraciones/22.png" afterPath="" />
+      <change type="DELETED" beforePath="$PROJECT_DIR$/web/landing/static/Images/integraciones/23.png" afterPath="" />
+      <change type="DELETED" beforePath="$PROJECT_DIR$/web/landing/static/Images/integraciones/24.png" afterPath="" />
+      <change type="DELETED" beforePath="$PROJECT_DIR$/web/landing/static/Images/integraciones/25.png" afterPath="" />
+      <change type="DELETED" beforePath="$PROJECT_DIR$/web/landing/static/Images/integraciones/3.png" afterPath="" />
+      <change type="DELETED" beforePath="$PROJECT_DIR$/web/landing/static/Images/integraciones/4.png" afterPath="" />
+      <change type="DELETED" beforePath="$PROJECT_DIR$/web/landing/static/Images/integraciones/5.png" afterPath="" />
+      <change type="DELETED" beforePath="$PROJECT_DIR$/web/landing/static/Images/integraciones/6.png" afterPath="" />
+      <change type="DELETED" beforePath="$PROJECT_DIR$/web/landing/static/Images/integraciones/7.png" afterPath="" />
+      <change type="DELETED" beforePath="$PROJECT_DIR$/web/landing/static/Images/integraciones/8.png" afterPath="" />
+      <change type="DELETED" beforePath="$PROJECT_DIR$/web/landing/static/Images/integraciones/9.png" afterPath="" />
+      <change type="DELETED" beforePath="$PROJECT_DIR$/web/landing/static/Images/integraciones/Amway_logo.png" afterPath="" />
+      <change type="DELETED" beforePath="$PROJECT_DIR$/web/landing/static/Images/integraciones/Logo Tupperware.png" afterPath="" />
+      <change type="DELETED" beforePath="$PROJECT_DIR$/web/landing/static/Images/integraciones/Primero.png" afterPath="" />
+      <change type="DELETED" beforePath="$PROJECT_DIR$/web/landing/static/Images/integraciones/segundo.png" afterPath="" />
+      <change type="DELETED" beforePath="$PROJECT_DIR$/web/landing/static/Images/integraciones/tercero.png" afterPath="" />
+      <change type="DELETED" beforePath="$PROJECT_DIR$/web/landing/static/Images/libro.jpg" afterPath="" />
+      <change type="DELETED" beforePath="$PROJECT_DIR$/web/landing/static/Images/linkedin.png" afterPath="" />
+      <change type="DELETED" beforePath="$PROJECT_DIR$/web/landing/static/Images/mailChimp.png" afterPath="" />
+      <change type="DELETED" beforePath="$PROJECT_DIR$/web/landing/static/Images/tupperware.png" afterPath="" />
+      <change type="DELETED" beforePath="$PROJECT_DIR$/web/landing/static/css/Images/fondo.jpg" afterPath="" />
+      <change type="DELETED" beforePath="$PROJECT_DIR$/web/landing/static/css/Images/fondo2.jpg" afterPath="" />
+      <change type="DELETED" beforePath="$PROJECT_DIR$/web/landing/static/css/Images/tr50.png" afterPath="" />
+      <change type="DELETED" beforePath="$PROJECT_DIR$/web/landing/static/css/Images/transparencia80.png" afterPath="" />
+      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/web/landing/static/css/Images/Imagen_principal.png" afterPath="$PROJECT_DIR$/web/landing/static/css/Images/Imagen_principal.png" />
       <change type="MODIFICATION" beforePath="$PROJECT_DIR$/web/inicio/templates/email_verificacion.html" afterPath="$PROJECT_DIR$/web/inicio/templates/email_verificacion.html" />
-      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/web/inicio/templates/inicio.html" afterPath="$PROJECT_DIR$/web/inicio/templates/inicio.html" />
-      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/web/inicio/views.py" afterPath="$PROJECT_DIR$/web/inicio/views.py" />
+      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/web/landing/static/css/estilo.css" afterPath="$PROJECT_DIR$/web/landing/static/css/estilo.css" />
     </list>
     <option name="EXCLUDED_CONVERTED_TO_IGNORED" value="true" />
     <option name="TRACKING_ENABLED" value="true" />
@@ -102,7 +143,7 @@
         <entry file="file://$PROJECT_DIR$/web/inicio/views.py">
           <provider selected="true" editor-type-id="text-editor">
             <state relative-caret-position="319">
-              <caret line="94" column="30" lean-forward="true" selection-start-line="94" selection-start-column="30" selection-end-line="94" selection-end-column="30" />
+              <caret line="94" column="70" lean-forward="false" selection-start-line="94" selection-start-column="70" selection-end-line="94" selection-end-column="70" />
               <folding>
                 <element signature="e#0#35#0" expanded="true" />
               </folding>
@@ -390,7 +431,7 @@
   </component>
   <component name="ToolWindowManager">
     <frame x="65" y="24" width="1301" height="744" extended-state="6" />
-    <editor active="true" />
+    <editor active="false" />
     <layout>
       <window_info id="Project" active="false" anchor="left" auto_hide="false" internal_type="DOCKED" type="DOCKED" visible="true" show_stripe_button="true" weight="0.2490392" sideWeight="0.5" order="0" side_tool="false" content_ui="combo" />
       <window_info id="TODO" active="false" anchor="bottom" auto_hide="false" internal_type="DOCKED" type="DOCKED" visible="false" show_stripe_button="true" weight="0.33" sideWeight="0.5" order="6" side_tool="false" content_ui="tabs" />
@@ -589,7 +630,7 @@
     <entry file="file://$PROJECT_DIR$/web/inicio/views.py">
       <provider selected="true" editor-type-id="text-editor">
         <state relative-caret-position="319">
-          <caret line="94" column="30" lean-forward="true" selection-start-line="94" selection-start-column="30" selection-end-line="94" selection-end-column="30" />
+          <caret line="94" column="70" lean-forward="false" selection-start-line="94" selection-start-column="70" selection-end-line="94" selection-end-column="70" />
           <folding>
             <element signature="e#0#35#0" expanded="true" />
           </folding>
