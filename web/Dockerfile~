@@ -1,8 +1,0 @@
-FROM codi0/ubuntu-base
-ENV PYTHONUNBUFFERED=1
-ENV WEB_DIR=/web
-RUN mkdir $WEB_DIR
-WORKDIR $WEB_DIR
-ADD requirements.txt $WEB_DIR/
-RUN pip install -r requirements.txt
-ADD . $WEB_DIR/  
