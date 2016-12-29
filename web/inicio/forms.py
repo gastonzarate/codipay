@@ -7,4 +7,4 @@ class FormularioConsulta(forms.Form):
     consulta = forms.CharField(max_length=5000,min_length=5,widget=forms.TextInput(attrs={"class":"form-control campoconsulta "
                                                                                                    "campo-form-contacto", "placeholder":
                                                                                            "Ingrese su consulta", 'required':True}))
-    nombre = forms.CharField(max_length=5000,widget=forms.TextInput(attrs={'class':'form-control','required':True, 'type':'text'}))
+    nombre = forms.CharField(max_length=250,widget=forms.TextInput(attrs={'class':'form-control','required':True, 'type':'text'}))
