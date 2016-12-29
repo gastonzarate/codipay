@@ -27,12 +27,15 @@
 				<p class="descripcion">En esta guia gratuita encontraras un manual practico a cerca de como conseguir prospecto de forma automatizada e inteligente	y que pasos a seguir para poner tu negocio en piloto automatico para hacerlo crecer rapidamente usando los beneficios que el internet nos ofrece.</p>
 				<p class="tituloForm">Rellena el formulario y accede a tu guia en PDF</p>
 				<form role="form" method="post" action=".">
+				 	{% csrf_token %}
 				 	<div class="form-group">
-				 		<input type="text" placeholder=" Nombre" class="campoform">		
+				 		{{form.nombre}}
+			 			{{form.nombre.errors}}		
 				 	</div>
 				 
 					<div class="form-group">
-				 		<input type="email" placeholder=" Email" class="campoform">
+				 		{{form.email}}
+			  			{{form.email.errors}}
 				  	</div>
 				  
 				 	<button type="submit" class="btn btn-descargar">DESCARGAR</button>
@@ -60,12 +63,17 @@
 					<p class="descripcion">En esta guia gratuita encontraras un manual practico a cerca de como conseguir prospecto de forma automatizada e inteligente	y que pasos a seguir para poner tu negocio en piloto automatico para hacerlo crecer rapidamente usando los beneficios que el internet nos ofrece.</p>
 					<p class="tituloForm">Rellena el formulario y accede a tu guia en PDF</p>
 					<form role="form" method="post" action=".">
+					 	{% csrf_token %}
 					 	<div class="form-group text-center">
+					 	{{form.nombre}}
+			 			{{form.nombre.errors}}
 					 		<input type="text" placeholder=" Nombre" class="campoform">		
 					 	</div>
 					 
 						<div class="form-group text-center">
-					 		<input type="email" placeholder=" Email" class="campoform">
+						{{form.email}}
+			  			{{form.email.errors}}
+					 		
 					  	</div>
 					  	<div class="text-center">
 					 	<button type="submit" class="btn btn-descargar">DESCARGAR</button>
