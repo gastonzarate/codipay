@@ -1,3 +1,12 @@
 from django.contrib import admin
+from libro.models import EbookDescarga
+class AdminEbookDescarga(admin.ModelAdmin):
+    list_display = ('nombre','email','fecha')
+    list_filter = ('fecha',)
+    ordering = ('-fecha',)
+    search_fields = ('email','nombre','fecha')
 
-# Register your models here.
+    class Meta:
+        model = EbookDescarga
+
+admin.site.register(EbookDescarga,AdminEbookDescarga)

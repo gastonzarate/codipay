@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<<<<<<< HEAD
+<html>
+<head>
+	<title>Sign In</title>
+</head>
+
+		<img src="logo.png" class="img-responsive logo"/>
+		
+
+<body>
+
+</body>
+</html>
+=======
+    <html lang="en">
+        <head>
+         <meta charset="UTF-8" />
+         <title>Platzi</title>
+    </head>
+        <body>
+         {% if user and not user.is_anonymous %}
+            Welcome back {{ user.get_full_name }}.
+             <a href="{% url 'user-logout' %}">Logout</a>
+         
+         {% else %}
+             <a href="{% url 'social:begin' 'facebook' %}?next={{ request.path }}">
+             Enter with Facebook
+             </a>
+            <a href="{% url 'social:begin' 'twitter' %}?next={{ request.path }}">
+                Enter with Twitter
+            </a>
+            <a href="{% url 'social:begin' 'google-oauth2' %}">Enter with Google</a>
+              <a href="{% url 'social:begin' backend='linkedin-oauth2' %}">Login with Linkedin</a>
+         {% endif %}
+    </body>
+</html>
+>>>>>>> 5c4e2843b32793c44f87a2264e149ec3432712ae

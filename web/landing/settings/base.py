@@ -69,7 +69,7 @@ INSTALLED_APPS = [
     'django.contrib.staticfiles',
     #Aplicaciones propias
     'inicio',
-
+    'libro',
     #Login social
     'social_django',
 ]
