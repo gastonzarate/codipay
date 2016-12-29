@@ -52,7 +52,7 @@
 	}
 
 	.titulo{
-		font-size: 5rem;
+		font-size: 4rem;
 	}
 
 	p{
@@ -308,8 +308,9 @@
 
 	.imgintegracion{
 
-	max-height: 20px;
-	max-width: 50px;
+	max-width: 80%;
+	max-height: 60%;
+		
 	margin-bottom: 10px;
 	margin-left: 10px;
 	margin-right: 10px;
@@ -369,8 +370,8 @@
 
 	.imgintegracion{
 
-	max-height: 20px;
-	max-width: 50px;
+	max-width: 80%;
+	max-height: 60%;
 	margin-bottom: 10px;
 	margin-left: 10px;
 	margin-right: 10px;
@@ -505,8 +506,13 @@ header div div{
 
 .subtitulo{
 
-	color: #FFF;
-	font-size: 1rem;
+	color: #d9d9d9;
+	font-size: 1.5rem;
+}
+
+.divsubtitulo{
+
+	max-width: 50%;
 }
 
 .btn-ancho{
@@ -590,6 +596,8 @@ header div div{
 
 .sub{
 	font-family: spartan;
+	color: #666666;
+	font-size: 2rem;
 }
 
 .fom{
@@ -653,7 +661,7 @@ header div div{
 
 .integraciones{
 	height: 14%;
-	background-color: #D9D9D9;
+	background-color: #030320;
 	
 	color: #FFF;
 	text-align: center;
@@ -668,15 +676,15 @@ header div div{
 /* Pantalla 2 Caracteristicas*/
 
 .panel{
-	height: 88%;
-	background-color: #666666;
+	height: 44%;
+	background-color: #D9D9D9;
 	text-align: center;
 	color: #FFF;
 	font-family: spartan;
 	font-size: 2rem;
 	border-radius: 0;
-	border-bottom: 1px solid #FAFAF0;
-	border-right: 1px solid #FAFAF0;
+	border-bottom: 1px solid #666;
+	border-right: 1px solid #FFF;
 	margin:0;
 	padding:0;
 }
@@ -691,16 +699,17 @@ header div div{
 	width: 15%;
 	min-width: 150px;
 	border-radius: 18px;
-	background-color: #666666;
-	border: 3px solid #FAFAF0;
+	background-color: #D9D9D9;
+	border: 3px solid #666666;
 	font-size: 1.3rem;
 	margin-top: 6%;
+	color: #666666;
 }
 
 .btn-panel:hover{
 	color: #FFF;
-	border-color: #10AFE0;
-	background-color: #10AFE0;
+	border-color: #666;
+	background-color: #666;
 }
 
 .btn-panel:active{
@@ -863,7 +872,7 @@ nav{
 
 header.row{
 
-	background: url("https://drive.google.com/uc?export=view&id=0B6JU3-CWxKWxWi1ubHlKa0tzM1E") no-repeat center center fixed;
+	background: url("https://drive.google.com/uc?export=view&id=0B-UCajCFqSY9RmNnUHFOT241MDQ") no-repeat center center fixed;
 	background-size: cover;
 
 
@@ -937,7 +946,7 @@ footer{
 .conjuntoIntegraciones{
 	max-width: 1200px;
 	min-width: 340px;
-	padding-top: 55px;
+	padding-top: 25px;
   	display: flex; 
   	flex-wrap: wrap; 
   	justify-content: center;
@@ -947,10 +956,193 @@ footer{
 
 .imgintegracion{
 
-	height: 50px;
-	width: 130px;
-	margin-bottom: 25px;
+	max-width: 80%;
+	max-height: 60%;
+	margin-bottom: 0px;
 	margin-left: 25px;
 	margin-right: 25px;
 
+}
+
+.btn-titulo-carac{
+
+	background: #FF0A40;
+	width: 150px;
+	border-radius: 26px;
+
+}
+
+.titulo-carac{
+
+	font-size: 1.5rem;
+}
+
+.titulo-articulo{
+
+	font-family: spartan;
+	font-size: 1.6rem;
+}
+
+.texto-articulo, .texto-articulo b{
+
+	font-size: 1rem;
+	font-family: arimo;
+}
+
+.titulo-inferior{
+
+	font-size: 1rem;
+	font-style: italic;
+}
+
+.articulo{
+
+	height: 100%;
+}
+
+.video-articulo{
+
+	padding: 30px;
+	height: 65%;
+
+}
+
+.contenido-articulo{
+
+	height: 35%;
+	padding-left: 2%;
+}
+
+.cuartaparte{
+
+	background: url("https://drive.google.com/uc?export=view&id=0B-UCajCFqSY9aFM0Q0NmQjdONFE")no-repeat center center fixed;
+	background-size: cover;
+	height: 101%;
+	padding-right: auto;
+	padding-left: auto;
+	
+}
+
+.cuartaparte-titulo{
+
+	font-size: 2rem;
+	color: #FFF;
+	font-family: spartan;
+	line-height: 30px;
+}
+
+.cuartaparte-sub{
+
+	font-size:1.2rem;
+	color: #FFF;
+	font-family: arimo;
+}
+
+
+.sextaparte-titulo{
+
+	color: #000;
+	font-family: spartan;
+	font-size: 3rem;
+}
+
+.sextaparte-descripcion, .sextaparte-descripcion b{
+
+	color: #000;
+	font-family: arimo;
+	font-size: 1.5rem;
+	width: 55%;
+}
+
+.sextaparte{
+
+	height: 100%;
+	background-color: #FFF;
+}
+.sextaparte-1{
+
+	height: 30%;
+}
+
+.sextaparte-2{
+
+	height: 70%;
+}
+
+.sextaparte-imagen{
+
+	border: 5px solid #d9d9d9;
+	width: 100%;
+	height: 75%;
+}
+
+.sextaparte-subtitulo{
+
+	color: #10AFE0;
+	font-size: 1.5rem;
+	font-family: arimo;
+}
+
+.sextaparte-desc-arti, .sextaparte-desc-arti b{
+
+	font-size: 1.5rem;
+	font-family: arimo;
+	width: 80%;
+}
+
+.sextaparte-cta{
+
+	color: #FF0A40;
+	font-size: 1.8rem;
+	font-family: arimo;
+}
+
+.septimaparte-1{
+
+	height: 46%;
+	padding-top: 3%;
+}
+
+
+.septimaparte-2{
+
+	height: 43%;
+}
+
+.septimaparte-3{
+
+	height: 14%;
+}
+
+
+.septimaparte-subtitulo{
+
+	color: #10AFE0;
+	font-size: 1.5rem;
+	font-family: arimo;
+}
+
+.septimaparte-descripcion{
+
+	font-size: 1.2rem;
+	font-family: arimo;
+	width: 90%;
+}
+
+.septimaparte-cta{
+
+	color: #FF0A40;
+	font-size: 1.8rem;
+	font-family: arimo;
+}
+
+.septimaparte-btn{
+
+	width: 200px;
+	height: 40px;
+}
+
+.septimaparte-imagen{
+
+	border: 5px solid #d9d9d9;	
 }
