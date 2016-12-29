@@ -42,8 +42,13 @@
       <file leaf-file-name="urls.py" pinned="false" current-in-tab="false">
         <entry file="file://$PROJECT_DIR$/libro/urls.py">
           <provider selected="true" editor-type-id="text-editor">
+<<<<<<< HEAD
+            <state relative-caret-position="45">
+              <caret line="3" column="0" lean-forward="false" selection-start-line="3" selection-start-column="0" selection-end-line="3" selection-end-column="0" />
+=======
             <state relative-caret-position="75">
               <caret line="5" column="35" lean-forward="false" selection-start-line="5" selection-start-column="35" selection-end-line="5" selection-end-column="35" />
+>>>>>>> 0e9836396bb5e9bdda846a59335a2e3c7f88787d
               <folding>
                 <element signature="e#0#41#0" expanded="true" />
               </folding>
@@ -51,6 +56,16 @@
           </provider>
         </entry>
       </file>
+<<<<<<< HEAD
+      <file leaf-file-name="urls.py" pinned="false" current-in-tab="false">
+        <entry file="file://$PROJECT_DIR$/landing/urls.py">
+          <provider selected="true" editor-type-id="text-editor">
+            <state relative-caret-position="330">
+              <caret line="23" column="1" lean-forward="false" selection-start-line="23" selection-start-column="1" selection-end-line="23" selection-end-column="1" />
+              <folding>
+                <element signature="e#645#685#0" expanded="true" />
+              </folding>
+=======
       <file leaf-file-name="base.py" pinned="false" current-in-tab="false">
         <entry file="file://$PROJECT_DIR$/landing/settings/base.py">
           <provider selected="true" editor-type-id="text-editor">
@@ -97,6 +112,19 @@
             <state relative-caret-position="0">
               <caret line="0" column="36" lean-forward="false" selection-start-line="0" selection-start-column="36" selection-end-line="0" selection-end-column="36" />
               <folding />
+>>>>>>> 0e9836396bb5e9bdda846a59335a2e3c7f88787d
+            </state>
+          </provider>
+        </entry>
+      </file>
+      <file leaf-file-name="views.py" pinned="false" current-in-tab="true">
+        <entry file="file://$PROJECT_DIR$/inicio/views.py">
+          <provider selected="true" editor-type-id="text-editor">
+            <state relative-caret-position="315">
+              <caret line="21" column="0" lean-forward="true" selection-start-line="21" selection-start-column="0" selection-end-line="21" selection-end-column="0" />
+              <folding>
+                <element signature="e#0#35#0" expanded="true" />
+              </folding>
             </state>
           </provider>
         </entry>
@@ -117,20 +145,30 @@
         <option value="$PROJECT_DIR$/pagina/urls.py" />
         <option value="$PROJECT_DIR$/pago/urls.py" />
         <option value="$PROJECT_DIR$/inicio/admin.py" />
+<<<<<<< HEAD
+=======
         <option value="$PROJECT_DIR$/inicio/urls.py" />
         <option value="$PROJECT_DIR$/inicio/functions.py" />
         <option value="$PROJECT_DIR$/libro/forms.py" />
         <option value="$PROJECT_DIR$/inicio/forms.py" />
         <option value="$PROJECT_DIR$/inicio/views.py" />
+>>>>>>> 0e9836396bb5e9bdda846a59335a2e3c7f88787d
         <option value="$PROJECT_DIR$/inicio/models.py" />
         <option value="$PROJECT_DIR$/libro/models.py" />
         <option value="$PROJECT_DIR$/libro/views.py" />
         <option value="$PROJECT_DIR$/landing/urls.py" />
+<<<<<<< HEAD
+        <option value="$PROJECT_DIR$/inicio/views.py" />
+=======
         <option value="$PROJECT_DIR$/libro/urls.py" />
         <option value="$PROJECT_DIR$/landing/settings/base.py" />
         <option value="$PROJECT_DIR$/libro/admin.py" />
+<<<<<<< HEAD
         <option value="$PROJECT_DIR$/pago/views.py" />
         <option value="$PROJECT_DIR$/pago/forms.py" />
+=======
+>>>>>>> 0e9836396bb5e9bdda846a59335a2e3c7f88787d
+>>>>>>> 896feb0f4ad8e80f2734176850a1e0ed7d623ff7
       </list>
     </option>
   </component>
@@ -396,6 +434,14 @@
     <entry file="file://$PROJECT_DIR$/pagina/urls.py" />
     <entry file="file://$PROJECT_DIR$/campania/urls.py" />
     <entry file="file://$PROJECT_DIR$/inicio/admin.py" />
+<<<<<<< HEAD
+    <entry file="file://$PROJECT_DIR$/inicio/models.py" />
+    <entry file="file://$PROJECT_DIR$/landing/settings/base.py" />
+    <entry file="file://$PROJECT_DIR$/inicio/urls.py">
+      <provider selected="true" editor-type-id="text-editor">
+        <state relative-caret-position="45">
+          <caret line="3" column="0" lean-forward="false" selection-start-line="3" selection-start-column="0" selection-end-line="3" selection-end-column="0" />
+=======
     <entry file="file://$PROJECT_DIR$/inicio/models.py">
       <provider selected="true" editor-type-id="text-editor">
         <state relative-caret-position="15">
@@ -476,20 +522,29 @@
       <provider selected="true" editor-type-id="text-editor">
         <state relative-caret-position="75">
           <caret line="5" column="35" lean-forward="false" selection-start-line="5" selection-start-column="35" selection-end-line="5" selection-end-column="35" />
+>>>>>>> 0e9836396bb5e9bdda846a59335a2e3c7f88787d
           <folding>
             <element signature="e#0#41#0" expanded="true" />
           </folding>
         </state>
       </provider>
     </entry>
+<<<<<<< HEAD
+    <entry file="file://$PROJECT_DIR$/inicio/forms.py">
+      <provider selected="true" editor-type-id="text-editor">
+        <state relative-caret-position="0">
+          <caret line="0" column="0" lean-forward="false" selection-start-line="0" selection-start-column="0" selection-end-line="0" selection-end-column="0" />
+=======
     <entry file="file://$PROJECT_DIR$/landing/settings/base.py">
       <provider selected="true" editor-type-id="text-editor">
         <state relative-caret-position="525">
           <caret line="71" column="12" lean-forward="false" selection-start-line="71" selection-start-column="12" selection-end-line="71" selection-end-column="12" />
+>>>>>>> 0e9836396bb5e9bdda846a59335a2e3c7f88787d
           <folding />
         </state>
       </provider>
     </entry>
+<<<<<<< HEAD
     <entry file="file://$PROJECT_DIR$/pago/forms.py">
       <provider selected="true" editor-type-id="text-editor">
         <state relative-caret-position="570">
@@ -514,12 +569,31 @@
         </state>
       </provider>
     </entry>
+=======
+<<<<<<< HEAD
+    <entry file="file://$PROJECT_DIR$/landing/urls.py">
+      <provider selected="true" editor-type-id="text-editor">
+        <state relative-caret-position="330">
+          <caret line="23" column="1" lean-forward="false" selection-start-line="23" selection-start-column="1" selection-end-line="23" selection-end-column="1" />
+=======
+>>>>>>> 896feb0f4ad8e80f2734176850a1e0ed7d623ff7
     <entry file="file://$PROJECT_DIR$/libro/admin.py">
       <provider selected="true" editor-type-id="text-editor">
         <state relative-caret-position="165">
           <caret line="11" column="53" lean-forward="false" selection-start-line="11" selection-start-column="53" selection-end-line="11" selection-end-column="53" />
+>>>>>>> 0e9836396bb5e9bdda846a59335a2e3c7f88787d
           <folding>
             <element signature="e#0#32#0" expanded="true" />
+          </folding>
+        </state>
+      </provider>
+    </entry>
+    <entry file="file://$PROJECT_DIR$/inicio/views.py">
+      <provider selected="true" editor-type-id="text-editor">
+        <state relative-caret-position="315">
+          <caret line="21" column="0" lean-forward="true" selection-start-line="21" selection-start-column="0" selection-end-line="21" selection-end-column="0" />
+          <folding>
+            <element signature="e#0#35#0" expanded="true" />
           </folding>
         </state>
       </provider>
