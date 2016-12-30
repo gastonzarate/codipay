@@ -50,9 +50,12 @@ SOCIAL_AUTH_LINKEDIN_EXTRA_DATA = [('id', 'id'),
                                    ('emailAddress', 'email_address'),
                                    ('headline', 'headline'),
                                    ('industry', 'industry')]
+
 #Redirect login
 SOCIAL_AUTH_LOGIN_REDIRECT_URL = "/"
-
+#Email configuracion login
+AUTH_EMAIL_VERIFICATION = True
+AUTH_USER_MODEL='inicio.MyUser'
 
 # Application definition
 
@@ -72,7 +75,17 @@ INSTALLED_APPS = [
     'libro',
     #Login social
     'social_django',
+    #RestAutentication
+    'rest_framework',
+    'rest_framework.authtoken',
+    'authemail',
 ]
+
+REST_FRAMEWORK = {
+    'DEFAULT_AUTHENTICATION_CLASSES': (
+        'rest_framework.authentication.TokenAuthentication',
+    )
+}
 
 MIDDLEWARE_CLASSES = [
     'django.middleware.security.SecurityMiddleware',
@@ -197,9 +210,14 @@ STATICFILES_DIRS = [
 STATICFILES_STORAGE = 'whitenoise.storage.CompressedManifestStaticFilesStorage'
 
 
-#STMP configacion email SendGrid
+#STMP configacion email
+DEFAULT_EMAIL_FROM = os.environ.get('DEFAULT_EMAIL_FROM')
+DEFAULT_EMAIL_BCC = ''
+
 EMAIL_HOST = os.environ.get('EMAIL_HOST')
 EMAIL_HOST_USER = os.environ.get('EMAIL_HOST_USER')
 EMAIL_HOST_PASSWORD = os.environ.get('EMAIL_HOST_PASSWORD')
 EMAIL_PORT = os.environ.get('EMAIL_PORT')
-EMAIL_USE_TLS = os.environ.get('EMAIL_USE_TLS')
+EMAIL_USE_TLS = os.environ.get('EMAIL_USE_TLS')=="True"
+EMAIL_USE_SSL = os.environ.get('EMAIL_USE_SSL')=="True"
+SERVER_EMAIL = os.environ.get('SERVER_EMAIL')
