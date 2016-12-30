@@ -2,14 +2,14 @@ from django.conf.urls import include, url
 from django.contrib.auth.views import logout
 from django.views.generic import TemplateView
 from inicio.views import *
+from rest_framework.urlpatterns import format_suffix_patterns
+
 
 urlpatterns = [
     #Logout URL
+    url(r'^users/me/$', MyUserMe.as_view()),
     url(r'^logout/$',logout,{'next_page': '/'},name="user-logout"),
     url(r'^login/$', TemplateView.as_view(template_name='inicio_login.html'), name='login'),
-    url(r'^api/accounts/', include('accounts.urls')),
-    url(r'^api/accounts/', include('authemail.urls')),
-    url(r'^landing/$', LandingView.as_view(), name='landing_page'),
     url(r'^signup/$', SignupView.as_view(), name='signup_page'),
     url(r'^signup/email_sent/$', SignupEmailSentView.as_view(),name='signup_email_sent_page'),
     url(r'^signup/verify/$', SignupVerifyView.as_view()),
@@ -28,3 +28,5 @@ urlpatterns = [
     url(r'', include('social_django.urls', namespace='social')),
 
 ]
+
+urlpatterns = format_suffix_patterns(urlpatterns)

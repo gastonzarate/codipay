@@ -1,9 +1,7 @@
+from __future__ import absolute_import
 from django.shortcuts import render
 from inicio.forms import FormularioConsulta
 from django.core.urlresolvers import reverse
-from django.forms.utils import ErrorList
-from django.forms.forms import NON_FIELD_ERRORS
-from django.http import HttpResponse
 from django.http import HttpResponseRedirect
 from django.views.generic import TemplateView
 from django.views.generic.base import View
@@ -11,6 +9,12 @@ from django.views.generic.edit import FormView
 from authemail import wrapper
 from .forms import SignupForm, LoginForm, PasswordResetForm
 from .forms import PasswordResetVerifiedForm, PasswordChangeForm
+from rest_framework.permissions import IsAuthenticated
+from rest_framework.response import Response
+from rest_framework.views import APIView
+
+from inicio.serializers import MyUserSerializer
+
 
 def inicio(request):
 
@@ -24,9 +28,12 @@ def inicio(request):
         form = FormularioConsulta()
     return render(request,'inicio_index.html',{'form':form,'form_con':form_con})
 
+class MyUserMe(APIView):
+    permission_classes = (IsAuthenticated,)
+    serializer_class = MyUserSerializer
 
-class LandingView(TemplateView):
-    template_name = 'landing.html'
+    def get(self, request, format=None):
+        return Response(self.serializer_class(request.user).data)
 
 class SignupView(FormView):
     template_name = 'signup.html'

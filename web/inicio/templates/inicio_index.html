@@ -31,6 +31,8 @@
 					<ul class="menus">
 	    			<li class="text-li" class="text-center"><button type="button" class="btn-menu collapse" id="btn-menu-sal" data-toggle="collapse" data-target="#menu,#btn-menu-sal,#btn-menu-ent"><i class="glyphicon glyphicon-remove icono"></i> </button></li>
 				    <li> Inicio </li>
+				    <li><a class="text-li" href="{% url 'login_page' %}">Iniciar Sesion</a></li>
+				    <li><a class="text-li" href="{% url 'signup_page' %}">Registrarse</a></li>
 				    <li><a class="text-li" href="#pantalla2">Caracteristicas</a> </li>
 				    <li><a class="text-li" href="#integraciones">Compañias</a></li>
 				    <li><a class="text-li open-popup-contacto" href="#popupContacto"> Contacto </a></li>
@@ -44,35 +46,14 @@
 					<div class="text-center divsubtitulo center-block"><p class="subtitulo">Atrae clientes potenciales de calidad, amplifica tu mensaje y aumenta tus ventas haciendo que las personas hablen de ti en las redes sociales. Descubre el mejor sistema de pago social &amp; Marketing de referencia ¡Es facil y gratis!</p>
 					</div>
 					
-					<p><a href="#popup" class="open-popup-link"><button type="button" class="btn btn-ancho min ">INICIAR AHORA</button></a></p>
+					<p><a href="{% url 'login_page' %}"><button type="button" class="btn btn-ancho min ">INICIAR AHORA</button></a></p>
 				</section>
 
 				<a href="#pantalla2" class="ese-icono"><i class="glyphicon glyphicon-chevron-down icono"></i></a>
 			</div>
 		</header>
 
- 		<div id= "popup" class= "white-popup mfp-hide text-center" > 
-			
-			<h1 class="sub">Descubre el poder de una herramienta optimizada para la conversión</h1>
-			<p class="fom-text ">Solicita hoy mismo tu acceso anticipado de forma gratuita. El acceso a nuestra versión BETA privada  es sólo por invitación. Solicita acceso ahora.</p>
-			<form role="form" method="post" action=".">
-			{% csrf_token %}
-
-			 <div class="form-group">
-			 	{{form.nombre}}
-			 	{{form.nombre.errors}}
-			  </div>
-			  
-			  <div class="form-group">
-			  	{{form.email}}
-			  	{{form.email.errors}}
-			  </div>				
-			  <button type="submit" class="btn min fom">SOLICITAR ACCESO ANTICIPADO</button>
-			</form>
-
- 		</div> 
-
-		<section class="row" id="pantalla2">
+ 		<section class="row" id="pantalla2">
 			<div class="integraciones vertical-align col-md-12 col-sm-12 col-xs-12 col-lg-12">
 
 					<div class="col-md-2"> 
@@ -82,7 +63,7 @@
 						<p class="titulo-carac">Obten resultados reales en tu estrategia de marketing digital</p>
 					</div>
 					<div class="col-xs-4 col-md-4 col-sm-4 col-lg-4 center-block text-left">
-						<a href="#integraciones "><button class="btn btn-titulo-carac">INICIAR AHORA</button></a>
+						<a href="{% url 'login_page' %}"><button class="btn btn-titulo-carac">INICIAR AHORA</button></a>
 					</div>
 
 				</ul>
@@ -151,7 +132,7 @@
 							<h3 class="titulo-articulo">Marketing de referencia al alcance de todos</h3>
 							<p class="texto-articulo">Hacemos facil y asequible la creacion de programas y campañas de <b>crecimiento de clientes</b>, basadas en la <b>referencia social</b>. Integra CODI con tus herramientas de marketing favoritas, realiza <b>A/B testing,</b> analiza tus metricas y optimiza tus <b>resultados.</b></p>
 							
-							<a href=""><button class="btn btn-titulo-carac">INICIAR AHORA</button></a>
+							<a href="{% url 'login_page' %}"><button class="btn btn-titulo-carac">INICIAR AHORA</button></a>
 							
 						</div>
 					</div>
@@ -167,7 +148,7 @@
 						<h1 class="cuartaparte-titulo">Estas a solo 4 pasos de crecer el trafico de tu sitio,mejorar tu porcentaje de conversion, aumentar el tiempo de vida de tus clientes, disminuir tu costo de adquisicion de clientes e incrementar tu ROI.</h1>
 						<p class="cuartaparte-sub">Todo de una maneria rapida y simple. ¡Tan simple como copiar y pegar!</p>	
 
-						<a href=""><button class="btn btn-titulo-carac">INICIAR AHORA</button></a>
+						<a href="{% url 'login_page' %}"><button class="btn btn-titulo-carac">INICIAR AHORA</button></a>
 					</div>
 					</div>
 
@@ -286,12 +267,12 @@
 						<div class="row">
 							<h4 class="sextaparte-subtitulo">Adquisicion</h4>
 							<p class="sextaparte-desc-arti">Atrae clientes potenciales calificados a traves de las redes sociales, por medio de las <b>publicaciones</b> que <b>micro-influencers</b> comparten en sus comunidades.</p>
-							<a href=""><p class="sextaparte-cta">Iniciar ahora > </p></a>
+							<a href="{% url 'login_page' %}"><p class="sextaparte-cta">Iniciar ahora > </p></a>
 						</div>
 						<div class="row">
 							<h4 class="sextaparte-subtitulo">Adquisicion</h4>
 							<p class="sextaparte-desc-arti">Atrae clientes potenciales calificados a traves de las redes sociales, por medio de las <b>publicaciones</b> que <b>micro-influencers</b> comparten en sus comunidades.</p>
-							<a href=""><p class="sextaparte-cta">Iniciar ahora > </p></a>
+							<a href="{% url 'login_page' %}"><p class="sextaparte-cta">Iniciar ahora > </p></a>
 						</div>
 					</div>
 
@@ -321,12 +302,12 @@
 						<div class="col-xs-6 ">
 							<h4 class="sextaparte-subtitulo">Adquisicion</h4>
 							<p class="sextaparte-desc-arti">Atrae clientes potenciales calificados a traves de las redes sociales, por medio de las <b>publicaciones</b> que <b>micro-influencers</b> comparten en sus comunidades.</p>
-							<a href=""><p class="sextaparte-cta">Iniciar ahora > </p></a>
+							<a href="{% url 'login_page' %}"><p class="sextaparte-cta">Iniciar ahora > </p></a>
 						</div>
 						<div class="col-xs-6 ">
 							<h4 class="sextaparte-subtitulo">Adquisicion</h4>
 							<p class="sextaparte-desc-arti">Atrae clientes potenciales calificados a traves de las redes sociales, por medio de las <b>publicaciones</b> que <b>micro-influencers</b> comparten en sus comunidades.</p>
-							<a href=""><p class="sextaparte-cta">Iniciar ahora > </p></a>
+							<a href="{% url 'login_page' %}"><p class="sextaparte-cta">Iniciar ahora > </p></a>
 						</div>
 					</div>
 
@@ -350,7 +331,7 @@
 					<div class="col-xs-4 col-sm-4 col-md-4 col-lg-4">
 						<h4 class="septimaparte-subtitulo">Referencia Social</h4>
 						<p class="septimaparte-descripcion">A fin de capturar el valor que les ofreciste, las personas deben compartir ese valor con otros, a traves de una de sus redes sociales. Lo hacen de forma natural, haciendo que tu mensaje o propuesta de valor alcance un coeficiente viral positivo, de forma transparente y etica. Basta ya de sorteos a cambio de likes y shares en las redes sociales.</p>
-						<p class="septimaparte-cta">Iniciar ahora ></p>
+						<p class="septimaparte-cta"><a href="{% url 'login_page' %}">Iniciar ahora > </a></p>
 
 					</div>
 				</div>
@@ -360,7 +341,7 @@
 						
 						<h4 class="septimaparte-subtitulo">Activacion</h4>
 						<p class="septimaparte-descripcion">En el proceso de desarrollo anteriormente, los usuarios interesados en obtener tu promesa de valor, te dejaran su nombre e email, podras entonces hacerlos parte de tu base de datos y funnel de conversion.</p>
-						<p class="septimaparte-cta">Iniciar ahora ></p>
+						<p class="septimaparte-cta"><a href="{% url 'login_page' %}">Iniciar ahora > </a></p>
 
 						
 				
@@ -375,7 +356,7 @@
 
 				<div class="row col-xs-12 col-sm-12 col-md-12 col-lg-12 text-center septimaparte-3">
 					
-					<a href=""><button class="btn btn-titulo-carac septimaparte-btn">INICIAR AHORA</button></a>	
+					<a href="{% url 'login_page' %}"><button class="btn btn-titulo-carac septimaparte-btn">INICIAR AHORA</button></a>	
 
 				</div>
 
@@ -395,7 +376,7 @@
 						<div class="col-xs-10 col-xs-offset-1">
 							<h4 class="septimaparte-subtitulo">Referencia Social</h4>
 							<p class="septimaparte-descripcion">A fin de capturar el valor que les ofreciste, las personas deben compartir ese valor con otros, a traves de una de sus redes sociales. Lo hacen de forma natural, haciendo que tu mensaje o propuesta de valor alcance un coeficiente viral positivo, de forma transparente y etica. Basta ya de sorteos a cambio de likes y shares en las redes sociales.</p>
-							<p class="septimaparte-cta">Iniciar ahora ></p>
+							<p class="septimaparte-cta"><a href="{% url 'login_page' %}">Iniciar ahora > </a></p>
 						</div>
 					</div>
 				</div>
@@ -414,7 +395,7 @@
 							
 							<h4 class="septimaparte-subtitulo">Activacion</h4>
 							<p class="septimaparte-descripcion">En el proceso de desarrollo anteriormente, los usuarios interesados en obtener tu promesa de valor, te dejaran su nombre e email, podras entonces hacerlos parte de tu base de datos y funnel de conversion.</p>
-							<p class="septimaparte-cta">Iniciar ahora ></p>						
+							<p class="septimaparte-cta"><a href="{% url 'login_page' %}">Iniciar ahora > </a></p>						
 					
 						</div>
 
@@ -424,7 +405,7 @@
 
 				<div class="row col-xs-12 text-center septimaparte-3">
 					
-					<a href=""><button class="btn btn-titulo-carac septimaparte-btn">INICIAR AHORA</button></a>	
+					<a href="{% url 'login_page' %}"><button class="btn btn-titulo-carac septimaparte-btn">INICIAR AHORA</button></a>	
 
 				</div>
 
@@ -451,7 +432,7 @@
 					</div>
 				</div>
 				<div class="row octavaparte-3 text-center col-xs-12 col-sm-12 col-md-12 col-lg-12">
-						<a href="#popup" class="open-popup-link"><button type="button" class="btn btn-ancho min"> INICIAR AHORA</button></a>
+						<a href="{% url 'login_page' %}""><button type="button" class="btn btn-ancho min"> INICIAR AHORA</button></a>
 				</div>
 			</div>			
 		</div>	
@@ -496,7 +477,7 @@
 				<h2 class="sub">Descarga Gratis</h2>
 				<p class="descripcion">Descubre cómo crecer exponencialmente tu negocio y organización de network marketing y venta directa a través de la prospección, segmentación, seguimiento, activación y duplicación masiva y automatizada.</p>
 				<div class="btn-ebook">
-					<button type="button" class="btn btn-ancho btn-descargar center-block">DESCARGAR GRATIS</button>
+					<a href="{% url 'ebook' %}"><button type="button" class="btn btn-ancho btn-descargar center-block">DESCARGAR GRATIS</button></a>
 				</div>
 			</div>
 		</section>
