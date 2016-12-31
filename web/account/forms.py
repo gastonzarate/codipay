@@ -40,8 +40,10 @@ class SignupForm(PasswordForm):
 
 
 class LoginForm(AddErrorMixin, forms.Form):
-    email = forms.EmailField(max_length=255)
-    password = forms.CharField(max_length=128)
+    email = forms.EmailField(max_length=255,widget=forms.TextInput(attrs={"type":"email","class":"center-block campo-form",
+                                                           "placeholder":"E-mail","required":True}))
+    password = forms.CharField(max_length=128,widget=forms.TextInput(attrs={"type":"password","class":"center-block campo-form ",
+                                                           "placeholder":"Password","required":True}))
 
 
 class PasswordResetForm(AddErrorMixin, forms.Form):
