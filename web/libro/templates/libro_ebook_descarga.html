@@ -1,3 +1,4 @@
+{% load staticfiles %}
 <html>
 <head>
 		
@@ -5,20 +6,20 @@
 		<meta charset="UTF-8">
 		<meta http-equiv="X-UA-Compatible" content="IE=edge">
     	<meta name="viewport" content="width=device-width, initial-scale=1">
-		<link href="css/bootstrap.min.css" rel="stylesheet">
-		<link rel="stylesheet" type="text/css" href="css/estiloEbook2.css">
+		<link href="{% static "css/bootstrap.min.css" %}" rel="stylesheet">
+		<link rel="stylesheet" type="text/css" href="{% static "css/estiloEbook2.css" %}">
 </head>
 <body>
 	<div class="row">
 		<div class="col-md-12 barraSup">
-			<img src="Images/logo.png" alt="CODI" class="img-responsive logo">
+			<img src="{% static "Images/logo.png" %}" alt="CODI" class="img-responsive logo">
 		</div>
 	</div>
 
 	<div class="row hidden-xs">
 		<div class="cuerpo">
 			<div class="col-md-4 col-md-offset-2 col-sm-4 col-sm-offset-2 ">
-				<img src="Images/libro.jpg" class="img-responsive libro">
+				<img src="https://drive.google.com/uc?export=view&id=0B-UCajCFqSY9TGpYUWpibDdReUE"  class="img-responsive libro">
 			</div>	
 			<div class="col-md-5 col-sm-5 text-left">
 				<h2 class="titulo">¡Gracias por tu interes en nuestra guia de Digital Network Marketing!</h2>
@@ -37,7 +38,7 @@
 		<div class="row">
 			<div class="col-xs-12">
 				<div class="col-xs-9 col-xs-offset-3">
-					<img src="Images/libro.jpg" class="img-responsive libro">
+					<img src="https://drive.google.com/uc?export=view&id=0B-UCajCFqSY9TGpYUWpibDdReUE" class="img-responsive libro">
 				</div>
 			</div>
 		</div>

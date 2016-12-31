@@ -9,7 +9,7 @@
              <a href="{% url 'user-logout' %}">Logout</a>
          
          {% else %}
-            <a href="{% url 'social:begin' 'facebook' %}?next={{ request.path }}">Enter with Facebook </a>
+            <a href="{% url 'social:begin' 'facebook' %}?next={{ request.path }}"><img src="">Enter with Facebook </a>
             <a href="{% url 'social:begin' 'twitter' %}?next={{ request.path }}"> Enter with Twitter </a>
             <a href="{% url 'social:begin' 'google-oauth2' %}">Enter with Google</a>
             <a href="{% url 'social:begin' backend='linkedin-oauth2' %}">Login with Linkedin</a>
@@ -24,5 +24,19 @@
          </form>
          <a href="{% url 'password_reset_page' %}">Reiniciar Contraseña</a><br>
          {% endif %}
+
+
+         <table class="table">
+                    <tr>
+                        <td><label for="id_username">Username</label></td>
+                        <td><input id="id_username" name="username" 
+                                   type="text" class="form-control"></td>
+                    </tr>
+                    <tr>
+                        <td><label for="id_password">Password</label></td>
+                        <td><input id="id_password" name="password" 
+                                   type="password" class="form-control"></td>
+                    </tr>
+                </table>
     </body>
 </html>
