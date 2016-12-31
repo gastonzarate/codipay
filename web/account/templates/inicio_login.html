@@ -20,6 +20,9 @@
             <a href="{% url 'social:begin' backend='linkedin-oauth2' %}">Login with Linkedin</a>
          <form method="post" action="{% url 'login_page' %}">
             {% csrf_token %}
+            {% if form.errors %}
+                <font color="red">{{ form.errors }}</font>
+            {% endif %}
                 {{form.email}}
                 {{form.email.errors}}
 
@@ -28,6 +31,7 @@
             <input type="submit" value="Login">
          </form>
          <a href="{% url 'password_reset_page' %}">Reiniciar Contraseña</a><br>
+         <a href="{% url 'signup_page' %}">Crear cuenta</a>
          {% endif %}
 
     </body>

@@ -1,6 +1,6 @@
 from django.shortcuts import render
 from libro.forms import FormularioEbook
-from inicio.functions import enviarEmail
+from account.functions import enviarEmail
 from libro.models import EbookDescarga
 
 # Create your views here.

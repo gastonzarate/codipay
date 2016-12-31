@@ -5,7 +5,7 @@ from django.utils.translation import ugettext, ugettext_lazy as _
 
 from authemail.admin import EmailUserAdmin
 
-from inicio.models import VerifiedUser
+from account.models import VerifiedUser
 
 class MyUserAdmin(EmailUserAdmin):
     fieldsets = (

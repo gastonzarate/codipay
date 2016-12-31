@@ -8,7 +8,7 @@ from django.db import migrations
 class Migration(migrations.Migration):
 
     dependencies = [
-        ('inicio', '0001_initial'),
+        ('account', '0001_initial'),
     ]
 
     operations = [
@@ -19,6 +19,6 @@ class Migration(migrations.Migration):
             options={
                 'proxy': True,
             },
-            bases=('inicio.myuser',),
+            bases=('account.myuser',),
         ),
     ]

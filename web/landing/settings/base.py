@@ -55,7 +55,9 @@ SOCIAL_AUTH_LINKEDIN_EXTRA_DATA = [('id', 'id'),
 SOCIAL_AUTH_LOGIN_REDIRECT_URL = "/"
 #Email configuracion login
 AUTH_EMAIL_VERIFICATION = True
-AUTH_USER_MODEL='inicio.MyUser'
+AUTH_USER_MODEL='account.MyUser'
+
+
 
 # Application definition
 
@@ -71,7 +73,7 @@ INSTALLED_APPS = [
     'whitenoise.runserver_nostatic',
     'django.contrib.staticfiles',
     #Aplicaciones propias
-    'inicio',
+    'account',
     'libro',
     'core',
     'campania',

@@ -10,7 +10,7 @@ class Migration(migrations.Migration):
 
     dependencies = [
         ('payments', '0001_initial'),
-        ('inicio', '0002_verifieduser'),
+        ('account', '0002_verifieduser'),
     ]
 
     operations = [
