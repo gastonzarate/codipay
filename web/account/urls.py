@@ -1,9 +1,11 @@
 from django.conf.urls import include, url
 from django.contrib.auth.views import logout
 from django.views.generic import TemplateView
-from inicio.views import *
+from account.views import *
 from rest_framework.urlpatterns import format_suffix_patterns
+from django.contrib import admin
 
+admin.autodiscover()
 
 urlpatterns = [
     #Logout URL

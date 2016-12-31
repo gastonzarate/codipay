@@ -1,6 +1,6 @@
 from __future__ import absolute_import
 from django.shortcuts import render
-from inicio.forms import FormularioConsulta
+from account.forms import FormularioConsulta
 from django.core.urlresolvers import reverse
 from django.http import HttpResponseRedirect
 from django.views.generic import TemplateView
@@ -13,7 +13,7 @@ from rest_framework.permissions import IsAuthenticated
 from rest_framework.response import Response
 from rest_framework.views import APIView
 
-from inicio.serializers import MyUserSerializer
+from account.serializers import MyUserSerializer
 
 
 def inicio(request):
@@ -46,6 +46,7 @@ class SignupView(FormView):
         password = form.cleaned_data['password']
 
         account = wrapper.Authemail()
+        account._set_attrs_to_values(response={'base_uri': 'http://0.0.0.0:8080/api'})
         response = account.signup(first_name=first_name, last_name=last_name,
                                   email=email, password=password)
 
@@ -90,6 +91,7 @@ class LoginView(FormView):
         password = form.cleaned_data['password']
 
         account = wrapper.Authemail()
+        account._set_attrs_to_values(response={'base_uri': 'http://0.0.0.0:8080/api'})
         response = account.login(email=email, password=password)
 
         if 'token' in response:
@@ -114,6 +116,7 @@ class HomeView(TemplateView):
         token = self.request.session['auth_token']
 
         account = wrapper.Authemail()
+        account._set_attrs_to_values(response={'base_uri': 'http://0.0.0.0:8080/api'})
         response = account.users_me(token=token)
 
         context['email'] = response['email']
@@ -139,6 +142,7 @@ class PasswordResetView(FormView):
         email = form.cleaned_data['email']
 
         account = wrapper.Authemail()
+        account._set_attrs_to_values(response={'base_uri': 'http://0.0.0.0:8080/api'})
         response = account.password_reset(email=email)
 
         # Handle other error responses from API
@@ -159,6 +163,7 @@ class PasswordResetVerifyView(View):
         code = request.GET.get('code', '')
 
         account = wrapper.Authemail()
+        account._set_attrs_to_values(response={'base_uri': 'http://0.0.0.0:8080/api'})
         response = account.password_reset_verify(code=code)
 
         # Handle other error responses from API
@@ -179,6 +184,7 @@ class PasswordResetVerifiedView(FormView):
         password = form.cleaned_data['password']
 
         account = wrapper.Authemail()
+        account._set_attrs_to_values(response={'base_uri': 'http://0.0.0.0:8080/api'})
         response = account.password_reset_verified(code=code, password=password)
 
         # Handle other error responses from API
@@ -206,6 +212,7 @@ class PasswordChangeView(FormView):
         password = form.cleaned_data['password']
 
         account = wrapper.Authemail()
+        account._set_attrs_to_values(response={'base_uri': 'http://0.0.0.0:8080/api'})
         response = account.password_change(token=token, password=password)
 
         # Handle other error responses from API
