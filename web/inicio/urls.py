@@ -9,7 +9,6 @@ urlpatterns = [
     #Logout URL
     url(r'^users/me/$', MyUserMe.as_view()),
     url(r'^logout/$',logout,{'next_page': '/'},name="user-logout"),
-    url(r'^login/$', TemplateView.as_view(template_name='inicio_login.html'), name='login'),
     url(r'^signup/$', SignupView.as_view(), name='signup_page'),
     url(r'^signup/email_sent/$', SignupEmailSentView.as_view(),name='signup_email_sent_page'),
     url(r'^signup/verify/$', SignupVerifyView.as_view()),

@@ -13,11 +13,16 @@
             <a href="{% url 'social:begin' 'twitter' %}?next={{ request.path }}"> Enter with Twitter </a>
             <a href="{% url 'social:begin' 'google-oauth2' %}">Enter with Google</a>
             <a href="{% url 'social:begin' backend='linkedin-oauth2' %}">Login with Linkedin</a>
-         <form action="/complete/email">
-             <input type="email" placeholder="Email" name="email">
-             <input type="password" name="password">
-             <input type="submit" value="Login">
+         <form method="post" action="{% url 'login_page' %}">
+            {% csrf_token %}
+                {{form.email}}
+                {{form.email.errors}}
+
+                {{form.password}}
+                {{form.password.errors}}
+            <input type="submit" value="Login">
          </form>
+         <a href="{% url 'password_reset_page' %}">Reiniciar Contraseña</a><br>
          {% endif %}
     </body>
 </html>

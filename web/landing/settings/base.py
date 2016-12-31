@@ -73,6 +73,11 @@ INSTALLED_APPS = [
     #Aplicaciones propias
     'inicio',
     'libro',
+    'core',
+    'campania',
+    'pagina',
+    'pago',
+    'payments',
     #Login social
     'social_django',
     #RestAutentication
@@ -184,7 +189,6 @@ TIME_ZONE = 'UTC'
 USE_I18N = True
 USE_L10N = True
 USE_TZ = True
-
 
 # Honor the 'X-Forwarded-Proto' header for request.is_secure()
 SECURE_PROXY_SSL_HEADER = ('HTTP_X_FORWARDED_PROTO', 'https')

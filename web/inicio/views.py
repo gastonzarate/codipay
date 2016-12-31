@@ -82,7 +82,7 @@ class SignupNotVerifiedView(TemplateView):
     template_name = 'signup_not_verified.html'
 
 class LoginView(FormView):
-    template_name = 'login.html'
+    template_name = 'inicio_login.html'
     form_class = LoginForm
 
     def form_valid(self, form):
@@ -103,7 +103,7 @@ class LoginView(FormView):
         return super(LoginView, self).form_valid(form)
 
     def get_success_url(self):
-        return reverse('home_page')
+        return reverse('inicio')
 
 class HomeView(TemplateView):
     template_name = 'home.html'
