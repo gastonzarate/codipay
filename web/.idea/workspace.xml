@@ -77,12 +77,24 @@
           </provider>
         </entry>
       </file>
-      <file leaf-file-name="base.py" pinned="false" current-in-tab="true">
+      <file leaf-file-name="base.py" pinned="false" current-in-tab="false">
         <entry file="file://$PROJECT_DIR$/landing/settings/base.py">
           <provider selected="true" editor-type-id="text-editor">
-            <state relative-caret-position="435">
-              <caret line="77" column="13" lean-forward="false" selection-start-line="77" selection-start-column="13" selection-end-line="77" selection-end-column="13" />
+            <state relative-caret-position="480">
+              <caret line="53" column="13" lean-forward="true" selection-start-line="53" selection-start-column="13" selection-end-line="53" selection-end-column="13" />
               <folding />
+            </state>
+          </provider>
+        </entry>
+      </file>
+      <file leaf-file-name="functions.py" pinned="false" current-in-tab="true">
+        <entry file="file://$PROJECT_DIR$/inicio/functions.py">
+          <provider selected="true" editor-type-id="text-editor">
+            <state relative-caret-position="60">
+              <caret line="4" column="69" lean-forward="true" selection-start-line="4" selection-start-column="69" selection-end-line="4" selection-end-column="69" />
+              <folding>
+                <element signature="e#0#38#0" expanded="true" />
+              </folding>
             </state>
           </provider>
         </entry>
@@ -114,7 +126,6 @@
         <option value="$PROJECT_DIR$/campania/urls.py" />
         <option value="$PROJECT_DIR$/pagina/urls.py" />
         <option value="$PROJECT_DIR$/pago/urls.py" />
-        <option value="$PROJECT_DIR$/inicio/functions.py" />
         <option value="$PROJECT_DIR$/inicio/forms.py" />
         <option value="$PROJECT_DIR$/libro/models.py" />
         <option value="$PROJECT_DIR$/libro/urls.py" />
@@ -127,6 +138,7 @@
         <option value="$PROJECT_DIR$/libro/forms.py" />
         <option value="$PROJECT_DIR$/libro/views.py" />
         <option value="$PROJECT_DIR$/landing/settings/base.py" />
+        <option value="$PROJECT_DIR$/inicio/functions.py" />
       </list>
     </option>
   </component>
@@ -528,6 +540,9 @@
       <provider selected="true" editor-type-id="text-editor">
         <state relative-caret-position="0">
           <caret line="0" column="36" lean-forward="false" selection-start-line="0" selection-start-column="36" selection-end-line="0" selection-end-column="36" />
+          <folding>
+            <element signature="e#0#38#0" expanded="true" />
+          </folding>
         </state>
       </provider>
     </entry>
@@ -557,13 +572,6 @@
     <entry file="file://$PROJECT_DIR$/libro/admin.py" />
     <entry file="file://$PROJECT_DIR$/libro/urls.py" />
     <entry file="file://$PROJECT_DIR$/libro/models.py" />
-    <entry file="file://$PROJECT_DIR$/inicio/functions.py">
-      <provider selected="true" editor-type-id="text-editor">
-        <state relative-caret-position="0">
-          <caret line="0" column="36" lean-forward="false" selection-start-line="0" selection-start-column="36" selection-end-line="0" selection-end-column="36" />
-        </state>
-      </provider>
-    </entry>
     <entry file="file://$PROJECT_DIR$/payments/admin.py" />
     <entry file="file://$PROJECT_DIR$/core/admin.py" />
     <entry file="file://$PROJECT_DIR$/core/models.py" />
@@ -656,9 +664,19 @@
     </entry>
     <entry file="file://$PROJECT_DIR$/landing/settings/base.py">
       <provider selected="true" editor-type-id="text-editor">
-        <state relative-caret-position="435">
-          <caret line="77" column="13" lean-forward="false" selection-start-line="77" selection-start-column="13" selection-end-line="77" selection-end-column="13" />
+        <state relative-caret-position="480">
+          <caret line="53" column="13" lean-forward="true" selection-start-line="53" selection-start-column="13" selection-end-line="53" selection-end-column="13" />
           <folding />
+        </state>
+      </provider>
+    </entry>
+    <entry file="file://$PROJECT_DIR$/inicio/functions.py">
+      <provider selected="true" editor-type-id="text-editor">
+        <state relative-caret-position="60">
+          <caret line="4" column="69" lean-forward="true" selection-start-line="4" selection-start-column="69" selection-end-line="4" selection-end-column="69" />
+          <folding>
+            <element signature="e#0#38#0" expanded="true" />
+          </folding>
         </state>
       </provider>
     </entry>
