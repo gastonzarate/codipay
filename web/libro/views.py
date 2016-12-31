@@ -11,7 +11,7 @@ def ebook(request):
         if form.is_valid():
             nombre = form.cleaned_data['nombre']
             email = form.cleaned_data['email']
-            enviarEmail(asunto="Libro Ebook", cliente=email,mensaje="Soy un libro de lo mas cool")
+            enviarEmail(asunto="Libro Ebook", email=email,mensaje="Soy un libro de lo mas cool")
             if len(EbookDescarga.objects.filter(email=email))==0:
                 lector = EbookDescarga(nombre=nombre, email=email)
                 lector.save()
