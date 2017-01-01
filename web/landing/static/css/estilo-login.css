@@ -42,7 +42,7 @@
 
 .olvido-pass{
 
-	margin-bottom: 45px;
+	margin-bottom: 15px;
 }
 
 }
@@ -138,4 +138,9 @@
 .registrarse{
 
 	font-size: 1.2rem;
+}
+
+.alineados{
+
+	text-align: left;
 }
