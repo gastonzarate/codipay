@@ -1,0 +1,30 @@
+.screen{
+
+	background: url("https://drive.google.com/uc?export=view&id=0B-UCajCFqSY9akFPLWZudkZrVTQ");
+	background-size: cover;
+}
+
+.titulo{
+	font-size: 2rem;
+}
+
+.subtitulo{
+
+	font-size: 1rem;
+}
+
+
+.btn-mejorar{
+	margin-top: 2.5%;
+	min-height: 40px;
+	width: 250px;
+	min-width: 150px;
+	margin-left: auto;
+	margin-right: auto; 
+	border-radius: 26px;
+	background-color: #FF0A40;
+	color: #FFF;
+	font-weight: bold;
+	height: 50px;
+
+}
