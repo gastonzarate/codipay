@@ -1,5 +1,7 @@
+from __future__ import absolute_import
 from django.db import models
-from authemail.models import EmailUserManager, EmailAbstractUser
+from django.utils.translation import ugettext_lazy as _
+from authemail.models import EmailAbstractUser, EmailUserManager
 from payments.models import Plan
 
 class MyUser(EmailAbstractUser):

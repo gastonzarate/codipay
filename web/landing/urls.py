@@ -19,9 +19,10 @@ from django.views.generic import TemplateView
 
 urlpatterns = [
     url(r'^admin/', admin.site.urls),
-    url(r'^',  include('account.urls')),
     url(r'^api/accounts/', include('authemail.urls')),
-    url(r'^$', TemplateView.as_view(template_name='inicio_index.html'),name='inicio'),
+    url(r'^api/accounts/', include('accounts.urls')),
+    url(r'^$', TemplateView.as_view(template_name='inicio_index.html'), name='inicio'),
+    url(r'^inicio/',  include('inicio.urls')),
     url(r'^ebook/', include('libro.urls')),
 
 ]

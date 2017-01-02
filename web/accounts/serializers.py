@@ -4,8 +4,8 @@ from rest_framework import serializers
 
 class MyUserSerializer(serializers.ModelSerializer):
     """
-    Escriba su propio serializador de usuario.
+    Write your own User serializer.
     """
     class Meta:
         model = get_user_model()
-        fields = ('email', 'first_name', 'last_name', 'company')
+        fields = ('email', 'first_name', 'last_name', 'date_of_birth')

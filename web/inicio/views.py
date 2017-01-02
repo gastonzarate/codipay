@@ -1,6 +1,6 @@
 from __future__ import absolute_import
 from django.shortcuts import render
-from account.forms import FormularioConsulta
+from inicio.forms import FormularioConsulta
 from django.core.urlresolvers import reverse
 from django.http import HttpResponseRedirect
 from django.views.generic import TemplateView
@@ -9,12 +9,6 @@ from django.views.generic.edit import FormView
 from authemail import wrapper
 from .forms import SignupForm, LoginForm, PasswordResetForm
 from .forms import PasswordResetVerifiedForm, PasswordChangeForm
-from rest_framework.permissions import IsAuthenticated
-from rest_framework.response import Response
-from rest_framework.views import APIView
-
-from account.serializers import MyUserSerializer
-
 
 def inicio(request):
 
@@ -28,12 +22,6 @@ def inicio(request):
         form = FormularioConsulta()
     return render(request,'inicio_index.html',{'form':form,'form_con':form_con})
 
-class MyUserMe(APIView):
-    permission_classes = (IsAuthenticated,)
-    serializer_class = MyUserSerializer
-
-    def get(self, request, format=None):
-        return Response(self.serializer_class(request.user).data)
 
 class SignupView(FormView):
     template_name = 'signup.html'
@@ -46,7 +34,6 @@ class SignupView(FormView):
         password = form.cleaned_data['password']
 
         account = wrapper.Authemail()
-        account._set_attrs_to_values(response={'base_uri': 'http://0.0.0.0:8080/api'})
         response = account.signup(first_name=first_name, last_name=last_name,
                                   email=email, password=password)
 
@@ -91,7 +78,6 @@ class LoginView(FormView):
         password = form.cleaned_data['password']
 
         account = wrapper.Authemail()
-        account._set_attrs_to_values(response={'base_uri': 'http://0.0.0.0:8080/api'})
         response = account.login(email=email, password=password)
 
         if 'token' in response:
@@ -116,7 +102,6 @@ class HomeView(TemplateView):
         token = self.request.session['auth_token']
 
         account = wrapper.Authemail()
-        account._set_attrs_to_values(response={'base_uri': 'http://0.0.0.0:8080/api'})
         response = account.users_me(token=token)
 
         context['email'] = response['email']
@@ -142,7 +127,6 @@ class PasswordResetView(FormView):
         email = form.cleaned_data['email']
 
         account = wrapper.Authemail()
-        account._set_attrs_to_values(response={'base_uri': 'http://0.0.0.0:8080/api'})
         response = account.password_reset(email=email)
 
         # Handle other error responses from API
@@ -163,7 +147,6 @@ class PasswordResetVerifyView(View):
         code = request.GET.get('code', '')
 
         account = wrapper.Authemail()
-        account._set_attrs_to_values(response={'base_uri': 'http://0.0.0.0:8080/api'})
         response = account.password_reset_verify(code=code)
 
         # Handle other error responses from API
@@ -180,11 +163,12 @@ class PasswordResetVerifiedView(FormView):
     form_class = PasswordResetVerifiedForm
 
     def form_valid(self, form):
+        pp = self.request.session.keys()
         code = self.request.session['password_reset_code']
+
         password = form.cleaned_data['password']
 
         account = wrapper.Authemail()
-        account._set_attrs_to_values(response={'base_uri': 'http://0.0.0.0:8080/api'})
         response = account.password_reset_verified(code=code, password=password)
 
         # Handle other error responses from API
@@ -209,25 +193,3 @@ class PasswordChangeView(FormView):
 
     def form_valid(self, form):
         token = self.request.session['auth_token']
-        password = form.cleaned_data['password']
-
-        account = wrapper.Authemail()
-        account._set_attrs_to_values(response={'base_uri': 'http://0.0.0.0:8080/api'})
-        response = account.password_change(token=token, password=password)
-
-        # Handle other error responses from API
-        if 'detail' in response:
-            form.add_error(None, response['detail'])
-            return self.form_invalid(form)
-
-        return super(PasswordChangeView, self).form_valid(form)
-
-    def get_success_url(self):
-        return reverse('home_page')
-
-
-
-            #  def emailVerificacion(cliente):
- #  mensaje=get_template("email_verificacion.html").render(Context({'nombre':cliente.nombre,'url':URL+"/agradecimiento/cod/"+str(cliente.verificacion)}))
- # enviarEmail(cliente,"Verificacion de Correo Codi",mensaje)
-
