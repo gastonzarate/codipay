@@ -13,7 +13,9 @@
             <script src="{% static "js/bootstrap.min.js" %}"></script>
             <script src="{% static "js/jquery-3.1.1.js" %}"></script>
             <link rel="stylesheet" type="text/css" href="{% static "css/estilo-login.css" %}">
+            <link rel="icon" type="image/png" href="{% static "Images/Favicon.png" %}" />
             {% endblock %}
+
             <title>{% block title %}Log In{% endblock %}</title>
 
         </head>
@@ -32,7 +34,7 @@
 
                         <div class="row">
                         <div class="col-xs-12 col-md-12 col-sm-12 col-lg-12 text-center">
-                            <p class="login-titulo">{% block titulo %}Iniciar Sesion{% endblock %}</p>
+                            <p class="login-titulo">{% block titulo %}Iniciar Sesión{% endblock %}</p>
                             {%block redes_sociales %}
                            <div class=" text-left"> <a href="{% url 'social:begin' backend='linkedin-oauth2' %}?next={{ request.path }}" class="btn btn-block btn-social btn-twitter red-social center-block"> <span class="fa fa-linkedin"></span> Ingresa con Linkedin </a></div>
 
