@@ -2,6 +2,7 @@
 
     <html>
         <head>
+            {% block head %}
             <meta charset="UTF-8" />
             <meta http-equiv="X-UA-Compatible" content="IE=edge">
             <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -12,7 +13,8 @@
             <script src="{% static "js/bootstrap.min.js" %}"></script>
             <script src="{% static "js/jquery-3.1.1.js" %}"></script>
             <link rel="stylesheet" type="text/css" href="{% static "css/estilo-login.css" %}">
-            <title>Log In</title>
+            {% endblock %}
+            <title>{% block title %}Log In{% endblock %}</title>
 
         </head>
         <body>
@@ -30,8 +32,8 @@
 
                         <div class="row">
                         <div class="col-xs-12 col-md-12 col-sm-12 col-lg-12 text-center">
-                            <p class="login-titulo">Iniciar Sesion</p>
-
+                            <p class="login-titulo">{% block titulo %}Iniciar Sesion{% endblock %}</p>
+                            {%block redes_sociales %}
                            <div class=" text-left"> <a href="{% url 'social:begin' backend='linkedin-oauth2' %}?next={{ request.path }}" class="btn btn-block btn-social btn-twitter red-social center-block"> <span class="fa fa-linkedin"></span> Ingresa con Linkedin </a></div>
 
                             <a href="{% url 'social:begin' 'google' %}?next={{ request.path }}" class="btn btn-block btn-social btn-google red-social center-block "> <i class="fa fa-google"></i> Ingresa con Google </a>
@@ -39,17 +41,21 @@
                             <a href="{% url 'social:begin' 'twitter' %}?next={{ request.path }}" class="btn btn-block btn-social btn-twitter red-social center-block "> <span class="fa fa-twitter"></span> Ingresa con Twitter </a>
 
                              <a href="{% url 'social:begin' 'facebook' %}?next={{ request.path }}" class="btn btn-block btn-social btn-facebook red-social center-block"> <span class="fa fa-facebook"></span> Ingresa con Facebook </a>
+                             {% endblock %}
                         </div>
                         </div>
                         <div class="row">
                         <div class="col-xs-12 col-sm-12 col-md-12 col-lg-12 login-div-form ">
-                            <form method="post" action="{% url 'login_page' %}"">
-                            
-                            {% csrf_token %}
+                            {% block error_form %}
                             {% if form.errors %}
                                 <font color="red">{{ form.errors }}</font>
                             
                             {% endif %}
+                            {% endblock %}
+                            {% block form %}
+                            <form method="post" action="{% url 'login_page' %}"">
+                            
+                            {% csrf_token %}
                             <div class="form-group">
                                 {{form.email}}
                                 {{form.email.errors}}
@@ -62,6 +68,7 @@
                             </form>
                             <p class="olvido-pass"><a href="{% url 'password_reset_page' %}">Olvidé mi contraseña</a><br></p>
                             <p class="registrarse">Sin cuenta en CodiPay ? <a href="{% url 'signup_page' %}">Registrate ahora</a></p>
+                            {% endblock %}
                         </div>
                         </div>    
                      

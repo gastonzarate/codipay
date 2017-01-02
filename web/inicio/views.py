@@ -24,7 +24,7 @@ def inicio(request):
 
 
 class SignupView(FormView):
-    template_name = 'signup.html'
+    template_name = 'inicio_signup.html'
     form_class = SignupForm
 
     def form_valid(self, form):
@@ -48,7 +48,7 @@ class SignupView(FormView):
         return reverse('signup_email_sent_page')
 
 class SignupEmailSentView(TemplateView):
-    template_name = 'signup_email_sent.html'
+    template_name = 'inicio_signup_email_sent.html'
 
 class SignupVerifyView(View):
     def get(self, request, format=None):
@@ -64,10 +64,11 @@ class SignupVerifyView(View):
         return HttpResponseRedirect(reverse('signup_verified_page'))
 
 class SignupVerifiedView(TemplateView):
-    template_name = 'signup_verified.html'
+    template_name = 'inicio_signup_verified.html'
+
 
 class SignupNotVerifiedView(TemplateView):
-    template_name = 'signup_not_verified.html'
+    template_name = 'inicio_signup_not_verified.html'
 
 class LoginView(FormView):
     template_name = 'inicio_login.html'
@@ -117,10 +118,10 @@ class LogoutView(View):
 
         self.request.session.flush()
 
-        return HttpResponseRedirect(reverse('landing_page'))
+        return HttpResponseRedirect(reverse('inicio'))
 
 class PasswordResetView(FormView):
-    template_name = 'password_reset.html'
+    template_name = 'inicio_password_reset.html'
     form_class = PasswordResetForm
 
     def form_valid(self, form):
@@ -140,7 +141,7 @@ class PasswordResetView(FormView):
         return reverse('password_reset_email_sent_page')
 
 class PasswordResetEmailSentView(TemplateView):
-    template_name = 'password_reset_email_sent.html'
+    template_name = 'inicio_password_reset_email_sent.html'
 
 class PasswordResetVerifyView(View):
     def get(self, request, format=None):
@@ -159,7 +160,7 @@ class PasswordResetVerifyView(View):
         return HttpResponseRedirect(reverse('password_reset_verified_page'))
 
 class PasswordResetVerifiedView(FormView):
-    template_name = 'password_reset_verified.html'
+    template_name = 'inicio_password_reset_verified.html'
     form_class = PasswordResetVerifiedForm
 
     def form_valid(self, form):
@@ -182,10 +183,10 @@ class PasswordResetVerifiedView(FormView):
         return reverse('password_reset_success')
 
 class PasswordResetNotVerifiedView(TemplateView):
-    template_name = 'password_reset_not_verified.html'
+    template_name = 'inicio_password_reset_not_verified.html'
 
 class PasswordResetSuccessView(TemplateView):
-    template_name = 'password_reset_success.html'
+    template_name = 'inicio_password_reset_success.html'
 
 class PasswordChangeView(FormView):
     template_name = 'password_change.html'
