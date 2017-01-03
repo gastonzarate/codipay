@@ -22,7 +22,7 @@ class MyUser(EmailAbstractUser):
     def photo_url(self):
         if not self.photo or not hasattr(self.photo, 'url'):
             '''You need to add a deafault photo'''
-            return '/static/img/default_photo.png'
+            return '/static/Images/default_photo.png'
         return self.photo.url
 
     def get_full_name(self):

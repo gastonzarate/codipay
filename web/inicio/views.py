@@ -9,6 +9,7 @@ from django.views.generic.edit import FormView
 from authemail import wrapper
 from .forms import SignupForm, LoginForm, PasswordResetForm
 from .forms import PasswordResetVerifiedForm, PasswordChangeForm
+from accounts.models import MyUser
 
 def inicio(request):
 
@@ -92,7 +93,7 @@ class LoginView(FormView):
         return super(LoginView, self).form_valid(form)
 
     def get_success_url(self):
-        return reverse('inicio')
+        return reverse('home_page')
 
 class HomeView(TemplateView):
     template_name = 'home.html'
@@ -105,7 +106,16 @@ class HomeView(TemplateView):
         account = wrapper.Authemail()
         response = account.users_me(token=token)
 
-        context['email'] = response['email']
+        #Obtengo el usuario
+        user = MyUser.objects.get(email=response['email'])
+
+        context['nombre_completo'] = "%s %s"%(response['first_name'],response['last_name'])
+        context['nombre'] = response['first_name']
+        context['foto'] = user.photo_url()
+        if(user.plan!=None):
+            context['plan'] = user.plan
+        else:
+            context['plan'] = "Gratuito"
 
         return context
 
