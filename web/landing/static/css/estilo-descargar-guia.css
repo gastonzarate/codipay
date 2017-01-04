@@ -1,0 +1,151 @@
+@font-face{
+	font-family: 'spartan';
+	src: url('fonts/LeagueSpartan-Bold.otf');
+}
+
+@font-face{
+	font-family: 'arimo';
+	src: url('fonts/Arimo-Regular.ttf');
+}
+
+
+@media (min-width: 480px) and (max-width: 640px) and (min-height: 320px) and (max-height: 360px){
+
+	.principal{
+
+		height: 200% !important;
+	}
+
+	.logo{
+
+		margin: 1% 0px 0px 1% !important;
+	}
+
+	.titulo{
+
+		width: 95% !important;
+		
+	}
+}
+
+@media (min-width: 320px) and (max-width: 460px){
+
+	.titulo{
+
+		font-size: 2.2rem !important;
+		width: 80% !important; 
+	}
+
+	.logo{
+
+		width: 50px !important;
+		height: 50px !important;
+	}
+	
+	.campo-form{
+
+		width: 230px !important;
+	}
+
+	.btn-cta{
+
+		width: 230px !important;
+	}
+
+
+}
+
+
+.principal{
+
+
+	background: url("https://drive.google.com/uc?export=view&id=0B-UCajCFqSY9cEM5X2hzZUIwZnc") no-repeat center center fixed;
+	background-size: cover;
+	height: 100%;
+}
+
+
+.vertical-align{ 
+	display: flex; 
+	align-items: center; 
+} 
+
+.logo{
+
+	height: 80px;
+	width: 80px;
+	margin: 10px 0px 0px -3%;
+}
+
+h1{
+
+	font-family: spartan;
+}
+
+p{
+
+	font-family: arimo;
+}
+
+.titulo{
+
+	color: #FFF;
+	width: 60%;
+}
+
+.subtitulo{
+
+	color: #FFF;
+	padding-top: 3%;
+	font-size: 1.7rem;
+}
+
+.resalto{
+
+	color: #10AFE0;
+}
+
+
+.campo-form{
+	color: #FFF;
+	border: 5px solid #FFF;
+	border-radius: 26px;
+	margin-left: auto;
+	margin-right: auto; 
+	height: 50px;
+	width: 450px;
+	min-width: 120px;
+	max-width: 450px;
+	display: block;
+	text-align: center;
+	background-color: rgba(0,0,0,0);
+	margin-top: 20px;
+}
+
+
+.btn-cta{
+
+	margin-top: 2.5%;
+	min-height: 40px;
+	width: 450px;
+	min-width: 120px;
+	margin-left: auto;
+	margin-right: auto;
+	border: 5px solid #FF0A40; 
+	border-radius: 26px;
+	background-color: #FF0A40;
+	color: #FFF;
+	font-weight: bold;
+	height: 50px;
+
+}
+
+.btn-cta:hover{
+
+	background-color: #10AFE0;
+	color: #FFF;
+	border-color: #10AFE0;
+
+}
+
+

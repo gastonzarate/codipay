@@ -29,6 +29,11 @@
 	padding-bottom: 20px;
 }
 
+.img-plantilla:hover{
+
+	opacity: 0.5;
+}
+
 .btn-plantilla{
 
 	width: 90px;
