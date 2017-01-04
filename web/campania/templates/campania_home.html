@@ -1,8 +1,8 @@
 {% extends "home.html" %}
 
-{% block head %} {{block.super}} {% blockend %}
+{% block head %} {{block.super}} {% endblock %}
 
-{% block panel %}
+{% block contenido %}
 	<button class="btn">CREAR CAMPAÑA</button>
 	<table class="table">
 		<tr>
@@ -13,7 +13,7 @@
 			<th>Conversiones</th>
 		</tr>
 		{% for cam in campanias %}
-		<a href="{% url 'camapaña_detalle' id=cam.__id %}">
+		<a href="{% url 'camapaña_detalle' id=cam.id %}">
 			<tr>
 				<td>{{cam.nombre}}</td>
 				<td>{{cam.fecha_activacion}}</td>

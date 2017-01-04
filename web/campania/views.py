@@ -9,7 +9,7 @@ from django.core.urlresolvers import reverse
 
 
 class CampaniaView(TemplateView):
-    template_name = 'camapania_home.html'
+    template_name = 'campania_home.html'
 
     def get_context_data(self, **kwargs):
         context = super(CampaniaView, self).get_context_data(**kwargs)
