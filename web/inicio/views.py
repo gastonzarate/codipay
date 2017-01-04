@@ -119,6 +119,30 @@ class HomeView(TemplateView):
 
         return context
 
+class HomePagoView(TemplateView):
+    template_name = 'home_pago.html'
+
+    def get_context_data(self, **kwargs):
+        context = super(HomePagoView, self).get_context_data(**kwargs)
+
+        token = self.request.session['auth_token']
+
+        account = wrapper.Authemail()
+        response = account.users_me(token=token)
+
+        #Obtengo el usuario
+        user = MyUser.objects.get(email=response['email'])
+
+        context['nombre_completo'] = "%s %s"%(response['first_name'],response['last_name'])
+        context['nombre'] = response['first_name']
+        context['foto'] = user.photo_url()
+        if(user.plan!=None):
+            context['plan'] = user.plan
+        else:
+            context['plan'] = "Gratuito"
+
+        return context
+
 class LogoutView(View):
     def get(self, request):
         token = self.request.session['auth_token']
@@ -129,6 +153,9 @@ class LogoutView(View):
         self.request.session.flush()
 
         return HttpResponseRedirect(reverse('inicio'))
+
+
+
 
 class PasswordResetView(FormView):
     template_name = 'inicio_password_reset.html'
