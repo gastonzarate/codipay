@@ -76,6 +76,7 @@ INSTALLED_APPS = [
     'core',
     'campania',
     'pagina',
+    'pago',
     #Login social
     'social_django',
     #RestAutentication

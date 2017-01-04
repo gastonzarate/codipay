@@ -24,10 +24,7 @@ class MyUser(EmailAbstractUser):
         return "%s" %self.first_name
 
     def get_name_plan(self):
-        if self.plan != None:
-            return self.plan.__str__()
-        else:
-            return "Gratuito"
+        return "Cuenta Gratuita"
 
 class VerifiedUserManager(EmailUserManager):
     def get_queryset(self):

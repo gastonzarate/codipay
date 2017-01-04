@@ -110,7 +110,7 @@
 }
 
 .caracteristicas p{
-
+	line-height: 13px; 
 	font-size: 1.1rem;
 }
 
