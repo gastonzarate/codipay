@@ -37,12 +37,17 @@
     
     
     <ul class="nav navbar-nav navbar-right">
-      <li class="dash-imagen-icon hidden-xs hidden-sm"><a href="#"><img src="{{foto}}" class="img-responsive"></a></li>
+      <li class="dash-imagen-icon hidden-xs "><a href="#"><img src="{{foto}}" class="img-responsive"></a></li>
       <li class="dropdown">
         <a href="#" class="dropdown-toggle" data-toggle="dropdown"><span class="texto">
           {{nombre}}</span> <b class="caret"></b>
         </a>
         <ul class="dropdown-menu">
+          <li><a href="#"><p>Campañas</p></a></li>
+          <li><a href="#"><p>Landing Pages</p></a></li>
+          <li><a href="#"><p>Estadisticas</p></a></li>
+          <li><a href="#"><p>CODI Academy</p></a></li>
+          <li class="divider"></li>
           <li><a href="#"><p>Perfil</p></a></li>
           <li><a href="#"><p>Configuraciones</p></a></li>
           <li><a href="#"><p>Ayuda</p></a></li>
@@ -57,12 +62,12 @@
 	</header>
 	<section>
 	
-		<div class="hidden-xs altura hidden-sm">
-			<div class="barra-lateral col-lg-2 col-md-2">
+		<div class="hidden-xs hidden-sm altura">
+			<div class="barra-lateral col-lg-2 col-md-2 ">
 				<ul>
 					<div class="info-persona text-center">			
 						<li class="item-imagen ">
-							<img src="{% static "Images/javier.jpg" %}" class="img-responsive dash-imagen-perfil img-circle center-block ">
+							<img src="{{foto}}" class="dash-imagen-perfil img-circle center-block ">
 						</li>	
 						<li>
 							<a href=""><span class="texto dash-nombre "><b>{{nombre_completo}}</b></span></a>
@@ -71,15 +76,18 @@
 							<a href="{% url 'home_pago' %}"><span class="texto plan">{{plan}}</span></a>
 						</li>
 					</div>	
-					<div class="dash-opciones text-center">
+					<div class="dash-opciones text-left">
 						<li class="dash-item-opc">
-							<a href=""><span class="texto">Campañas</span></a>
+							<a href=""><span class="texto-opc">Campañas</span></a>
 						</li>
 						<li class="dash-item-opc">
-							<a href=""><span class="texto">Landing Pages</span></a>
+							<a href=""><span class="texto-opc">Landing Pages</span></a>
 						</li>
 						<li class="dash-item-opc">
-							<a href=""><span class="texto">Estadisticas</span></a>
+							<a href=""><span class="texto-opc">Estadisticas</span></a>
+						</li>
+						<li class="dash-item-opc">
+							<a href=""><span class="texto-opc">CODI Academy</span></a>
 						</li>
 					</div>
 				</ul>

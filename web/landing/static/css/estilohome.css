@@ -46,6 +46,14 @@
 .texto{
 
 	color: #FFF;
+
+	
+}
+
+.texto-opc{
+
+	padding-left: 20px;
+	color: #FFF;
 }
 
 body{
@@ -82,9 +90,10 @@ body{
 
 .dash-imagen-perfil{
 
-	height: 35%;
-	width: 52%;
+	height: 39%;
+	width: 57%;
 	margin-bottom: 15px;
+
 }
 
 .item-imagen{
@@ -111,7 +120,9 @@ ul{
 
 .dash-opciones{
 
+	margin-top: -70;
 	height: 40%;
+
 }
 
 .dash-item-opc{
