@@ -1,0 +1,41 @@
+{% extends "home.html" %}
+
+{% block head %} {{block.super}} {% blockend %}
+
+{% block panel %}
+	<button class="btn">CREAR CAMPAÑA</button>
+	<table class="table">
+		<tr>
+			<th>Fecha de Activación</th>
+			<th>Redes Sociales</th>
+			<th>Estado</th>
+			<th>Conversiones</th>
+		</tr>
+		<tr>
+			<td>{{campania.fecha_activacion}}</td>
+			<td>
+				{% for red in campania.redes_sociales %}
+				<a href="" class="btn btn-social-icon btn-{{red.nombre}}">
+					<span class="fa fa-{{red.nombre}}"></span>
+				</a>
+				{% endfor %}
+			</td>
+			<td>{{campania.estado_campania.nombre}}</td>
+			<td>{{campania.conversiones}}</td>
+		</tr>
+		{% endfor %}
+
+		<a href="">Vista Previa</a>
+		<a href="">Pausar</a>
+		<a href="">Eliminar</a>
+
+		<a href=""> <img src="" alt="Editar Campaña"></a>
+		<a href=""> <img src="" alt="Personalizar Boton"></a>
+		<a href=""> <img src="" alt="Personalizar Campaña"></a>
+		<a href=""> <img src="" alt="Estadisticas"></a>
+		<a href=""> <img src="" alt="Obtener Codigo"></a>
+		<a href=""> <img src="" alt="Comparte tu campaña"></a>
+		
+	</table>
+
+{% endblock %}

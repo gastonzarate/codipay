@@ -4,3 +4,9 @@ from django.conf import settings
 def enviarEmail(email,asunto,mensaje):
     send_mail(subject=asunto,message="", from_email=settings.EMAIL_HOST_USER, recipient_list=[email] ,fail_silently=False,html_message=mensaje)
 
+def variablesDashboard(context,user):
+    context['nombre_completo'] = user.get_full_name()
+    context['nombre'] = user.get_first_name()
+    context['foto'] = user.photo_url()
+    context['plan'] = user.get_name_plan()
+    return context

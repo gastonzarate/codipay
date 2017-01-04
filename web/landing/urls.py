@@ -21,8 +21,13 @@ urlpatterns = [
     url(r'^admin/', admin.site.urls),
     url(r'^api/accounts/', include('authemail.urls')),
     url(r'^api/accounts/', include('accounts.urls')),
+    url(r'^pago/',include('pago.urls')),
+    url(r'^ebook/', include('libro.urls')),
+    url(r'^campaña/',include('campania.urls')),
+
     url(r'^$', TemplateView.as_view(template_name='inicio_index.html'), name='inicio'),
     url(r'^',  include('inicio.urls')),
-    url(r'^ebook/', include('libro.urls')),
+
+
 ]
 

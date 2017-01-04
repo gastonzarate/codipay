@@ -1,0 +1,34 @@
+{% extends "home.html" %}
+
+{% block head %} {{block.super}} {% blockend %}
+
+{% block panel %}
+	<button class="btn">CREAR CAMPAÑA</button>
+	<table class="table">
+		<tr>
+			<th>Nombre de Producto</th>
+			<th>Fecha de Activación</th>
+			<th>Redes Sociales</th>
+			<th>Estado</th>
+			<th>Conversiones</th>
+		</tr>
+		{% for cam in campanias %}
+		<a href="{% url 'camapaña_detalle' id=cam.__id %}">
+			<tr>
+				<td>{{cam.nombre}}</td>
+				<td>{{cam.fecha_activacion}}</td>
+				<td>
+					{% for red in cam.redes_sociales %}
+					<a href="" class="btn btn-social-icon btn-{{red.nombre}}">
+						<span class="fa fa-{{red.nombre}}"></span>
+					</a>
+					{% endfor %}
+				</td>
+				<td>{{cam.estado_campania.nombre}}</td>
+				<td>{{cam.conversiones}}</td>
+			</tr>
+		</a>
+		{% endfor %}
+	</table>
+
+{% endblock %}

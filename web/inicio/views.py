@@ -11,6 +11,7 @@ from .forms import SignupForm, LoginForm, PasswordResetForm
 from .forms import PasswordResetVerifiedForm, PasswordChangeForm
 from accounts.models import MyUser
 
+
 def inicio(request):
 
     if request.method=='POST':
@@ -61,6 +62,7 @@ class SignupVerifyView(View):
         # Handle other error responses from API
         if 'detail' in response:
             return HttpResponseRedirect(reverse('signup_not_verified_page'))
+
 
         return HttpResponseRedirect(reverse('signup_verified_page'))
 
@@ -119,6 +121,7 @@ class HomeView(TemplateView):
 
         return context
 
+
 class LogoutView(View):
     def get(self, request):
         token = self.request.session['auth_token']
@@ -145,7 +148,7 @@ class PasswordResetView(FormView):
             form.add_error(None, response['detail'])
             return self.form_invalid(form)
 
-        return super(PasswordResetView, self).form_valid(form)
+            return super(PasswordResetView, self).form_valid(form)
 
     def get_success_url(self):
         return reverse('password_reset_email_sent_page')

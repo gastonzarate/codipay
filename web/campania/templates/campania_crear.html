@@ -1,0 +1,17 @@
+{% extends "home.html" %}
+
+{% block head %} {{block.super}} {% blockend %}
+
+{% block panel %}
+<form method="post" action="{% url 'campania_crear' %}">
+    {{ form.management_form }}
+    {% for formset in form %}
+        {% for field in formset %}
+            <div class="form-group">
+                {{ field }}
+            </div>
+        {% endfor %}
+    {% endfor %}
+</form>
+
+{% endblock %}

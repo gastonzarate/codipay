@@ -54,16 +54,16 @@ SOCIAL_AUTH_LOGIN_REDIRECT_URL = "/"
 AUTH_EMAIL_VERIFICATION = True
 AUTH_USER_MODEL='accounts.MyUser'
 
-
+SITE_ID = 1
 
 # Application definition
-
 INSTALLED_APPS = [
     'django.contrib.admin',
     'django.contrib.auth',
     'django.contrib.contenttypes',
     'django.contrib.sessions',
     'django.contrib.messages',
+    'django.contrib.sites',
     # Disable Django's own staticfiles handling in favour of WhiteNoise, for
     # greater consistency between gunicorn and `./manage.py runserver`. See:
     # http://whitenoise.evans.io/en/stable/django.html#using-whitenoise-in-development
@@ -76,7 +76,6 @@ INSTALLED_APPS = [
     'core',
     'campania',
     'pagina',
-    'payments',
     #Login social
     'social_django',
     #RestAutentication

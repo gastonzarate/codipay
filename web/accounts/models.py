@@ -1,20 +1,12 @@
 from __future__ import absolute_import
 from django.db import models
-from django.utils.translation import ugettext_lazy as _
 from authemail.models import EmailAbstractUser, EmailUserManager
-from payments.models import Plan
 
 class MyUser(EmailAbstractUser):
     # Custom fields
     company = models.CharField(max_length=254)
     photo = models.ImageField(upload_to='user/photos/', blank=True, null=True)
-    plan = models.ForeignKey(
-        Plan,
-        on_delete=models.SET_NULL,
-        blank=True,
-        null=True,
-    )
-    stripe_customer_id = models.CharField(max_length=255, null=True)
+
 
     # Required
     objects = EmailUserManager()
@@ -27,6 +19,15 @@ class MyUser(EmailAbstractUser):
 
     def get_full_name(self):
         return u'{0} {1}'.format(self.first_name, self.last_name)
+
+    def get_first_name(self):
+        return "%s" %self.first_name
+
+    def get_name_plan(self):
+        if self.plan != None:
+            return self.plan.__str__()
+        else:
+            return "Gratuito"
 
 class VerifiedUserManager(EmailUserManager):
     def get_queryset(self):
