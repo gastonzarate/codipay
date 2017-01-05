@@ -3,7 +3,7 @@
 {% block head %} {{block.super}} {% endblock %}
 
 {% block contenido %}
-	<button class="btn">CREAR CAMPAÑA</button>
+	<a href="{% url 'campania_crear' %}"><button class="btn">CREAR CAMPAÑA</button></a>
 	<table class="table">
 		<tr>
 			<th>Nombre de Producto</th>

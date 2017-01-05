@@ -53,6 +53,21 @@ class CrearCampaniaForm(FormView):
     template_name = 'campania_crear.html'
     form_class = CampaniaForm
 
+    def get_context_data(self, **kwargs):
+        context = super(CrearCampaniaForm, self).get_context_data(**kwargs)
+
+        token = self.request.session['auth_token']
+
+        account = wrapper.Authemail()
+        response = account.users_me(token=token)
+
+        #Obtengo el usuario
+        user = MyUser.objects.get(email=response['email'])
+        #Coloco variables por defecto
+        context = variablesDashboard(context,user)
+
+        return context
+
     def form_valid(self, form):
         campania = form.save()
 

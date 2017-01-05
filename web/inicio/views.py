@@ -95,31 +95,7 @@ class LoginView(FormView):
         return super(LoginView, self).form_valid(form)
 
     def get_success_url(self):
-        return reverse('home_page')
-
-class HomeView(TemplateView):
-    template_name = 'home.html'
-
-    def get_context_data(self, **kwargs):
-        context = super(HomeView, self).get_context_data(**kwargs)
-
-        token = self.request.session['auth_token']
-
-        account = wrapper.Authemail()
-        response = account.users_me(token=token)
-
-        #Obtengo el usuario
-        user = MyUser.objects.get(email=response['email'])
-
-        context['nombre_completo'] = "%s %s"%(response['first_name'],response['last_name'])
-        context['nombre'] = response['first_name']
-        context['foto'] = user.photo_url()
-        if(user.plan!=None):
-            context['plan'] = user.plan
-        else:
-            context['plan'] = "Gratuito"
-
-        return context
+        return reverse('campanias')
 
 
 class LogoutView(View):
