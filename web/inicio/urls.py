@@ -13,7 +13,6 @@ urlpatterns = [
     url(r'^signup/verified/$', SignupVerifiedView.as_view(), name='signup_verified_page'),
     url(r'^signup/not_verified/$', SignupNotVerifiedView.as_view(), name='signup_not_verified_page'),
     url(r'^login/$', LoginView.as_view(), name='login_page'),
-    url(r'^home/$', HomeView.as_view(), name='home_page'),
     url(r'^logout/$', LogoutView.as_view(), name='logout_page'),
     url(r'^password/reset/$', PasswordResetView.as_view(), name='password_reset_page'),
     url(r'^password/reset/email_sent/$', PasswordResetEmailSentView.as_view(), name='password_reset_email_sent_page'),

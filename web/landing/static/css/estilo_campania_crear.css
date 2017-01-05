@@ -1,0 +1,19 @@
+.titulo_campania{
+	font-size: 20px;
+	font-family: spartan;
+	color: #666666;
+}
+
+.titulo-num{
+	font-family: spartan;
+	color: #FFF;
+
+}
+
+.campo-texto{
+	width: 100%;
+}
+
+.campo-mensaje{
+	height: 100px;
+}

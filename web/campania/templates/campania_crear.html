@@ -1,17 +1,56 @@
 {% extends "home.html" %}
+{% load staticfiles %}
 
-{% block head %} {{block.super}} {% blockend %}
 
-{% block panel %}
-<form method="post" action="{% url 'campania_crear' %}">
-    {{ form.management_form }}
-    {% for formset in form %}
-        {% for field in formset %}
-            <div class="form-group">
-                {{ field }}
-            </div>
-        {% endfor %}
-    {% endfor %}
-</form>
+{% block head %} 
+	{{block.super}} 
+	<link rel="stylesheet" type="text/css" href="{% static 'css/estilo_campania_crear.css' %}">
+{% endblock %}
 
+{% block contenido %}
+<div class="container">		
+	<div class="row">
+		<div class="col-md-4 col-md-offset-2">
+			<h1 class="titulo_campania">Crea Una Nueva Campaña</h1>
+		</div>
+		<div class="col-md-1 col-md-offset-1">
+			 <h3 class="titulo_num">1</h3>
+		</div>
+		<div class="col-md-1">
+			 <h3 class="titulo_num">2</h3>
+		</div>
+		<div class="col-md-1">
+			 <h3 class="titulo_num">3</h3>
+		</div>
+	</div>
+	<div class=row>
+		<div class="col-md-8 col-md-offset-2 text-center">	
+			<div>DETALLES DE CAMPAÑA</div>
+		</div>
+	</div>
+	<div class="row">
+		<div class="col-md-8 col-md-offset-2">
+
+			<form method="post" action="{% url 'campania_crear' %}">
+			    <div class="form-group">
+			    	<p>Nombre de tu producto</p>
+			    	{{form.nombre}}
+			    </div>
+			    <div class="form-group">
+			    	<p>Elige las redes sociales en las que tus usuarios pueden compartir tu anuncio</p>
+			    	{{form.redes_sociales}}
+			    </div>
+			    <div class="form-group">
+			    	<p>Escribe el mensaje que quieres que las personas compartan</p>
+			    	{{form.mensaje}}
+			    	<p class="text-right">Max 110 caracteres</p>
+			    </div>
+			    <div class="form-group">
+			    	<p>Nombre de tu producto</p>
+			    	{{form.nombre}}
+			    </div>
+			</form>
+		</div>
+	</div>
+</div>
 {% endblock %}
