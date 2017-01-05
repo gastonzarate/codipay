@@ -14,7 +14,7 @@
 }
 
 
-@media (min-width: 320px) and (max-width: 768px){
+@media (min-width: 320px) and (max-width: 767px){
 
 .dropdown-menu p{
 	font-family: arimo;
@@ -156,6 +156,7 @@ ul{
 	margin-top: -50px;
 	position: relative;
 	z-index: -1;
+	max-width: 100%;
 
 
 }
