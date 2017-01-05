@@ -11,37 +11,6 @@
 {{block.super}} {% endblock %}
 
 {% block contenido %}
-<<<<<<< HEAD
-=======
-	<a href="{% url 'campania_crear' %}"><button class="btn">CREAR CAMPAÑA</button></a>
-	<table class="table">
-		<tr>
-			<th>Nombre de Producto</th>
-			<th>Fecha de Activación</th>
-			<th>Redes Sociales</th>
-			<th>Estado</th>
-			<th>Conversiones</th>
-		</tr>
-		{% for cam in campanias %}
-		<a href="{% url 'camapaña_detalle' id=cam.id %}">
-			<tr>
-				<td>{{cam.nombre}}</td>
-				<td>{{cam.fecha_activacion}}</td>
-				<td>
-					{% for red in cam.redes_sociales %}
-					<a href="" class="btn btn-social-icon btn-{{red.nombre}}">
-						<span class="fa fa-{{red.nombre}}"></span>
-					</a>
-					{% endfor %}
-				</td>
-				<td>{{cam.estado_campania.nombre}}</td>
-				<td>{{cam.conversiones}}</td>
-			</tr>
-		</a>
-		{% endfor %}
-	</table>
->>>>>>> 81c77d44bdb7681bcfe71957313fc2d8175cd808
-
 
 	
 		<div class="col-xs-12 col-lg-10 col-lg-offset-1" >
@@ -62,7 +31,7 @@
 								</tr>
 							</thead>
 							<tbody>
-x
+
 								{% for cam in campanias %}
 										<a href="{% url 'camapaña_detalle' id=cam.id %}">
 											<tr>
