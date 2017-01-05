@@ -33,12 +33,13 @@
 							<tbody>
 
 								{% for cam in campanias %}
-										<a href="{% url 'camapaña_detalle' id=cam.id %}">
+										
 											<tr>
-												<td>{{cam.nombre}}</td>
+											
+												<td><a href="{% url 'campania_detalle' %}?id={{cam.id}}">{{cam.nombre}}</a></td>
 												<td>{{cam.fecha_activacion}}</td>
 												<td>
-													{% for red in cam.redes_sociales %}
+													{% for red in cam.redes_sociales.all %}
 													<a href="" class="btn btn-social-icon btn-{{red.nombre}}">
 														<span class="fa fa-{{red.nombre}}"></span>
 													</a>
@@ -46,8 +47,8 @@
 												</td>
 												<td>{{cam.estado_campania.nombre}}</td>
 												<td>{{cam.conversiones}}</td>
-											</tr>
-										</a>
+											
+										</tr>
 										{% endfor %}
 							</tbody>
 						</table>
