@@ -1,5 +1,5 @@
 from django.shortcuts import render
-from django.views.generic import TemplateView, FormView
+from django.views.generic import TemplateView, FormView, View
 from authemail import wrapper
 from accounts.models import MyUser
 from inicio.functions import variablesDashboard
@@ -28,12 +28,10 @@ class CampaniaView(TemplateView):
 
         return context
 
-class DetalleCampaniaView(TemplateView):
-    template_name = 'campania_detalle.html'
-    id_campania = id
+class DetalleCampaniaView(View):
 
-    def get_context_data(self, **kwargs):
-        context = super(CampaniaView, self).get_context_data(**kwargs)
+    def get(self, request, format=None):
+        id = request.GET.get('id', '')
 
         token = self.request.session['auth_token']
 
@@ -43,11 +41,11 @@ class DetalleCampaniaView(TemplateView):
         #Obtengo el usuario
         user = MyUser.objects.get(email=response['email'])
         #Coloco variables por defecto
-        context = variablesDashboard(context,user)
+        request.context = variablesDashboard(request.context,user)
 
-        context['campania'] = Campania.objects.filter(__id=self.id_campania)
+        request.context['campania'] = Campania.objects.filter(__id=self.id_campania)
 
-        return context
+        return render(request,'campania_detalle.html',request.context)
 
 class CrearCampaniaForm(FormView):
     template_name = 'campania_crear.html'
