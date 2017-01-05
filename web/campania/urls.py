@@ -3,7 +3,7 @@ from campania.views import *
 
 urlpatterns =[
     url(r'^$', CampaniaView.as_view(), name='campanias'),
-    url(r'^detalle/', DetalleCampaniaView.as_view(),{'id' : '-1'} ,name='campania_detalle'),
+    url(r'^detalle/', DetalleCampaniaView.as_view(),name='campania_detalle'),
     url(r'^crear/', CrearCampaniaForm.as_view(), name='campania_crear'),
 
 ]
