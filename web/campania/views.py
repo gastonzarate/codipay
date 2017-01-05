@@ -41,9 +41,9 @@ class DetalleCampaniaView(View):
         #Obtengo el usuario
         user = MyUser.objects.get(email=response['email'])
         #Coloco variables por defecto
-        request.context = variablesDashboard(request.context,user)
+        request.session = variablesDashboard(request.session,user)
 
-        request.context['campania'] = Campania.objects.filter(__id=self.id_campania)
+        request.session['campania'] = Campania.objects.filter(__id=self.id_campania)
 
         return render(request,'campania_detalle.html',request.context)
 
