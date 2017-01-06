@@ -166,10 +166,11 @@ class PublicaCampania(TemplateView):
         return context
 
 
-class LandingsCampaniaView(View):
+class LandingsCampaniaView(TemplateView):
+    template_name = 'campania_landings.html'
 
-    def get(self, request, format=None):
-        id = request.GET.get('id', '')
+    def get_context_data(self, **kwargs):
+        context = super(LandingsCampaniaView, self).get_context_data(**kwargs)
 
         token = self.request.session['auth_token']
 
@@ -179,9 +180,10 @@ class LandingsCampaniaView(View):
         #Obtengo el usuario
         user = MyUser.objects.get(email=response['email'])
         #Coloco variables por defecto
-        context = {}
         context = variablesDashboard(context,user)
 
-        context['campania'] = Campania.objects.get(id=id)
+        context = variablesDashboard(context,user)
 
-        return render(request,'campania_landings.html',context)
+        #context['landing'] = Campania.objects.get(id=id)
+
+        return context
