@@ -1,0 +1,30 @@
+{% extends "campania_detalle.html" %}
+{% load staticfiles %}
+
+{% block head%}
+
+<link href="{% static "css/estilo_campania_estadistica.css" %}" rel="stylesheet">
+
+{{ block.super }}
+
+{% endblock %}
+
+
+	{% block opciones_campania %}
+	<div class="row">
+		<div class="col-lg-11 col-sm-11 estadisticas text-center col-lg-offset-1 col-sm-offset-1">
+			<div class="row">
+
+				<div class="opcion col-lg-3 col-sm-3"><a href=""> <p class="opc-titulo">NUMERO DE IMPRESIONES</p><p class="opc-subtitulo">¿Quieres saber como puedes mejorar el numero de impresiones?</p><p class="enlace">Clic Aqui</p></a></div>
+
+				<div class="opcion col-lg-3 col-sm-3"><a href=""> <p class="opc-titulo">CONVERSIONES TOTALES</p><p class="opc-subtitulo">¿Quieres saber como puedes mejorar el porcentaje de conversion?</p><p class="enlace">Clic Aqui</p></a></div>
+				
+				<div class="opcion col-lg-3 col-sm-3"><a href=""><p class="opc-titulo">COEFICIENTE DE VIRALIDAD</p><p class="opc-subtitulo">¿Quieres saber como si puedes mejorar el coeficiente de viralidad de tus campañas?</p><p class="enlace">Clic Aqui</p></a></div>
+			
+			</div>
+		</div>
+	</div>
+	{% endblock %}
+
+
+			

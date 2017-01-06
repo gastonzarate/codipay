@@ -1,41 +1,73 @@
 {% extends "home.html" %}
+{% load staticfiles %}
 
-{% block head %} {{block.super}} {% blockend %}
+{% block head %} 
+	<link href="{% static "css/bootstrap-social.css" %}" rel="stylesheet">
+	<link href="{% static "css/font-awesome.css" %}" rel="stylesheet">
+	<link href="{% static "css/docs.css" %}" rel="stylesheet">
+<link href="{% static "css/estilo_campania_detalle.css" %}" rel="stylesheet">
+{{block.super}} {% endblock %}
 
-{% block panel %}
-	<button class="btn">CREAR CAMPAÑA</button>
-	<table class="table">
-		<tr>
-			<th>Fecha de Activación</th>
-			<th>Redes Sociales</th>
-			<th>Estado</th>
-			<th>Conversiones</th>
-		</tr>
-		<tr>
-			<td>{{campania.fecha_activacion}}</td>
-			<td>
-				{% for red in campania.redes_sociales %}
-				<a href="" class="btn btn-social-icon btn-{{red.nombre}}">
-					<span class="fa fa-{{red.nombre}}"></span>
-				</a>
-				{% endfor %}
-			</td>
-			<td>{{campania.estado_campania.nombre}}</td>
-			<td>{{campania.conversiones}}</td>
-		</tr>
-		{% endfor %}
+{% block contenido %}
 
-		<a href="">Vista Previa</a>
-		<a href="">Pausar</a>
-		<a href="">Eliminar</a>
+	
 
-		<a href=""> <img src="" alt="Editar Campaña"></a>
-		<a href=""> <img src="" alt="Personalizar Boton"></a>
-		<a href=""> <img src="" alt="Personalizar Campaña"></a>
-		<a href=""> <img src="" alt="Estadisticas"></a>
-		<a href=""> <img src="" alt="Obtener Codigo"></a>
-		<a href=""> <img src="" alt="Comparte tu campaña"></a>
-		
-	</table>
+	<div class="row col-lg-12 cabeza">
+		<h2 class="campaña-nombre col-lg-offset-1">Campaña: {{campania.nombre}}</h2>
+		<button class="btn-cta ">CREAR CAMPAÑA</button>
+	</div>
+
+	<div class="row">
+		<div class="table-responsive col-lg-7 col-lg-offset-1 col-sm-7 col-sm-offset-1 tabla">	
+			<table class="table table-hover table-condensed">
+				<thead>
+					<tr>
+						<th>Fecha de Activación</th>
+						<th>Redes Sociales</th>
+						<th>Estado</th>
+						<th>Conversiones</th>
+					</tr>
+				</thead>
+				<tbody>
+				<tr>
+					<td>{{campania.fecha_activacion.all}}</td>
+					<td>
+						{% for red in campania.redes_sociales.all %}
+						<a href="" class="btn btn-social-icon btn-{{red.nombre}} btn-xs">
+							<span class="fa fa-{{red.nombre}} red-ico"></span>
+						</a>
+						{% endfor %}
+					</td>
+					<td>{{campania.estado_campania.nombre}}</td>
+					<td>{{campania.conversiones}}</td>
+				</tr>
+				</tbody>
+			</table>
+		</div>	
+		<div class="col-lg-3 col-lg-offset-1 col-sm-3 col-sm-offset-1">
+			<a href=""><p class="link">Vista Previa <i class="fa fa-eye link-ico" aria-hidden="true"></i></p></a>
+			<a href=""><p class="link">Pausar <i class="fa fa-pause link-ico" aria-hidden="true"></i></p></a>
+			<a href=""><p class="link">Eliminar <i class="fa fa-trash-o link-ico" aria-hidden="true"></i></p></a>
+			
+		</div>
+	</div>
+
+	
+	{% block opciones_campania %}
+	<div class="row">
+		<div class="col-lg-11 col-sm-11 opciones text-center col-lg-offset-1 col-sm-offset-1">
+			<div class="row">
+				<div class="opcion col-lg-3 col-sm-3"><a href=""> <p class="opc-titulo">EDITAR CAMPAÑA</p><i class="fa fa-pencil-square-o opc-ico" aria-hidden="true"></i><p class="opc-subtitulo">Aqui puedes modificar los ajustes generales de tu campaña</p></a></div>
+				<div class="opcion col-lg-3 col-sm-3"><a href=""> <p class="opc-titulo">PERSONALIZAR BOTON</p><i class="fa fa-circle-o-notch opc-ico" aria-hidden="true"></i>\<p class="opc-subtitulo">Diseña el boton con los colores de tu marca y un llamado a la accion personalizado</p></a></div>
+				<div class="opcion col-lg-3 col-sm-3"><a href=""><p class="opc-titulo">PERSONALIZAR CAMPAÑA</p><i class="fa fa-cog opc-ico" aria-hidden="true"></i><p class="opc-subtitulo">Configura todos los detalles de tu campaña, imagenes, textos, colores y quita la publicidad.</p></a></div>
+			</div>	
+			<div class="row">
+				<div class="opcion col-lg-3 col-sm-3"><a href="{% url 'campania_estadisticas' %}?id={{campania.id}}"><p class="opc-titulo">ESTADISTICAS</p><i class="fa fa-signal opc-ico" aria-hidden="true"></i><p class="opc-subtitulo">Controla tus metricas y optimiza para obtener mejores resultados.</p></a></div>
+				<div class="opcion col-lg-3 col-sm-3"><a href=""><p class="opc-titulo">OBTENER CODIGO</p><i class="fa fa-code opc-ico" aria-hidden="true"></i><p class="opc-subtitulo">Copia el codigo de tu campaña e insertalo en tu sitio web, landing page, emails,etc.</p></a></div>
+				<div class="opcion col-lg-3	col-sm-3"><a href=""><p class="opc-titulo">COMPARTE TU CAMPAÑA</p><i class="fa fa-share-alt opc-ico" aria-hidden="true"></i><p class="opc-subtitulo">Una buena forma de empezar a amplificar tu mensaje, es compartiendolo tu mismo.</p></a></div>
+			</div>
+		</div>
+	</div>
+	{% endblock %}
 
 {% endblock %}

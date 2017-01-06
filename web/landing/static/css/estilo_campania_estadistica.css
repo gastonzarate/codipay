@@ -1,0 +1,40 @@
+
+.estadisticas{
+
+	margin-top: 80px;
+
+
+}
+
+
+.opcion{
+
+
+	background-color: #ebedec;
+	margin: 5px;
+	height: 170px;
+	border: 3px solid #666;
+}
+
+
+.opc-titulo{
+
+	color: #666;
+	font-size: 1.2rem;
+	font-weight: bold;
+	padding-top: 10px;
+}
+
+.opc-subtitulo{
+
+	font-size: 1rem;
+	color: #666;
+	padding-top: 10px;
+	font-weight: bold;
+}
+
+.enlace{
+
+	color: #FF0A40;
+	font-size: 1.2rem;
+}

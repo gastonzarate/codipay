@@ -41,11 +41,12 @@ class DetalleCampaniaView(View):
         #Obtengo el usuario
         user = MyUser.objects.get(email=response['email'])
         #Coloco variables por defecto
-        request.session = variablesDashboard(request.session,user)
+        context = {}
+        context = variablesDashboard(context,user)
 
-        request.session['campania'] = Campania.objects.filter(__id=self.id_campania)
+        context['campania'] = Campania.objects.get(id=id)
 
-        return render(request,'campania_detalle.html',request.context)
+        return render(request,'campania_detalle.html',context)
 
 class CrearCampaniaForm(FormView):
     template_name = 'campania_crear.html'
@@ -71,3 +72,43 @@ class CrearCampaniaForm(FormView):
 
     def get_success_url(self):
         return reverse('campanias')
+
+class EstadisticasCampaniaView(View):
+
+    def get(self, request, format=None):
+        id = request.GET.get('id', '')
+
+        token = self.request.session['auth_token']
+
+        account = wrapper.Authemail()
+        response = account.users_me(token=token)
+
+        #Obtengo el usuario
+        user = MyUser.objects.get(email=response['email'])
+        #Coloco variables por defecto
+        context = {}
+        context = variablesDashboard(context,user)
+
+        context['campania'] = Campania.objects.get(id=id)
+
+        return render(request,'campania_estadistica.html',context)
+
+class LandingsCampaniaView(View):
+
+    def get(self, request, format=None):
+        id = request.GET.get('id', '')
+
+        token = self.request.session['auth_token']
+
+        account = wrapper.Authemail()
+        response = account.users_me(token=token)
+
+        #Obtengo el usuario
+        user = MyUser.objects.get(email=response['email'])
+        #Coloco variables por defecto
+        context = {}
+        context = variablesDashboard(context,user)
+
+        context['campania'] = Campania.objects.get(id=id)
+
+        return render(request,'campania_landings.html',context)
