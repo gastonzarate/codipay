@@ -7,5 +7,6 @@ urlpatterns =[
     url(r'^crear/', CrearCampaniaForm.as_view(), name='campania_crear'),
     url(r'^vistaprevia/', VistaPreviaCampania.as_view(), name='campania_vista_previa'),
     url(r'^publica/', PublicaCampania.as_view(), name='campania_publica'),
-
+    url(r'^estadisticas/', EstadisticasCampaniaView.as_view(), name='campania_estadisticas'),
+    url(r'^mislanding/', EstadisticasCampaniaView.as_view(), name='mis_landing_pages'),
 ]
