@@ -5,10 +5,12 @@
 {% block head %} 
 	{{block.super}} 
 	<link rel="stylesheet" type="text/css" href="{% static 'css/estilo_campania_crear.css' %}">
-	<script type="text/javascript" src="{% static 'js/crear_campania.js' %}"></script>
 	<link href="{% static "css/bootstrap-social.css" %}" rel="stylesheet">
 	<link href="{% static "css/font-awesome.css" %}" rel="stylesheet">
 	<link href="{% static "css/docs.css" %}" rel="stylesheet">
+	{% block javascript %}
+	<script type="text/javascript" src="{% static 'js/crear_campania.js' %}"></script>
+	{% endblock %}
 {% endblock %}
 
 {% block contenido %}

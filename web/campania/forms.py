@@ -32,6 +32,14 @@ class CampaniaForm(ModelForm):
              'max_ventas': forms.NumberInput(attrs={'class':'campo-texto','placeholder':'Ejemplo:5000'}),
         }
 
+class FotoCampaniaForm(ModelForm):
+    class Meta:
+        model = Campania
+        fields = ['fondo','logo']
+        widgets = {
+            'fondo': forms.FileInput(attrs={'required':True}),
+            'logo': forms.FileInput(attrs={'required': True}),
+        }
 
 
 

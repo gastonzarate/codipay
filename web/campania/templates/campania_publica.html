@@ -1,0 +1,48 @@
+{% extends "campania_crear.html" %}
+{% load staticfiles %}
+
+
+{% block head %} 
+	{{block.super}} 
+    <link rel="stylesheet" type="text/css" href="{% static 'css/estilo_campania_publica.css' %}">
+{% endblock %}
+
+{% block javascript %} 
+{% endblock %}
+
+
+{% block contenido %}
+	{{block.super}}	
+{% endblock %}
+
+{% block titulo %}Publica tu campaña{% endblock %}
+{% block subtitulo %}OBTENE EL CODIGO DE TU CAMPAÑA{% endblock %}
+	
+{% block num1 %}{% endblock %}
+{% block num2 %}{% endblock %}
+{% block num3 %}titulo-num-actual{% endblock %}
+
+
+{% block panel %}
+
+	<p>Enlace directo de tu campaña</p>
+    <input type="text" name="enlace" id="enlace" class="campo-texto">
+    <button>COPIAR</button>
+
+    <p>Insertar Boton</p>
+    <input type="checkbox" name="Pequeño">
+    <input type="checkbox" name="Mediano">
+    <input type="checkbox" name="Grande">
+
+    <button>OBTENER AHORA</button>
+
+    <p>Puedes vincular este boton con tu landing page de Codipay!</p>
+    <a href=""><button>Crear LandingPage</button></a>
+
+    <p>O copia este codigo e insertalo en tu sitio</p>
+    <textarea></textarea>
+    <button>COPIAR</button>
+
+    <button>PUBLLICAR</button>
+{% endblock %}	
+	

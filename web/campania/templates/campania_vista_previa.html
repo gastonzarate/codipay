@@ -1,0 +1,58 @@
+{% extends "campania_crear.html" %}
+{% load staticfiles %}
+
+
+{% block head %} 
+	{{block.super}} 
+    <link rel="stylesheet" type="text/css" href="{% static 'css/estilo_campania_vista_previa.css' %}">
+{% endblock %}
+
+{% block javascript %} 
+{% endblock %}
+
+
+
+{% block contenido %}
+	{{block.super}}	
+{% endblock %}
+
+{% block titulo %}Revisa tu campaña{% endblock %}
+{% block subtitulo %}VISTA PREVIA{% endblock %}
+	
+{% block num1 %}{% endblock %}
+{% block num2 %}titulo-num-actual{% endblock %}
+{% block num3 %}{% endblock %}
+
+
+{% block panel %}
+
+	<form method="post" action="{% url 'campania_publica' %}">
+    	{% csrf_token %}
+    	<div class="form-group">
+        	<p>Agrega aqui la imagen de fondo del Popup</p>
+        	{{form.fondo}}
+        </div>
+        <div class="form-group">
+        	<p>Agrega aqui la imagen del logo de tu empresa</p>
+        	{{form.logo}}
+        </div>
+        <div>
+            <img src="{% static 'Images/ejemplo-popup.jpg' %}" alt="Imagen Ejemplo PopUp" class="center-block imagen"> 
+        </div>
+        <div class="ver text-center">
+            <a class="" href=""><button class="btn btn-ver">VER</button></a>
+        </div>
+        <div class="derechos text-center">
+            <div class="derechos-texto">
+                <input type="checkbox" name="condiciones" required ><p class="derechos-texto text-center">Estoy en posesion de todos los derechos del contenido de mi campaña publicada a traves de Codipay</p>
+            </div>
+        </div>
+
+        <div class="text-right btn-siguien-panel">
+        	<button type="submit" class="btn btn-siguiente enviar">SIGUIENTE</button>
+        </div>
+
+	</form>
+
+{% endblock %}	
+	
