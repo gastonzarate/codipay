@@ -8,14 +8,22 @@ class RedSocial(models.Model):
     nombre = models.CharField(max_length=50)
     codigo_compartir = models.TextField()
 
+    def __str__(self):
+        return self.nombre.capitalize()
+
 #Cupon, Archivo
 class TipoCampania(models.Model):
     nombre = models.CharField(max_length=30)
 
+    def __str__(self):
+        return self.nombre
 
 class EstadoCampania(models.Model):
     nombre = models.CharField(max_length=50)
     descripcion = models.CharField(max_length=254)
+
+    def __str__(self):
+        return self.nombre
 
     def esCreada(self):
         return False
@@ -44,22 +52,22 @@ class Finalizada(EstadoCampania):
         return True
 
 class Campania(models.Model):
-    user = models.ForeignKey(MyUser)
+    user = models.ForeignKey(MyUser,blank=True, null=True)
     nombre = models.CharField(max_length=254)
     mensaje = models.CharField(max_length=110)
     redes_sociales = models.ManyToManyField(RedSocial)
-    conversiones = models.IntegerField()
-    fecha_inicio = models.DateField()
-    fecha_finalizacion = models.DateField()
-    max_ventas = models.IntegerField(null=True)
+    conversiones = models.IntegerField(blank=True, null=True)
+    fecha_inicio = models.DateField(blank=True, null=True)
+    fecha_finalizacion = models.DateField(blank=True, null=True)
+    max_ventas = models.IntegerField(blank=True, null=True)
     url_pagina_compartir = models.URLField()
-    url_terminos_condiciones = models.URLField()
-    url_politica_privacidad = models.URLField()
-    url_aviso_legal = models.URLField()
+    url_terminos_condiciones = models.URLField(blank=True, null=True)
+    url_politica_privacidad = models.URLField(blank=True, null=True)
+    url_aviso_legal = models.URLField(blank=True, null=True)
     tipo_campania = models.ForeignKey(TipoCampania)
-    estado_campania = models.ForeignKey(EstadoCampania)
+    estado_campania = models.ForeignKey(EstadoCampania, blank=True, null=True)
     archivo = models.FileField(upload_to='user/files/', blank=True, null=True)
-    archivo_url = models.URLField(null=True)
+    archivo_url = models.URLField(blank=True, null=True)
     fondo = models.ImageField(upload_to='user/campanias/fondo/', blank=True, null=True)
     logo = models.ImageField(upload_to='user/campanias/logo/', blank=True, null=True)
 

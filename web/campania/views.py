@@ -6,6 +6,7 @@ from inicio.functions import variablesDashboard
 from campania.models import Campania
 from campania.forms import CampaniaForm
 from django.core.urlresolvers import reverse
+from django.utils.timezone import now
 
 
 class CampaniaView(TemplateView):
@@ -67,7 +68,20 @@ class CrearCampaniaForm(FormView):
         return context
 
     def form_valid(self, form):
-        campania = form.save()
+        token = self.request.session['auth_token']
+
+        account = wrapper.Authemail()
+        response = account.users_me(token=token)
+
+        # Obtengo el usuario
+        user = MyUser.objects.get(email=response['email'])
+
+        campania = form.save(commit=False)
+
+        campania.user = user
+        campania.fecha_inicio = now()
+
+        campania.save()
 
     def get_success_url(self):
         return reverse('campanias')
