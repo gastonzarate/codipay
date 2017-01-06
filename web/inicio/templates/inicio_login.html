@@ -29,7 +29,7 @@
                     Welcome back {{ user.get_full_name }}.
                      <a href="{% url 'user-logout' %}">Logout</a>
                  -->
-                 {% if !(user and not user.is_anonymous) %}
+                 
                     <div class="login2">
 
                         <div class="row">
@@ -76,7 +76,7 @@
                      
                     </div>
                         
-                     {% endif %}
+                     
                 </div>
                 </div>
         </div>    
