@@ -37,7 +37,7 @@
 											<tr>
 				
 												<td><a href="{% url 'campania_detalle' %}?id={{cam.id}}">{{cam.nombre}}</a></td>
-												<td>{{cam.fecha_activacion}}</td>
+												<td>{{cam.fecha_inicio}}</td>
 												<td>
 													{% for red in cam.redes_sociales.all %}
 													<a href="" class="btn btn-social-icon btn-{{red.nombre}} btn-xs">
