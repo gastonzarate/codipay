@@ -3,7 +3,7 @@ from django.views.generic import TemplateView, FormView, View
 from authemail import wrapper
 from accounts.models import MyUser
 from inicio.functions import variablesDashboard
-from campania.models import Campania
+from campania.models import Campania, EstadoCampania
 from campania.forms import CampaniaForm, FotoCampaniaForm
 from django.core.urlresolvers import reverse
 from django.utils.timezone import now
@@ -77,11 +77,21 @@ class CrearCampaniaForm(FormView):
         # Obtengo el usuario
         user = MyUser.objects.get(email=response['email'])
 
+        #Creo la campania
         campania = form.save(commit=False)
-
+        #Le agrego el usuario
         campania.user = user
+        #Le agrego la fecha
         campania.fecha_inicio = now()
 
+        campania.estado_campania = EstadoCampania.objects.get(nombre='Creada')
+
+        #Guardo en la base de datos
+        campania.save()
+
+        #Le agrego las redes sociales
+        campania.redes_sociales = form.cleaned_data['redes_sociales']
+        # Guardo en la base de datos
         campania.save()
 
         self.request.session['id_campania'] = campania.id
