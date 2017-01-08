@@ -25,7 +25,7 @@ urlpatterns = [
     url(r'^ebook/', include('libro.urls')),
     url(r'^campaña/',include('campania.urls')),
 
-    url(r'^$', TemplateView.as_view(template_name='inicio_index.html'), name='inicio'),
+    url(r'^$', TemplateView.as_view(template_name='index.html'), name='inicio'),
     url(r'^',  include('inicio.urls')),
 
 

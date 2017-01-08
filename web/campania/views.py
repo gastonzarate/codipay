@@ -10,7 +10,7 @@ from django.utils.timezone import now
 
 
 class CampaniaView(TemplateView):
-    template_name = 'campania_home.html'
+    template_name = 'home_index.html'
 
     def get_context_data(self, **kwargs):
         context = super(CampaniaView, self).get_context_data(**kwargs)

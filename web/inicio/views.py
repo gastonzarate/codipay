@@ -22,7 +22,7 @@ def inicio(request):
     else:
         form_con = FormularioConsulta()
         form = FormularioConsulta()
-    return render(request,'inicio_index.html',{'form':form,'form_con':form_con})
+    return render(request,'index.html',{'form':form,'form_con':form_con})
 
 
 class SignupView(FormView):
