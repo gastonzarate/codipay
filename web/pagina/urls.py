@@ -1,14 +1,5 @@
 from django.conf.urls import include, url
-from pagina.views import Plantillas2
-from pagina.views import Plantilla1
-from pagina.views import Plantilla2
-from pagina.views import Plantilla3
-from pagina.views import Plantilla4
-from pagina.views import Plantilla5
-from pagina.views import Plantilla6
-from pagina.views import Plantilla7
-from pagina.views import Plantilla8
-from pagina.views import Plantilla9
+from pagina.views import *
 
 
 urlpatterns = [
@@ -23,5 +14,7 @@ urlpatterns = [
     url(r'^plantilla7/', Plantilla7.as_view(), name='plantilla7'),
     url(r'^plantilla8/', Plantilla8.as_view(), name='plantilla8'),
     url(r'^plantilla9/', Plantilla9.as_view(), name='plantilla9'),
+    url(r'^codigoqr/', CodigoQR.as_view(), name='codigo_qr'),
+    url(r'^codigoqrclientes', CodigoQRclientes.as_view(), name='codigoqr_clientes'),
 
 ]

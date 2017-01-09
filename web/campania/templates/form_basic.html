@@ -1,0 +1,47 @@
+{% extends "home_index.html" %}
+
+{% block contenido %}
+
+            <div class="row">
+                <div class="col-lg-12">
+                    <div class="ibox float-e-margins">
+                        <div class="ibox-title">
+                            <h5>Detalles de campaña.</small></h5>
+                        </div>
+                        <div class="ibox-content">
+                            <form method="get" class="form-horizontal">
+                                <div class="form-group"><label class="col-sm-2 control-label">Nombre de tu producto</label>
+
+                                    <div class="col-sm-10"><input type="text" class="form-control"></div>
+                                </div>
+                                <div class="hr-line-dashed"></div>
+                               
+                                <div class="form-group"><label class="col-sm-2 control-label">Redes sociales <br/>
+                                    <small class="text-navy">Tus usuarios podran compartir en ellas</small></label>
+
+                                    <div class="col-sm-10"><label class="checkbox-inline"> 
+                                        <input type="checkbox" value="option1" id="inlineCheckbox1"> Facebook </label> <label class="checkbox-inline">
+                                        <input type="checkbox" value="option2" id="inlineCheckbox2"> Twitter </label> <label class="checkbox-inline">
+                                        <input type="checkbox" value="option3" id="inlineCheckbox3"> Linkedin </label>
+                                    </div>
+
+                                </div>
+
+                                <div class="form-group"><label class="col-sm-2 control-label">Mensaje cuando se comparta </br><small class="text-navy">(Max 110 caracteres.)</small></label>
+                                     <div class="col-sm-10"><input type="textarea" class="form-control"></div>
+                                </div>
+
+                                <div class="hr-line-dashed"></div>
+                                <div class="form-group"><label class="col-sm-2 control-label">Link pagina de destino</label>
+
+                                    <div class="col-sm-10"><input type="text" placeholder="http://www.guiagratuita.com" class="form-control"></div>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+      
+        
+
+{% endblock %}

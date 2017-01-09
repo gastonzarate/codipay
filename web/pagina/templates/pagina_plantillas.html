@@ -1,109 +1,9 @@
-{% load staticfiles %}
-<!DOCTYPE html>
-<html>
-
-<head>
-
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <title>INSPINIA | E-commerce</title>
-
-     <link href="{% static "Static_Full_Version/css/bootstrap.min.css" %}" rel="stylesheet">
-    <link href="{% static "Static_Full_Version/font-awesome/css/font-awesome.css" %}" rel="stylesheet">
-
-    <!-- Toastr style -->
-    <link href="{% static "Static_Full_Version/css/plugins/toastr/toastr.min.css" %}" rel="stylesheet">
-
-    <link href="{% static "Static_Full_Version/css/animate.css" %}" rel="stylesheet">
-    <link href="{% static "Static_Full_Version/css/style.css" %}" rel="stylesheet">
+{% extends "home_index.html" %}
 
 
+{% block contenido %}
 
-</head>
-
-<body>
-
-<div id="wrapper">
-
-    <nav class="navbar-default navbar-static-side" role="navigation">
-        <div class="sidebar-collapse">
-            <ul class="nav metismenu" id="side-menu">
-                <li class="nav-header">
-                    <div class="dropdown profile-element"> <span>
-                            <i class="fa fa-user" style="font-size: 5rem;"></i>
-                            <img alt="" class="img-circle" src="" style="height: 60px; width: 60px;" />
-                             </span>
-                        <a data-toggle="dropdown" class="dropdown-toggle" href="#">
-                            <span class="clear"> <span class="block m-t-xs"> <strong class="font-bold">{{nombre_completo}}</strong>
-                             </span></span> </a>
-                        <ul class="dropdown-menu animated fadeInRight m-t-xs">
-                            <li><a href="profile.html">Profile</a></li>
-                           <li class="divider"></li>
-                            <li><a href="login.html">Logout</a></li>
-                        </ul>
-                    </div>
-                    <div class="logo-element">
-                        IN+
-                    </div>
-                </li>
-                <li>
-                    <a href="#"><i class="fa fa-shopping-cart"></i> <span class="nav-label">Landing Page</span><span class="fa arrow"></span></a>
-                    <ul class="nav nav-second-level collapse">
-                        <li><a href="{% url 'plantillas2' %}">Crear Landing Pages</a></li>
-                        <li><a href="ecommerce_products_grid.html">Mis Landing Pages</a></li>
-                     </ul>
-                </li>
-               
-                <li class="">
-                    <a target="_blank" href="landing.html"><i class="fa fa-star"></i> <span class="nav-label">Campañas</span> </a>
-                </li>
-                
-            </ul>
-
-        </div>
-    </nav>
-
-    <div id="page-wrapper" class="gray-bg">
-        <div class="row border-bottom">
-        <nav class="navbar navbar-static-top white-bg" role="navigation" style="margin-bottom: 0">
-            <ul class="nav navbar-top-links navbar-right">
-                <li>
-                    <span class="m-r-sm text-muted welcome-message">Bienvenido!</span>
-                </li>
-                
-                
-
-                <li>
-                    <a href="login.html">
-                        <i class="fa fa-sign-out"></i> Salir
-                    </a>
-                </li>
-                
-            </ul>
-
-        </nav>
-        </div>
-        
-        <div class="row wrapper border-bottom    white-bg page-heading">
-            <div class="col-lg-10">
-                <h2>Elige tu plantilla preferida</h2>
-                <ol class="breadcrumb">
-                    <li>
-                        <a href="index.html">Inicio</a>
-                    </li>
-                    <li class="active">
-                        <strong>Crear Landing Page</strong>
-                    </li>
-                </ol>
-            </div>
-            <div class="col-lg-2">
-
-            </div>
-        </div>
-
-        <div class="wrapper wrapper-content animated fadeInRight">
-            <div class="row">
+    <div class="row">
                 <div class="col-md-3">
                     <div class="ibox">
                         <div class="ibox-content product-box">
@@ -291,6 +191,7 @@
 
             </div>
             <div class="row">
+                
                 <div class="col-md-3">
                     <div class="ibox">
                         <div class="ibox-content product-box">
@@ -314,33 +215,8 @@
                     </div>
                 </div>
                 
-
-
-
-        </div>
-        <div class="footer">
-            <div class="pull-right">
-                All Rights Reserved.
-            </div>
-            <div>
-                <strong>Copyright</strong> CODI Company &copy; 2017
-            </div>
+        
         </div>
 
-    </div>
-</div>
 
-
-
-<!-- Mainly scripts -->
-<script src="{% static "Static_Full_Version/js/jquery-2.1.1.js" %}"></script>
-<script src="{% static "Static_Full_Version/js/bootstrap.min.js" %}"></script>
-<script src="{% static "Static_Full_Version/js/plugins/metisMenu/jquery.metisMenu.js" %}"></script>
-
-<!-- Custom and plugin javascript -->
-<script src="{% static "Static_Full_Version/js/inspinia.js" %}"></script>
-<script src="{% static "Static_Full_Version/js/plugins/pace/pace.min.js" %}"></script>
-
-</body>
-
-</html>
+{% endblock %}
