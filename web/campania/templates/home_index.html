@@ -2,7 +2,7 @@
 <!DOCTYPE html>
 <html>
 
-<head>
+<head>  
 
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -11,9 +11,13 @@
 
     <link href="{% static "Static_Full_Version/css/bootstrap.min.css" %}" rel="stylesheet">
     <link href="{% static "Static_Full_Version/font-awesome/css/font-awesome.css" %}" rel="stylesheet">
-
     <link href="{% static "Static_Full_Version/css/animate.css" %}" rel="stylesheet">
     <link href="{% static "Static_Full_Version/css/style.css" %}" rel="stylesheet">
+    <link href="{% static "Static_Full_Version/css/plugins/dropzone/basic.css" %}" rel="stylesheet">
+    <link href="{% static "Static_Full_Version/css/plugins/dropzone/dropzone.css" %}" rel="stylesheet">
+    <link href="{% static "Static_Full_Version/css/plugins/jasny/jasny-bootstrap.min.css" %}" rel="stylesheet">
+    <link href="{% static "Static_Full_Version/css/plugins/codemirror/codemirror.css" %}" rel="stylesheet">
+    <script type="text/javascript" src="{% static 'js/crear_campania.js' %}"></script>
 
 </head>
 
@@ -236,6 +240,16 @@
 
     <!-- Sparkline demo data  -->
     <script src="{% static "Static_Full_Version/js/demo/sparkline-demo.js" %}"></script>
+
+<!-- Jasny -->
+    <script src="{% static "Static_Full_Version/js/plugins/jasny/jasny-bootstrap.min.js" %}"></script>
+
+    <!-- DROPZONE -->
+    <script src="{% static "Static_Full_Version/js/plugins/dropzone/dropzone.js" %}"></script>
+
+    <!-- CodeMirror -->
+    <script src="{% static "Static_Full_Version/s/plugins/codemirror/codemirror.js" %}"></script>
+    <script src="{% static "Static_Full_Version/js/plugins/codemirror/mode/xml/xml.js" %}"></script>
 
     <script>
         $(document).ready(function() {

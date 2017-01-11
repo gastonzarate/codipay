@@ -117,7 +117,7 @@
 
 	width: 280px;
 	color: #FFF;
-	background-color: #FF0A40;
+	background-color: #1AB394;
 	height: 35px;
 	font-family: arimo;
 	border-radius: 6px;
@@ -127,7 +127,7 @@
 
 .login-btn:hover{
 
-	background-color: #f21042;
+	background-color: #5BC4C8;
 }
 
 .olvido-pass{

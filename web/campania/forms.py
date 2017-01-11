@@ -9,27 +9,27 @@ class CampaniaForm(ModelForm):
                   'url_politica_privacidad','url_aviso_legal','tipo_campania','archivo','archivo_url','max_ventas']
         widgets = {
              'nombre': forms.TextInput(attrs={'placeholder':'Ejemplo: Guia Gratuita: Como Vivir En Plenitud', 'required': True,
-                                             'class': 'campo-texto'}),
+                                             'class': 'form-control'}),
              'mensaje': forms.Textarea(attrs={'placeholder':'La guia Gratuita del Escritor y Coach Andres Bossi, es un '
                                                                          'manual de vida que no te pudes permitir dejar de leer ¡Descarga la '
-                                                                         'tuya gratis!', 'required': True, 'class':'campo-mensaje campo-texto'}),
+                                                                         'tuya gratis!', 'required': True, 'class':'form-control'}),
              'redes_sociales': forms.CheckboxSelectMultiple(attrs={}),
-             'fecha_finalizacion': forms.DateInput(attrs={'class':'campo-texto','type':'date'}),
+             'fecha_finalizacion': forms.DateInput(attrs={'class':'form-control','type':'date'}),
              'url_pagina_compartir': forms.URLInput(attrs={'required':True, 'placeholder':'Ejemplo: http://www.guiagratuita.com',
-                                                           'type':'url','class':'campo-texto'}),
-             'url_terminos_condiciones': forms.URLInput(attrs={'class':'campo-texto',
+                                                           'type':'url','class':'form-control'}),
+             'url_terminos_condiciones': forms.URLInput(attrs={'class':'form-control',
                                                                'placeholder':'Ejemplo: http://www.guiagratuita.com/terminos_condiciones'}),
-             'url_politica_privacidad': forms.URLInput(attrs={'class':'campo-texto',
+             'url_politica_privacidad': forms.URLInput(attrs={'class':'form-control',
                                                               'placeholder':'Ejemplo: http://www.guiagratuita.com/privacidad'}),
-             'url_aviso_legal': forms.URLInput(attrs={'class':'campo-texto',
+             'url_aviso_legal': forms.URLInput(attrs={'class':'form-control',
                                                       'placeholder':'Ejemplo: http://www.guiagratuita.com/legal'}),
              'tipo_campania': forms.Select(attrs={'required':True}),
-             'archivo': forms.FileInput(attrs={'class':'archivo'}),
+             'archivo': forms.FileInput(attrs={}),
              'archivo_url': forms.URLInput(attrs={'type':'url','class':'archivo',
                                                   'placeholder':'http://www.guiagratuita.com/vivirenplenitud_PDF',
-                                                    'class':'campo-texto'
+                                                    'class':'form-control'
                                                   }),
-             'max_ventas': forms.NumberInput(attrs={'class':'campo-texto','placeholder':'Ejemplo:5000'}),
+             'max_ventas': forms.NumberInput(attrs={'class':'form-control','placeholder':'Ejemplo:5000'}),
         }
 
 class FotoCampaniaForm(ModelForm):

@@ -53,6 +53,7 @@
 				    	<p>Escribe el mensaje que quieres que las personas compartan</p>
 				    	{{form.mensaje}}
 				    	<p class="text-right">Max 110 caracteres</p>
+				    	{{form.errors}}
 				    </div>
 				    <div class="form-group">
 				    	<p>Introduce el link de tu pagina de destino</p>
@@ -122,6 +123,7 @@
 			    	<button type="submit" class="btn btn-siguiente enviar">SIGUIENTE</button>
 			    </div>
 			</form>
+		</div>	
 			{% endblock %}
 		</div>
 </div>
