@@ -4,6 +4,7 @@
 
 <head>  
 
+    {% block head %}
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
@@ -17,8 +18,10 @@
     <link href="{% static "Static_Full_Version/css/plugins/dropzone/dropzone.css" %}" rel="stylesheet">
     <link href="{% static "Static_Full_Version/css/plugins/jasny/jasny-bootstrap.min.css" %}" rel="stylesheet">
     <link href="{% static "Static_Full_Version/css/plugins/codemirror/codemirror.css" %}" rel="stylesheet">
-    <script type="text/javascript" src="{% static 'js/crear_campania.js' %}"></script>
+    
+    
 
+    {% endblock %}
 </head>
 
 <body>

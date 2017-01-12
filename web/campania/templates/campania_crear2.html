@@ -1,0 +1,130 @@
+{% extends "home.html" %}
+{% load staticfiles %}
+
+
+{% block head %} 
+	{{block.super}} 
+	<link rel="stylesheet" type="text/css" href="{% static 'css/estilo_campania_crear.css' %}">
+	<link href="{% static "css/bootstrap-social.css" %}" rel="stylesheet">
+	<link href="{% static "css/font-awesome.css" %}" rel="stylesheet">
+	<link href="{% static "css/docs.css" %}" rel="stylesheet">
+	{% block javascript %}
+	<script type="text/javascript" src="{% static 'js/crear_campania.js' %}"></script>
+	{% endblock %}
+{% endblock %}
+
+{% block contenido %}
+	<div class="row">
+		<div class="col-md-4 col-md-offset-2 col-lg-4 col-lg-offset-2 col-sm-4 col-sm-offset-2 col-xs-4 col-xs-offset-2">
+			<h1 class="titulo-campania ">{%block titulo %}Crea Una Nueva Campaña{% endblock %}</h1>
+		</div>
+		<div class="col-md-1 col-md-offset-1 col-lg-1 col-lg-offset-1 col-sm-1 col-sm-offset-1 col-xs-1 col-xs-offset-1">
+			 <h3 class="titulo-num text-center {% block num1 %}titulo-num-actual{% endblock %}">1</h3>
+		</div>
+		<div class="col-md-1 col-lg-1 col-sm-1 col-xs-1">
+			 <h3 class="titulo-num text-center {% block num2 %}{% endblock %}">2</h3>
+		</div>
+		<div class="col-md-1 col-sm-1 col-lg-1 col-xs-1">
+			 <h3 class="titulo-num text-center {% block num3 %} {% endblock %}">3</h3>
+		</div>
+	</div>
+	<div class=row>
+		<div class="col-md-8 col-md-offset-2 col-sm-8 col-sm-offset-2 col-lg-8 col-lg-offset-2 col-xs-8 col-xs-offset-2 subtitulo-campania-bloque text-left">	
+			<h2 class="subtitulo-campania">{% block subtitulo %}DETALLES DE CAMPAÑA{% endblock %}</h2>
+		</div>
+	</div>
+	<div class="row">
+		<div class="col-md-8 col-md-offset-2 col-xs-8 col-xs-offset-2 col-lg-8 col-lg-offset-2 col-sm-8 col-sm-offset-2 formulario-campania">
+		{% block panel %}
+			<form method="post" action="{% url 'campania_crear' %}">
+			    <div id="principal">
+			    {% csrf_token %}
+				    <div class="form-group">
+				    	<p>Agrega aqui el nombre de tu producto</p>
+				    	{{form.nombre}}
+				    </div>
+				    <div class="form-group">
+				    	<p>Elige las redes sociales en las que tus usuarios pueden compartir tu anuncio</p>
+				    	<div class="checkbox-group required"> 
+				    		{{form.redes_sociales}}	
+				    	</div>
+				    </div>
+				    <div class="form-group">
+				    	<p>Escribe el mensaje que quieres que las personas compartan</p>
+				    	{{form.mensaje}}
+				    	<p class="text-right">Max 110 caracteres</p>
+				    	{{form.errors}}
+				    </div>
+				    <div class="form-group">
+				    	<p>Introduce el link de tu pagina de destino</p>
+				    	<div class="input-group">
+				    		<span class="input-group-addon">
+								<i class="glyphicon glyphicon-link"></i>
+							</span>
+				    		{{form.url_pagina_compartir}}
+						</div>
+				    </div>
+				    <div class="form-group">
+				    	<p>Escoge el tipo de campaña</p>
+				    	{{form.tipo_campania}}
+				    </div>
+				    <div class="form-group" id="archivo">
+				    	<p>Sube el archivo que deseas compartir o bien coloca la URL donde se encuentra</p>
+				    	{{form.archivo}}
+				    	<div class="input-group">
+				    		<span class="input-group-addon">
+								<i class="glyphicon glyphicon-link"></i>
+							</span>
+				    		{{form.archivo_url}}
+						</div>
+				    </div>
+				</div>
+			    <div id="configuraciones-avanzadas">
+			    	<p  class="opciones-avanzadas"> <i class="fa fa-plus-circle" aria-hidden="true"></i>  Configurar opciones avanzadas</p>
+			    </div>
+			    <div id="secundario">
+			    	<div class="form-group">
+				    	<p>Numero maximo de ventas disponible para esta campaña</p>
+				    	{{form.max_ventas}}
+				    </div>
+				    <div class="form-group">
+				    	<p>Valido hasta</p>
+				    	{{form.fecha_finalizacion}}
+				    </div>
+				    <div class="form-group">
+				    	<p>Introduce tu URL de Terminos y condiciones</p>
+				    	<div class="input-group">
+				    		<span class="input-group-addon">
+								<i class="glyphicon glyphicon-link"></i>
+							</span>
+				    		{{form.url_terminos_condiciones}}
+						</div>
+				    </div>
+				    <div class="form-group">
+				    	<p>Introduce tu URL de Politica de Privacidad</p>
+				    	<div class="input-group">
+				    		<span class="input-group-addon">
+								<i class="glyphicon glyphicon-link"></i>
+							</span>
+				    		{{form.url_politica_privacidad}}
+						</div>
+				    </div>
+				    <div class="form-group">
+				    <p>Introduce tu URL de Politica de Privacidad</p>
+				    	<div class="input-group">
+				    		<span class="input-group-addon">
+								<i class="glyphicon glyphicon-link"></i>
+							</span>
+				    		{{form.url_aviso_legal}}
+						</div>
+				    </div>
+			    </div>
+			    <div class="text-right btn-siguien-panel">
+			    	<button type="submit" class="btn btn-siguiente enviar">SIGUIENTE</button>
+			    </div>
+			</form>
+		</div>	
+			{% endblock %}
+		</div>
+</div>
+{% endblock %}

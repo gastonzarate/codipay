@@ -50,7 +50,7 @@ class DetalleCampaniaView(View):
         return render(request,'campania_detalle.html',context)
 
 class CrearCampaniaForm(FormView):
-    template_name = 'form_basic.html'
+    template_name = 'campania_crear.html'
     form_class = CampaniaForm
 
     def get_context_data(self, **kwargs):
