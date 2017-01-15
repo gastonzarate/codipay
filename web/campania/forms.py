@@ -37,9 +37,8 @@ class FotoCampaniaForm(ModelForm):
         model = Campania
         fields = ['fondo','logo']
         widgets = {
-            'fondo': forms.FileInput(attrs={'required':True}),
-            'logo': forms.FileInput(attrs={'required': True}),
+            'fondo': forms.FileInput(attrs={}),
+            'logo': forms.FileInput(attrs={}),
         }
-
 
 

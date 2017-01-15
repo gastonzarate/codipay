@@ -115,7 +115,11 @@ class VistaPreviaCampania(FormView):
         # Obtengo el usuario
         user = MyUser.objects.get(email=response['email'])
         # Coloco variables por defecto
+
+
         context = variablesDashboard(context,user)
+
+        return context
 
     def form_valid(self, form):
         id_campania = self.request.session['id_campania']
@@ -123,12 +127,12 @@ class VistaPreviaCampania(FormView):
 
         campania = Campania.objects.get(id=id_campania)
 
-        campania.foto = form.cleaned_data['foto']
+        campania.fondo = form.cleaned_data['fondo']
         campania.logo = form.cleaned_data['logo']
 
         campania.save()
 
-        return super(FotoCampaniaForm, self).form_valid(form)
+        return super(VistaPreviaCampania, self).form_valid(form)
 
     def get_success_url(self):
         return reverse('campania_publica')
@@ -197,3 +201,49 @@ class LandingsCampaniaView(TemplateView):
         #context['landing'] = Campania.objects.get(id=id)
 
         return context
+
+class PopupCampaniaView(TemplateView):
+    template_name = 'campania_vp_popup.html'
+
+    def get_context_data(self, **kwargs):
+        context = super(PopupCampaniaView, self).get_context_data(**kwargs)
+
+        token = self.request.session['auth_token']
+
+        account = wrapper.Authemail()
+        response = account.users_me(token=token)
+
+        #Obtengo el usuario
+        user = MyUser.objects.get(email=response['email'])
+        #Coloco variables por defecto
+        context = variablesDashboard(context,user)
+
+        context = variablesDashboard(context,user)
+
+        #context['landing'] = Campania.objects.get(id=id)
+
+        return context
+
+
+class CampaniaPersonalizarBoton(TemplateView):
+    template_name = 'campania_personalizar.html'
+
+    def get_context_data(self, **kwargs):
+        context = super(CampaniaPersonalizarBoton, self).get_context_data(**kwargs)
+
+        token = self.request.session['auth_token']
+
+        account = wrapper.Authemail()
+        response = account.users_me(token=token)
+
+        #Obtengo el usuario
+        user = MyUser.objects.get(email=response['email'])
+        #Coloco variables por defecto
+        context = variablesDashboard(context,user)
+
+        context = variablesDashboard(context,user)
+
+        #context['landing'] = Campania.objects.get(id=id)
+
+        return context
+
