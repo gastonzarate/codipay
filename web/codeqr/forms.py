@@ -20,7 +20,7 @@ class PromotionForm(ModelForm):
         model = Promotion
         fields = ['promotion','description_promotion','background','logo']
         widgets = {
-             'promotion': forms.TextInput(attrs={'placeholder':'Nike', 'required': True,
+             'promotion': forms.TextInput(attrs={'placeholder':'25% de descuento en maderas del hogar', 'required': True,
                                              'class': 'form-control'}),
-             'description_promotion': forms.TextInput(attrs={'placeholder':'New York', 'required': True, 'class':'form-control'}),
+             'description_promotion': forms.TextInput(attrs={'placeholder':'Promocion valida hasta el dia 17/5', 'required': True, 'class':'form-control'}),
          }
