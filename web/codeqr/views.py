@@ -3,7 +3,53 @@ from django.views.generic import TemplateView, FormView
 
 from authemail import wrapper
 from codeqr.forms import *
-from home.functions import variablesDashboard
+from home.functions import variablesDashboard,getUser
+from codeqr.models import Commerce,Promotion,Client
+
+
+class CommerceView(TemplateView):
+    template_name = 'codeqr_commerce.html'
+
+
+    def get_context_data(self, **kwargs):
+        context = super(CommerceView, self).get_context_data(**kwargs)
+        token = self.request.session['auth_token']
+        user = getUser(token=token)
+        context = variablesDashboard(context,user)
+        #Code custom here
+        context['commerces'] = Commerce.objects.filter(user=user)
+        return context
+
+
+class PromotionView(TemplateView):
+    template_name = 'codeqr_commerce.html'
+
+
+    def get_context_data(self, **kwargs):
+        context = super(PromotionView, self).get_context_data(**kwargs)
+        token = self.request.session['auth_token']
+        user = getUser(token=token)
+        context = variablesDashboard(context,user)
+
+        #Code custom here
+        commerce = Commerce.objects.get(id=self.request['id_commerce'])
+        context['promotions'] = Promotion.objects.filter(commerce=commerce)
+        return context
+
+
+class ClientView(TemplateView):
+    template_name = 'codeqr_commerce.html'
+
+    def get_context_data(self, **kwargs):
+        context = super(ClientView, self).get_context_data(**kwargs)
+        token = self.request.session['auth_token']
+        user = getUser(token=token)
+        context = variablesDashboard(context, user)
+
+        # Code custom here
+        promotion = Promotion.objects.get(id=self.request['id_promotion'])
+        context['clients'] = promotion.clients
+        return context
 
 class CodigoQR(TemplateView):
     template_name = 'codeqr_codigo_qr.html'
@@ -24,30 +70,10 @@ class CodigoQR(TemplateView):
 
         return context
 
-class CodigoQRclientes(TemplateView):
-    template_name = 'codeqr_commerce.html'
-
-
-    def get_context_data(self, **kwargs):
-        context = super(CodigoQRclientes, self).get_context_data(**kwargs)
-
-        token = self.request.session['auth_token']
-
-        account = wrapper.Authemail()
-        response = account.users_me(token=token)
-
-        #Obtengo el usuario
-        user = MyUser.objects.get(email=response['email'])
-        #Coloco variables por defecto
-        context = variablesDashboard(context,user)
-
-        return context
-
-
 
 class CodigoQRcrear(FormView):
     template_name = 'codeqr_crear.html'
-    form_class = CodigoqrForm
+    form_class = CommerceForm
 
     def get_context_data(self, **kwargs):
         context = super(CodigoQRcrear, self).get_context_data(**kwargs)
