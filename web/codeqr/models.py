@@ -1,4 +1,4 @@
-    from django.db import models
+from django.db import models
 from accounts.models import MyUser
 
 class Commerce(models.Model):

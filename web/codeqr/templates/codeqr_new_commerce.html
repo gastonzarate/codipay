@@ -14,7 +14,7 @@
                 <div class="col-lg-12">
                     <div class="ibox float-e-margins">
                         <div class="ibox-title">
-                            <h5>Crear un negocio.</small></h5>
+                            <h5>Crear un negocio</small></h5>
                         </div>
                         <div class="ibox-content">
                             <form method="post" class="form-horizontal" action="{% url 'codigoqr_crear' %}">
@@ -23,7 +23,7 @@
                                     <div class="form-group"><label class="col-sm-2 control-label">Nombre de tu negocio</label>
                                     
 
-                                        <div class="col-sm-10">{{form.nombrenegocio}}</div>
+                                        <div class="col-sm-10">{{form.name_commerce}}</div>
 
                                     </div>
                                     <div class="hr-line-dashed"></div>
@@ -31,14 +31,14 @@
                                     <div class="form-group"><label class="col-sm-2 control-label">Ciudad</label>
                                     
 
-                                    <div class="col-sm-10">{{form.ciudad}}</div>
+                                    <div class="col-sm-10">{{form.city}</div>
 
                                     </div>
                                     <div class="hr-line-dashed"></div>
                                
 
                                     <div class="form-group"><label class="col-sm-2 control-label">Descripcion de tu negocio </br><small class="text-navy">(Max 500 caracteres.)</small></label>
-                                         <div class="col-sm-10">{{form.descripcion}}</div>
+                                         <div class="col-sm-10">{{form.description_commerce}}</div>
 
                                     </div>
                                     {{form.errors}}
