@@ -1,8 +1,5 @@
 {% extends "home_index.html" %}
 
-{% block head %}
-
-{% endblock %}
 
 {% block contenido %}
 	<div class="wrapper wrapper-content animated fadeInRight">
@@ -26,6 +23,15 @@
                         </div>
                     </div>
                 </div>
+                <form action="." method="post">
+                    {{form.photo}}
+                    {{form.first_name}}
+                    {{form.last_name}}
+                    {{form.company}}
+                    {{form.errors}}
+                </form>
+                <a href="{% url 'password_change_page' %}">Cambiar contraseña</a>
+
                 <div class="col-md-3">
                     <table class="table small m-b-xs">
                         <tbody>

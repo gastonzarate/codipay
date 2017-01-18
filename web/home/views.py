@@ -186,5 +186,3 @@ class PasswordChangeView(FormView):
     def form_valid(self, form):
         token = self.request.session['auth_token']
 
-class PerfilView(TemplateView):
-    template_name = 'inicio_perfil.html'

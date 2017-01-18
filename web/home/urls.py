@@ -22,6 +22,5 @@ urlpatterns = [
     url(r'^password/reset/success/$', PasswordResetSuccessView.as_view(), name='password_reset_success'),
     url(r'^password/change/$', PasswordChangeView.as_view(), name='password_change_page'),
     url(r'', include('social_django.urls', namespace='social')),
-    url(r'^perfil/$', PerfilView.as_view(), name='perfil'),
 
 ]
