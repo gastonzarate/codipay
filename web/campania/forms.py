@@ -1,4 +1,4 @@
-from campania.models import Campania
+from campania.models import *
 from django.forms import ModelForm
 from django import forms
 
@@ -37,9 +37,16 @@ class FotoCampaniaForm(ModelForm):
         model = Campania
         fields = ['fondo','logo']
         widgets = {
-            'fondo': forms.FileInput(attrs={'required':True}),
-            'logo': forms.FileInput(attrs={'required': True}),
+            'fondo': forms.FileInput(attrs={}),
+            'logo': forms.FileInput(attrs={}),
         }
 
 
-
+class BotonCampaniaForm(ModelForm):
+    class Meta:
+        model = BotonCampania
+        fields = ['texto','estilo']
+        widgets = {
+            'texto': forms.TextInput(attrs={'class':'form-control input-text'}),
+            'estilo': forms.HiddenInput(attrs={'class':'input-hidden estilo','name':'estilo'}),
+        }

@@ -4,6 +4,7 @@
 
 <head>  
 
+    {% block head %}
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
@@ -17,8 +18,10 @@
     <link href="{% static "Static_Full_Version/css/plugins/dropzone/dropzone.css" %}" rel="stylesheet">
     <link href="{% static "Static_Full_Version/css/plugins/jasny/jasny-bootstrap.min.css" %}" rel="stylesheet">
     <link href="{% static "Static_Full_Version/css/plugins/codemirror/codemirror.css" %}" rel="stylesheet">
-    <script type="text/javascript" src="{% static 'js/crear_campania.js' %}"></script>
+    
+    
 
+    {% endblock %}
 </head>
 
 <body>
@@ -35,7 +38,7 @@
                             <span class="clear"> <span class="block m-t-xs"> <strong class="font-bold">{{nombre_completo}}</strong>
                              </span></span> </a>
                         <ul class="dropdown-menu animated fadeInRight m-t-xs">
-                            <li><a href="profile.html">Profile</a></li>
+                            <li><a href="{% url 'perfil' %}">Profile</a></li>
                            <li class="divider"></li>
                             <li><a href="login.html">Logout</a></li>
                         </ul>
@@ -44,7 +47,7 @@
                         IN+
                     </div>
                 </li>
-               
+               <!--
             	<li>
                     <a href="#"><i class="fa fa-file"></i> <span class="nav-label">Landing Page</span><span class="fa arrow"></span></a>
                     <ul class="nav nav-second-level collapse">
@@ -63,10 +66,11 @@
                      </ul>
                 </li>
             	
+                -->
             	<li class="">
                     <a target="_blank" href="landing.html"><i class="fa fa-qrcode"></i> <span class="nav-label">Codigo QR</span><span class="fa arrow"></span> </a>
                     <ul class="nav nav-second-level collapse">
-                        <li><a href="{% url 'codigo_qr' %}">Crear Codigo QR</a></li>
+                        <li><a href="{% url 'codigoqr_crear' %}">Crear Codigo QR</a></li>
                         <li><a href="{% url 'codigoqr_clientes' %}">Mis clientes</a></li>
                     </ul>
                 </li>

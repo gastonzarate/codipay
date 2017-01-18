@@ -51,6 +51,13 @@ class Finalizada(EstadoCampania):
     def esFinalizada(self):
         return True
 
+
+
+class BotonCampania(models.Model):
+    texto = models.CharField(max_length=50,default='')
+    estilo = models.TextField(default='')
+
+
 class Campania(models.Model):
     user = models.ForeignKey(MyUser,blank=True, null=True)
     nombre = models.CharField(max_length=254)
@@ -70,6 +77,7 @@ class Campania(models.Model):
     archivo_url = models.URLField(blank=True, null=True)
     fondo = models.ImageField(upload_to='user/campanias/fondo/', blank=True, null=True)
     logo = models.ImageField(upload_to='user/campanias/logo/', blank=True, null=True)
+    boton = models.ForeignKey(BotonCampania, null=True, blank=True)
 
 
 class CuponCampania(models.Model):
@@ -78,6 +86,7 @@ class CuponCampania(models.Model):
     nombre_beneficiario = models.CharField(max_length=254)
     email_beneficiario = models.EmailField()
     usado = models.BooleanField(default=False)
+
 
 
 

@@ -4,7 +4,7 @@ from authemail import wrapper
 from accounts.models import MyUser
 from home.functions import variablesDashboard
 from campania.models import Campania, EstadoCampania
-from campania.forms import CampaniaForm, FotoCampaniaForm
+from campania.forms import CampaniaForm, FotoCampaniaForm, BotonCampaniaForm
 from django.core.urlresolvers import reverse
 from django.utils.timezone import now
 
@@ -50,7 +50,7 @@ class DetalleCampaniaView(View):
         return render(request,'campania_detalle.html',context)
 
 class CrearCampaniaForm(FormView):
-    template_name = 'form_basic.html'
+    template_name = 'campania_crear.html'
     form_class = CampaniaForm
 
     def get_context_data(self, **kwargs):
@@ -115,20 +115,22 @@ class VistaPreviaCampania(FormView):
         # Obtengo el usuario
         user = MyUser.objects.get(email=response['email'])
         # Coloco variables por defecto
+
         context = variablesDashboard(context,user)
+
+        return context
 
     def form_valid(self, form):
         id_campania = self.request.session['id_campania']
 
-
         campania = Campania.objects.get(id=id_campania)
 
-        campania.foto = form.cleaned_data['foto']
+        campania.fondo = form.cleaned_data['fondo']
         campania.logo = form.cleaned_data['logo']
 
         campania.save()
 
-        return super(FotoCampaniaForm, self).form_valid(form)
+        return super(VistaPreviaCampania, self).form_valid(form)
 
     def get_success_url(self):
         return reverse('campania_publica')
@@ -164,6 +166,7 @@ class PublicaCampania(TemplateView):
         context = super(PublicaCampania, self).get_context_data(**kwargs)
 
         token = self.request.session['auth_token']
+        id = self.request.session['id_campania']
 
         account = wrapper.Authemail()
         response = account.users_me(token=token)
@@ -172,6 +175,8 @@ class PublicaCampania(TemplateView):
         user = MyUser.objects.get(email=response['email'])
         #Coloco variables por defecto
         context = variablesDashboard(context,user)
+
+        context['campania'] = Campania.objects.get(id=id)
 
         return context
 
@@ -192,8 +197,72 @@ class LandingsCampaniaView(TemplateView):
         #Coloco variables por defecto
         context = variablesDashboard(context,user)
 
+
+        #context['landing'] = Campania.objects.get(id=id)
+
+        return context
+
+class PopupCampaniaView(TemplateView):
+    template_name = 'campania_vp_popup.html'
+
+    def get_context_data(self, **kwargs):
+        context = super(PopupCampaniaView, self).get_context_data(**kwargs)
+
+        token = self.request.session['auth_token']
+
+        account = wrapper.Authemail()
+        response = account.users_me(token=token)
+
+        #Obtengo el usuario
+        user = MyUser.objects.get(email=response['email'])
+        #Coloco variables por defecto
+        context = variablesDashboard(context,user)
+
         context = variablesDashboard(context,user)
 
         #context['landing'] = Campania.objects.get(id=id)
 
         return context
+
+
+class CampaniaPersonalizarBoton(FormView):
+    template_name = 'campania_personalizar.html'
+    form_class = BotonCampaniaForm
+
+
+    def get_context_data(self, **kwargs):
+        context = super(CampaniaPersonalizarBoton, self).get_context_data(**kwargs)
+
+        token = self.request.session['auth_token']
+
+        account = wrapper.Authemail()
+        response = account.users_me(token=token)
+
+        #Obtengo el usuario
+        user = MyUser.objects.get(email=response['email'])
+        #Coloco variables por defecto
+        context = variablesDashboard(context,user)
+
+        context = variablesDashboard(context,user)
+
+        #context['landing'] = Campania.objects.get(id=id)
+
+        return context
+
+    def form_valid(self, form):
+
+        id_campania = self.request.session['id_campania']
+
+        campania = Campania.objects.get(id=id_campania)
+
+        # Creo el boton
+
+        btn = form.save()
+        campania.boton = btn
+        # Guardo en la base de datos
+        campania.save()
+
+        return super(CampaniaPersonalizarBoton, self).form_valid(form)
+
+    def get_success_url(self):
+        return reverse('campania_publica')

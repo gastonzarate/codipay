@@ -24,11 +24,19 @@ urlpatterns = [
     url(r'^pay/',include('pay.urls')),
     url(r'^ebook/', include('ebook.urls')),
     url(r'^campaña/',include('campania.urls')),
+<<<<<<< HEAD
     url(r'^landingpage/',include('landingpage.urls')),
     url(r'^')
 
     url(r'^$', TemplateView.as_view(template_name='index.html'), name='home'),
     url(r'^',  include('home.urls')),
+=======
+    url(r'^pagina/',include('pagina.urls')),
+    url(r'^codeqr/', include('codeqr.urls')),
+
+    url(r'^$', TemplateView.as_view(template_name='index.html'), name='inicio'),
+    url(r'^',  include('inicio.urls')),
+>>>>>>> b4a8743199f096e547bda196c5fb85762dd70c77
 
 
 ]
