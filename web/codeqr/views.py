@@ -1,7 +1,6 @@
 from django.core.urlresolvers import reverse
 from django.views.generic import TemplateView, FormView
 
-from authemail import wrapper
 from codeqr.forms import *
 from home.functions import variablesDashboard,getUser
 from codeqr.models import Commerce,Promotion,Client,StatePromotion,Active,Finished
@@ -83,7 +82,11 @@ class CommerceNewForm(FormView):
         return context
 
     def form_valid(self, form):
-        commerce = form.save()
+        token = self.request.session['auth_token']
+        user = getUser(token=token)
+
+        commerce = form.save(commit=False)
+        commerce.user = user
         commerce.save()
         return super(CommerceNewForm, self).form_valid(form)
 
@@ -94,7 +97,7 @@ class CommerceNewForm(FormView):
 
 class PromotionNewForm(FormView):
     template_name = 'codeqr_new_promotion.html'
-    form_class = CommerceForm
+    form_class = PromotionForm
 
     def get_context_data(self, **kwargs):
         context = super(PromotionNewForm, self).get_context_data(**kwargs)
