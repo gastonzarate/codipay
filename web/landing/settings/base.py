@@ -1,5 +1,5 @@
 """
-Django settings for landing project on Heroku. For more info, see:
+Django settings for configuration project on Heroku. For more info, see:
 https://github.com/heroku/heroku-django-template
 
 For more information on this file, see
@@ -27,6 +27,14 @@ DEBUG = True
 #Facebook Keys
 SOCIAL_AUTH_FACEBOOK_KEY = os.environ.get('SOCIAL_AUTH_FACEBOOK_KEY')
 SOCIAL_AUTH_FACEBOOK_SECRET = os.environ.get('SOCIAL_AUTH_FACEBOOK_SECRET')
+SOCIAL_AUTH_FACEBOOK_SCOPE = ['email']
+SOCIAL_AUTH_FACEBOOK_PROFILE_EXTRA_PARAMS = {
+  'fields': 'id, name, email'
+}
+
+SOCIAL_AUTH_PROTECTED_USER_FIELDS = ['email',]
+SOCIAL_AUTH_USER_MODEL = 'accounts.MyUser'
+SOCIAL_AUTH_ASSOCIATE_BY_MAIL = True
 
 #Twitter keys
 SOCIAL_AUTH_TWITTER_KEY = os.environ.get('SOCIAL_AUTH_TWITTER_KEY')
@@ -49,7 +57,7 @@ SOCIAL_AUTH_LINKEDIN_EXTRA_DATA = [('firstName', 'first_name'),
                                    ('emailAddress', 'email_address')]
 
 #Redirect login
-SOCIAL_AUTH_LOGIN_REDIRECT_URL = "/"
+SOCIAL_AUTH_LOGIN_REDIRECT_URL = "/campañas"
 #Email configuracion login
 AUTH_EMAIL_VERIFICATION = True
 AUTH_USER_MODEL='accounts.MyUser'
@@ -71,12 +79,12 @@ INSTALLED_APPS = [
     'django.contrib.staticfiles',
     #Aplicaciones propias
     'accounts',
-    'inicio',
-    'libro',
+    'home',
+    'ebook',
     'core',
     'campania',
-    'pagina',
-    'pago',
+    'landingpage',
+    'pay',
     #Login social
     'social_django',
     #RestAutentication
@@ -146,13 +154,6 @@ WSGI_APPLICATION = 'landing.wsgi.application'
 
 # Database
 # https://docs.djangoproject.com/en/1.9/ref/settings/#databases
-
-# DATABASES = {
-#     'default': {
-#         'ENGINE': 'django.db.backends.sqlite3',
-#         'NAME': os.path.join(BASE_DIR, 'db.sqlite3'),
-#     }
-# }
 
 DATABASES = {
     'default': {

@@ -2,7 +2,7 @@ from django.shortcuts import render
 from django.views.generic import TemplateView, FormView, View
 from authemail import wrapper
 from accounts.models import MyUser
-from inicio.functions import variablesDashboard
+from home.functions import variablesDashboard
 from campania.models import Campania, EstadoCampania
 from campania.forms import CampaniaForm, FotoCampaniaForm
 from django.core.urlresolvers import reverse
