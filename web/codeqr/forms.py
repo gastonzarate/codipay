@@ -1,16 +1,16 @@
 from campania.models import *
 from django.forms import ModelForm
 from django import forms
-from codeqr.models import Codigoqr
+from codeqr.models import Commerce,Client,Promotion
 
-class CodigoqrForm(ModelForm):
+class CommerceForm(ModelForm):
     class Meta:
-        model = Codigoqr
-        fields = ['nombrenegocio','ciudad','descripcion']
+        model = Commerce
+        fields = ['name_commerce','city','description_commerce']
         widgets = {
-             'nombrenegocio': forms.TextInput(attrs={'placeholder':'Nike', 'required': True,
+             'name_commerce': forms.TextInput(attrs={'placeholder':'Nike', 'required': True,
                                              'class': 'form-control'}),
-             'ciudad': forms.TextInput(attrs={'placeholder':'New York', 'required': True, 'class':'form-control'}),
-             'descripcion': forms.TextInput(attrs={'class':'form-control','placeholder':'Just do it', 'required': True}),
+             'city': forms.TextInput(attrs={'placeholder':'New York', 'required': True, 'class':'form-control'}),
+             'description_commerce': forms.TextInput(attrs={'class':'form-control','placeholder':'Just do it', 'required': True}),
          }
 

@@ -59,7 +59,7 @@ def VistaPrevia(request):
 
 
 class CodigoQR(TemplateView):
-    template_name = 'codigo_qr.html'
+    template_name = 'codeqr_codigo_qr.html'
 
 
     def get_context_data(self, **kwargs):
@@ -78,7 +78,7 @@ class CodigoQR(TemplateView):
         return context
 
 class CodigoQRclientes(TemplateView):
-    template_name = 'codigoqr_clientes.html'
+    template_name = 'codeqr_commerce.html'
 
 
     def get_context_data(self, **kwargs):
