@@ -24,8 +24,8 @@
                                                 <tr>
                                                     <td><a data-toggle="tab" href="#company-2" class="client-link">{{pro.promotion}}</a></td>
                                                     <td class="client-status"><span class="label label-primary">{{neg.ciudad}}</span></td>
-                                                    <td><a data-toggle="tab" href="#company-2" class="client-link"> Clientes</a></td>
-                                                    <td><a data-toggle="tab" href="#company-2" class="client-link"> Finalizar</a></td>
+                                                    <td><a data-toggle="tab" href="{% url 'codeqr_client' %}?id_promotion={{pro.id}}" class="client-link"> Clientes</a></td>
+                                                    <td><a data-toggle="tab" href="{% url 'codeqr_promotion_finished' %}?id_promotion={{pro.id}}" class="client-link"> Finalizar</a></td>
                                                 </tr>
                                                 {% endfor %}
                                                 
