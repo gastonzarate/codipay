@@ -14,3 +14,13 @@ class CommerceForm(ModelForm):
              'description_commerce': forms.TextInput(attrs={'class':'form-control','placeholder':'Just do it', 'required': True}),
          }
 
+
+class PromotionForm(ModelForm):
+    class Meta:
+        model = Promotion
+        fields = ['promotion','description_promotion','background','logo']
+        widgets = {
+             'promotion': forms.TextInput(attrs={'placeholder':'Nike', 'required': True,
+                                             'class': 'form-control'}),
+             'description_promotion': forms.TextInput(attrs={'placeholder':'New York', 'required': True, 'class':'form-control'}),
+         }

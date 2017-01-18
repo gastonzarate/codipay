@@ -9,7 +9,6 @@ from django.views.generic.edit import FormView
 from authemail import wrapper
 from .forms import SignupForm, LoginForm, PasswordResetForm
 from .forms import PasswordResetVerifiedForm, PasswordChangeForm
-from accounts.models import MyUser
 
 
 def inicio(request):
@@ -95,7 +94,7 @@ class LoginView(FormView):
         return super(LoginView, self).form_valid(form)
 
     def get_success_url(self):
-        return reverse('campanias')
+        return reverse('codeqr_commerce')
 
 
 class LogoutView(View):
