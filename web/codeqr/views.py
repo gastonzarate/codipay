@@ -22,7 +22,7 @@ class CommerceView(TemplateView):
 
 
 class PromotionView(TemplateView):
-    template_name = 'codeqr_commerce.html'
+    template_name = 'codeqr_promotion.html'
 
 
     def get_context_data(self, **kwargs):
@@ -32,13 +32,13 @@ class PromotionView(TemplateView):
         context = variablesDashboard(context,user)
 
         #Code custom here
-        commerce = Commerce.objects.get(id=self.request['id_commerce'])
+        commerce = Commerce.objects.get(id=self.request.GET.get('id_commerce', ''))
         context['promotions'] = Promotion.objects.filter(commerce=commerce)
         return context
 
 
 class ClientView(TemplateView):
-    template_name = 'codeqr_commerce.html'
+    template_name = 'codeqr_client.html'
 
     def get_context_data(self, **kwargs):
         context = super(ClientView, self).get_context_data(**kwargs)
@@ -47,7 +47,7 @@ class ClientView(TemplateView):
         context = variablesDashboard(context, user)
 
         # Code custom here
-        promotion = Promotion.objects.get(id=self.request['id_promotion'])
+        promotion = Promotion.objects.get(id=self.request.GET.get('id_promotion',''))
         context['clients'] = promotion.clients
         return context
 
@@ -72,7 +72,7 @@ class CodigoQR(TemplateView):
 
 
 class CodigoQRcrear(FormView):
-    template_name = 'codeqr_crear.html'
+    template_name = 'codeqr_new_commerce.html'
     form_class = CommerceForm
 
     def get_context_data(self, **kwargs):
