@@ -4,7 +4,7 @@ from django.views.generic import TemplateView, FormView
 from authemail import wrapper
 from codeqr.forms import *
 from home.functions import variablesDashboard,getUser
-from codeqr.models import Commerce,Promotion,Client
+from codeqr.models import Commerce,Promotion,Client,StatePromotion,Active,Finished
 
 
 class CommerceView(TemplateView):
@@ -50,6 +50,13 @@ class ClientView(TemplateView):
         promotion = Promotion.objects.get(id=self.request.GET.get('id_promotion',''))
         context['clients'] = promotion.clients
         return context
+
+
+def FinishedPromotion(request):
+    id_promotion = request.GET.get('id_promotion', '')
+    promotion = Promotion.objects.get(id=id_promotion)
+    promotion.status = Finished.objects.all().first()
+    reverse('codeqr_promotion',kwargs={'id_promotion':id_promotion})
 
 class CodigoQR(TemplateView):
     template_name = 'codeqr_codigo_qr.html'

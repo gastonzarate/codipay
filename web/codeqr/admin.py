@@ -1,3 +1,11 @@
 from django.contrib import admin
+from codeqr.models import *
 
-# Register your models here.
+class AdminDefault(admin.ModelAdmin):
+    pass
+
+admin.site.register(Commerce,AdminDefault)
+admin.site.register(Promotion,AdminDefault)
+admin.site.register(Client,AdminDefault)
+admin.site.register(Finished,AdminDefault)
+admin.site.register(Active,AdminDefault)

@@ -1,12 +1,18 @@
 from django.db import models
 from accounts.models import MyUser
 
+class Client(models.Model):
+    name = models.CharField(max_length=254)
+    email = models.EmailField(max_length=254)
+
+
 class Commerce(models.Model):
     #Commerce
     user = models.ForeignKey(MyUser)
     name_commerce = models.CharField(max_length=254)
     city = models.CharField(max_length=254)
     description_commerce = models.CharField(max_length=500, blank=True, null=True)
+
 
 class StatePromotion(models.Model):
     name = models.CharField(max_length=50)
@@ -59,6 +65,3 @@ class Promotion(models.Model):
         return self.logo.url
 
 
-class Client(models.Model):
-    name = models.charField(max_length=254)
-    email = models.EmailField(max_length=254)
