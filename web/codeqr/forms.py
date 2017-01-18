@@ -1,7 +1,7 @@
 from campania.models import *
 from django.forms import ModelForm
 from django import forms
-from pagina.models import Codigoqr
+from codeqr.models import Codigoqr
 
 class CodigoqrForm(ModelForm):
     class Meta:

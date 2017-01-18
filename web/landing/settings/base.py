@@ -85,6 +85,7 @@ INSTALLED_APPS = [
     'campania',
     'landingpage',
     'pay',
+    'codeqr',
     #Login social
     'social_django',
     #RestAutentication

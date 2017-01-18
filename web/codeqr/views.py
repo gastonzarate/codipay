@@ -3,7 +3,7 @@ from django.views.generic import TemplateView, FormView
 
 from authemail import wrapper
 from codeqr.forms import *
-from inicio.functions import variablesDashboard
+from home.functions import variablesDashboard
 
 class CodigoQR(TemplateView):
     template_name = 'codigo_qr.html'
