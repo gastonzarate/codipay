@@ -18,7 +18,7 @@ class CommerceForm(ModelForm):
 class PromotionForm(ModelForm):
     class Meta:
         model = Promotion
-        fields = ['promotion','description_promotion','background','logo']
+        fields = ['promotion','description_promotion','background','logo','commerce']
         widgets = {
              'promotion': forms.TextInput(attrs={'placeholder':'25% de descuento en maderas del hogar', 'required': True,
                                              'class': 'form-control'}),
