@@ -57,7 +57,7 @@ SOCIAL_AUTH_LINKEDIN_EXTRA_DATA = [('firstName', 'first_name'),
                                    ('emailAddress', 'email_address')]
 
 #Redirect login
-SOCIAL_AUTH_LOGIN_REDIRECT_URL = "/campañas"
+SOCIAL_AUTH_LOGIN_REDIRECT_URL = "/codeqr/commerce"
 #Email configuracion login
 AUTH_EMAIL_VERIFICATION = True
 AUTH_USER_MODEL='accounts.MyUser'

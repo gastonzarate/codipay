@@ -1,7 +1,6 @@
 from django.core.urlresolvers import reverse
 from django.views.generic import TemplateView, FormView
 
-from authemail import wrapper
 from codeqr.forms import *
 from home.functions import variablesDashboard,getUser
 from codeqr.models import Commerce,Promotion,Client,StatePromotion,Active,Finished
@@ -64,51 +63,52 @@ class CodigoQR(TemplateView):
 
     def get_context_data(self, **kwargs):
         context = super(CodigoQR, self).get_context_data(**kwargs)
-
         token = self.request.session['auth_token']
-
-        account = wrapper.Authemail()
-        response = account.users_me(token=token)
-
-        #Obtengo el usuario
-        user = MyUser.objects.get(email=response['email'])
-        #Coloco variables por defecto
+        user = getUser(token=token)
         context = variablesDashboard(context,user)
 
         return context
 
 
-class CodigoQRcrear(FormView):
+class CommerceNewForm(FormView):
     template_name = 'codeqr_new_commerce.html'
     form_class = CommerceForm
 
     def get_context_data(self, **kwargs):
-        context = super(CodigoQRcrear, self).get_context_data(**kwargs)
-
+        context = super(CommerceNewForm, self).get_context_data(**kwargs)
         token = self.request.session['auth_token']
-
-        account = wrapper.Authemail()
-        response = account.users_me(token=token)
-
-        # Obtengo el usuario
-        user = MyUser.objects.get(email=response['email'])
-        # Coloco variables por defecto
+        user = getUser(token=token)
         context = variablesDashboard(context, user)
-
         return context
 
     def form_valid(self, form):
         token = self.request.session['auth_token']
+        user = getUser(token=token)
 
-        account = wrapper.Authemail()
-        response = account.users_me(token=token)
-
-        # Obtengo el usuario
-        user = MyUser.objects.get(email=response['email'])
-
-
-        return super(CodigoQRcrear, self).form_valid(form)
+        commerce = form.save(commit=False)
+        commerce.user = user
+        commerce.save()
+        return super(CommerceNewForm, self).form_valid(form)
 
     def get_success_url(self):
-        return reverse('campania_vista_previa')
+        return reverse('codeqr_promotion_new')
+
+
+
+class PromotionNewForm(FormView):
+    template_name = 'codeqr_new_promotion.html'
+    form_class = PromotionForm
+
+    def get_context_data(self, **kwargs):
+        context = super(PromotionNewForm, self).get_context_data(**kwargs)
+        token = self.request.session['auth_token']
+        user = getUser(token=token)
+        context = variablesDashboard(context, user)
+        return context
+
+    def form_valid(self, form):
+        return super(PromotionNewForm, self).form_valid(form)
+
+    def get_success_url(self):
+        return reverse('codeqr_preview')
 
