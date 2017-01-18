@@ -79,4 +79,11 @@ $(".input-radio").click(function(){
 
 });
 
+	$(".guardar").click(function(){
+
+		let botonstyle = boton.attr("style");
+		$(".estilo").val(botonstyle);
+
+	});
+
 });

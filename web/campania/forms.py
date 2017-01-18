@@ -1,4 +1,4 @@
-from campania.models import Campania
+from campania.models import *
 from django.forms import ModelForm
 from django import forms
 
@@ -42,3 +42,11 @@ class FotoCampaniaForm(ModelForm):
         }
 
 
+class BotonCampaniaForm(ModelForm):
+    class Meta:
+        model = BotonCampania
+        fields = ['texto','estilo']
+        widgets = {
+            'texto': forms.TextInput(attrs={'class':'form-control input-text'}),
+            'estilo': forms.HiddenInput(attrs={'class':'input-hidden estilo','name':'estilo'}),
+        }

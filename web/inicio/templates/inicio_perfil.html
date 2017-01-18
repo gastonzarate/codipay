@@ -1,0 +1,55 @@
+{% extends "home_index.html" %}
+
+{% block head %}
+
+{% endblock %}
+
+{% block contenido %}
+	<div class="wrapper wrapper-content animated fadeInRight">
+
+
+            <div class="row m-b-lg m-t-lg">
+                <div class="col-md-6">
+
+                    <div class="profile-image">
+                        <img src="{{foto}}" class="img-circle circle-border m-b-md" alt="profile">
+                    </div>
+                    <div class="profile-info">
+                        <div class="">
+                            <div>
+                                <h2 class="no-margins">
+                                    {{nombre.completo}}
+                                </h2>
+                                <h4>Co-founder of CodiPay</h4>
+                                
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <table class="table small m-b-xs">
+                        <tbody>
+                        <tr>
+                            <td>
+                                <strong>Lading Pages:</strong> 3
+                            </td>
+                        </tr>
+                        <tr>
+                        	<td>
+                                <strong>Campañas:</strong> 5
+                            </td>
+                        </tr>                        
+                        </tbody>
+                    </table>
+                </div>
+                <div class="col-md-3">
+                    <a href="#" class="btn btn-sm btn-primary"> Guardar </a>
+                </div>
+
+
+            </div>
+
+        </div>
+
+
+{% endblock %}

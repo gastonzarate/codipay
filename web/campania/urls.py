@@ -11,4 +11,5 @@ urlpatterns =[
     url(r'^mislanding/', LandingsCampaniaView.as_view(), name='mis_landing_pages'),
     url(r'^mivistaprevia/', PopupCampaniaView.as_view(), name='campania_popup'),
     url(r'^personalizarbtn/', CampaniaPersonalizarBoton.as_view(), name='campania_personalizar'),
+
 ]

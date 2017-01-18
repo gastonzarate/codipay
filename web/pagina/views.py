@@ -1,7 +1,10 @@
-from django.views.generic import TemplateView, FormView, View
+from django.core.urlresolvers import reverse
+from django.views.generic import TemplateView, FormView
+
 from authemail import wrapper
-from accounts.models import MyUser
+from codeqr.forms import *
 from inicio.functions import variablesDashboard
+
 
 # Create your views here.
 
@@ -197,40 +200,3 @@ class Plantilla9(TemplateView):
 
         return context
 
-class CodigoQR(TemplateView):
-    template_name = 'codigo_qr.html'
-
-
-    def get_context_data(self, **kwargs):
-        context = super(CodigoQR, self).get_context_data(**kwargs)
-
-        token = self.request.session['auth_token']
-
-        account = wrapper.Authemail()
-        response = account.users_me(token=token)
-
-        #Obtengo el usuario
-        user = MyUser.objects.get(email=response['email'])
-        #Coloco variables por defecto
-        context = variablesDashboard(context,user)
-
-        return context
-
-class CodigoQRclientes(TemplateView):
-    template_name = 'codigoqr_clientes.html'
-
-
-    def get_context_data(self, **kwargs):
-        context = super(CodigoQRclientes, self).get_context_data(**kwargs)
-
-        token = self.request.session['auth_token']
-
-        account = wrapper.Authemail()
-        response = account.users_me(token=token)
-
-        #Obtengo el usuario
-        user = MyUser.objects.get(email=response['email'])
-        #Coloco variables por defecto
-        context = variablesDashboard(context,user)
-
-        return context

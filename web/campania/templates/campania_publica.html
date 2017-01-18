@@ -51,7 +51,7 @@
 
                                 <div class="form-group">
                                         <label class="col-sm-2 control-label">Insertar boton</label>
-
+    
                                         <div class="col-sm-10">
 
                                             <label class="checkbox-inline"> 
@@ -61,8 +61,13 @@
                                             <label class="checkbox-inline">
                                             <input type="radio" value="option3" id="inlineCheckbox3" name="radiobtn"> Grande </label>
                                             <label class="checkbox-inline">
-                                            <input type="radio" value="option4" id="inlineCheckbox4" class="checkbox_check" name="radiobtn"> Personalizado </label>
+                                            {% if campania.boton %}
+
+                                            <input type="radio" value="option4" id="inlineCheckbox4" class="checkbox_check" name="radiobtn" checked="" "> Personalizado </label>
                                             
+                                            {% else %}
+                                            <input type="radio" value="option4" id="inlineCheckbox4" class="checkbox_check" name="radiobtn"> Personalizado </label>
+                                            {% endif %}
                                             <script>
                                             $(document).ready(function(){  
                                             
@@ -86,9 +91,15 @@
                                         <label class="col-sm-2 control-label">Boton</label>
 
                                         <div class="col-sm-10">
-                                            
-                                        <button class="btn  btn-danger" id="btn-ejemplo">OBTENER AHORA</button>
+                                        {% if campania.boton %}
 
+                                        <button style="{{campania.boton.estilo}}" id="btn-ejemplo">{{campania.boton.texto}}</button>
+                                        
+
+
+                                        {% else %}    
+                                        <button style="display: inline-block; padding: 6px 12px; margin-bottom: 0;  font-size: 14px; font-weight: normal; line-height: 1.42857143; text-align: center; white-space: nowrap; vertical-align: middle; -ms-touch-action: manipulation; touch-action: manipulation; cursor: pointer; -webkit-user-select: none; -moz-user-select: none; -ms-user-select: none;       user-select: none; background-image: none; border: 1px solid transparent; border-radius: 4px; background-color: #1AB394; color: #fff;" id="btn-ejemplo">OBTENER AHORA</button>
+                                        {% endif %}
                                         </div>
                                 </div>
                                 

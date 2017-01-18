@@ -4,7 +4,7 @@ from authemail import wrapper
 from accounts.models import MyUser
 from inicio.functions import variablesDashboard
 from campania.models import Campania, EstadoCampania
-from campania.forms import CampaniaForm, FotoCampaniaForm
+from campania.forms import CampaniaForm, FotoCampaniaForm, BotonCampaniaForm
 from django.core.urlresolvers import reverse
 from django.utils.timezone import now
 
@@ -116,14 +116,12 @@ class VistaPreviaCampania(FormView):
         user = MyUser.objects.get(email=response['email'])
         # Coloco variables por defecto
 
-
         context = variablesDashboard(context,user)
 
         return context
 
     def form_valid(self, form):
         id_campania = self.request.session['id_campania']
-
 
         campania = Campania.objects.get(id=id_campania)
 
@@ -168,6 +166,7 @@ class PublicaCampania(TemplateView):
         context = super(PublicaCampania, self).get_context_data(**kwargs)
 
         token = self.request.session['auth_token']
+        id = self.request.session['id_campania']
 
         account = wrapper.Authemail()
         response = account.users_me(token=token)
@@ -176,6 +175,8 @@ class PublicaCampania(TemplateView):
         user = MyUser.objects.get(email=response['email'])
         #Coloco variables por defecto
         context = variablesDashboard(context,user)
+
+        context['campania'] = Campania.objects.get(id=id)
 
         return context
 
@@ -196,7 +197,6 @@ class LandingsCampaniaView(TemplateView):
         #Coloco variables por defecto
         context = variablesDashboard(context,user)
 
-        context = variablesDashboard(context,user)
 
         #context['landing'] = Campania.objects.get(id=id)
 
@@ -225,8 +225,10 @@ class PopupCampaniaView(TemplateView):
         return context
 
 
-class CampaniaPersonalizarBoton(TemplateView):
+class CampaniaPersonalizarBoton(FormView):
     template_name = 'campania_personalizar.html'
+    form_class = BotonCampaniaForm
+
 
     def get_context_data(self, **kwargs):
         context = super(CampaniaPersonalizarBoton, self).get_context_data(**kwargs)
@@ -247,3 +249,20 @@ class CampaniaPersonalizarBoton(TemplateView):
 
         return context
 
+    def form_valid(self, form):
+
+        id_campania = self.request.session['id_campania']
+
+        campania = Campania.objects.get(id=id_campania)
+
+        # Creo el boton
+
+        btn = form.save()
+        campania.boton = btn
+        # Guardo en la base de datos
+        campania.save()
+
+        return super(CampaniaPersonalizarBoton, self).form_valid(form)
+
+    def get_success_url(self):
+        return reverse('campania_publica')

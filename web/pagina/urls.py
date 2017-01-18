@@ -16,5 +16,6 @@ urlpatterns = [
     url(r'^plantilla9/', Plantilla9.as_view(), name='plantilla9'),
     url(r'^codigoqr/', CodigoQR.as_view(), name='codigo_qr'),
     url(r'^codigoqrclientes', CodigoQRclientes.as_view(), name='codigoqr_clientes'),
+    url(r'^codigoqrcrear', CodigoQRcrear.as_view(), name='codigoqr_crear'),
 
 ]
