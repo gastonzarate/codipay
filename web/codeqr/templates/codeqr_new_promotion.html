@@ -22,6 +22,7 @@
                             <h5>Configuraciones de la portada</small></h5>
                         </div>
                         <div class="ibox-content">
+                            {% if exist_commerce %}
                             <form method="post" class="form-horizontal" action="{% url 'codeqr_promotion_new' %}" name="formulario" enctype="multipart/form-data">
                                
                                     {% csrf_token %}
@@ -115,6 +116,7 @@
                                 }
                                 </script>
 
+                                {{form.errors}}
                                                       
                                 <div class="form-group">
                                     <div class="col-sm-4 col-sm-offset-6">
@@ -123,7 +125,9 @@
                                 </div>
 
                             </form>
-
+                            {% else %}
+                            <a href="{% url 'codeqr_commerce_new' %}"><p>Primero debes crear tu Negocio. Haz click aqui para hacerlo !</p></a>
+                            {% endif %}
                         </div>
                     </div>
                 </div>

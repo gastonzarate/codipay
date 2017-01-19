@@ -1,6 +1,5 @@
 {% extends "home_index.html" %}
 
-
 {% block contenido %}
 
 	<div class="wrapper wrapper-content  animated fadeInRight">
@@ -33,7 +32,7 @@
                                                 
                                                 </tbody>
                                             {% else %}
-
+                                                <a href="{% url 'codeqr_commerce_new' %}"><p>No tienen ningun Negocio comienza por crear uno! </p></a>
                                             {% endif %}
                                             </table>
                                         </div>

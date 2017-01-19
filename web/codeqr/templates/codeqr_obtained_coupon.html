@@ -23,17 +23,23 @@
     <div class=" animated fadeInDown" style="margin: 40px;">
         
         <div class="hidden-xs">
-            <h1 class="font-bold" style="font-size: 4rem; font-weight: bold;"><span style=" color: #FFF;">Obten ahora mismo tu guia:</span> </br><span style="color: #FFF;"> "Como vivir en plenitud" </span></h1>
+            <h1 class="font-bold" style="font-size: 4rem; font-weight: bold;"><span style=" color: #FFF;">{{promotion}} </span></h1>
         </div>
         
         <div class="hidden-sm hidden-md hidden-lg">
-            <h1 class="font-bold" style="font-size: 2rem; font-weight: bold;"><span style=" color: #FFF;">Obten ahora mismo tu guia:</span> </br><span style="color: #FFF;"> "Como vivir en plenitud" </span></h1>
+            <h1 class="font-bold" style="font-size: 2rem; font-weight: bold;"><span style=" color: #FFF;">{{promotion}} </span></h1>
         </div>
         
 
         <div class="compartir">
             
-            <p style="color: #FFF; font-size: 1.5rem; margin-top: 60px;">Para continuar, selecciona tu mejor red social:</p>
+            <p style="color: #FFF; font-size: 1.5rem; margin-top: 60px;">{{promotion.description_promotion}}</p>
+
+            <p style="color: #FFF; font-size: 1.5rem; margin-top: 60px;font-weight:bold;">
+                {% block instructions %}
+                TE ENVIAMOS UN EMAIL CON EL CODIGO PARA QUE CANJEES TU PROMOCIÓN
+                {% endblock %}
+            </p>
             <div>
                 <a href="" class="btn btn-social-icon btn-facebook">
                     <span class="fa fa-facebook"></span>

@@ -51,8 +51,8 @@
             	<li>
                     <a href="#"><i class="fa fa-file"></i> <span class="nav-label">Landing Page</span><span class="fa arrow"></span></a>
                     <ul class="nav nav-second-level collapse">
-                        <li><a href="{% url 'plantillas' %}">Crear Landing Pages</a></li>
-                        <li><a href="{% url 'campanias' %}">Mis Landing Pages</a></li>
+                        <li><a href="{ url 'plantillas' %}">Crear Landing Pages</a></li>
+                        <li><a href="{ url 'campanias' %}">Mis Landing Pages</a></li>
                         
                      </ul>
                 </li>
@@ -60,8 +60,8 @@
                 <li class="">
                     <a target="_blank" href="landing.html"><i class="fa fa-star"></i> <span class="nav-label">Campañas</span><span class="fa arrow"></span> </a>
                     <ul class="nav nav-second-level collapse">
-                        <li><a href="{% url 'campania_crear' %}">Crear Campaña</a></li>
-                        <li><a href="{% url 'campanias' %}">Mis Campañas</a></li>
+                        <li><a href="{ url 'campania_crear' %}">Crear Campaña</a></li>
+                        <li><a href="{ url 'campanias' %}">Mis Campañas</a></li>
                         
                      </ul>
                 </li>
@@ -69,10 +69,10 @@
                 -->
             	<li class="">
                     <a target="_blank" href="landing.html"><i class="fa fa-qrcode"></i> <span class="nav-label">Codigo QR</span><span class="fa arrow"></span> </a>
-                    <ul class="nav nav-second-level collapse">
+                    <ul class="nav nav-second-level collapse in">
                         <li><a href="{% url 'codeqr_commerce_new' %}">Crear Negocio</a></li>
-                        <li><a href="{% url 'codeqr_commerce' %}">Mis Negocios</a></li>
                         <li><a href="{% url 'codeqr_promotion_new' %}">Crear Promocion</a></li>
+                        <li><a href="{% url 'codeqr_commerce' %}">Mis Negocios</a></li>
                         <li><a href="{% url 'codeqr_promotion_check' %}">Validar Codigo Promocion</a></li>
                     </ul>
                 </li>

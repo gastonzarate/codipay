@@ -82,9 +82,9 @@ INSTALLED_APPS = [
     'accounts',
     'home',
     'ebook',
-    'core',
-    'campania',
-    'landingpage',
+    #'core',
+    #'campania',
+    #'landingpage',
     'pay',
     'codeqr',
     #Login social

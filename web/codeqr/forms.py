@@ -1,4 +1,3 @@
-from campania.models import *
 from django.forms import ModelForm
 from django import forms
 from codeqr.models import Commerce,CouponPromotion,Promotion

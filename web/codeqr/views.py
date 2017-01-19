@@ -3,7 +3,7 @@ from django.shortcuts import render
 from django.views.generic import TemplateView, FormView
 
 from codeqr.forms import *
-from home.functions import variablesDashboard,getUser
+from home.functions import variablesDashboard,getUser, send_email
 from codeqr.models import Commerce,Promotion,Active,Finished,Obtained,Used,CouponPromotion
 
 
@@ -93,6 +93,7 @@ class PromotionNewForm(FormView):
         token = self.request.session['auth_token']
         user = getUser(token=token)
         context = variablesDashboard(context, user)
+        context['exist_commerce'] = (len(Commerce.objects.filter(user=user))>0)
         return context
 
     def form_valid(self, form):
@@ -117,7 +118,12 @@ def PromotionCouponForm(request,id_commerce,id_promotion):
                 coupon.promotion = promotion
                 coupon.status = Obtained.objects.all().first()
                 coupon.save()
-                return render(request,'codeqr_obtained_coupon.html',{'form':form,'promotion':promotion})
+
+                mensaje = "Felicitaciones por haber obtenido el beneficio, tu codigo de verificacion es %i" %(hash(coupon.email))
+                asunto = "Beneficio obtenido"
+                send_email(email=coupon.email,asunto=asunto,mensaje=mensaje)
+
+                return render(request,'codeqr_obtained_coupon.html',{'promotion':promotion})
             else:
                 return render(request,'codeqr_used_coupon.html')
     else:
@@ -138,7 +144,15 @@ class PreviewPromotionView(TemplateView):
         promotion = Promotion.objects.get(id=id_promotion)
 
         id_commerce = promotion.commerce.id
-        context['url'] = '/codeqr/%i/%i/' %(id_commerce,id_promotion)
+
+        extension = '/codeqr/%i/%i/' %(id_commerce,id_promotion)
+        context['url_obtained'] = '/codeqr/promotion/%i/%i/' % (id_commerce, id_promotion)
+        context['url'] = extension
+        context['url_complet'] = 'www.codipay.co' + extension
 
         return context
 
+def PromotionCouponObtained(request,id_commerce,id_promotion):
+    commerce = Commerce.objects.get(id=id_commerce)
+    promotion = Promotion.objects.get(commerce=commerce, id=id_promotion)
+    return render(request, 'codeqr_obtained_coupon.html', {'promotion': promotion})

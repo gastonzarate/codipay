@@ -4,7 +4,7 @@ from accounts.models import MyUser
 from authemail import wrapper
 
 
-def enviarEmail(email,asunto,mensaje):
+def send_email(email, asunto, mensaje):
     send_mail(subject=asunto,message="", from_email=settings.EMAIL_HOST_USER, recipient_list=[email] ,fail_silently=False,html_message=mensaje)
 
 def variablesDashboard(context,user):
