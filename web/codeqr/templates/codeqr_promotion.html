@@ -23,9 +23,22 @@
                                                 {% for pro in promotions %}
                                                 <tr>
                                                     <td><a data-toggle="tab" href="#company-2" class="client-link">{{pro.promotion}}</a></td>
-                                                    <td class="client-status"><span class="label label-primary">{{neg.ciudad}}</span></td>
-                                                    <td><a data-toggle="tab" href="{% url 'codeqr_client' %}?id_promotion={{pro.id}}" class="client-link"> Clientes</a></td>
-                                                    <td><a data-toggle="tab" href="{% url 'codeqr_promotion_finished' %}?id_promotion={{pro.id}}" class="client-link"> Finalizar</a></td>
+                                                    <td class="client-status">{{pro.status}}</td>
+                                                    <td class="client-status">{{pro.commerce}}</td>
+                                                    <td>
+                                                        <a href="{% url 'codeqr_coupon' %}?id_promotion={{pro.id}}">
+                                                            <span class="label label-primary">
+                                                                Ver Mis Clientes
+                                                            </span>
+                                                        </a>
+                                                    </td>
+                                                    <td>
+                                                        <a href="{% url 'codeqr_promotion_finished' %}?id_promotion={{pro.id}}" >
+                                                            <span class="label label-danger">
+                                                                Finalizar
+                                                            </span>
+                                                        </a>
+                                                    </td>
                                                 </tr>
                                                 {% endfor %}
                                                 

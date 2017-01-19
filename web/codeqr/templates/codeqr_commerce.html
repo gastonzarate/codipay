@@ -22,9 +22,15 @@
                                                 {% for neg in commerces %}
                                                 <tr>
                                                     <td><a data-toggle="tab" href="#company-2" class="client-link">{{neg.name_commerce}}</a></td>
-                                                    <td class="client-status"><span class="label label-primary">{{neg.city}}</span></td>
-                                                    <td class="client-status"><span class="label label-primary">
-                                                        <a href="{% url 'codeqr_promotion' %}?id_commerce={{neg.id}}">Promociones</a></span></td>
+                                                    <td class="client-status">{{neg.city}}</td>
+                                                    <td class="client-status">{{neg.description_commerce}}</td>
+                                                    <td class="client-status">
+                                                        <a href="{% url 'codeqr_promotion' %}?id_commerce={{neg.id}}">
+                                                            <span class="label label-primary">
+                                                                Ver Promociones
+                                                            </span>
+                                                        </a>
+                                                    </td>
                                                                                                        
 
                                                 </tr>

@@ -42,16 +42,22 @@ class StateCouponPromotion(models.Model):
     name = models.CharField(max_length=50)
     description = models.CharField(max_length=254)
 
+    def isObtained(self):
+        return (self.name=='Obtenido')
+
+    def isUsed(self):
+        return (self.name=='Usado')
+
     def __str__(self):
         return self.name
 
-class Obtained(StateCouponPromotion):
 
+class Obtained(StateCouponPromotion):
     def isObtained(self):
         return True
 
-class Used(StateCouponPromotion):
 
+class Used(StateCouponPromotion):
     def isUsed(self):
         return True
 
