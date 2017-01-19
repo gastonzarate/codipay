@@ -71,7 +71,6 @@ class Promotion(models.Model):
     #Image
     background = models.ImageField(upload_to='user/codeqr/backgrounds/', blank=True, null=True)
     logo = models.ImageField(upload_to='user/codeqr/logo/', blank=True, null=True)
-    hash_promotion = models.IntegerField()
 
 
     def get_background_url(self):
@@ -89,10 +88,9 @@ class Promotion(models.Model):
     def __str__(self):
         return self.promotion
 
-    def get_hash(self):
-        hash(str(self.id) + str(self.commerce.id) + self.promotion)
 
-class CuponPromotion(models.Model):
+
+class CouponPromotion(models.Model):
     client = models.ForeignKey(Client)
     date = models.DateTimeField(auto_now_add=True, blank=True)
     status = models.ForeignKey(StateCuponPromotion)
