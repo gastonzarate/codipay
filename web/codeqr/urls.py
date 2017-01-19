@@ -5,6 +5,7 @@ from codeqr.views import *
 urlpatterns = [
     #Logout URL
     url(r'^(\d)/(\d)', PromotionCouponForm, name='codeqr_promotion_client'),
+    url(r'^promotion/check', PromotionNewForm.as_view(), name='codeqr_promotion_check'),
     url(r'^promotion/new', PromotionNewForm.as_view(), name='codeqr_promotion_new'),
     url(r'^promotion/finished/', FinishedPromotion, name='codeqr_promotion_finished'),
     url(r'^promotion/preview/', PreviewPromotionView.as_view(), name='codeqr_promotion_preview'),
