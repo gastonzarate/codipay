@@ -29,3 +29,9 @@ class CouponPromotiontForm(ModelForm):
     class Meta:
         model = CouponPromotion
         fields = ['email','name']
+        widgets = {
+            'email': forms.TextInput(attrs={'placeholder': 'Email', 'required': True,
+                       'class': 'form-control', 'type': 'email'}),
+            'name': forms.TextInput(
+                attrs={'placeholder': 'Nombre', 'required': True, 'class': 'form-control'}),
+        }

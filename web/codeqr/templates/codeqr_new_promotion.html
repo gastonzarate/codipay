@@ -22,7 +22,7 @@
                             <h5>Configuraciones de la portada</small></h5>
                         </div>
                         <div class="ibox-content">
-                            <form method="post" class="form-horizontal" action="{% url 'codeqr_promotion_new' %}" name="formulario">
+                            <form method="post" class="form-horizontal" action="{% url 'codeqr_promotion_new' %}" name="formulario" enctype="multipart/form-data">
                                
                                     {% csrf_token %}
                                

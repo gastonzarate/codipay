@@ -1,10 +1,59 @@
-<!DOCTYPE html>
-<html lang="en">
+{% load staticfiles %}
+
+<html>
+
 <head>
-    <meta charset="UTF-8">
-    <title>Title</title>
+
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Descarga</title>
+
+    <link href="{% static "Static_Full_Version/css/bootstrap.min.css" %}" rel="stylesheet">
+    <link href="{% static "Static_Full_Version/font-awesome/css/font-awesome.css" %}" rel="stylesheet">
+    <link href="{% static "css/bootstrap-social.css" %}" rel="stylesheet">
+    <link href="{% static "Static_Full_Version/css/animate.css" %}" rel="stylesheet">
+    <link href="{% static "Static_Full_Version/css/style.css" %}" rel="stylesheet">
+
 </head>
-<body>
+
+<body class="gray-bg" style="background: url('{{promotion.get_background_url}}') no-repeat center; background-size: cover; min-height: 100%;">
+
+<img src="{{promotion.get_logo_url}}" style="height: 100px; width: 100px; margin: 30px;" class="img-rounded">
+    <div class=" animated fadeInDown" style="margin: 40px;">
+        
+        <div class="hidden-xs">
+            <h1 class="font-bold" style="font-size: 4rem; font-weight: bold;"><span style=" color: #FFF;">Obten ahora mismo tu guia:</span> </br><span style="color: #FFF;"> "Como vivir en plenitud" </span></h1>
+        </div>
+        
+        <div class="hidden-sm hidden-md hidden-lg">
+            <h1 class="font-bold" style="font-size: 2rem; font-weight: bold;"><span style=" color: #FFF;">Obten ahora mismo tu guia:</span> </br><span style="color: #FFF;"> "Como vivir en plenitud" </span></h1>
+        </div>
+        
+
+        <div class="compartir">
+            
+            <p style="color: #FFF; font-size: 1.5rem; margin-top: 60px;">Para continuar, selecciona tu mejor red social:</p>
+            <div>
+                <a href="" class="btn btn-social-icon btn-facebook">
+                    <span class="fa fa-facebook"></span>
+                </a>
+                    
+                <a href="" class="btn btn-social-icon btn-linkedin">
+                    <span class="fa fa-linkedin"></span>
+                </a>
+
+                <a href="" class="btn btn-social-icon btn-twitter">
+                    <span class="fa fa-twitter"></span>
+                </a>                                
+            </div>
+        </div>
+    </div>
+
+    <!-- Mainly scripts -->
+    <script src="js/jquery-2.1.1.js"></script>
+    <script src="js/bootstrap.min.js"></script>
 
 </body>
+
 </html>

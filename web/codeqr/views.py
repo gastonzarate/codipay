@@ -117,12 +117,12 @@ def PromotionCouponForm(request,id_commerce,id_promotion):
                 coupon.promotion = promotion
                 coupon.status = Obtained.objects.all().first()
                 coupon.save()
-                render(request,'codeqr_obtained_coupon.html')
+                return render(request,'codeqr_obtained_coupon.html',{'form':form,'promotion':promotion})
             else:
-                render(request,'codeqr_used_coupon.html')
+                return render(request,'codeqr_used_coupon.html')
     else:
         form = CouponPromotiontForm()
-    return render(request,'codeqr_coupon.html',{'form':form})
+    return render(request,'codeqr_coupon.html',{'form':form,'promotion':promotion})
 
 
 class PreviewPromotionView(TemplateView):
@@ -138,7 +138,7 @@ class PreviewPromotionView(TemplateView):
         promotion = Promotion.objects.get(id=id_promotion)
 
         id_commerce = promotion.commerce.id
-        context['url'] = 'www.codipay.co/codeqr/%i/%i/' %(id_commerce,id_promotion)
+        context['url'] = '/codeqr/%i/%i/' %(id_commerce,id_promotion)
 
         return context
 
