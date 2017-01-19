@@ -44,5 +44,5 @@ class PerfilView(FormView):
         return super(PerfilView, self).form_valid(form)
 
     def get_success_url(self):
-        return reverse('perfil')
+        return reverse('profile')
 
