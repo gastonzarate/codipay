@@ -1,6 +1,7 @@
 from django.db import models
 from accounts.models import MyUser
 
+
 class Client(models.Model):
     name = models.CharField(max_length=254)
     email = models.EmailField(max_length=254)
@@ -13,13 +14,16 @@ class Commerce(models.Model):
     city = models.CharField(max_length=254)
     description_commerce = models.CharField(max_length=500, blank=True, null=True)
 
+    def __str__(self):
+        return self.name_commerce
+
 
 class StatePromotion(models.Model):
     name = models.CharField(max_length=50)
     description = models.CharField(max_length=254)
 
     def __str__(self):
-        return self.nombre
+        return self.name
 
     def isActive(self):
         return False
@@ -39,6 +43,25 @@ class Finished(StatePromotion):
         return True
 
 
+class StateCuponPromotion(models.Model):
+    name = models.CharField(max_length=50)
+    description = models.CharField(max_length=254)
+
+    def __str__(self):
+        return self.name
+
+class Obtained(StatePromotion):
+
+    def isObtained(self):
+        return True
+
+class Used(StateCuponPromotion):
+
+    def isUsed(self):
+        return True
+
+
+
 class Promotion(models.Model):
     #Promotion
     commerce = models.ForeignKey(Commerce)
@@ -48,8 +71,6 @@ class Promotion(models.Model):
     #Image
     background = models.ImageField(upload_to='user/codeqr/backgrounds/', blank=True, null=True)
     logo = models.ImageField(upload_to='user/codeqr/logo/', blank=True, null=True)
-    #Clients
-    clients = models.ManyToManyField(Client)
 
 
     def get_background_url(self):
@@ -64,4 +85,13 @@ class Promotion(models.Model):
             return '/static/Images/logo_example.png'
         return self.logo.url
 
+    def __str__(self):
+        return self.promotion
 
+
+
+class CouponPromotion(models.Model):
+    client = models.ForeignKey(Client)
+    date = models.DateTimeField(auto_now_add=True, blank=True)
+    status = models.ForeignKey(StateCuponPromotion)
+    promotion = models.ForeignKey(Promotion)

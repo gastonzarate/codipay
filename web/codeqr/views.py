@@ -57,18 +57,6 @@ def FinishedPromotion(request):
     promotion.status = Finished.objects.all().first()
     reverse('codeqr_promotion',kwargs={'id_promotion':id_promotion})
 
-class CodigoQR(TemplateView):
-    template_name = 'codeqr_codigo_qr.html'
-
-
-    def get_context_data(self, **kwargs):
-        context = super(CodigoQR, self).get_context_data(**kwargs)
-        token = self.request.session['auth_token']
-        user = getUser(token=token)
-        context = variablesDashboard(context,user)
-
-        return context
-
 
 class CommerceNewForm(FormView):
     template_name = 'codeqr_new_commerce.html'
@@ -107,8 +95,35 @@ class PromotionNewForm(FormView):
         return context
 
     def form_valid(self, form):
+        promotion = form.save(commit=False)
+        promotion.status = Active.objects.all().first()
+        promotion.save()
+        self.request.session['id_promotion'] = promotion.id
         return super(PromotionNewForm, self).form_valid(form)
 
     def get_success_url(self):
-        return reverse('codeqr_preview')
+        return reverse('codeqr_promotion_preview')
+
+
+def PromotionCouponForm(request,id_commerce,id_promotion):
+    commerce = Commerce.objects.get(id_commerce)
+    promotion = Promotion.objects.get(commerce=commerce,id_promotion=id_promotion)
+
+
+class PreviewPromotionView(TemplateView):
+    template_name = 'codeqr_preview.html'
+
+    def get_context_data(self, **kwargs):
+        context = super(PreviewPromotionView, self).get_context_data(**kwargs)
+        token = self.request.session['auth_token']
+        user = getUser(token=token)
+        context = variablesDashboard(context,user)
+
+        id_promotion = self.request.session['id_promotion']
+        promotion = Promotion.objects.get(id=id_promotion)
+
+        id_commerce = promotion.commerce.id
+        context['url'] = 'www.codipay.co/codeqr/%i/%i/' %(id_commerce,id_promotion)
+
+        return context
 
