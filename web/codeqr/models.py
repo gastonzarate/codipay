@@ -2,11 +2,6 @@ from django.db import models
 from accounts.models import MyUser
 
 
-class Client(models.Model):
-    name = models.CharField(max_length=254)
-    email = models.EmailField(max_length=254)
-
-
 class Commerce(models.Model):
     #Commerce
     user = models.ForeignKey(MyUser)
@@ -91,7 +86,8 @@ class Promotion(models.Model):
 
 
 class CouponPromotion(models.Model):
-    client = models.ForeignKey(Client)
+    name = models.CharField(max_length=254)
+    email = models.EmailField(max_length=254)
     date = models.DateTimeField(auto_now_add=True, blank=True)
     status = models.ForeignKey(StateCuponPromotion)
     promotion = models.ForeignKey(Promotion)

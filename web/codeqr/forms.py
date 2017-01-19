@@ -1,7 +1,7 @@
 from campania.models import *
 from django.forms import ModelForm
 from django import forms
-from codeqr.models import Commerce,Client,Promotion
+from codeqr.models import Commerce,CouponPromotion,Promotion
 
 class CommerceForm(ModelForm):
     class Meta:
@@ -24,3 +24,8 @@ class PromotionForm(ModelForm):
                                              'class': 'form-control'}),
              'description_promotion': forms.TextInput(attrs={'placeholder':'Promocion valida hasta el dia 17/5', 'required': True, 'class':'form-control'}),
          }
+
+class CouponPromotiontForm(ModelForm):
+    class Meta:
+        model = CouponPromotion
+        fields = ['email','name']

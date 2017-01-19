@@ -28,6 +28,7 @@ class PerfilView(FormView):
         token = self.request.session['auth_token']
         user = getUser(token=token)
         context = variablesDashboard(context, user)
+        context['company'] = user.company
         return context
 
     def form_valid(self, form):
