@@ -38,19 +38,19 @@ class Finished(StatePromotion):
         return True
 
 
-class StateCuponPromotion(models.Model):
+class StateCouponPromotion(models.Model):
     name = models.CharField(max_length=50)
     description = models.CharField(max_length=254)
 
     def __str__(self):
         return self.name
 
-class Obtained(StatePromotion):
+class Obtained(StateCouponPromotion):
 
     def isObtained(self):
         return True
 
-class Used(StateCuponPromotion):
+class Used(StateCouponPromotion):
 
     def isUsed(self):
         return True
@@ -64,8 +64,8 @@ class Promotion(models.Model):
     description_promotion = models.CharField(max_length=500, blank=True,null=True)
     status = models.ForeignKey(StatePromotion)
     #Image
-    background = models.ImageField(upload_to='user/codeqr/backgrounds/', blank=True, null=True)
-    logo = models.ImageField(upload_to='user/codeqr/logo/', blank=True, null=True)
+    background = models.ImageField(upload_to='user/backgrounds', blank=True, null=True)
+    logo = models.ImageField(upload_to='user/logos', blank=True, null=True)
 
 
     def get_background_url(self):
@@ -74,10 +74,10 @@ class Promotion(models.Model):
             return '/static/Images/background_example.jpg'
         return self.background.url
 
-    def get_logo(self):
+    def get_logo_url(self):
         if not self.logo or not hasattr(self.logo, 'url'):
             '''Default image logo'''
-            return '/static/Images/logo_example.png'
+            return 'https://s3.amazonaws.com/uifaces/faces/twitter/ok/128.jpg'
         return self.logo.url
 
     def __str__(self):
@@ -89,5 +89,5 @@ class CouponPromotion(models.Model):
     name = models.CharField(max_length=254)
     email = models.EmailField(max_length=254)
     date = models.DateTimeField(auto_now_add=True, blank=True)
-    status = models.ForeignKey(StateCuponPromotion)
+    status = models.ForeignKey(StateCouponPromotion)
     promotion = models.ForeignKey(Promotion)

@@ -16,7 +16,7 @@ class MyUserAdmin(EmailUserAdmin):
                                        'is_verified', 'groups', 
                                        'user_permissions')}),
         (_('Important dates'), {'fields': ('last_login', 'date_joined')}),
-        (_('Custom info'), {'fields': ('date_of_birth',)}),
+        (_('Cuostom info'), {'fields': ('company',)}),
     )
 
  

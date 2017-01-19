@@ -5,7 +5,7 @@ from authemail.models import EmailAbstractUser, EmailUserManager
 class MyUser(EmailAbstractUser):
     # Custom fields
     company = models.CharField(max_length=254)
-    photo = models.ImageField(upload_to='user/photos/', blank=True, null=True)
+    photo = models.ImageField(upload_to='user/photos', blank=True, null=True)
 
 
     # Required
@@ -13,7 +13,7 @@ class MyUser(EmailAbstractUser):
 
     def photo_url(self):
         if not self.photo or not hasattr(self.photo, 'url'):
-            '''You need to add a deafault photo'''
+            '''You need to add a default photo'''
             return '/static/Images/default_photo.png'
         return self.photo.url
 

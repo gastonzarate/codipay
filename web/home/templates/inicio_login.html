@@ -69,7 +69,9 @@
                             <button type="submit" class="login-btn">INGRESAR</button>
                             </form>
                             <p class="olvido-pass"><a href="{% url 'password_reset_page' %}">Olvidé mi contraseña</a><br></p>
+                            {% block registro %}
                             <p class="registrarse">Sin cuenta en CodiPay ? <a href="{% url 'signup_page' %}">Registrate ahora</a></p>
+                            {% endblock %}
                             {% endblock %}
                         </div>
                         </div>    
