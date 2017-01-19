@@ -1,9 +1,10 @@
 from django.core.urlresolvers import reverse
+from django.shortcuts import render
 from django.views.generic import TemplateView, FormView
 
 from codeqr.forms import *
 from home.functions import variablesDashboard,getUser
-from codeqr.models import Commerce,Promotion,Client,StatePromotion,Active,Finished
+from codeqr.models import Commerce,Promotion,Active,Finished,Obtained,Used,CouponPromotion
 
 
 class CommerceView(TemplateView):
@@ -106,8 +107,22 @@ class PromotionNewForm(FormView):
 
 
 def PromotionCouponForm(request,id_commerce,id_promotion):
-    commerce = Commerce.objects.get(id_commerce)
-    promotion = Promotion.objects.get(commerce=commerce,id_promotion=id_promotion)
+    commerce = Commerce.objects.get(id=id_commerce)
+    promotion = Promotion.objects.get(commerce=commerce,id=id_promotion)
+    if request.method =='POST':
+        form = CouponPromotiontForm(request.POST)
+        if form.is_valid():
+            coupon = form.save(commit=False)
+            if len(CouponPromotion.objects.filter(email=coupon.email))==0:
+                coupon.promotion = promotion
+                coupon.status = Obtained.objects.all().first()
+                coupon.save()
+                render(request,'codeqr_obtained_coupon.html')
+            else:
+                render(request,'codeqr_used_coupon.html')
+    else:
+        form = CouponPromotiontForm()
+    return render(request,'codeqr_coupon.html',{'form':form})
 
 
 class PreviewPromotionView(TemplateView):
