@@ -1,18 +1,19 @@
 from django.conf.urls import include, url
 from codeqr.views import *
+from django.contrib.auth.decorators import login_required
 
 
 urlpatterns = [
     #Logout URL
     url(r'^(\d)/(\d)', PromotionCouponForm, name='codeqr_promotion_client'),
-    url(r'^promotion/(\d)/(\d)', PromotionCouponObtained, name='codeqr_promotion_obtained'),
-    url(r'^promotion/check', PromotionNewForm.as_view(), name='codeqr_promotion_check'),
-    url(r'^promotion/new', PromotionNewForm.as_view(), name='codeqr_promotion_new'),
+    url(r'^promotion/(\d)/(\d)', login_required(PromotionCouponObtained), name='codeqr_promotion_obtained'),
+    url(r'^promotion/check', login_required(PromotionNewForm.as_view()), name='codeqr_promotion_check'),
+    url(r'^promotion/new', login_required(PromotionNewForm.as_view()), name='codeqr_promotion_new'),
     url(r'^promotion/finished/', FinishedPromotion, name='codeqr_promotion_finished'),
-    url(r'^promotion/preview/', PreviewPromotionView.as_view(), name='codeqr_promotion_preview'),
-    url(r'^commerce/new', CommerceNewForm.as_view(), name='codeqr_commerce_new'),
-    url(r'^commerce/edit', CommerceEditForm.as_view(), name='codeqr_commerce_edit'),
-    url(r'^commerce/', CommerceView.as_view(), name='codeqr_commerce'),
-    url(r'^promotion/', PromotionView.as_view(), name='codeqr_promotion'),
-    url(r'^client/', CouponView.as_view(), name='codeqr_coupon'),
+    url(r'^promotion/preview/', login_required(PreviewPromotionView.as_view()), name='codeqr_promotion_preview'),
+    url(r'^commerce/new', login_required(CommerceNewForm.as_view()), name='codeqr_commerce_new'),
+    url(r'^commerce/edit', login_required(CommerceEditForm.as_view()), name='codeqr_commerce_edit'),
+    url(r'^commerce/', login_required(CommerceView.as_view()), name='codeqr_commerce'),
+    url(r'^promotion/', login_required(PromotionView.as_view()), name='codeqr_promotion'),
+    url(r'^client/', login_required(CouponView.as_view()), name='codeqr_coupon'),
 ]

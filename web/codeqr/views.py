@@ -6,11 +6,8 @@ from codeqr.forms import *
 from home.functions import variablesDashboard,getUser, send_email
 from codeqr.models import Commerce,Promotion,Active,Finished,Obtained,Used,CouponPromotion
 
-
-
 class CommerceView(TemplateView):
     template_name = 'codeqr_commerce.html'
-
 
     def get_context_data(self, **kwargs):
         context = super(CommerceView, self).get_context_data(**kwargs)
@@ -20,7 +17,6 @@ class CommerceView(TemplateView):
         #Code custom here
         context['commerces'] = Commerce.objects.filter(user=user)
         return context
-
 
 class PromotionView(TemplateView):
     template_name = 'codeqr_promotion.html'
