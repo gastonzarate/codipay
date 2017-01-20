@@ -1,2 +1,2 @@
-Verify your email address by clicking on this link:
-    http://0.0.0.0:8080/signup/verify/?code={{ code }}
+Verifique su email haciedo click en el siguiente link:
+    http://codipay.co/signup/verify/?code={{ code }}

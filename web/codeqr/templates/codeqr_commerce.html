@@ -21,7 +21,7 @@
                                                 <tbody>
                                                 {% for neg in commerces %}
                                                 <tr>
-                                                    <td><a data-toggle="tab" href="#company-2" class="client-link">{{neg.name_commerce}}</a></td>
+                                                    <td><a href="{% url 'codeqr_commerce_edit' %}?id_commerce={{neg.id}}" class="client-link">{{neg.name_commerce}}</a></td>
                                                     <td class="client-status">{{neg.city}}</td>
                                                     <td class="client-status">{{neg.description_commerce}}</td>
                                                     <td class="client-status">

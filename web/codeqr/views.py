@@ -35,6 +35,10 @@ class PromotionView(TemplateView):
         #Code custom here
         commerce = Commerce.objects.get(id=self.request.GET.get('id_commerce', ''))
         context['promotions'] = Promotion.objects.filter(commerce=commerce)
+        extension = '/codeqr/%i/' % (commerce.id)
+        context['url'] = extension
+        context['url_complet'] = 'www.codipay.co' + extension
+
         return context
 
 
@@ -85,6 +89,37 @@ class CommerceNewForm(FormView):
     def get_success_url(self):
         return reverse('codeqr_promotion_new')
 
+class CommerceEditForm(FormView):
+    template_name = 'codeqr_new_commerce.html'
+    form_class = CommerceForm
+
+    def get_context_data(self, **kwargs):
+        context = super(CommerceEditForm, self).get_context_data(**kwargs)
+        token = self.request.session['auth_token']
+        user = getUser(token=token)
+        context = variablesDashboard(context, user)
+
+        id_commerce = self.request.GET.get('id_commerce','')
+        commerce = Commerce.objects.get(id=id_commerce)
+        context['form'] = CommerceForm(instance=commerce)
+        context['edit'] = True
+        context['id_commerce'] = id_commerce
+
+        return context
+
+    def form_valid(self, form):
+
+        id_commerce = self.request.GET.get('id_commerce','')
+        commerce = Commerce.objects.get(id=id_commerce)
+        commerce.name_commerce = form.cleaned_data['name_commerce']
+        commerce.city = form.cleaned_data['city']
+        commerce.description_commerce = form.cleaned_data['description_commerce']
+
+        commerce.save()
+        return super(CommerceEditForm, self).form_valid(form)
+
+    def get_success_url(self):
+        return reverse('codeqr_commerce')
 
 
 class PromotionNewForm(FormView):
