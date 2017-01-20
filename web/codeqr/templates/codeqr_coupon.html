@@ -33,7 +33,7 @@
             <h3>{{promotion}}</h3>
             <p>{{promotion.description_promotion}}</p>
 
-            <form method="post" class="m-t" role="form" action=".">
+            <form method="post" class="m-t" role="form" action="./{{promotion.id}}">
             	{% csrf_token %}
       		
                 <div class="form-group">

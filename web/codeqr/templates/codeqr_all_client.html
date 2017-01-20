@@ -1,0 +1,76 @@
+{% extends "home_index.html" %}
+
+
+{% block contenido %}
+
+	<div class="wrapper wrapper-content  animated fadeInRight">
+            <div class="row">
+                <div class="col-sm-8">
+                    <div class="ibox">
+                        <div class="ibox-content">
+                            <h2>Mis Clientes</h2>
+                            <div class="clients-list">
+                            <ul class="nav nav-tabs">
+                                <li class=""><a data-toggle="tab" href="#tab-1"><i class="fa fa-user"></i> Clientes</a></li>
+                            </ul>
+                            <div class="tab-content">
+                                <div id="tab-1" class="tab-pane active">
+                                    <div class="full-height-scroll">
+                                        <div class="table-responsive">
+                                            <table class="table table-striped table-hover">
+                                            {% if coupons %}
+                                                <tbody>
+                                                {% for coupon in coupons%}
+                                                <tr>
+                                                    <td><a data-toggle="tab" href="#company-2" class="client-link">{{coupon.email}}</a></td>
+                                                    <td class="client-status">{{coupon.promotion.commerce}}</td>
+                                                    <td class="client-status">{{coupon.promotion}}</td>
+                                                    <td class="client-status">{{coupon.name}}</td>
+                                                    <td class="client-status">{{coupon.date}}</td>
+
+                                                    <td class="client-status">
+                                                    {% if coupon.status.isObtained %}
+                                                        <span class="label label-warning">{{coupon.status}}</span>
+                                                    {% else %}
+                                                        <span class="label label-primary">{{coupon.status}}</span>
+                                                    {% endif %}
+                                                    </td>
+                                                </tr>
+                                                {% endfor %}
+                                                
+                                                </tbody>
+                                            {% else %}
+                                                {% if not commerce %}
+                                                    <a href="{% url 'codeqr_commerce_new' %}">
+                                                        <p>Aun no tienes clientes. Primero debes crear un Negocio.</p>
+                                                    </a>
+                                                {% else %}
+                                                    {% if not promotion %}
+                                                        <a href="{% url 'codeqr_promotion_new' %}">
+                                                            <p>Aun no tienes una promocion. Primero debes crear una Promocion.</p>
+                                                        </a>
+                                                    {% else %}
+                                                        <a href="{% url 'codeqr_commerce' %}'">
+                                                            <p>Aun no tienes clientes. Prueba ofreciendole promociones a tus clientes.</p>
+                                                        </a>
+                                                    {% endif %}
+
+                                                {% endif %}
+
+                                            {% endif %}
+                                            </table>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                
+                            </div>
+
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+    </div>
+
+{% endblock %}
