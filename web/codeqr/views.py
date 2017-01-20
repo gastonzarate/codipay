@@ -7,6 +7,7 @@ from home.functions import variablesDashboard,getUser, send_email
 from codeqr.models import Commerce,Promotion,Active,Finished,Obtained,Used,CouponPromotion
 
 
+
 class CommerceView(TemplateView):
     template_name = 'codeqr_commerce.html'
 
@@ -37,18 +38,20 @@ class PromotionView(TemplateView):
         return context
 
 
-class ClientView(TemplateView):
+class CouponView(TemplateView):
     template_name = 'codeqr_client.html'
 
     def get_context_data(self, **kwargs):
-        context = super(ClientView, self).get_context_data(**kwargs)
+        context = super(CouponView, self).get_context_data(**kwargs)
         token = self.request.session['auth_token']
         user = getUser(token=token)
         context = variablesDashboard(context, user)
 
         # Code custom here
         promotion = Promotion.objects.get(id=self.request.GET.get('id_promotion',''))
-        context['clients'] = promotion.clients
+        context['coupons'] = CouponPromotion.objects.filter(promotion=promotion)
+        extension = '/codeqr/%i/%i/' % (promotion.commerce.id, promotion.id)
+        context['url_complet'] = 'www.codypay.co' + extension
         return context
 
 
@@ -156,3 +159,6 @@ def PromotionCouponObtained(request,id_commerce,id_promotion):
     commerce = Commerce.objects.get(id=id_commerce)
     promotion = Promotion.objects.get(commerce=commerce, id=id_promotion)
     return render(request, 'codeqr_obtained_coupon.html', {'promotion': promotion})
+
+def PromotionCouponCheck(request):
+    pass

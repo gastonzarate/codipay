@@ -34,3 +34,7 @@ class CouponPromotiontForm(ModelForm):
             'name': forms.TextInput(
                 attrs={'placeholder': 'Nombre', 'required': True, 'class': 'form-control'}),
         }
+
+class PromotionCouponCheckForm(forms.Form):
+    pass
+    #promotion = forms.ModelChoiceField(queryset=Promo)
