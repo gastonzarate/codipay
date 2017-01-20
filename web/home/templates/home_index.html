@@ -38,9 +38,9 @@
                             <span class="clear"> <span class="block m-t-xs"> <strong class="font-bold">{{nombre_completo}}</strong>
                              </span></span> </a>
                         <ul class="dropdown-menu animated fadeInRight m-t-xs">
-                            <li><a href="{% url 'profile' %}">Profile</a></li>
+                            <li><a href="{% url 'profile' %}">Ajustes Perfil</a></li>
                            <li class="divider"></li>
-                            <li><a href="login.html">Logout</a></li>
+                            <li><a href="{% url 'logout_page' %}">Salir</a></li>
                         </ul>
                     </div>
                     <div class="logo-element">
@@ -93,7 +93,7 @@
                 
 
                 <li>
-                    <a href="login.html">
+                    <a href="{% url 'logout_page' %}">
                         <i class="fa fa-sign-out"></i> Salir
                     </a>
                 </li>
