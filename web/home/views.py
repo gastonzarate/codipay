@@ -7,6 +7,7 @@ from django.views.generic import TemplateView
 from django.views.generic.base import View
 from django.views.generic.edit import FormView
 from authemail import wrapper
+from home.functions import getUser, variablesDashboard
 from .forms import SignupForm, LoginForm, PasswordResetForm
 from .forms import PasswordResetVerifiedForm, PasswordChangeForm
 
@@ -185,4 +186,15 @@ class PasswordChangeView(FormView):
 
     def form_valid(self, form):
         token = self.request.session['auth_token']
+
+
+class MetricasView(TemplateView):
+    template_name = 'metricas.html'
+
+    def get_context_data(self, **kwargs):
+        context = super(MetricasView, self).get_context_data(**kwargs)
+        token = self.request.session['auth_token']
+        user = getUser(token=token)
+        context = variablesDashboard(context, user)
+        return context
 
