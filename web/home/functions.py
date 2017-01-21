@@ -21,3 +21,4 @@ def getUser(token):
     # Obtengo el usuario
     user = MyUser.objects.get(email=response['email'])
     return user
+

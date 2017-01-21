@@ -21,10 +21,10 @@ class StatePromotion(models.Model):
         return self.name
 
     def isActive(self):
-        return False
+        return (self.name == 'Activa')
 
     def isFinished(self):
-        return False
+        return (self.name == 'Finalizada')
 
 
 class Active(StatePromotion):
@@ -97,7 +97,8 @@ class CouponPromotion(models.Model):
     date = models.DateTimeField(auto_now_add=True, blank=True)
     status = models.ForeignKey(StateCouponPromotion)
     promotion = models.ForeignKey(Promotion)
-    code = models.IntegerField()
+    code = models.CharField(max_length=30)
 
     def set_code(self):
-        self.code = hash(self.email)
+        self.code = hex((self.id *2) + 1439)[2:]
+

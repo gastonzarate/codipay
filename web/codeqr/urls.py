@@ -10,6 +10,7 @@ urlpatterns = [
     url(r'^promotion/check', login_required(PromotionCouponCheck), name='codeqr_promotion_check'),
     url(r'^promotion/new/(\d)/(\d)', login_required(PromotionEditForm), name='codeqr_promotion_edit'),
     url(r'^promotion/new', login_required(PromotionNewForm.as_view()), name='codeqr_promotion_new'),
+    url(r'^promotion/active/', ActivePromotion, name='codeqr_promotion_active'),
     url(r'^promotion/finished/', FinishedPromotion, name='codeqr_promotion_finished'),
     url(r'^promotion/preview/', login_required(PreviewPromotionView.as_view()), name='codeqr_promotion_preview'),
     url(r'^commerce/new', login_required(CommerceNewForm.as_view()), name='codeqr_commerce_new'),
