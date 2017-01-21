@@ -71,5 +71,11 @@ class PasswordResetVerifiedForm(PasswordForm):
 
 
 class PasswordChangeForm(PasswordForm):
-    pass
+    password = forms.CharField(max_length=128,
+                               widget=forms.TextInput(attrs={"type": "password", "class": "form-control",
+                                                             "placeholder": "Nueva contraseña", "required": True}))
+    password2 = forms.CharField(max_length=128,
+                                widget=forms.TextInput(attrs={"type": "password", "class": "form-control",
+                                                              "placeholder": "Confirma tu nueva contraseña", "required": True}))
+
 
