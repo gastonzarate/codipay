@@ -23,7 +23,13 @@
                         </div>
                         <div class="ibox-content">
                             {% if exist_commerce %}
-                            <form method="post" class="form-horizontal" action="{% url 'codeqr_promotion_new' %}" name="formulario" enctype="multipart/form-data">
+                            <form method="post" class="form-horizontal" action="
+                            {% if edit %}
+                                {% url 'codeqr_promotion_new' %}/{{id_commerce}}/{{id_promotion}}
+                            {% else %}
+                                {% url 'codeqr_promotion_new' %}
+                            {% endif %}
+                            " name="formulario" enctype="multipart/form-data">
                                
                                     {% csrf_token %}
                                

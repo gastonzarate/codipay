@@ -1,4 +1,5 @@
 from django.core.urlresolvers import reverse
+from django.http import HttpResponseRedirect
 from django.shortcuts import render
 from django.views.generic import TemplateView, FormView
 
@@ -128,6 +129,7 @@ class PromotionNewForm(FormView):
         user = getUser(token=token)
         context = variablesDashboard(context, user)
         context['exist_commerce'] = (len(Commerce.objects.filter(user=user))>0)
+
         return context
 
     def form_valid(self, form):
@@ -139,6 +141,28 @@ class PromotionNewForm(FormView):
 
     def get_success_url(self):
         return reverse('codeqr_promotion_preview')
+
+
+def PromotionEditForm(request,id_commerce,id_promotion):
+    promotion = Promotion.objects.get(commerce_id=id_commerce,id=id_promotion)
+    if request.method == 'POST':
+        form = PromotionForm(request.POST,request.FILES)
+        if form.is_valid():
+            promotion.commerce = form.cleaned_data['commerce']
+            promotion.promotion = form.cleaned_data['promotion']
+            promotion.description_promotion = form.cleaned_data['description_promotion']
+            promotion.background = form.cleaned_data['background']
+            promotion.logo = form.cleaned_data['logo']
+
+            promotion.save()
+            request.session['id_promotion'] = promotion.id
+
+            return HttpResponseRedirect(reverse('codeqr_promotion_preview'))
+    else:
+        form = PromotionForm(instance=promotion)
+
+    return render(request,'codeqr_promotion_new.html',{'form':form, 'exist_commerce':True,'edit':True,
+                                                       'id_promotion': id_promotion, 'id_commerce':id_commerce})
 
 
 def PromotionCouponForm(request,id_commerce,id_promotion):
@@ -185,6 +209,8 @@ class PreviewPromotionView(TemplateView):
         context['url_obtained'] = '/codeqr/promotion/%i/%i/' % (id_commerce, id_promotion)
         context['url'] = extension
         context['url_complet'] = 'www.codipay.co' + extension
+        context['id_commerce'] = id_commerce
+        context['id_promotion'] = id_promotion
 
         return context
 
