@@ -97,3 +97,7 @@ class CouponPromotion(models.Model):
     date = models.DateTimeField(auto_now_add=True, blank=True)
     status = models.ForeignKey(StateCouponPromotion)
     promotion = models.ForeignKey(Promotion)
+    code = models.IntegerField()
+
+    def set_code(self):
+        self.code = hash(self.email)

@@ -22,6 +22,7 @@ class PromotionForm(ModelForm):
              'promotion': forms.TextInput(attrs={'placeholder':'25% de descuento en maderas del hogar', 'required': True,
                                              'class': 'form-control'}),
              'description_promotion': forms.TextInput(attrs={'placeholder':'Promocion valida hasta el dia 17/5', 'required': True, 'class':'form-control'}),
+             'commerce': forms.Select(attrs={'class':'form-control m-b'})
          }
 
 class CouponPromotiontForm(ModelForm):
@@ -36,5 +37,12 @@ class CouponPromotiontForm(ModelForm):
         }
 
 class PromotionCouponCheckForm(forms.Form):
-    pass
-    #promotion = forms.ModelChoiceField(queryset=Promo)
+    commerce = forms.ModelChoiceField(queryset=Commerce.objects.all(),widget=forms.Select(attrs={
+        'class':'form-control m-b'}))
+    promotion = forms.ModelChoiceField(queryset=Promotion.objects.all(),widget=forms.Select(attrs={
+        'class':'form-control m-b'}))
+    code = forms.IntegerField(widget=forms.NumberInput(attrs={'class':'form-control','placeholder':'Codigo de Promocion'}))
+
+    def __init__(self, *args, **kwargs):
+        super(PromotionCouponCheckForm,self).__init__(*args,**kwargs)
+        self.fields['promotion'].queryset = Promotion.objects.none()

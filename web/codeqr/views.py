@@ -63,7 +63,7 @@ def FinishedPromotion(request):
 
 
 class CommerceNewForm(FormView):
-    template_name = 'codeqr_new_commerce.html'
+    template_name = 'codeqr_commerce_new.html'
     form_class = CommerceForm
 
     def get_context_data(self, **kwargs):
@@ -86,7 +86,7 @@ class CommerceNewForm(FormView):
         return reverse('codeqr_promotion_new')
 
 class CommerceEditForm(FormView):
-    template_name = 'codeqr_new_commerce.html'
+    template_name = 'codeqr_commerce_new.html'
     form_class = CommerceForm
 
     def get_context_data(self, **kwargs):
@@ -119,7 +119,7 @@ class CommerceEditForm(FormView):
 
 
 class PromotionNewForm(FormView):
-    template_name = 'codeqr_new_promotion.html'
+    template_name = 'codeqr_promotion_new.html'
     form_class = PromotionForm
 
     def get_context_data(self, **kwargs):
@@ -144,22 +144,24 @@ class PromotionNewForm(FormView):
 def PromotionCouponForm(request,id_commerce,id_promotion):
     commerce = Commerce.objects.get(id=id_commerce)
     promotion = Promotion.objects.get(commerce=commerce,id=id_promotion)
-    if request.method =='POST':
+    if request.method == 'POST':
         form = CouponPromotiontForm(request.POST)
         if form.is_valid():
             coupon = form.save(commit=False)
             if len(CouponPromotion.objects.filter(email=coupon.email))==0:
                 coupon.promotion = promotion
                 coupon.status = Obtained.objects.all().first()
+                coupon.set_code()
                 coupon.save()
 
-                mensaje = "Felicitaciones por haber obtenido el beneficio, tu codigo de verificacion es %i" %(hash(coupon.email))
+                mensaje = "Felicitaciones %s por haber obtenido %s, tu codigo de verificacion es %i. Recuerda que " \
+                          "%s" %(coupon.promotion.promotion, coupon.name, hash(coupon.email), coupon.promotion.description_promotion)
                 asunto = "Beneficio obtenido"
                 send_email(email=coupon.email,asunto=asunto,mensaje=mensaje)
 
-                return render(request,'codeqr_obtained_coupon.html',{'promotion':promotion})
+                return render(request,'codeqr_coupon_obtained.html',{'promotion':promotion})
             else:
-                return render(request,'codeqr_used_coupon.html')
+                return render(request,'codeqr_coupon_used.html')
     else:
         form = CouponPromotiontForm()
     return render(request,'codeqr_coupon.html',{'form':form,'promotion':promotion})
@@ -189,11 +191,11 @@ class PreviewPromotionView(TemplateView):
 def PromotionCouponObtained(request,id_commerce,id_promotion):
     commerce = Commerce.objects.get(id=id_commerce)
     promotion = Promotion.objects.get(commerce=commerce, id=id_promotion)
-    return render(request, 'codeqr_obtained_coupon.html', {'promotion': promotion})
+    return render(request, 'codeqr_coupon_obtained.html', {'promotion': promotion})
 
 
 class CouponAllView(TemplateView):
-    template_name = 'codeqr_all_client.html'
+    template_name = 'codeqr_client_all.html'
 
     def get_context_data(self, **kwargs):
         context = super(CouponAllView, self).get_context_data(**kwargs)
@@ -219,4 +221,22 @@ class CouponAllView(TemplateView):
 
 
 def PromotionCouponCheck(request):
-    pass
+    coupon_check = False
+    if request.method == 'POST':
+        form = PromotionCouponCheckForm(request.POST)
+        if form.is_valid():
+            commerce = form.cleaned_data['commerce']
+            promotion = form.cleaned_data['promotion']
+            code = form.cleaned_data['code']
+
+            coupon = CouponPromotion.objects.filter(promotion=promotion,code=code)
+
+            if len(coupon) > 0:
+                coupon = coupon[0]
+                coupon.status = Used.objects.all().first()
+                coupon.save()
+                form = PromotionCouponCheckForm()
+                coupon_check = True
+    else:
+        form = PromotionCouponCheckForm()
+    return render(request,'codeqr_client_check.html',{'form':form, 'coupon_check':coupon_check})

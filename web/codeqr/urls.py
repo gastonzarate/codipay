@@ -1,13 +1,13 @@
 from django.conf.urls import include, url
 from codeqr.views import *
 from django.contrib.auth.decorators import login_required
-
+from codeqr.ajax import get_promotions
 
 urlpatterns = [
     #Logout URL
     url(r'^(\d)/(\d)', PromotionCouponForm, name='codeqr_promotion_client'),
     url(r'^promotion/(\d)/(\d)', login_required(PromotionCouponObtained), name='codeqr_promotion_obtained'),
-    url(r'^promotion/check', login_required(PromotionNewForm.as_view()), name='codeqr_promotion_check'),
+    url(r'^promotion/check', login_required(PromotionCouponCheck), name='codeqr_promotion_check'),
     url(r'^promotion/new', login_required(PromotionNewForm.as_view()), name='codeqr_promotion_new'),
     url(r'^promotion/finished/', FinishedPromotion, name='codeqr_promotion_finished'),
     url(r'^promotion/preview/', login_required(PreviewPromotionView.as_view()), name='codeqr_promotion_preview'),
@@ -17,4 +17,5 @@ urlpatterns = [
     url(r'^promotion/', login_required(PromotionView.as_view()), name='codeqr_promotion'),
     url(r'^client/all', login_required(CouponAllView.as_view()), name='codeqr_coupon_all'),
     url(r'^client/', login_required(CouponView.as_view()), name='codeqr_coupon'),
+    url(r'^ajax/get_promotions/$', get_promotions, name='get_promotions'),
 ]
