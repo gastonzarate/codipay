@@ -15,5 +15,6 @@ urlpatterns = [
     url(r'^commerce/edit', login_required(CommerceEditForm.as_view()), name='codeqr_commerce_edit'),
     url(r'^commerce/', login_required(CommerceView.as_view()), name='codeqr_commerce'),
     url(r'^promotion/', login_required(PromotionView.as_view()), name='codeqr_promotion'),
+    url(r'^client/all', login_required(CouponAllView.as_view()), name='codeqr_coupon_all'),
     url(r'^client/', login_required(CouponView.as_view()), name='codeqr_coupon'),
 ]

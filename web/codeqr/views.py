@@ -191,5 +191,32 @@ def PromotionCouponObtained(request,id_commerce,id_promotion):
     promotion = Promotion.objects.get(commerce=commerce,id=id_promotion)
     return render(request, 'codeqr_obtained_coupon.html', {'promotion': promotion})
 
+
+class CouponAllView(TemplateView):
+    template_name = 'codeqr_all_client.html'
+
+    def get_context_data(self, **kwargs):
+        context = super(CouponAllView, self).get_context_data(**kwargs)
+        token = self.request.session['auth_token']
+        user = getUser(token=token)
+        context = variablesDashboard(context, user)
+
+        # Code custom here
+        commerce = Commerce.objects.filter(user=user)
+        promotion = []
+        for com in commerce:
+            promotion+= Promotion.objects.filter(commerce=com)
+
+        coupons = []
+        for pro in promotion:
+            coupons += CouponPromotion.objects.filter(promotion=pro)
+
+        context['coupons'] = coupons
+        context['commerce'] = commerce
+        context['promotion'] = promotion
+
+        return context
+
+
 def PromotionCouponCheck(request):
     pass
