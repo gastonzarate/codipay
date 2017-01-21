@@ -190,8 +190,8 @@ class PreviewPromotionView(TemplateView):
 
 def PromotionCouponObtained(request,id_commerce,id_promotion):
     commerce = Commerce.objects.get(id=id_commerce)
-    promotion = Promotion.objects.get(commerce=commerce, id=id_promotion)
-    return render(request, 'codeqr_coupon_obtained.html', {'promotion': promotion})
+    promotion = Promotion.objects.get(commerce=commerce,id=id_promotion)
+    return render(request, 'codeqr_obtained_coupon.html', {'promotion': promotion})
 
 
 class CouponAllView(TemplateView):
