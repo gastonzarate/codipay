@@ -188,13 +188,3 @@ class PasswordChangeView(FormView):
         token = self.request.session['auth_token']
 
 
-class MetricasView(TemplateView):
-    template_name = 'metricas.html'
-
-    def get_context_data(self, **kwargs):
-        context = super(MetricasView, self).get_context_data(**kwargs)
-        token = self.request.session['auth_token']
-        user = getUser(token=token)
-        context = variablesDashboard(context, user)
-        return context
-

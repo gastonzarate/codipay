@@ -36,7 +36,7 @@
                              </span>
                         <a data-toggle="dropdown" class="dropdown-toggle" href="#">
                             <span class="clear"> <span class="block m-t-xs"> <strong class="font-bold">{{nombre_completo}}</strong>
-                             </span></span> </a>
+                             </span><a href="{% url 'pay_plans' %}" ><small class="text-navy">{{plan}}</small></a></span> </a>
                         <ul class="dropdown-menu animated fadeInRight m-t-xs">
                             <li><a href="{% url 'profile' %}">Ajustes Perfil</a></li>
                            <li class="divider"></li>
@@ -81,7 +81,7 @@
                 <li class="">
                     <a  href=""><i class="fa fa-pie-chart"></i> <span class="nav-label">Metricas</span><span class="fa arrow"></span></a>
                     <ul class="nav nav-second-level collapse">
-                        <li><a href="{% url 'metricas' %}">Metricas promociones</a></li>
+                        <li><a href="{% url 'codeqr_metrics' %}">Metricas promociones</a></li>
                     </ul>
                 </li>
                 	

@@ -19,5 +19,6 @@ urlpatterns = [
     url(r'^promotion/', login_required(PromotionView.as_view()), name='codeqr_promotion'),
     url(r'^client/all', login_required(CouponAllView.as_view()), name='codeqr_coupon_all'),
     url(r'^client/', login_required(CouponView.as_view()), name='codeqr_coupon'),
+    url(r'^metrics/', login_required(MetricasView.as_view()), name='codeqr_metrics'),
     url(r'^ajax/get_promotions/$', get_promotions, name='get_promotions'),
 ]

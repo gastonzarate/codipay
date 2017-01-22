@@ -6,7 +6,8 @@ from django.views.generic import TemplateView, FormView
 
 from codeqr.forms import *
 from home.functions import variablesDashboard,getUser, send_email
-from codeqr.models import Commerce,Promotion,Active,Finished,Obtained,Used,CouponPromotion
+from codeqr.models import Commerce,Promotion,Active,Finished,Obtained,Used,CouponPromotion, StateCouponPromotion
+
 
 class CommerceView(TemplateView):
     template_name = 'codeqr_commerce.html'
@@ -296,3 +297,47 @@ def PromotionCouponCheck(request):
     context['coupon_used'] = coupon_used
 
     return render(request,'codeqr_client_check.html',context)
+
+
+class MetricasView(TemplateView):
+    template_name = 'codeqr_metrics.html'
+
+    def get_context_data(self, **kwargs):
+        context = super(MetricasView, self).get_context_data(**kwargs)
+        token = self.request.session['auth_token']
+        user = getUser(token=token)
+        context = variablesDashboard(context, user)
+
+
+        #Code custom here
+
+        commerce = Commerce.objects.filter(user=user)
+        promotion = []
+        for com in commerce:
+            promotion += Promotion.objects.filter(commerce=com)
+
+        coupons = []
+        prom_actives = 0
+        prom_finished = 0
+        for pro in promotion:
+            coupons += CouponPromotion.objects.filter(promotion=pro)
+            if pro.status.isActive():
+                prom_actives += 1
+            elif pro.status.isFinished():
+                prom_finished += 1
+
+        sales_totals = 0
+        for cou in coupons:
+            if cou.status.isUsed():
+                sales_totals += 1
+
+
+        context['commerces'] = len(commerce)
+        context['promotions'] = len(promotion)
+        context['prom_actives'] = prom_actives
+        context['prom_finished'] = prom_finished
+        context['reg_totals'] = len(coupons)
+        context['sales_totals'] = sales_totals
+        context['sales_percent'] = (sales_totals * 100) / len(coupons)
+
+        return context
