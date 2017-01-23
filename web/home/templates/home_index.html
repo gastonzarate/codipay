@@ -19,12 +19,14 @@
     <link href="{% static "Static_Full_Version/css/plugins/jasny/jasny-bootstrap.min.css" %}" rel="stylesheet">
     <link href="{% static "Static_Full_Version/css/plugins/codemirror/codemirror.css" %}" rel="stylesheet">
     <script src="{% static "js/jquery-3.1.1.js" %}"></script>
+    <script src="{% static "js/home_index_js.js" %}"></script>
+   
     
 
     {% endblock %}
 </head>
 
-<body>
+<body id="body">
     <div id="wrapper">
     <nav class="navbar-default navbar-static-side" role="navigation">
         <div class="sidebar-collapse">
@@ -94,7 +96,7 @@
         <div class="row border-bottom">
         <nav class="navbar navbar-static-top white-bg" role="navigation" style="margin-bottom: 0">
         <div class="navbar-header">
-            <a class="navbar-minimalize minimalize-styl-2 btn btn-primary " href="#"><i class="fa fa-bars"></i> </a>
+            <a id="side-nav" class="navbar-minimalize minimalize-styl-2 btn btn-primary " href="#"><i class="fa fa-bars"></i> </a>
             
         </div>
         
@@ -226,7 +228,7 @@
     <script src="{% static "Static_Full_Version/js/jquery-2.1.1.js" %}"></script>
     <script src="{% static "Static_Full_Version/js/bootstrap.min.js" %}"></script>
     <script src="{% static "Static_Full_Version/js/plugins/metisMenu/jquery.metisMenu.js" %} "></script>
-   
+    
     <!-- Flot -->
     <script src="{% static "Static_Full_Version/js/plugins/flot/jquery.flot.js" %}"></script>
     <script src="{% static "Static_Full_Version/js/plugins/flot/jquery.flot.tooltip.min.js" %}"></script>
@@ -271,6 +273,7 @@
     <script src="{% static "Static_Full_Version/js/plugins/codemirror/mode/xml/xml.js" %}"></script>
 
     <script>
+        
         $(document).ready(function() {
             $('.chart').easyPieChart({
                 barColor: '#f8ac59',
@@ -279,6 +282,7 @@
                 lineWidth: 4,
                 size: 80
             });
+
 
             $('.chart2').easyPieChart({
                 barColor: '#1c84c6',
