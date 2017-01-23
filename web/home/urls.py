@@ -23,6 +23,6 @@ urlpatterns = [
     url(r'^password/reset/not_verified/$', PasswordResetNotVerifiedView.as_view(),name='password_reset_not_verified_page'),
     url(r'^password/reset/success/$', PasswordResetSuccessView.as_view(), name='password_reset_success'),
     url(r'^password/change/$', login_required(PasswordChangeView.as_view()), name='password_change_page'),
-    url(r'', include('social_django.urls', namespace='social')),
+    #url(r'', include('social_django.urls', namespace='social')),
 
 ]

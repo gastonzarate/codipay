@@ -18,15 +18,20 @@ from django.contrib import admin
 from django.views.generic import TemplateView
 
 urlpatterns = [
+    #Admin
     url(r'^admin/', admin.site.urls),
+    #Auth Email
     url(r'^api/accounts/', include('authemail.urls')),
     url(r'^api/accounts/', include('accounts.urls')),
+    #My Apps
     url(r'^pay/',include('pay.urls')),
-    url(r'^ebook/', include('ebook.urls')),
+    url(r'^codeqr/', include('codeqr.urls')),
     #url(r'^campaña/',include('campania.urls')),
     #url(r'^landingpage/',include('landingpage.urls')),
-    url(r'^codeqr/', include('codeqr.urls')),
-
+    # url(r'^ebook/', include('ebook.urls')),
+    #PayPal
+    url(r'^paypal/', include('paypal.standard.ipn.urls')),
+    # App Home
     url(r'^$', TemplateView.as_view(template_name='index.html'), name='inicio'),
     url(r'^',  include('home.urls')),
 

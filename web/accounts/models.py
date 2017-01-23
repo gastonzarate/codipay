@@ -2,10 +2,25 @@ from __future__ import absolute_import
 from django.db import models
 from authemail.models import EmailAbstractUser, EmailUserManager
 
+
+class Plan(models.Model):
+    name = models.CharField(max_length=30)
+
+    def isInicia(self):
+        return (self.name == "Inicia")
+
+    def isCrece(self):
+        return (self.name == "Crece")
+
+    def isEscala(self):
+        return (self.name == "Escala")
+
+
 class MyUser(EmailAbstractUser):
     # Custom fields
     company = models.CharField(max_length=254)
     photo = models.ImageField(upload_to='user/photos', blank=True, null=True)
+    plan = models.ForeignKey(Plan, null=True, blank=True)
 
 
     # Required
