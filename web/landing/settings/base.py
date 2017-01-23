@@ -62,6 +62,13 @@ SOCIAL_AUTH_LOGIN_REDIRECT_URL = "/codeqr/commerce"
 AUTH_EMAIL_VERIFICATION = True
 AUTH_USER_MODEL='accounts.MyUser'
 
+#PayPal Config
+PAYPAL_TEST = True
+PAYPAL_WPP_USER = os.environ.get("PAYPAL_WPP_USER")
+PAYPAL_WPP_PASSWORD = os.environ.get("PAYPAL_WPP_PASSWORD")
+PAYPAL_WPP_SIGNATURE = os.environ.get("PAYPAL_WPP_SIGNATURE")
+
+
 SITE_ID = 1
 
 
@@ -81,12 +88,16 @@ INSTALLED_APPS = [
     #Aplicaciones propias
     'accounts',
     'home',
-    'ebook',
-    #'core',
-    #'campania',
-    #'landingpage',
     'pay',
     'codeqr',
+    #PayPal IPN
+    'paypal.standard',
+    'paypal.standard.ipn',
+    'paypal.pro',
+    # 'ebook',
+    # 'core',
+    # 'campania',
+    # 'landingpage',
     #Login social
     'social_django',
     #RestAutentication

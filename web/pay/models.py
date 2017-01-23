@@ -1,3 +1,23 @@
 from django.db import models
+from accounts.models import MyUser
 
-# Create your models here.
+
+class StatusClient(models.Model):
+    name = models.CharField(max_length=50)
+    description = models.CharField(max_length=254)
+
+class StatusPay(models.Model):
+    name = models.CharField(max_length=50)
+    description = models.CharField(max_length=254)
+
+
+class Client(models.Model):
+    user = models.OneToOneField(MyUser)
+    external_reference = models.CharField(max_length=254)
+    currency_id = models.CharField(max_length=10)
+    status = models.ForeignKey(StatusClient)
+    status_pay = models.ForeignKey(StatusPay)
+
+
+
+

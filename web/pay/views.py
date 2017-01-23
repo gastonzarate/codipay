@@ -1,11 +1,19 @@
+from django.http import Http404
+from django.http import HttpResponseRedirect
 from django.shortcuts import render
+from django.views.decorators.csrf import csrf_exempt
 from django.views.generic import TemplateView
 from authemail import wrapper
 from accounts.models import MyUser
-from home.functions import variablesDashboard
+from home.functions import variablesDashboard, getUser
+import os
+from django.core.urlresolvers import reverse
+from paypal.standard.forms import PayPalPaymentsForm
+from paypal.standard.models import ST_PP_COMPLETED
+from paypal.standard.ipn.signals import valid_ipn_received
+from accounts.models import MyUser,Plan
 
 # Create your views here.
-
 class HomePayView(TemplateView):
     template_name = 'pay_plans.html'
 
@@ -13,53 +21,107 @@ class HomePayView(TemplateView):
         context = super(HomePayView, self).get_context_data(**kwargs)
 
         token = self.request.session['auth_token']
-
-        account = wrapper.Authemail()
-        response = account.users_me(token=token)
-
-        #Obtengo el usuario
-        user = MyUser.objects.get(email=response['email'])
-
-        context = variablesDashboard(context,user)
-
+        user = getUser(token=token)
+        context = variablesDashboard(context, user)
         return context
 
 
 
-class HomePayEndCreceView(TemplateView):
-    template_name = 'pay_end_crece.html'
+def PayCrece(request):
+    token = request.session['auth_token']
+    user = getUser(token=token)
+    context = {}
+    context = variablesDashboard(context, user)
 
-    def get_context_data(self, **kwargs):
-        context = super(HomePayEndCreceView, self).get_context_data(**kwargs)
+    # What you want the button to do.
+    paypal_dict = {
+        "cmd": "_xclick-subscriptions",
+        "business": os.environ.get('PAYPAL_EMAIL'),
+        "a3": "47",  # monthly price
+        "p3": 1,  # duration of each unit (depends on unit)
+        "t3": "M",  # duration unit ("M for Month")
+        "src": "1",  # make payments recur
+        "sra": "1",  # reattempt payment on payment error
+        "no_note": "1",  # remove extra notes (optional)
+        "item_name": "CRECE",
+        "notify_url": "http://www.codipay.co/pay/notifications",
+        "return_url": "http://www.codipay.co" + reverse('pay_return_url'),
+        "cancel_return": "http://www.codipay.co" + reverse('pay_cancel_return'),
+        "custom": user.email
+    }
 
-        token = self.request.session['auth_token']
+    # Create the instance.
+    form = PayPalPaymentsForm(initial=paypal_dict, button_type="subscribe")
+    context["form"]= form
+    return render(request, "pay_end_crece.html", context)
 
-        account = wrapper.Authemail()
-        response = account.users_me(token=token)
+def PayEscala(request):
+    token = request.session['auth_token']
+    user = getUser(token=token)
+    context = {}
+    context = variablesDashboard(context, user)
 
-        #Obtengo el usuario
-        user = MyUser.objects.get(email=response['email'])
+    # What you want the button to do.
+    paypal_dict = {
+        "cmd": "_xclick-subscriptions",
+        "business": os.environ.get('PAYPAL_EMAIL'),
+        "a3": "199",  # monthly price
+        "p3": 1,  # duration of each unit (depends on unit)
+        "t3": "M",  # duration unit ("M for Month")
+        "src": "1",  # make payments recur
+        "sra": "1",  # reattempt payment on payment error
+        "no_note": "1",  # remove extra notes (optional)
+        "item_name": "ESCALA",
+        "notify_url": "http://www.codipay.co" + reverse('pay_notifications'),
+        "return_url": "http://www.codipay.co" + reverse('pay_return_url'),
+        "cancel_return": "http://www.codipay.co" + reverse('pay_cancel_return'),
+        "custom": user.email
+    }
 
-        context = variablesDashboard(context,user)
+    # Create the instance.
+    form = PayPalPaymentsForm(initial=paypal_dict, button_type="subscribe")
+    context["form"]= form
+    return render(request, "pay_end_escala.html", context)
 
-        return context
 
+def Notifications(sender, **kwargs):
+    ipn_obj = sender
+    if ipn_obj.payment_status == ST_PP_COMPLETED:
+        # WARNING !
+        # Check that the receiver email is the same we previously
+        # set on the business field request. (The user could tamper
+        # with those fields on payment form before send it to PayPal)
+        if ipn_obj.receiver_email != os.environ.get('PAYPAL_EMAIL'):
+            # Not a valid payment
+            raise Http404
 
+        # ALSO: for the same reason, you need to check the amount
+        # received etc. are all what you expect.
 
-class HomePayEndEscalaView(TemplateView):
-    template_name = 'pay_end_escala.html'
+        # Undertake some action depending upon `ipn_obj`.
+        email = ipn_obj.custom
+        user = MyUser.objects.get(email=email)
 
-    def get_context_data(self, **kwargs):
-        context = super(HomePayEndEscalaView, self).get_context_data(**kwargs)
+        plan = Plan.objects.get(name=ipn_obj.item_name)
+        user.plan = plan
 
-        token = self.request.session['auth_token']
+        user.save()
+    else:
+        raise Http404
 
-        account = wrapper.Authemail()
-        response = account.users_me(token=token)
+    valid_ipn_received.connect(Notifications)
 
-        #Obtengo el usuario
-        user = MyUser.objects.get(email=response['email'])
+@csrf_exempt
+def return_url(request):
+    return HttpResponseRedirect(reverse('pay_return_url'))
 
-        context = variablesDashboard(context,user)
+def cancel_return(request):
+    return HttpResponseRedirect(reverse('pay_plans'))
 
-        return context
+def PayInicia(request):
+    token = request.session['auth_token']
+    user = getUser(token=token)
+    user.plan = Plan.objects.get(name="Inicia")
+    user.save()
+
+    return HttpResponseRedirect(reverse('codeqr_commerce'))
