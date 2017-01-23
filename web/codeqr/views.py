@@ -3,6 +3,7 @@ from django.http import Http404
 from django.http import HttpResponseRedirect
 from django.shortcuts import render
 from django.views.generic import TemplateView, FormView
+from datetime import *
 
 from codeqr.forms import *
 from home.functions import variablesDashboard,getUser, send_email
@@ -317,10 +318,12 @@ class MetricasView(TemplateView):
             promotion += Promotion.objects.filter(commerce=com)
 
         coupons = []
+        coupons_month = []
         prom_actives = 0
         prom_finished = 0
         for pro in promotion:
             coupons += CouponPromotion.objects.filter(promotion=pro)
+            coupons_month += CouponPromotion.objects.filter(date__month=datetime.now().month)
             if pro.status.isActive():
                 prom_actives += 1
             elif pro.status.isFinished():
@@ -331,13 +334,19 @@ class MetricasView(TemplateView):
             if cou.status.isUsed():
                 sales_totals += 1
 
+        sales_month = 0
+        for coup in coupons_month:
+            if coup.status.isUsed():
+                sales_month += 1
 
         context['commerces'] = len(commerce)
         context['promotions'] = len(promotion)
         context['prom_actives'] = prom_actives
         context['prom_finished'] = prom_finished
         context['reg_totals'] = len(coupons)
+        context['reg_month'] = len(coupons_month)
         context['sales_totals'] = sales_totals
+        context['sales_month'] = sales_month
         context['sales_percent'] = (sales_totals * 100) / len(coupons)
 
         return context
