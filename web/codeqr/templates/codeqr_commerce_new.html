@@ -16,6 +16,9 @@
                     <h5>Crear Negocion</small></h5>
                 </div>
                 <div class="ibox-content">
+                    {% if limit_commerce %}
+                        <p>Has llegado al limite de usuarios o sucursales. Para agregar mas contactate con nosotros.</p>
+                    {% else %}
                     <form method="post" class="form-horizontal" action="
                         {% if not edit %}
                             {% url 'codeqr_commerce_new' %}
@@ -63,6 +66,7 @@
                         </div>
 
                     </form>
+                    {% endif %}
                 </div>
             </div>
         </div>

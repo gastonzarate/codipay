@@ -26,6 +26,9 @@ class StatePromotion(models.Model):
     def isFinished(self):
         return (self.name == 'Finalizada')
 
+    def isLimitCustomer(self):
+        return (self.name == 'Limite Clientes')
+
 
 class Active(StatePromotion):
 
@@ -35,6 +38,11 @@ class Active(StatePromotion):
 class Finished(StatePromotion):
 
     def isFinished(self):
+        return True
+
+class LimitCustomer(StatePromotion):
+
+    def isLimitCustomer(self):
         return True
 
 

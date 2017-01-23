@@ -5,8 +5,10 @@ from django.utils.translation import ugettext, ugettext_lazy as _
 
 from authemail.admin import EmailUserAdmin
 
-from accounts.models import VerifiedUser
+from accounts.models import VerifiedUser,Plan
 
+class AdminDefault(admin.ModelAdmin):
+    pass
 
 class MyUserAdmin(EmailUserAdmin):
     fieldsets = (
@@ -16,7 +18,7 @@ class MyUserAdmin(EmailUserAdmin):
                                        'is_verified', 'groups', 
                                        'user_permissions')}),
         (_('Important dates'), {'fields': ('last_login', 'date_joined')}),
-        (_('Cuostom info'), {'fields': ('company',)}),
+        (_('Cuostom info'), {'fields': ('company','plan')}),
     )
 
  
@@ -28,3 +30,4 @@ class VerifiedUserAdmin(MyUserAdmin):
 admin.site.unregister(get_user_model())
 admin.site.register(get_user_model(), MyUserAdmin)
 admin.site.register(VerifiedUser, VerifiedUserAdmin)
+admin.site.register(Plan, AdminDefault)

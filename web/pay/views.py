@@ -118,3 +118,10 @@ def return_url(request):
 def cancel_return(request):
     return HttpResponseRedirect(reverse('pay_plans'))
 
+def PayInicia(request):
+    token = request.session['auth_token']
+    user = getUser(token=token)
+    user.plan = Plan.objects.get(name="Inicia")
+    user.save()
+
+    return HttpResponseRedirect(reverse('codeqr_commerce'))

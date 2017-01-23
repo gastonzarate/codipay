@@ -64,6 +64,10 @@ AUTH_USER_MODEL='accounts.MyUser'
 
 #PayPal Config
 PAYPAL_TEST = True
+PAYPAL_WPP_USER = os.environ.get("PAYPAL_WPP_USER")
+PAYPAL_WPP_PASSWORD = os.environ.get("PAYPAL_WPP_PASSWORD")
+PAYPAL_WPP_SIGNATURE = os.environ.get("PAYPAL_WPP_SIGNATURE")
+
 
 SITE_ID = 1
 
@@ -87,7 +91,9 @@ INSTALLED_APPS = [
     'pay',
     'codeqr',
     #PayPal IPN
+    'paypal.standard',
     'paypal.standard.ipn',
+    'paypal.pro',
     # 'ebook',
     # 'core',
     # 'campania',

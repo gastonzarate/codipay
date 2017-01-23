@@ -48,7 +48,7 @@
                                                         <a href="#" class="input-group-addon btn btn-default fileinput-exists" data-dismiss="fileinput">Borrar</a>
 
                                                 </div>
-                                                        <small class="text-navy">(Tamaño recomendado 1280x720px)</small>
+                                                        <small class="text-navy">Esclusivo plan Crece y Escala (Tamaño recomendado 1280x720px)</small>
 
                                             
                                             </div>
@@ -76,7 +76,7 @@
                                                         <a href="#" class="input-group-addon btn btn-default fileinput-exists" data-dismiss="fileinput">Borrar</a>
 
                                                 </div>
-                                                        <small class="text-navy">(Tamaño recomendado 128x128px)</small>
+                                                        <small class="text-navy">Esclusivo plan Crece y Escala(Tamaño recomendado 128x128px)</small>
 
                                             </div>
                                         </div>
@@ -111,18 +111,33 @@
                                         
                                     </div>
                                 </div>
-                                
-
 
                                 <script>
-                                function validar(obj){
-                                    var d = document.formulario;
-                                    if(obj.checked==true){
-                                        d.boton.disabled = false;
-                                    }else{
-                                        d.boton.disabled= true;
-                                    }
-                                }
+                                  function validar(obj){
+                                        var d = document.formulario;
+                                        if(obj.checked==true){
+                                            d.boton.disabled = false;
+                                        }else{
+                                            d.boton.disabled= true;
+                                        }
+                                   }
+
+                                </script>
+
+                                <script>
+                                $(document).ready(function(){
+                                    {% if plan_inicia %}
+                                        $("#id_background").attr("disabled","disabled");
+                                        $("#id_logo").attr("disabled","disabled");
+
+                                    {% else %}
+                                        $("#id_background").removeAttr("disabled");
+                                        $("#id_logo").removeAttr("disabled");
+                                    {% endif %}
+
+                                    validar()
+                                });
+
                                 </script>
 
                                 {{form.errors}}

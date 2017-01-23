@@ -61,7 +61,12 @@
                                 El cupon ya ha sido utilizado.
                             </div>
                         {% endif %}
-
+                        {% if limit_coupon %}
+                            <div class="alert alert-danger alert-dismissable">
+                                <button aria-hidden="true" data-dismiss="alert" class="close" type="button">×</button>
+                                Ha llegado al limite de clientes para tu plan.<a class="alert-link" href="{% url 'pay_plans' %}">Ver Planes.</a>
+                            </div>
+                        {% endif %}
 
                     </form>
                 </div>

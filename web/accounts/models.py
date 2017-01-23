@@ -15,6 +15,9 @@ class Plan(models.Model):
     def isEscala(self):
         return (self.name == "Escala")
 
+    def __str__(self):
+        return self.name
+
 
 class MyUser(EmailAbstractUser):
     # Custom fields
@@ -39,7 +42,10 @@ class MyUser(EmailAbstractUser):
         return "%s" %self.first_name
 
     def get_name_plan(self):
-        return "Cuenta Gratuita"
+        if self.plan.isInicia():
+            return "Cuenta Gratuita"
+        else:
+            return "Cuenta Premium"
 
 class VerifiedUserManager(EmailUserManager):
     def get_queryset(self):

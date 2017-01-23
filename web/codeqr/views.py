@@ -7,7 +7,7 @@ from datetime import *
 
 from codeqr.forms import *
 from home.functions import variablesDashboard,getUser, send_email
-from codeqr.models import Commerce,Promotion,Active,Finished,Obtained,Used,CouponPromotion, StateCouponPromotion
+from codeqr.models import Commerce,Promotion,Active,Finished,Obtained,Used,CouponPromotion,LimitCustomer
 
 
 class CommerceView(TemplateView):
@@ -67,10 +67,20 @@ def FinishedPromotion(request):
     url = "%s?id_commerce=%i" %(reverse('codeqr_promotion'),promotion.commerce_id)
     return HttpResponseRedirect(url)
 
+def DeletedPromotion(request):
+    id_promotion = request.GET.get('id_promotion', '')
+    promotion = Promotion.objects.get(id=id_promotion)
+    url = "%s?id_commerce=%i" %(reverse('codeqr_promotion'),promotion.commerce_id)
+    promotion.delete()
+    return HttpResponseRedirect(url)
+
 
 def ActivePromotion(request):
     id_promotion = request.GET.get('id_promotion', '')
     promotion = Promotion.objects.get(id=id_promotion)
+    if promotion.status.isLimitCustomer():
+        return HttpResponseRedirect(reverse('pay_plans'))
+
     promotion.status = Active.objects.all().first()
     promotion.save()
     url = "%s?id_commerce=%i" %(reverse('codeqr_promotion'),promotion.commerce_id)
@@ -81,12 +91,25 @@ class CommerceNewForm(FormView):
     template_name = 'codeqr_commerce_new.html'
     form_class = CommerceForm
 
-    def get_context_data(self, **kwargs):
+    def get(self, request, **kwargs):
         context = super(CommerceNewForm, self).get_context_data(**kwargs)
         token = self.request.session['auth_token']
         user = getUser(token=token)
         context = variablesDashboard(context, user)
-        return context
+
+        #Verificacion de plan
+        if user.plan==None:
+            return HttpResponseRedirect(reverse('pay_plans'))
+        commerce = Commerce.objects.filter(user=user)
+
+        if user.plan.isInicia() and len(commerce)==1:
+            return HttpResponseRedirect(reverse('pay_plans'))
+        elif user.plan.isEscala() and len(commerce) == 3:
+            return HttpResponseRedirect(reverse('pay_plans'))
+        elif user.plan.isEscala() and len(commerce)==10:
+            context['limit_commerce'] = True
+
+        return render(request,self.template_name,context)
 
     def form_valid(self, form):
         token = self.request.session['auth_token']
@@ -99,6 +122,7 @@ class CommerceNewForm(FormView):
 
     def get_success_url(self):
         return reverse('codeqr_promotion_new')
+
 
 class CommerceEditForm(FormView):
     template_name = 'codeqr_commerce_new.html'
@@ -137,18 +161,35 @@ class PromotionNewForm(FormView):
     template_name = 'codeqr_promotion_new.html'
     form_class = PromotionForm
 
-    def get_context_data(self, **kwargs):
+    def get(self,request, **kwargs):
         context = super(PromotionNewForm, self).get_context_data(**kwargs)
         token = self.request.session['auth_token']
         user = getUser(token=token)
         context = variablesDashboard(context, user)
         context['exist_commerce'] = (len(Commerce.objects.filter(user=user))>0)
+        context['plan_inicia'] = user.plan.isInicia()
 
-        return context
+        if user.plan == None:
+            return HttpResponseRedirect(reverse('pay_plans'))
+
+        if user.plan.isInicia():
+            commerce = Commerce.objects.filter(user=user)
+            promotion = []
+            for com in commerce:
+                promotion += Promotion.objects.filter(commerce=com)
+            if len(promotion)==1:
+                return HttpResponseRedirect(reverse('pay_plans'))
+
+        return render(request,self.template_name,context)
 
     def form_valid(self, form):
         promotion = form.save(commit=False)
         promotion.status = Active.objects.all().first()
+
+        if promotion.commerce.user.plan.isInicia():
+            promotion.background = None
+            promotion.logo = None
+
         promotion.save()
         self.request.session['id_promotion'] = promotion.id
         return super(PromotionNewForm, self).form_valid(form)
@@ -165,8 +206,10 @@ def PromotionEditForm(request,id_commerce,id_promotion):
             promotion.commerce = form.cleaned_data['commerce']
             promotion.promotion = form.cleaned_data['promotion']
             promotion.description_promotion = form.cleaned_data['description_promotion']
-            promotion.background = form.cleaned_data['background']
-            promotion.logo = form.cleaned_data['logo']
+
+            if not promotion.commerce.user.plan.isInicia():
+                promotion.background = form.cleaned_data['background']
+                promotion.logo = form.cleaned_data['logo']
 
             promotion.save()
             request.session['id_promotion'] = promotion.id
@@ -176,7 +219,8 @@ def PromotionEditForm(request,id_commerce,id_promotion):
         form = PromotionForm(instance=promotion)
 
     return render(request,'codeqr_promotion_new.html',{'form':form, 'exist_commerce':True,'edit':True,
-                                                       'id_promotion': id_promotion, 'id_commerce':id_commerce})
+                                                       'id_promotion': id_promotion, 'id_commerce':id_commerce,
+                                                       'plan_inicia':promotion.commerce.user.plan.isInicia()})
 
 
 def PromotionCouponForm(request,id_commerce,id_promotion):
@@ -187,12 +231,16 @@ def PromotionCouponForm(request,id_commerce,id_promotion):
             form = CouponPromotiontForm(request.POST)
             if form.is_valid():
                 coupon = form.save(commit=False)
-                if len(CouponPromotion.objects.filter(email=coupon.email))==0:
-                    coupon.promotion = promotion
-                    coupon.status = Obtained.objects.all().first()
-                    coupon.save()
-                    coupon.set_code()
-                    coupon.save()
+                coup_aux = CouponPromotion.objects.filter(email=coupon.email)
+                if len(coup_aux)==0 or coup_aux[0].status.isObtained():
+                    if coup_aux[0].status.isObtained():
+                        coupon = coup_aux[0]
+                    else:
+                        coupon.promotion = promotion
+                        coupon.status = Obtained.objects.all().first()
+                        coupon.save()
+                        coupon.set_code()
+                        coupon.save()
 
                     mensaje = 'Felicitaciones %s por haber obtenido %s, tu codigo de verificacion es "%s". Recuerda que ' \
                               '%s' %(coupon.name,coupon.promotion.promotion, coupon.code, coupon.promotion.description_promotion)
@@ -234,7 +282,7 @@ class PreviewPromotionView(TemplateView):
 def PromotionCouponObtained(request,id_commerce,id_promotion):
     commerce = Commerce.objects.get(id=id_commerce)
     promotion = Promotion.objects.get(commerce=commerce,id=id_promotion)
-    return render(request, 'codeqr_obtained_coupon.html', {'promotion': promotion})
+    return render(request, 'codeqr_coupon_obtained.html', {'promotion': promotion})
 
 
 class CouponAllView(TemplateView):
@@ -267,6 +315,7 @@ def PromotionCouponCheck(request):
     coupon_check = False
     coupon_not_check = False
     coupon_used = False
+    limit_coupon = False
     token = request.session['auth_token']
     user = getUser(token=token)
     context = variablesDashboard({}, user)
@@ -289,6 +338,17 @@ def PromotionCouponCheck(request):
                     coupon_used = True
             else:
                 coupon_not_check = True
+
+            if user.plan.isInicia() or user.plan.isCrece():
+                coupons = CouponPromotion.objects.filter(promotion=promotion, status=Used.objects.all().first())
+                if user.plan.isInicia() and len(coupons)>50:
+                    limit_coupon = True
+                    promotion.status = LimitCustomer.objects.all().first()
+                    promotion.save()
+                if user.plan.isCrece() and len(coupons)>1000:
+                    limit_coupon = True
+                    promotion.status = LimitCustomer.objects.all().first()
+                    promotion.save()
     else:
         form = PromotionCouponCheckForm()
 
@@ -296,6 +356,7 @@ def PromotionCouponCheck(request):
     context['coupon_check'] = coupon_check
     context['coupon_not_check'] = coupon_not_check
     context['coupon_used'] = coupon_used
+    context['limit_coupon'] = limit_coupon
 
     return render(request,'codeqr_client_check.html',context)
 
@@ -303,13 +364,14 @@ def PromotionCouponCheck(request):
 class MetricasView(TemplateView):
     template_name = 'codeqr_metrics.html'
 
-    def get_context_data(self, **kwargs):
+    def get(self,request, **kwargs):
         context = super(MetricasView, self).get_context_data(**kwargs)
         token = self.request.session['auth_token']
         user = getUser(token=token)
         context = variablesDashboard(context, user)
 
-
+        if user.plan.isInicia():
+            return HttpResponseRedirect(reverse('pay_plans'))
         #Code custom here
 
         commerce = Commerce.objects.filter(user=user)
@@ -347,6 +409,9 @@ class MetricasView(TemplateView):
         context['reg_month'] = len(coupons_month)
         context['sales_totals'] = sales_totals
         context['sales_month'] = sales_month
-        context['sales_percent'] = (sales_totals * 100) / len(coupons)
+        if len(coupons) !=0:
+            context['sales_percent'] = (sales_totals * 100) / len(coupons)
+        else:
+            context['sales_percent'] = 0
 
-        return context
+        return render(request,self.template_name,context)
