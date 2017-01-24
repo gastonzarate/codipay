@@ -22,48 +22,14 @@ PROJECT_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SECRET_KEY = os.environ.get('DJANGO_SECRET_KEY')
 
 # SECURITY WARNING: don't run with debug turned on in production!
-DEBUG = True
+DEBUG = os.environ.get("DEBUG")=="True"
 
-#Facebook Keys
-SOCIAL_AUTH_FACEBOOK_KEY = os.environ.get('SOCIAL_AUTH_FACEBOOK_KEY')
-SOCIAL_AUTH_FACEBOOK_SECRET = os.environ.get('SOCIAL_AUTH_FACEBOOK_SECRET')
-SOCIAL_AUTH_FACEBOOK_SCOPE = ['email']
-SOCIAL_AUTH_FACEBOOK_PROFILE_EXTRA_PARAMS = {
-  'fields': 'id, name, email'
-}
-
-SOCIAL_AUTH_PROTECTED_USER_FIELDS = ['email',]
-SOCIAL_AUTH_USER_MODEL = 'accounts.MyUser'
-SOCIAL_AUTH_ASSOCIATE_BY_MAIL = True
-
-#Twitter keys
-SOCIAL_AUTH_TWITTER_KEY = os.environ.get('SOCIAL_AUTH_TWITTER_KEY')
-SOCIAL_AUTH_TWITTER_SECRET = os.environ.get('SOCIAL_AUTH_TWITTER_SECRET')
-
-#Google keys
-SOCIAL_AUTH_GOOGLE_OAUTH2_KEY = os.environ.get('SOCIAL_AUTH_GOOGLE_OAUTH2_KEY')
-SOCIAL_AUTH_GOOGLE_OAUTH2_SECRET = os.environ.get('SOCIAL_AUTH_GOOGLE_OAUTH2_SECRET')
-
-#LinkedIn keys
-SOCIAL_AUTH_LINKEDIN_OAUTH2_KEY = os.environ.get('SOCIAL_AUTH_LINKEDIN_OAUTH2_KEY')
-SOCIAL_AUTH_LINKEDIN_OAUTH2_SECRET = os.environ.get('SOCIAL_AUTH_LINKEDIN_OAUTH2_SECRET')
-# Add email to requested authorizations.
-SOCIAL_AUTH_LINKEDIN_SCOPE = ['r_basicprofile', 'r_emailaddress', ...]
-# Add the fields so they will be requested from linkedin.
-SOCIAL_AUTH_LINKEDIN_FIELD_SELECTORS = ['email-address', 'headline', 'industry']
-# Arrange to add the fields to UserSocialAuth.extra_data
-SOCIAL_AUTH_LINKEDIN_EXTRA_DATA = [('firstName', 'first_name'),
-                                   ('lastName', 'last_name'),
-                                   ('emailAddress', 'email_address')]
-
-#Redirect login
-SOCIAL_AUTH_LOGIN_REDIRECT_URL = "/codeqr/commerce"
 #Email configuracion login
 AUTH_EMAIL_VERIFICATION = True
 AUTH_USER_MODEL='accounts.MyUser'
 
 #PayPal Config
-PAYPAL_TEST = True
+PAYPAL_TEST = os.environ.get("PAYPAL_TEST")=="True"
 PAYPAL_WPP_USER = os.environ.get("PAYPAL_WPP_USER")
 PAYPAL_WPP_PASSWORD = os.environ.get("PAYPAL_WPP_PASSWORD")
 PAYPAL_WPP_SIGNATURE = os.environ.get("PAYPAL_WPP_SIGNATURE")
@@ -94,12 +60,6 @@ INSTALLED_APPS = [
     'paypal.standard',
     'paypal.standard.ipn',
     'paypal.pro',
-    # 'ebook',
-    # 'core',
-    # 'campania',
-    # 'landingpage',
-    #Login social
-    'social_django',
     #RestAutentication
     'rest_framework',
     'rest_framework.authtoken',
@@ -125,14 +85,6 @@ MIDDLEWARE_CLASSES = [
 ]
 
 AUTHENTICATION_BACKENDS = (
-    # Facebook
-    'social_core.backends.facebook.FacebookOAuth2',
-    #Twitter
-    'social_core.backends.twitter.TwitterOAuth',
-    #Google
-    'social_core.backends.google.GoogleOAuth2',
-    #LinkedIn
-    'social_core.backends.linkedin.LinkedinOAuth2',
     # Django
     'django.contrib.auth.backends.ModelBackend',
 
