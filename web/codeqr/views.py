@@ -2,6 +2,8 @@ from django.core.urlresolvers import reverse
 from django.http import Http404
 from django.http import HttpResponseRedirect
 from django.shortcuts import render
+from django.template import Context
+from django.template.loader import get_template
 from django.views.generic import TemplateView, FormView
 from datetime import *
 
@@ -191,6 +193,13 @@ class PromotionNewForm(FormView):
             promotion.logo = None
 
         promotion.save()
+        extension = '/codeqr/%i/%i/' %(promotion.commerce.id,promotion.id)
+        mensaje = get_template("codeqr_email_creation_program.html").render(
+            Context({'name': promotion.commerce.user.get_first_name(), 'promotion_name': promotion.promotion, 'url': 'http://www.codipay.co' + extension, 'url_promotion': 'http://www.codipay.co'
++ reverse('codeqr_promotion')}))
+        asunto = "Felicidades " + promotion.commerce.user.get_first_name() + ". ¡Tu programa fue procesado con exito!."
+        send_email(email=promotion.commerce.user.email, asunto=asunto, mensaje=mensaje)
+
         self.request.session['id_promotion'] = promotion.id
         return super(PromotionNewForm, self).form_valid(form)
 
@@ -233,18 +242,19 @@ def PromotionCouponForm(request,id_commerce,id_promotion):
                 coupon = form.save(commit=False)
                 coup_aux = CouponPromotion.objects.filter(email=coupon.email)
                 if len(coup_aux)==0 or coup_aux[0].status.isObtained():
-                    if coup_aux[0].status.isObtained():
-                        coupon = coup_aux[0]
-                    else:
+                    if len(coup_aux)==0:
                         coupon.promotion = promotion
                         coupon.status = Obtained.objects.all().first()
                         coupon.save()
                         coupon.set_code()
                         coupon.save()
-
-                    mensaje = 'Felicitaciones %s por haber obtenido %s, tu codigo de verificacion es "%s". Recuerda que ' \
-                              '%s' %(coupon.name,coupon.promotion.promotion, coupon.code, coupon.promotion.description_promotion)
-                    asunto = "Beneficio obtenido"
+                    else:
+                        coupon = coup_aux[0]
+                    if commerce.user.plan.isInicia():
+                        mensaje = get_template("codeqr_email_code_free.html").render(Context({'user_name':coupon.name, 'commerce_name': commerce.name_commerce, 'code': coupon.code}))
+                    else:
+                        mensaje = get_template("codeqr_email_code_premium.html").render(Context({'user_name':coupon.name, 'commerce_name': commerce.name_commerce, 'code': coupon.code}))
+                    asunto = "Hola " + coupon.name + ". Gracias por registrarte."
                     send_email(email=coupon.email,asunto=asunto,mensaje=mensaje)
 
                     return render(request,'codeqr_coupon_obtained.html',{'promotion':promotion})

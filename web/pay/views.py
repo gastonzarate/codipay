@@ -1,11 +1,13 @@
 from django.http import Http404
 from django.http import HttpResponseRedirect
 from django.shortcuts import render
+from django.template import Context
+from django.template.loader import get_template
 from django.views.decorators.csrf import csrf_exempt
 from django.views.generic import TemplateView
 from authemail import wrapper
 from accounts.models import MyUser
-from home.functions import variablesDashboard, getUser
+from home.functions import variablesDashboard, getUser, send_email
 import os
 from django.core.urlresolvers import reverse
 from paypal.standard.forms import PayPalPaymentsForm
@@ -106,6 +108,11 @@ def Notifications(sender, **kwargs):
         user.plan = plan
 
         user.save()
+        mensaje = get_template("pay_email_premium.html").render(
+            Context({'name': user.get_first_name(), 'url': 'http://www.codipay.co' + reverse('codeqr_promotion_new')}))
+        asunto = "Hola " + user.get_first_name() + ". ¡Felicidades! Ahora tu cuenta es Premium."
+        send_email(email=user.email, asunto=asunto, mensaje=mensaje)
+
     else:
         raise Http404
 

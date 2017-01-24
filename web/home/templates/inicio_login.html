@@ -46,16 +46,17 @@
                         </div>
                         <div class="row">
                         <div class="col-xs-12 col-sm-12 col-md-12 col-lg-12 login-div-form ">
+                            
+                            {% block form %}
+                            <form method="post" action="{% url 'login_page' %}">
+                            
+                            {% csrf_token %}
                             {% block error_form %}
                             {% if form.errors %}
                                 <font color="red">{{ form.errors }}</font>
                             
                             {% endif %}
                             {% endblock %}
-                            {% block form %}
-                            <form method="post" action="{% url 'login_page' %}">
-                            
-                            {% csrf_token %}
                             <div class="form-group">
                                 {{form.email}}
                                 {{form.email.errors}}

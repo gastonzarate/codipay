@@ -1,4 +1,6 @@
 from __future__ import absolute_import
+
+from django.contrib.auth import authenticate, login
 from django.shortcuts import render
 from home.forms import FormularioConsulta
 from django.core.urlresolvers import reverse
@@ -63,7 +65,6 @@ class SignupVerifyView(View):
         if 'detail' in response:
             return HttpResponseRedirect(reverse('signup_not_verified_page'))
 
-
         return HttpResponseRedirect(reverse('signup_verified_page'))
 
 class SignupVerifiedView(TemplateView):
@@ -86,9 +87,15 @@ class LoginView(FormView):
 
         if 'token' in response:
             self.request.session['auth_token'] = response['token']
+            user = authenticate(email=email, password=password)
+            if user is not None:
+                login(self.request, user)
+            else:
+                return self.form_invalid(form)
         else:
             # Handle other error responses from API
             if 'detail' in response:
+
                 form.add_error(None, response['detail'])
             return self.form_invalid(form)
 
@@ -111,7 +118,6 @@ class LogoutView(View):
 
 
 
-
 class PasswordResetView(FormView):
     template_name = 'inicio_password_reset.html'
     form_class = PasswordResetForm
@@ -126,8 +132,8 @@ class PasswordResetView(FormView):
         if 'detail' in response:
             form.add_error(None, response['detail'])
             return self.form_invalid(form)
+        return super(PasswordResetView, self).form_valid(form)
 
-            return super(PasswordResetView, self).form_valid(form)
 
     def get_success_url(self):
         return reverse('password_reset_email_sent_page')
@@ -181,10 +187,24 @@ class PasswordResetSuccessView(TemplateView):
     template_name = 'inicio_password_reset_success.html'
 
 class PasswordChangeView(FormView):
-    template_name = 'password_change.html'
+    template_name = 'inicio_password_change.html'
     form_class = PasswordChangeForm
 
     def form_valid(self, form):
         token = self.request.session['auth_token']
+        password = form.cleaned_data['password']
+
+        account = wrapper.Authemail()
+        response = account.password_change(token=token, password=password)
+
+        # Handle other error responses from API
+        if 'detail' in response:
+            form.add_error(None, response['detail'])
+            return self.form_invalid(form)
+
+        return super(PasswordChangeView, self).form_valid(form)
+
+    def get_success_url(self):
+        return HttpResponseRedirect(reverse('login_page'))
 
 
