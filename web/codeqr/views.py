@@ -282,7 +282,8 @@ class PreviewPromotionView(TemplateView):
 def PromotionCouponObtained(request,id_commerce,id_promotion):
     commerce = Commerce.objects.get(id=id_commerce)
     promotion = Promotion.objects.get(commerce=commerce,id=id_promotion)
-    return render(request, 'codeqr_coupon_obtained.html', {'promotion': promotion})
+    freeuser = promotion.commerce.user.plan.isInicia()
+    return render(request, 'codeqr_coupon_obtained.html', {'promotion': promotion,'freeuser': freeuser})
 
 
 class CouponAllView(TemplateView):
