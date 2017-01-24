@@ -42,7 +42,7 @@ class MyUser(EmailAbstractUser):
         return "%s" %self.first_name
 
     def get_name_plan(self):
-        if self.plan.isInicia():
+        if self.plan ==None or self.plan.isInicia():
             return "Cuenta Gratuita"
         else:
             return "Cuenta Premium"
