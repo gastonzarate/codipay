@@ -30,7 +30,8 @@ class API(object):
 
         if method in ['GET']:
             url = url
-            #url += '.json'
+            if os.environ.get("DJANGO_SETTINGS_MODULE") == "landing.settings.production":
+                url += '.json'
 
         headers = self.headers.copy()
         if 'token' in params:
