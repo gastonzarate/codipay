@@ -15,7 +15,7 @@ class API(object):
 
     def __init__(self):
         if os.environ.get("DJANGO_SETTINGS_MODULE") == "landing.settings.production":
-            self.base_uri= 'www.codipay.co/api'
+            self.base_uri = 'http://www.codipay.co/api'
         else:
             self.base_uri = 'http://0.0.0.0:8080/api'
 
