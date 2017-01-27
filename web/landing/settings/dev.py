@@ -37,8 +37,6 @@ SOCIAL_AUTH_LOGIN_REDIRECT_URL = "/codeqr/commerce"
 
 
 INSTALLED_APPS += [
-    # Login social
-    'social_django',
     #Debug
     'django_extensions',
     'debug_toolbar',

@@ -4,7 +4,7 @@ FROM codi0/ubuntu-base:1.6
 ADD ./web/requirements/base.txt /tmp/requirements.txt
 
 # Install dependencies
-RUN pip3 install -r /tmp/requirements.txt
+RUN pip install -r /tmp/requirements.txt
 
 # Add our code
 ADD ./web /opt/webapp/

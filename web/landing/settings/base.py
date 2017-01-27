@@ -64,6 +64,8 @@ INSTALLED_APPS = [
     'rest_framework',
     'rest_framework.authtoken',
     'authemail',
+    # Login social
+    'social_django',
 ]
 
 REST_FRAMEWORK = {

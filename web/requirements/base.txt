@@ -11,4 +11,3 @@ six
 social-auth-app-django
 django-paypal
 Pillow
-docker-registry

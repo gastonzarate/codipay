@@ -1,5 +1,7 @@
 import json
 import requests
+import os
+
 
 # API class from https://pypi.python.org/pypi/tmdbsimple
 class API(object):
@@ -12,7 +14,10 @@ class API(object):
     URLS = {}
 
     def __init__(self):
-        self.base_uri= 'http://0.0.0.0:8080/api'
+        if os.environ.get("DJANGO_SETTINGS_MODULE") == "landing.settings.production":
+            self.base_uri= 'www.codipay.co/api'
+        else:
+            self.base_uri = 'http://0.0.0.0:8080/api'
 
     def _get_path(self, key):
         return self.BASE_PATH + self.URLS[key]
