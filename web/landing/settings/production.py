@@ -1,6 +1,9 @@
 from .base import *
 import dj_database_url
 
+ALLOWED_HOSTS = ['www.codipay.co','codipay.co']
+
+
 DATABASES = {
     'default': {
         'ENGINE': 'django.db.backends.sqlite3',
