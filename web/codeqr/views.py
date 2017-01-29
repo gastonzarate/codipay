@@ -382,7 +382,8 @@ class MetricasView(TemplateView):
         user = self.request.user
         context = variablesDashboard(context, user)
 
-        if user.plan.isInicia():
+
+        if user.plan == None or user.plan.isInicia():
             return HttpResponseRedirect(reverse('pay_plans'))
         #Code custom here
 
