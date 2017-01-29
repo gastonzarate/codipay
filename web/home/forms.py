@@ -1,8 +1,6 @@
 from django import forms
 from django.forms.forms import NON_FIELD_ERRORS
 from django.utils.translation import ugettext_lazy as _
-from django.forms import ModelForm
-from accounts.models import MyUser
 
 class FormularioConsulta(forms.Form):
     email = forms.EmailField(widget=forms.TextInput(attrs={"type":"email","class":"form-control campo-form-contacto ",

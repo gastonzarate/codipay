@@ -1,34 +1,26 @@
 from __future__ import absolute_import
 
-from django.contrib.auth import authenticate, login
+from django.contrib.auth import authenticate, login, logout
+from django.contrib.auth.models import User
 from django.shortcuts import render
+from django.template import Context
+from django.template.loader import get_template
+
+from accounts.models import Perfil
 from home.forms import FormularioConsulta
 from django.core.urlresolvers import reverse
 from django.http import HttpResponseRedirect
 from django.views.generic import TemplateView
 from django.views.generic.base import View
 from django.views.generic.edit import FormView
-from authemail import wrapper
-from home.functions import getUser, variablesDashboard
+
+from home.functions import send_email
 from .forms import SignupForm, LoginForm, PasswordResetForm
 from .forms import PasswordResetVerifiedForm, PasswordChangeForm
 
 
-def inicio(request):
-
-    if request.method=='POST':
-        form_con = FormularioConsulta(request.POST)
-        if form_con.is_valid():
-            pass
-
-    else:
-        form_con = FormularioConsulta()
-        form = FormularioConsulta()
-    return render(request,'index.html',{'form':form,'form_con':form_con})
-
-
 class SignupView(FormView):
-    template_name = 'inicio_signup.html'
+    template_name = 'home_signup.html'
     form_class = SignupForm
 
     def form_valid(self, form):
@@ -37,14 +29,19 @@ class SignupView(FormView):
         email = form.cleaned_data['email']
         password = form.cleaned_data['password']
 
-        account = wrapper.Authemail()
-        response = account.signup(first_name=first_name, last_name=last_name,
-                                  email=email, password=password)
+        user = User.objects.create_user(email=email,password=password,last_name=last_name,first_name=first_name,username=email)
+        user.save()
 
-        # Handle other error responses from API
-        if 'detail' in response:
-            form.add_error(None, response['detail'])
-            return self.form_invalid(form)
+        perfil = Perfil(user=user,verified_email=False)
+        perfil.set_code()
+        perfil.save()
+
+        mensaje = get_template("home_email_signup.html").render(
+            Context({'name':perfil.user.get_first_name(),
+                     'url': 'http://www.codipay.co' + reverse('signup_verify') +"?code="+perfil.code}))
+        asunto = "Hola " + perfil.user.get_first_name() + ". Por favor confirma tu correo electrónico."
+
+        send_email(email=perfil.user.email, asunto=asunto, mensaje=mensaje)
 
         return super(SignupView, self).form_valid(form)
 
@@ -52,51 +49,56 @@ class SignupView(FormView):
         return reverse('signup_email_sent_page')
 
 class SignupEmailSentView(TemplateView):
-    template_name = 'inicio_signup_email_sent.html'
+    template_name = 'home_signup_email_sent.html'
 
 class SignupVerifyView(View):
     def get(self, request, format=None):
         code = request.GET.get('code', '')
 
-        account = wrapper.Authemail()
-        response = account.signup_verify(code=code)
+        perfil = Perfil.objects.filter(code=code)
 
         # Handle other error responses from API
-        if 'detail' in response:
+        if len(perfil)!=1:
             return HttpResponseRedirect(reverse('signup_not_verified_page'))
+
+        perfil = perfil[0]
+        perfil.code= None
+        perfil.verified_email=True
+        perfil.save()
+
+        mensaje = get_template("home_email_welcome.html").render(
+            Context({'name': perfil.user.get_first_name(),
+                     'url_panel': 'http://www.codipay.co' + reverse('codeqr_commerce'),
+                     'url_program': 'http://www.codipay.co' + reverse('codeqr_commerce_new'),
+                     }))
+        asunto = "Hola " + perfil.user.get_first_name() + ". Te damos la bienvenida a Codipay."
+
+        send_email(email=perfil.user.email, asunto=asunto, mensaje=mensaje)
 
         return HttpResponseRedirect(reverse('signup_verified_page'))
 
 class SignupVerifiedView(TemplateView):
-    template_name = 'inicio_signup_verified.html'
+    template_name = 'home_signup_verified.html'
 
 
 class SignupNotVerifiedView(TemplateView):
-    template_name = 'inicio_signup_not_verified.html'
+    template_name = 'home_signup_not_verified.html'
 
 class LoginView(FormView):
-    template_name = 'inicio_login.html'
+    template_name = 'home_login.html'
     form_class = LoginForm
 
     def form_valid(self, form):
         email = form.cleaned_data['email']
         password = form.cleaned_data['password']
 
-        account = wrapper.Authemail()
-        response = account.login(email=email, password=password)
+        user = authenticate(email=email, password=password)
 
-        if 'token' in response:
-            self.request.session['auth_token'] = response['token']
-            user = authenticate(email=email, password=password)
-            if user is not None:
-                login(self.request, user)
-            else:
-                return self.form_invalid(form)
+        if user is not None:
+            login(self.request, user)
+
         else:
-            # Handle other error responses from API
-            if 'detail' in response:
-
-                form.add_error(None, response['detail'])
+        # Return an 'invalid login' error message.
             return self.form_invalid(form)
 
         return super(LoginView, self).form_valid(form)
@@ -107,104 +109,17 @@ class LoginView(FormView):
 
 class LogoutView(View):
     def get(self, request):
-        token = self.request.session['auth_token']
-
-        account = wrapper.Authemail()
-        response = account.logout(token=token)
-
-        self.request.session.flush()
-
+        logout(request)
         return HttpResponseRedirect(reverse('home'))
 
 
 
-class PasswordResetView(FormView):
-    template_name = 'inicio_password_reset.html'
-    form_class = PasswordResetForm
-
-    def form_valid(self, form):
-        email = form.cleaned_data['email']
-
-        account = wrapper.Authemail()
-        response = account.password_reset(email=email)
-
-        # Handle other error responses from API
-        if 'detail' in response:
-            form.add_error(None, response['detail'])
-            return self.form_invalid(form)
-        return super(PasswordResetView, self).form_valid(form)
 
 
-    def get_success_url(self):
-        return reverse('password_reset_email_sent_page')
-
-class PasswordResetEmailSentView(TemplateView):
-    template_name = 'inicio_password_reset_email_sent.html'
-
-class PasswordResetVerifyView(View):
-    def get(self, request, format=None):
-        code = request.GET.get('code', '')
-
-        account = wrapper.Authemail()
-        response = account.password_reset_verify(code=code)
-
-        # Handle other error responses from API
-        if 'detail' in response:
-            return HttpResponseRedirect(
-                reverse('password_reset_not_verified_page'))
-
-        request.session['password_reset_code'] = code
-
-        return HttpResponseRedirect(reverse('password_reset_verified_page'))
-
-class PasswordResetVerifiedView(FormView):
-    template_name = 'inicio_password_reset_verified.html'
-    form_class = PasswordResetVerifiedForm
-
-    def form_valid(self, form):
-        pp = self.request.session.keys()
-        code = self.request.session['password_reset_code']
-
-        password = form.cleaned_data['password']
-
-        account = wrapper.Authemail()
-        response = account.password_reset_verified(code=code, password=password)
-
-        # Handle other error responses from API
-        if 'detail' in response:
-            form.add_error(None, response['detail'])
-            return self.form_invalid(form)
-
-        return super(PasswordResetVerifiedView, self).form_valid(form)
-
-    def get_success_url(self):
-        return reverse('password_reset_success')
-
-class PasswordResetNotVerifiedView(TemplateView):
-    template_name = 'inicio_password_reset_not_verified.html'
-
-class PasswordResetSuccessView(TemplateView):
-    template_name = 'inicio_password_reset_success.html'
-
-class PasswordChangeView(FormView):
-    template_name = 'inicio_password_change.html'
-    form_class = PasswordChangeForm
-
-    def form_valid(self, form):
-        token = self.request.session['auth_token']
-        password = form.cleaned_data['password']
-
-        account = wrapper.Authemail()
-        response = account.password_change(token=token, password=password)
-
-        # Handle other error responses from API
-        if 'detail' in response:
-            form.add_error(None, response['detail'])
-            return self.form_invalid(form)
-
-        return super(PasswordChangeView, self).form_valid(form)
-
-    def get_success_url(self):
-        return HttpResponseRedirect(reverse('login_page'))
-
+        # mensaje = get_template("home_email_confirm_password.html").render(
+        #     Context({'name': perfil.user.get_first_name(),
+        #              'url': 'http://www.codipay.co' + reverse('signup_page')}))
+        # asunto = "Confirmación Cambio de Contraseña"
+        #
+        # send_email(email=perfil.user.email, asunto=asunto, mensaje=mensaje)
 

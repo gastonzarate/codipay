@@ -1,7 +1,13 @@
 from __future__ import absolute_import
-from django.db import models
-from authemail.models import EmailAbstractUser, EmailUserManager
+from django.utils.translation import ugettext_lazy as _
+import binascii
+import os
 
+from django.db import models
+from django.contrib.auth.models import User
+
+def _generate_code():
+    return binascii.hexlify(os.urandom(20))
 
 class Plan(models.Model):
     name = models.CharField(max_length=30)
@@ -19,15 +25,13 @@ class Plan(models.Model):
         return self.name
 
 
-class MyUser(EmailAbstractUser):
-    # Custom fields
+class Perfil(models.Model):
+    user = models.OneToOneField(User)
     company = models.CharField(max_length=254)
     photo = models.ImageField(upload_to='user/photos', blank=True, null=True)
     plan = models.ForeignKey(Plan, null=True, blank=True)
-
-
-    # Required
-    objects = EmailUserManager()
+    verified_email = models.NullBooleanField(default=True,blank=True,null=True)
+    code = models.CharField(_('code'), max_length=40, primary_key=True)
 
     def photo_url(self):
         if not self.photo or not hasattr(self.photo, 'url'):
@@ -47,14 +51,6 @@ class MyUser(EmailAbstractUser):
         else:
             return "Cuenta Premium"
 
-class VerifiedUserManager(EmailUserManager):
-    def get_queryset(self):
-        return super(VerifiedUserManager, self).get_queryset().filter(
-            is_verified=True)
+    def set_code(self):
+        self.code = _generate_code()
 
-
-class VerifiedUser(MyUser):
-    objects = VerifiedUserManager()
-
-    class Meta:
-        proxy = True

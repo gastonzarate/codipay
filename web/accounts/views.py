@@ -8,7 +8,7 @@ from rest_framework.views import APIView
 from accounts.serializers import MyUserSerializer
 from django.views.generic import FormView
 from accounts.forms import MyUserForm
-from home.functions import getUser,variablesDashboard
+from home.functions import variablesDashboard
 
 
 class MyUserMe(APIView):
@@ -25,23 +25,23 @@ class PerfilView(FormView):
 
     def get_context_data(self, **kwargs):
         context = super(PerfilView, self).get_context_data(**kwargs)
-        token = self.request.session['auth_token']
-        user = getUser(token=token)
-        context = variablesDashboard(context, user)
-        context['company'] = user.company
+        perfil = self.request.user.get_profile()
+        context = variablesDashboard(context, perfil)
+
+        context['company'] = perfil.company
         return context
 
     def form_valid(self, form):
         token = self.request.session['auth_token']
-        user = getUser(token=token)
-
+        perfil = self.request.user.get_profile()
+        user = self.request.user
         user.first_name = form.cleaned_data['first_name']
         user.last_name = form.cleaned_data['last_name']
-        user.photo = form.cleaned_data['photo']
-        user.company = form.cleaned_data['company']
+        perfil.photo = form.cleaned_data['photo']
+        perfil.company = form.cleaned_data['company']
 
         user.save()
-
+        perfil.save()
         return super(PerfilView, self).form_valid(form)
 
     def get_success_url(self):

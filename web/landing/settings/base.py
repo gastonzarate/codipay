@@ -26,7 +26,8 @@ DEBUG = os.environ.get("DEBUG")=="True"
 
 #Email configuracion login
 AUTH_EMAIL_VERIFICATION = True
-AUTH_USER_MODEL='accounts.MyUser'
+AUTH_PROFILE_MODULE = "accounts.Perfil"
+
 
 #PayPal Config
 PAYPAL_TEST = os.environ.get("PAYPAL_TEST")=="True"
@@ -59,19 +60,10 @@ INSTALLED_APPS = [
     'paypal.standard',
     'paypal.standard.ipn',
     'paypal.pro',
-    #RestAutentication
-    'rest_framework',
-    'rest_framework.authtoken',
-    'authemail',
     # Login social
     'social_django',
 ]
 
-REST_FRAMEWORK = {
-    'DEFAULT_AUTHENTICATION_CLASSES': (
-        'rest_framework.authentication.TokenAuthentication',
-    )
-}
 
 MIDDLEWARE_CLASSES = [
     'django.middleware.security.SecurityMiddleware',

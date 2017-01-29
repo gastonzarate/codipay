@@ -1,4 +1,4 @@
-{% extends "inicio_login.html" %}
+{% extends "home_login.html" %}
 
 {% block head %} {{ block.super}} {% endblock %}
 
@@ -11,7 +11,6 @@
 {% block error_form %}{% endblock %}
 
 {% block form %}
-	<p>No hemos podido verificar su email, por favor restablezca nuevamente su contraseña.</p>
-	<a href="{% url 'password_reset_page' %}"><button class="login-btn">RESTABLECER</button></a>
+	<p>No se ha podido verificar su email. Por favor registrese nuevamente.</p>
+	<a href="{% url 'signup_page' %}"><button class="login-btn">REGISTRAR</button></a>
 {% endblock %}
-

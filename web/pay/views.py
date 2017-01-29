@@ -1,3 +1,4 @@
+from django.contrib.auth.models import User
 from django.http import Http404
 from django.http import HttpResponseRedirect
 from django.shortcuts import render
@@ -5,15 +6,13 @@ from django.template import Context
 from django.template.loader import get_template
 from django.views.decorators.csrf import csrf_exempt
 from django.views.generic import TemplateView
-from authemail import wrapper
-from accounts.models import MyUser
-from home.functions import variablesDashboard, getUser, send_email
+from home.functions import variablesDashboard, send_email
 import os
 from django.core.urlresolvers import reverse
 from paypal.standard.forms import PayPalPaymentsForm
 from paypal.standard.models import ST_PP_COMPLETED
 from paypal.standard.ipn.signals import valid_ipn_received
-from accounts.models import MyUser,Plan
+from accounts.models import Perfil,Plan
 
 # Create your views here.
 class HomePayView(TemplateView):
@@ -21,19 +20,17 @@ class HomePayView(TemplateView):
 
     def get_context_data(self, **kwargs):
         context = super(HomePayView, self).get_context_data(**kwargs)
+        perfil = self.request.user.get_profile()
+        context = variablesDashboard(context, perfil)
 
-        token = self.request.session['auth_token']
-        user = getUser(token=token)
-        context = variablesDashboard(context, user)
         return context
 
 
 
 def PayCrece(request):
-    token = request.session['auth_token']
-    user = getUser(token=token)
+    perfil = request.user.get_profile()
     context = {}
-    context = variablesDashboard(context, user)
+    context = variablesDashboard(context, perfil)
 
     # What you want the button to do.
     paypal_dict = {
@@ -49,7 +46,7 @@ def PayCrece(request):
         "notify_url": "http://www.codipay.co/pay/notifications",
         "return_url": "http://www.codipay.co" + reverse('pay_return_url'),
         "cancel_return": "http://www.codipay.co" + reverse('pay_cancel_return'),
-        "custom": user.email
+        "custom": perfil.user.email
     }
 
     # Create the instance.
@@ -58,10 +55,9 @@ def PayCrece(request):
     return render(request, "pay_end_crece.html", context)
 
 def PayEscala(request):
-    token = request.session['auth_token']
-    user = getUser(token=token)
+    perfil = request.user.get_profile()
     context = {}
-    context = variablesDashboard(context, user)
+    context = variablesDashboard(context, perfil)
 
     # What you want the button to do.
     paypal_dict = {
@@ -77,7 +73,7 @@ def PayEscala(request):
         "notify_url": "http://www.codipay.co" + reverse('pay_notifications'),
         "return_url": "http://www.codipay.co" + reverse('pay_return_url'),
         "cancel_return": "http://www.codipay.co" + reverse('pay_cancel_return'),
-        "custom": user.email
+        "custom": perfil.user.email
     }
 
     # Create the instance.
@@ -102,12 +98,13 @@ def Notifications(sender, **kwargs):
 
         # Undertake some action depending upon `ipn_obj`.
         email = ipn_obj.custom
-        user = MyUser.objects.get(email=email)
+        user = User.objects.get(email=email)
+        perfil = user.get_profile()
 
         plan = Plan.objects.get(name=ipn_obj.item_name)
         user.plan = plan
 
-        user.save()
+        perfil.save()
         mensaje = get_template("pay_email_premium.html").render(
             Context({'name': user.get_first_name(), 'url': 'http://www.codipay.co' + reverse('codeqr_promotion_new')}))
         asunto = "Hola " + user.get_first_name() + ". ¡Felicidades! Ahora tu cuenta es Premium."
@@ -126,9 +123,8 @@ def cancel_return(request):
     return HttpResponseRedirect(reverse('pay_plans'))
 
 def PayInicia(request):
-    token = request.session['auth_token']
-    user = getUser(token=token)
-    user.plan = Plan.objects.get(name="Inicia")
-    user.save()
+    perfil = request.user.get_profile()
+    perfil.plan = Plan.objects.get(name="Inicia")
+    perfil.save()
 
     return HttpResponseRedirect(reverse('codeqr_commerce'))

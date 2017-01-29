@@ -7,8 +7,9 @@ from django.template.loader import get_template
 from django.views.generic import TemplateView, FormView
 from datetime import *
 
+from accounts.models import Perfil
 from codeqr.forms import *
-from home.functions import variablesDashboard,getUser, send_email
+from home.functions import variablesDashboard, send_email
 from codeqr.models import Commerce,Promotion,Active,Finished,Obtained,Used,CouponPromotion,LimitCustomer
 
 
@@ -17,11 +18,10 @@ class CommerceView(TemplateView):
 
     def get_context_data(self, **kwargs):
         context = super(CommerceView, self).get_context_data(**kwargs)
-        token = self.request.session['auth_token']
-        user = getUser(token=token)
-        context = variablesDashboard(context,user)
+        perfil = self.request.user.get_profile()
+        context = variablesDashboard(context,perfil)
         #Code custom here
-        context['commerces'] = Commerce.objects.filter(user=user)
+        context['commerces'] = Commerce.objects.filter(user=self.request.user)
         return context
 
 class PromotionView(TemplateView):
@@ -30,9 +30,8 @@ class PromotionView(TemplateView):
 
     def get_context_data(self, **kwargs):
         context = super(PromotionView, self).get_context_data(**kwargs)
-        token = self.request.session['auth_token']
-        user = getUser(token=token)
-        context = variablesDashboard(context,user)
+        perfil = self.request.user.get_profile()
+        context = variablesDashboard(context, perfil)
 
         #Code custom here
         commerce = Commerce.objects.get(id=self.request.GET.get('id_commerce', ''))
@@ -49,9 +48,8 @@ class CouponView(TemplateView):
 
     def get_context_data(self, **kwargs):
         context = super(CouponView, self).get_context_data(**kwargs)
-        token = self.request.session['auth_token']
-        user = getUser(token=token)
-        context = variablesDashboard(context, user)
+        perfil = self.request.user.get_profile()
+        context = variablesDashboard(context, perfil)
 
         # Code custom here
         promotion = Promotion.objects.get(id=self.request.GET.get('id_promotion',''))
@@ -95,30 +93,28 @@ class CommerceNewForm(FormView):
 
     def get(self, request, **kwargs):
         context = super(CommerceNewForm, self).get_context_data(**kwargs)
-        token = self.request.session['auth_token']
-        user = getUser(token=token)
-        context = variablesDashboard(context, user)
+        perfil = self.request.user.get_profile()
+        context = variablesDashboard(context, perfil)
 
         #Verificacion de plan
-        if user.plan==None:
+        if perfil.plan==None:
             return HttpResponseRedirect(reverse('pay_plans'))
-        commerce = Commerce.objects.filter(user=user)
+        commerce = Commerce.objects.filter(user=self.request.user)
 
-        if user.plan.isInicia() and len(commerce)==1:
+        if perfil.plan.isInicia() and len(commerce)==1:
             return HttpResponseRedirect(reverse('pay_plans'))
-        elif user.plan.isEscala() and len(commerce) == 3:
+        elif perfil.plan.isEscala() and len(commerce) == 3:
             return HttpResponseRedirect(reverse('pay_plans'))
-        elif user.plan.isEscala() and len(commerce)==10:
+        elif perfil.plan.isEscala() and len(commerce)==10:
             context['limit_commerce'] = True
 
         return render(request,self.template_name,context)
 
     def form_valid(self, form):
-        token = self.request.session['auth_token']
-        user = getUser(token=token)
+        perfil = Perfil.objects.get(self.request.user)
 
         commerce = form.save(commit=False)
-        commerce.user = user
+        commerce.user = self.request.user
         commerce.save()
         return super(CommerceNewForm, self).form_valid(form)
 
@@ -132,9 +128,8 @@ class CommerceEditForm(FormView):
 
     def get_context_data(self, **kwargs):
         context = super(CommerceEditForm, self).get_context_data(**kwargs)
-        token = self.request.session['auth_token']
-        user = getUser(token=token)
-        context = variablesDashboard(context, user)
+        perfil = Perfil.objects.get(self.request.user)
+        context = variablesDashboard(context, perfil)
 
         id_commerce = self.request.GET.get('id_commerce','')
         commerce = Commerce.objects.get(id=id_commerce)
@@ -165,17 +160,17 @@ class PromotionNewForm(FormView):
 
     def get(self,request, **kwargs):
         context = super(PromotionNewForm, self).get_context_data(**kwargs)
-        token = self.request.session['auth_token']
-        user = getUser(token=token)
-        context = variablesDashboard(context, user)
-        context['exist_commerce'] = (len(Commerce.objects.filter(user=user))>0)
-        context['plan_inicia'] = user.plan.isInicia()
+        perfil = self.request.user.get_profile()
+        context = variablesDashboard(context, perfil)
 
-        if user.plan == None:
+        context['exist_commerce'] = (len(Commerce.objects.filter(user=self.request.user))>0)
+        context['plan_inicia'] = perfil.plan.isInicia()
+
+        if perfil == None:
             return HttpResponseRedirect(reverse('pay_plans'))
 
-        if user.plan.isInicia():
-            commerce = Commerce.objects.filter(user=user)
+        if perfil.plan.isInicia():
+            commerce = Commerce.objects.filter(user=self.request.user)
             promotion = []
             for com in commerce:
                 promotion += Promotion.objects.filter(commerce=com)
@@ -195,9 +190,9 @@ class PromotionNewForm(FormView):
         promotion.save()
         extension = '/codeqr/%i/%i/' %(promotion.commerce.id,promotion.id)
         mensaje = get_template("codeqr_email_creation_program.html").render(
-            Context({'name': promotion.commerce.user.get_first_name(), 'promotion_name': promotion.promotion, 'url': 'http://www.codipay.co' + extension, 'url_promotion': 'http://www.codipay.co'
+            Context({'name': promotion.commerce.user.get_profile().get_first_name(), 'promotion_name': promotion.promotion, 'url': 'http://www.codipay.co' + extension, 'url_promotion': 'http://www.codipay.co'
 + reverse('codeqr_promotion')}))
-        asunto = "Felicidades " + promotion.commerce.user.get_first_name() + ". ¡Tu programa fue procesado con exito!."
+        asunto = "Felicidades " + promotion.commerce.user.get_profile().get_first_name() + ". ¡Tu programa fue procesado con exito!."
         send_email(email=promotion.commerce.user.email, asunto=asunto, mensaje=mensaje)
 
         self.request.session['id_promotion'] = promotion.id
@@ -216,7 +211,7 @@ def PromotionEditForm(request,id_commerce,id_promotion):
             promotion.promotion = form.cleaned_data['promotion']
             promotion.description_promotion = form.cleaned_data['description_promotion']
 
-            if not promotion.commerce.user.plan.isInicia():
+            if not promotion.commerce.user.get_profile().plan.isInicia():
                 promotion.background = form.cleaned_data['background']
                 promotion.logo = form.cleaned_data['logo']
 
@@ -229,7 +224,7 @@ def PromotionEditForm(request,id_commerce,id_promotion):
 
     return render(request,'codeqr_promotion_new.html',{'form':form, 'exist_commerce':True,'edit':True,
                                                        'id_promotion': id_promotion, 'id_commerce':id_commerce,
-                                                       'plan_inicia':promotion.commerce.user.plan.isInicia()})
+                                                       'plan_inicia':promotion.commerce.user.get_profile().plan.isInicia()})
 
 
 def PromotionCouponForm(request,id_commerce,id_promotion):
@@ -250,7 +245,7 @@ def PromotionCouponForm(request,id_commerce,id_promotion):
                         coupon.save()
                     else:
                         coupon = coup_aux[0]
-                    if commerce.user.plan.isInicia():
+                    if commerce.user.get_profile().plan.isInicia():
                         mensaje = get_template("codeqr_email_code_free.html").render(Context({'user_name':coupon.name, 'commerce_name': commerce.name_commerce, 'code': coupon.code}))
                     else:
                         mensaje = get_template("codeqr_email_code_premium.html").render(Context({'user_name':coupon.name, 'commerce_name': commerce.name_commerce, 'code': coupon.code}))
@@ -271,9 +266,8 @@ class PreviewPromotionView(TemplateView):
 
     def get_context_data(self, **kwargs):
         context = super(PreviewPromotionView, self).get_context_data(**kwargs)
-        token = self.request.session['auth_token']
-        user = getUser(token=token)
-        context = variablesDashboard(context,user)
+        perfil = self.request.user.get_profile()
+        context = variablesDashboard(context, perfil)
 
         id_promotion = self.request.session['id_promotion']
         promotion = Promotion.objects.get(id=id_promotion)
@@ -292,7 +286,7 @@ class PreviewPromotionView(TemplateView):
 def PromotionCouponObtained(request,id_commerce,id_promotion):
     commerce = Commerce.objects.get(id=id_commerce)
     promotion = Promotion.objects.get(commerce=commerce,id=id_promotion)
-    freeuser = promotion.commerce.user.plan.isInicia()
+    freeuser = promotion.commerce.user.get_profile().plan.isInicia()
     return render(request, 'codeqr_coupon_obtained.html', {'promotion': promotion,'freeuser': freeuser})
 
 
@@ -301,12 +295,11 @@ class CouponAllView(TemplateView):
 
     def get_context_data(self, **kwargs):
         context = super(CouponAllView, self).get_context_data(**kwargs)
-        token = self.request.session['auth_token']
-        user = getUser(token=token)
-        context = variablesDashboard(context, user)
+        perfil = self.request.user.get_profile()
+        context = variablesDashboard(context, perfil)
 
         # Code custom here
-        commerce = Commerce.objects.filter(user=user)
+        commerce = Commerce.objects.filter(user=self.request.user)
         promotion = []
         for com in commerce:
             promotion+= Promotion.objects.filter(commerce=com)
@@ -327,9 +320,8 @@ def PromotionCouponCheck(request):
     coupon_not_check = False
     coupon_used = False
     limit_coupon = False
-    token = request.session['auth_token']
-    user = getUser(token=token)
-    context = variablesDashboard({}, user)
+    perfil = request.user.get_profile()
+    context={}
 
     if request.method == 'POST':
         form = PromotionCouponCheckForm(request.POST)
@@ -350,13 +342,13 @@ def PromotionCouponCheck(request):
             else:
                 coupon_not_check = True
 
-            if user.plan.isInicia() or user.plan.isCrece():
+            if perfil.plan.isInicia() or perfil.plan.isCrece():
                 coupons = CouponPromotion.objects.filter(promotion=promotion, status=Used.objects.all().first())
-                if user.plan.isInicia() and len(coupons)>50:
+                if perfil.plan.isInicia() and len(coupons)>50:
                     limit_coupon = True
                     promotion.status = LimitCustomer.objects.all().first()
                     promotion.save()
-                if user.plan.isCrece() and len(coupons)>1000:
+                if perfil.plan.isCrece() and len(coupons)>1000:
                     limit_coupon = True
                     promotion.status = LimitCustomer.objects.all().first()
                     promotion.save()
@@ -377,15 +369,14 @@ class MetricasView(TemplateView):
 
     def get(self,request, **kwargs):
         context = super(MetricasView, self).get_context_data(**kwargs)
-        token = self.request.session['auth_token']
-        user = getUser(token=token)
-        context = variablesDashboard(context, user)
+        perfil = self.request.user.get_profile()
+        context = variablesDashboard(context, perfil)
 
-        if user.plan.isInicia():
+        if perfil.plan.isInicia():
             return HttpResponseRedirect(reverse('pay_plans'))
         #Code custom here
 
-        commerce = Commerce.objects.filter(user=user)
+        commerce = Commerce.objects.filter(user=self.request.user)
         promotion = []
         for com in commerce:
             promotion += Promotion.objects.filter(commerce=com)

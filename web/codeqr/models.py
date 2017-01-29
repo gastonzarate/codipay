@@ -1,10 +1,10 @@
+from django.contrib.auth.models import User
 from django.db import models
-from accounts.models import MyUser
 
 
 class Commerce(models.Model):
     #Commerce
-    user = models.ForeignKey(MyUser)
+    user = models.ForeignKey(User)
     name_commerce = models.CharField(max_length=254)
     city = models.CharField(max_length=254)
     description_commerce = models.CharField(max_length=500, blank=True, null=True)

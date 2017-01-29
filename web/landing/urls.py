@@ -21,8 +21,7 @@ urlpatterns = [
     #Admin
     url(r'^admin/', admin.site.urls),
     #Auth Email
-    url(r'^api/accounts/', include('authemail.urls')),
-    url(r'^api/accounts/', include('accounts.urls')),
+    url(r'^accounts/', include('accounts.urls')),
     #My Apps
     url(r'^pay/',include('pay.urls')),
     url(r'^codeqr/', include('codeqr.urls')),
