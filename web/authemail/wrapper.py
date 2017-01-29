@@ -10,12 +10,12 @@ class API(object):
         'Accept': 'application/json',
         'Connection': 'close'
     }
-    BASE_PATH = ''
-    URLS = {}
+    BASE_PATH = 'https://codipay.herokuapp.com/'
+    URLS = {'https://codipay.herokuapp.com/'}
 
     def __init__(self):
         if os.environ.get("DJANGO_SETTINGS_MODULE") == "landing.settings.production":
-            self.base_uri = 'http://www.codipay.co/api'
+            self.base_uri = 'https://codipay.herokuapp.com/'
         else:
             self.base_uri = 'http://0.0.0.0:8080/api'
 
@@ -30,8 +30,7 @@ class API(object):
 
         if method in ['GET']:
             url = url
-            if os.environ.get("DJANGO_SETTINGS_MODULE") == "landing.settings.production":
-                url += '.json'
+#            url += '.json'
 
         headers = self.headers.copy()
         if 'token' in params:
@@ -43,6 +42,7 @@ class API(object):
             headers=headers)
 
         response.encoding = 'utf-8'
+        assert False
         return response.json()
 
     def _GET(self, path, params=None):
