@@ -131,11 +131,9 @@ class LogoutView(View):
         logout(request)
         return HttpResponseRedirect(reverse('inicio'))
 
-class TermsAndConditionsView(TemplateView):
+class TermsAndPrivacityView(TemplateView):
     template_name = 'home_terms_and_conditions.html'
 
-class PrivatyPolicyView(TemplateView):
-    template_name = 'home_privaty_policy.html'
 
 
         # mensaje = get_template("home_email_confirm_password.html").render(
