@@ -132,7 +132,7 @@ class LogoutView(View):
         return HttpResponseRedirect(reverse('inicio'))
 
 class TermsAndPrivacityView(TemplateView):
-    template_name = 'home_terms_and_conditions.html'
+    template_name = 'home_terms_and_privacity.html'
 
 
 
