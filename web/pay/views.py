@@ -12,7 +12,7 @@ from django.core.urlresolvers import reverse
 from paypal.standard.forms import PayPalPaymentsForm
 from paypal.standard.models import ST_PP_COMPLETED
 from paypal.standard.ipn.signals import valid_ipn_received
-from accounts.models import MyUser as User
+from accounts.models import MyUser
 from accounts.models import Plan
 
 # Create your views here.
@@ -37,7 +37,7 @@ def PayCrece(request):
     paypal_dict = {
         "cmd": "_xclick-subscriptions",
         "business": os.environ.get('PAYPAL_EMAIL'),
-        "a3": "47",  # monthly price
+        "a3": "9",  # monthly price
         "p3": 1,  # duration of each unit (depends on unit)
         "t3": "M",  # duration unit ("M for Month")
         "src": "1",  # make payments recur
@@ -64,7 +64,7 @@ def PayEscala(request):
     paypal_dict = {
         "cmd": "_xclick-subscriptions",
         "business": os.environ.get('PAYPAL_EMAIL'),
-        "a3": "199",  # monthly price
+        "a3": "49",  # monthly price
         "p3": 1,  # duration of each unit (depends on unit)
         "t3": "M",  # duration unit ("M for Month")
         "src": "1",  # make payments recur

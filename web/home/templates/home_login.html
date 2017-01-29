@@ -13,7 +13,12 @@
             <script src="{% static "js/bootstrap.min.js" %}"></script>
             <script src="{% static "js/jquery-3.1.1.js" %}"></script>
             <link rel="stylesheet" type="text/css" href="{% static "css/estilo-login.css" %}">
+<<<<<<< HEAD
             <link rel="icon" type="image/png" href="https://drive.google.com/uc?export=view&id=0B-rEJIRjt7NRTTktU292MzBwVmM" />
+=======
+            <link rel="icon" type="image/png" href="{% static "Images/Favicon.png" %}" />
+
+>>>>>>> a4a237f346a5ea776b3528a8333eb43b24af296a
             {% endblock %}
 
             <title>{% block title %}Log In{% endblock %}</title>
@@ -33,10 +38,10 @@
                             <p class="login-titulo">{% block titulo %}Iniciar Sesión{% endblock %}</p>
                             {%block redes_sociales %}
 
-                            <div class=" text-left"> <a href="{% url 'social:begin' backend='linkedin-oauth2' %}?next={{ request.path }}" class="btn btn-block btn-social btn-twitter red-social center-block"> <span class="fa fa-linkedin"></span> Ingresa con Linkedin </a></div>
+                            <!--<div class=" text-left"> <a href="{ url 'social:begin' backend='linkedin-oauth2' %}?next={{ request.path }}" class="btn btn-block btn-social btn-twitter red-social center-block"> <span class="fa fa-linkedin"></span> Ingresa con Linkedin </a></div>
 
-                            <a href="{% url 'social:begin' 'google' %}?next={{ request.path }}" class="btn btn-block btn-social btn-google red-social center-block "> <i class="fa fa-google"></i> Ingresa con Google </a>
-
+                            <a href="{ url 'social:begin' 'google' %}?next={{ request.path }}" class="btn btn-block btn-social btn-google red-social center-block "> <i class="fa fa-google"></i> Ingresa con Google </a>
+                            -->
                             <a href="{% url 'social:begin' 'twitter' %}?next={{ request.path }}" class="btn btn-block btn-social btn-twitter red-social center-block "> <span class="fa fa-twitter"></span> Ingresa con Twitter </a>
 
                              <a href="{% url 'social:begin' 'facebook' %}?next={{ request.path }}" class="btn btn-block btn-social btn-facebook red-social center-block"> <span class="fa fa-facebook"></span> Ingresa con Facebook </a>

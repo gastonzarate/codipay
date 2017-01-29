@@ -1,7 +1,7 @@
 from django.conf.urls import include, url
 from home.views import *
 from django.contrib import admin
-from django.contrib.auth.views import password_reset, password_reset_done, password_reset_confirm,password_reset_complete
+from django.contrib.auth.views import password_reset, password_reset_done, password_reset_confirm,password_reset_complete,logout
 
 admin.autodiscover()
 
@@ -12,8 +12,8 @@ urlpatterns = [
     url(r'^signup/verify/$', SignupVerifyView.as_view(), name='signup_verify'),
     url(r'^signup/verified/$', SignupVerifiedView.as_view(), name='signup_verified_page'),
     url(r'^signup/not_verified/$', SignupNotVerifiedView.as_view(), name='signup_not_verified_page'),
-    url(r'^accounts/login/$', LoginView.as_view(), name='login_page'),
-    url(r'^logout/$', LogoutView.as_view(), name='logout_page'),
+    url(r'^accounts/login/$', logout, name='login_page'),
+    url(r'^logout/$', 'django.contrib.auth.views.logout',  {'next_page': '/successfully_logged_out/'}),
     url(r'^password/reset/$', password_reset,{'template_name':'home_password_reset.html',
                                               'html_email_template_name':'home_email_reset_password.html',
                                               'subject_template_name':'home_email_reset_password_subject.txt',

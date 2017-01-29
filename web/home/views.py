@@ -95,6 +95,19 @@ class LoginView(FormView):
     template_name = 'home_login.html'
     form_class = LoginForm
 
+    def get(self, request,**kwargs):
+
+        user = request.user
+
+        if user.is_authenticated:
+
+            if user.plan == None or  user.plan.isInicia():
+                return HttpResponseRedirect(reverse('codeqr_commerce'))
+            else:
+                return HttpResponseRedirect(reverse('codeqr_metrics'))
+
+        return {'form':LoginForm()}
+
     def form_valid(self, form):
         email = form.cleaned_data['email']
         password = form.cleaned_data['password']
@@ -116,7 +129,7 @@ class LoginView(FormView):
 class LogoutView(View):
     def get(self, request):
         logout(request)
-        return HttpResponseRedirect(reverse('home'))
+        return HttpResponseRedirect(reverse('inicio'))
 
 
 

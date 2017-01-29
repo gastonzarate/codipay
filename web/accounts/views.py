@@ -18,7 +18,7 @@ class PerfilView(FormView):
         user = self.request.user
         context = variablesDashboard(context, user)
 
-        context['company'] = user.company
+        context['form'] = MyUserForm(instance=user)
         return context
 
     def form_valid(self, form):
