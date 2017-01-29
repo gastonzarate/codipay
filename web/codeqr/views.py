@@ -7,7 +7,6 @@ from django.template.loader import get_template
 from django.views.generic import TemplateView, FormView
 from datetime import *
 
-from accounts.models import Perfil
 from codeqr.forms import *
 from home.functions import variablesDashboard, send_email
 from codeqr.models import Commerce,Promotion,Active,Finished,Obtained,Used,CouponPromotion,LimitCustomer
@@ -18,8 +17,8 @@ class CommerceView(TemplateView):
 
     def get_context_data(self, **kwargs):
         context = super(CommerceView, self).get_context_data(**kwargs)
-        perfil = self.request.user.get_profile()
-        context = variablesDashboard(context,perfil)
+        user = self.request.user
+        context = variablesDashboard(context, user)
         #Code custom here
         context['commerces'] = Commerce.objects.filter(user=self.request.user)
         return context
@@ -27,11 +26,10 @@ class CommerceView(TemplateView):
 class PromotionView(TemplateView):
     template_name = 'codeqr_promotion.html'
 
-
     def get_context_data(self, **kwargs):
         context = super(PromotionView, self).get_context_data(**kwargs)
-        perfil = self.request.user.get_profile()
-        context = variablesDashboard(context, perfil)
+        user = self.request.user
+        context = variablesDashboard(context, user)
 
         #Code custom here
         commerce = Commerce.objects.get(id=self.request.GET.get('id_commerce', ''))
@@ -48,8 +46,8 @@ class CouponView(TemplateView):
 
     def get_context_data(self, **kwargs):
         context = super(CouponView, self).get_context_data(**kwargs)
-        perfil = self.request.user.get_profile()
-        context = variablesDashboard(context, perfil)
+        user = self.request.user
+        context = variablesDashboard(context, user)
 
         # Code custom here
         promotion = Promotion.objects.get(id=self.request.GET.get('id_promotion',''))
@@ -93,25 +91,25 @@ class CommerceNewForm(FormView):
 
     def get(self, request, **kwargs):
         context = super(CommerceNewForm, self).get_context_data(**kwargs)
-        perfil = self.request.user.get_profile()
-        context = variablesDashboard(context, perfil)
+        user = self.request.user
+        context = variablesDashboard(context, user)
 
         #Verificacion de plan
-        if perfil.plan==None:
+        if user.plan==None:
             return HttpResponseRedirect(reverse('pay_plans'))
         commerce = Commerce.objects.filter(user=self.request.user)
 
-        if perfil.plan.isInicia() and len(commerce)==1:
+        if user.plan.isInicia() and len(commerce)==1:
             return HttpResponseRedirect(reverse('pay_plans'))
-        elif perfil.plan.isEscala() and len(commerce) == 3:
+        elif user.plan.isEscala() and len(commerce) == 3:
             return HttpResponseRedirect(reverse('pay_plans'))
-        elif perfil.plan.isEscala() and len(commerce)==10:
+        elif user.plan.isEscala() and len(commerce)==10:
             context['limit_commerce'] = True
 
         return render(request,self.template_name,context)
 
     def form_valid(self, form):
-        perfil = Perfil.objects.get(self.request.user)
+        user = self.request.user
 
         commerce = form.save(commit=False)
         commerce.user = self.request.user
@@ -128,8 +126,8 @@ class CommerceEditForm(FormView):
 
     def get_context_data(self, **kwargs):
         context = super(CommerceEditForm, self).get_context_data(**kwargs)
-        perfil = Perfil.objects.get(self.request.user)
-        context = variablesDashboard(context, perfil)
+        user = self.request.user
+        context = variablesDashboard(context, user)
 
         id_commerce = self.request.GET.get('id_commerce','')
         commerce = Commerce.objects.get(id=id_commerce)
@@ -160,16 +158,16 @@ class PromotionNewForm(FormView):
 
     def get(self,request, **kwargs):
         context = super(PromotionNewForm, self).get_context_data(**kwargs)
-        perfil = self.request.user.get_profile()
-        context = variablesDashboard(context, perfil)
+        user = self.request.user
+        context = variablesDashboard(context, user)
 
         context['exist_commerce'] = (len(Commerce.objects.filter(user=self.request.user))>0)
-        context['plan_inicia'] = perfil.plan.isInicia()
+        context['plan_inicia'] = user.plan.isInicia()
 
-        if perfil == None:
+        if user == None:
             return HttpResponseRedirect(reverse('pay_plans'))
 
-        if perfil.plan.isInicia():
+        if user.plan.isInicia():
             commerce = Commerce.objects.filter(user=self.request.user)
             promotion = []
             for com in commerce:
@@ -266,8 +264,8 @@ class PreviewPromotionView(TemplateView):
 
     def get_context_data(self, **kwargs):
         context = super(PreviewPromotionView, self).get_context_data(**kwargs)
-        perfil = self.request.user.get_profile()
-        context = variablesDashboard(context, perfil)
+        user = self.request.user
+        context = variablesDashboard(context, user)
 
         id_promotion = self.request.session['id_promotion']
         promotion = Promotion.objects.get(id=id_promotion)
@@ -295,8 +293,8 @@ class CouponAllView(TemplateView):
 
     def get_context_data(self, **kwargs):
         context = super(CouponAllView, self).get_context_data(**kwargs)
-        perfil = self.request.user.get_profile()
-        context = variablesDashboard(context, perfil)
+        user = self.request.user
+        context = variablesDashboard(context, user)
 
         # Code custom here
         commerce = Commerce.objects.filter(user=self.request.user)
@@ -320,7 +318,7 @@ def PromotionCouponCheck(request):
     coupon_not_check = False
     coupon_used = False
     limit_coupon = False
-    perfil = request.user.get_profile()
+    user = request.user
     context={}
 
     if request.method == 'POST':
@@ -342,13 +340,13 @@ def PromotionCouponCheck(request):
             else:
                 coupon_not_check = True
 
-            if perfil.plan.isInicia() or perfil.plan.isCrece():
+            if user.plan.isInicia() or user.plan.isCrece():
                 coupons = CouponPromotion.objects.filter(promotion=promotion, status=Used.objects.all().first())
-                if perfil.plan.isInicia() and len(coupons)>50:
+                if user.plan.isInicia() and len(coupons)>50:
                     limit_coupon = True
                     promotion.status = LimitCustomer.objects.all().first()
                     promotion.save()
-                if perfil.plan.isCrece() and len(coupons)>1000:
+                if user.plan.isCrece() and len(coupons)>1000:
                     limit_coupon = True
                     promotion.status = LimitCustomer.objects.all().first()
                     promotion.save()
@@ -369,10 +367,10 @@ class MetricasView(TemplateView):
 
     def get(self,request, **kwargs):
         context = super(MetricasView, self).get_context_data(**kwargs)
-        perfil = self.request.user.get_profile()
-        context = variablesDashboard(context, perfil)
+        user = self.request.user
+        context = variablesDashboard(context, user)
 
-        if perfil.plan.isInicia():
+        if user.plan.isInicia():
             return HttpResponseRedirect(reverse('pay_plans'))
         #Code custom here
 

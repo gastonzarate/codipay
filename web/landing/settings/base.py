@@ -26,7 +26,7 @@ DEBUG = os.environ.get("DEBUG")=="True"
 
 #Email configuracion login
 AUTH_EMAIL_VERIFICATION = True
-AUTH_PROFILE_MODULE = "accounts.Perfil"
+AUTH_USER_MODEL = "accounts.MyUser"
 
 
 #PayPal Config
