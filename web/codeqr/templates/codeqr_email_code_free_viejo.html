@@ -26,7 +26,7 @@
 	<td bgcolor="#030320" align="left" style="padding: 0px 0px 0px 0px;" width="30%">
  
 	<img src="https://goo.gl/x8RhKY" alt="CodiPay" width="80" height="80" style="display: block;" />
-	
+					
 	</td>
  
 	</tr>
@@ -39,9 +39,9 @@
 	 
 		<tr>
 	 
-	 	<td align="left" style="color: #1AB394; font-size: 26px; font-family: sans-serif;">
+	 	<td align="left" style="color: #1AB394; font-size: 26px; font-family: sans-serif; max-width: 600px;">
 	 	
-		 	<b> ¡FELICIDADES! AHORA TU CUENTA ES PREMIUM</b>
+		 	<b style="max-width: 600px;">¡FELICIDADES! AQUÍ TIENES TU CÓDIGO DE DESCUENTO</b>
 	 
 	 	</td>
 	 
@@ -51,7 +51,7 @@
 	 
 	 	<td align="left" style="padding: 40px 0 30px 0; color: #666666; font-size: 13px;">
 	 
-	  	  <b>Hola {{Nombre}},</b>
+	  	  <b>Hola {{user_name}},</b>
 	 
 	 	</td>
 	 
@@ -61,8 +61,8 @@
 	 
 	 	<td align="left" style="color: #666666; font-size: 13px; padding: 0 0 20px 0">
 	 
-	  	  ¿Sabes algo? Nos encantan las personas que toman acción para obtener los resultados que esperan obtener en su negocio.
-
+	  	  Gracias por registrarte en {{commerce_name}}.
+	 
 	 	</td>
 	 
 		</tr>
@@ -71,7 +71,8 @@
 	 
 	 	<td align="left" style="color: #666666; font-size: 13px; padding: 0 0 20px 0">
 	 
-	  	  	Tu Cuenta Premium te permite acceder a muchos beneficios, funciones y características de Codipay, las cuales están reservadas solo para personas como tú.
+	  	  	Ya puedes acceder a tu descuento o promoción presentando en el siguiente código: </br>
+	  	  	<strong>{{code}}</strong>
 
 
 	 	</td>
@@ -83,31 +84,19 @@
 		<tr>
 	 
 	 	<td align="left" style="color: #666666; font-size: 13px; padding: 0 0 20px 0">
-	
-	 		Accede Ahora Mismo y comienza a diseñar experiencias atractivas, únicas y memorables para tus clientes. 
-
-			Haz clic en el siguiente enlace para acceder a tu panel de control: 
-			{{enlace}}
-
+	 
+	 	 Éste código es personal e intransferible. Una vez validado, será anulado automáticamente por nuestro sistema y no podrá ser usado nuevamente.
 	 	</td>
 	 
 		</tr>
 
-		<tr>
-	 
-	 	<td align="left" style="color: #666666; font-size: 13px; padding: 0 0 20px 0">
-	 
-	 	 Recuerda que si necesitas ayuda para crecer tu negocio, puedes ponerte en contacto con nosotros. Nuestro equipo está dispuesto a servirte
-	 	</td>
-	 
-		</tr>
 
 		
 		<tr>
 	 
 	 	<td align="left" style="color: #666666; font-size: 13px; padding: 0 0 20px 0">
 	 
-	  	  Saludos,
+	  	  Saludos!
 	 
 	 	</td>
 	 
@@ -116,11 +105,22 @@
 		<tr>
 	 
 		<td align="left" style="color: #666666; font-size: 13px; padding: 0 0 20px 0">
-	 	  <strong>Equipo de felicidad de CodiPay</strong>
+	 	  <strong>{{commerce_name}}</strong>
 	 	</td> 	
 	 
 		</tr>
-	
+		
+		<tr>
+	 
+		<td align="left" style="color: #666666; font-size: 10px; padding: 0 0 20px 0">
+	 	  PD: Creado con Codipay, una poderosa herramienta de Fidelización De Clientes y Marketing social, que te permite crear experiencias atractivas, únicas y memorables, que harán que tus clientes te amen y se conviertan en embajadores de tu marca.
+			<a href="http://www.codipay.co">Saber más</a>
+
+	 	</td> 	
+	 
+		</tr>
+		
+
 	 </table>
 	
 	 
@@ -140,7 +140,7 @@
 	 			<table border="0" cellpadding="0" cellspacing="0">
 	 				<tr>
 	 					<td  style="color: #FFFFFF; font-size: 11px; padding: 0 0 0 0">
-	 						¿Seguimos en contacto?
+	 						Realizado en CodiPay
 	 					</td>
 
 	 				</tr>
@@ -157,8 +157,7 @@
 			 
 			<tr>
 			 
-
-			 <td>
+<td>
 			 
 			  <a href="https://twitter.com/Codipay_co">
 			 
@@ -179,6 +178,7 @@
 			  </a>
 			 
 			 </td>
+
 
 			 
 			</tr>
