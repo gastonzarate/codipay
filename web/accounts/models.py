@@ -8,8 +8,6 @@ import os
 
 from django.db import models
 from django.contrib.auth.models import PermissionsMixin
-import re
-from django.core import validators
 from django.utils import timezone
 
 def _generate_code():
@@ -72,10 +70,10 @@ class MyUser(AbstractBaseUser, PermissionsMixin):
                                         'Designates whether this user should be treated as active. Unselect this instead of deleting accounts.'))
     date_joined = models.DateTimeField(_('date joined'), default=timezone.now)
     receive_newsletter = models.BooleanField(_('receive newsletter'), default=False)
-    code = models.CharField(_('code'), max_length=40, primary_key=True)
     company = models.CharField(max_length=254)
     photo = models.ImageField(upload_to='user/photos', blank=True, null=True)
     plan = models.ForeignKey(Plan, null=True, blank=True)
+    verify_email = models.NullBooleanField(default=True,blank=True,null=True)
 
 
     USERNAME_FIELD = 'username'
@@ -99,7 +97,7 @@ class MyUser(AbstractBaseUser, PermissionsMixin):
         return self.photo.url
 
     def email_user(self, subject, message, from_email=None):
-        send_mail(subject, message, from_email, [self.email])
+        send_mail(subject, message, from_email, [self.email],fail_silently=False)
 
 
     def get_first_name(self):
@@ -114,3 +112,12 @@ class MyUser(AbstractBaseUser, PermissionsMixin):
     def set_code(self):
         self.code = _generate_code()
 
+    def activate_email(self):
+        self.verify_email = True
+        self.is_active = True
+        self.save(force_update=True,update_fields=['verify_email','is_active'])
+        return self
+
+class CodeValidator(models.Model):
+    code = models.CharField(max_length=40, primary_key=True)
+    user = models.ForeignKey(MyUser)

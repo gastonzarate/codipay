@@ -79,4 +79,4 @@ EMAIL_PORT = os.environ.get('EMAIL_PORT')
 EMAIL_USE_TLS = os.environ.get('EMAIL_USE_TLS')=="True"
 EMAIL_USE_SSL = os.environ.get('EMAIL_USE_SSL')=="True"
 SERVER_EMAIL = os.environ.get('SERVER_EMAIL')
-
+EMAIL_BACKEND='django.core.mail.backends.smtp.EmailBackend'

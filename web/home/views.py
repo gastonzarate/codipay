@@ -1,11 +1,10 @@
 from __future__ import absolute_import
 
 from django.contrib.auth import authenticate, login, logout
-from django.shortcuts import render
 from django.template import Context
 from django.template.loader import get_template
 
-from accounts.models import MyUser
+from accounts.models import MyUser, CodeValidator, _generate_code
 from django.core.urlresolvers import reverse
 from django.http import HttpResponseRedirect
 from django.views.generic import TemplateView
@@ -27,19 +26,26 @@ class SignupView(FormView):
         password = form.cleaned_data['password']
 
         user = MyUser.objects.filter(email=email)
+        code = 0
         if len(user)==0:
-            user = MyUser.objects.create_user(email=email,password=password,last_name=last_name,first_name=first_name,username=email)
-            user.save()
-            user.is_active= False
-            user.set_code()
-            user.save()
+            user = MyUser.objects.create_user(email=email,password=password,last_name=last_name,first_name=first_name,username=email,
+                                              verify_email= False)
+
         else:
             user=user[0]
+            if user.verify_email:
+                return HttpResponseRedirect(reverse('login_page'))
+            else:
+                code = CodeValidator.objects.filter(user=user)
+                code.delete()
 
+        code = CodeValidator(code=_generate_code(), user=user)
+        code.save()
 
+        url = 'http://www.codipay.co' + reverse('signup_verify') +'?code=' + str(code.code)
         mensaje = get_template("home_email_signup.html").render(
             Context({'name':user.get_first_name(),
-                     'url': 'http://www.codipay.co' + reverse('signup_verify') +"?code="+user.code}))
+                     'url': url}))
         asunto = "Hola " + user.get_first_name() + ". Por favor confirma tu correo electrónico."
 
         send_email(email=user.email, asunto=asunto, mensaje=mensaje)
@@ -55,17 +61,17 @@ class SignupEmailSentView(TemplateView):
 class SignupVerifyView(View):
     def get(self, request, format=None):
         code = request.GET.get('code', '')
-
-        user = MyUser.objects.filter(code=code)
+        code = code[2:len(code)-1]
+        code_validator = CodeValidator.objects.filter(code=code)
 
         # Handle other error responses from API
-        if len(user)!=1:
+        if len(code_validator)!=1:
             return HttpResponseRedirect(reverse('signup_not_verified_page'))
 
-        user = user[0]
-        user.code= None
-        user.verified_email=True
-        user.save()
+        user = code_validator.first().user.activate_email()
+
+        code = CodeValidator.objects.filter(user=user)
+        code.delete()
 
         mensaje = get_template("home_email_welcome.html").render(
             Context({'name': user.get_first_name(),
@@ -93,9 +99,8 @@ class LoginView(FormView):
         email = form.cleaned_data['email']
         password = form.cleaned_data['password']
 
-        user = authenticate(email=email, password=password)
-
-        if user is not None and user.is_active:
+        user = authenticate(username=email, password=password)
+        if user is not None and user.verify_email:
             login(self.request, user)
 
         else:
