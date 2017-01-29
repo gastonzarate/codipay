@@ -5,15 +5,17 @@ from codeqr.ajax import get_promotions
 
 urlpatterns = [
     #Logout URL
-    url(r'^(\d)/(\d)', PromotionCouponForm, name='codeqr_promotion_client'),
-    url(r'^promotion/(\d)/(\d)', login_required(PromotionCouponObtained), name='codeqr_promotion_obtained'),
+
+    url(r'^(\d{1,1000000})/(\d{1,1000000})', PromotionCouponForm, name='codeqr_promotion_client'),
+    url(r'^promotion/(\d{1,1000000})/(\d{1,1000000})', login_required(PromotionCouponObtained), name='codeqr_promotion_obtained'),
     url(r'^promotion/check', login_required(PromotionCouponCheck), name='codeqr_promotion_check'),
-    url(r'^promotion/new/(\d)/(\d)', login_required(PromotionEditForm), name='codeqr_promotion_edit'),
+    url(r'^promotion/new/(\d{1,1000000})/(\d{1,1000000})', login_required(PromotionEditForm), name='codeqr_promotion_edit'),
     url(r'^promotion/new', login_required(PromotionNewForm.as_view()), name='codeqr_promotion_new'),
     url(r'^promotion/active/', login_required(ActivePromotion), name='codeqr_promotion_active'),
     url(r'^promotion/finished/', login_required(FinishedPromotion), name='codeqr_promotion_finished'),
     url(r'^promotion/deleted/', login_required(DeletedPromotion), name='codeqr_promotion_deleted'),
     url(r'^promotion/preview/', login_required(PreviewPromotionView.as_view()), name='codeqr_promotion_preview'),
+    url(r'^commerce/deleted/$', login_required(CommerceDeleted), name='codeqr_commerce_deleted'),
     url(r'^commerce/new', login_required(CommerceNewForm.as_view()), name='codeqr_commerce_new'),
     url(r'^commerce/edit', login_required(CommerceEditForm.as_view()), name='codeqr_commerce_edit'),
     url(r'^commerce/', login_required(CommerceView.as_view()), name='codeqr_commerce'),

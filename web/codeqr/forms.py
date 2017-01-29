@@ -20,8 +20,8 @@ class PromotionForm(ModelForm):
         fields = ['promotion','description_promotion','background','logo','commerce']
         widgets = {
              'promotion': forms.TextInput(attrs={'placeholder':'25% de descuento en maderas del hogar', 'required': True,
-                                             'class': 'form-control'}),
-             'description_promotion': forms.TextInput(attrs={'placeholder':'Promocion valida hasta el dia 17/5', 'required': True, 'class':'form-control'}),
+                                             'class': 'form-control', 'maxlength': '60'}),
+             'description_promotion': forms.TextInput(attrs={'placeholder':'Promocion valida hasta el dia 17/5', 'required': True, 'class':'form-control','autocomplete':'off', 'maxlength': '90'}),
              'commerce': forms.Select(attrs={'class':'form-control m-b'})
          }
 
@@ -41,7 +41,7 @@ class PromotionCouponCheckForm(forms.Form):
         'class':'form-control m-b'}))
     promotion = forms.ModelChoiceField(queryset=Promotion.objects.all(),widget=forms.Select(attrs={
         'class':'form-control m-b'}))
-    code = forms.CharField(widget=forms.TextInput(attrs={'class':'form-control','placeholder':'Codigo de Promocion'}))
+    code = forms.CharField(widget=forms.TextInput(attrs={'class':'form-control','placeholder':'Código de Promoción'}))
 
     def __init__(self, *args, **kwargs):
         super(PromotionCouponCheckForm,self).__init__(*args,**kwargs)

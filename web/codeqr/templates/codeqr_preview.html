@@ -6,7 +6,7 @@
             
             <div class="ibox-content">
                             <div class="text-center">
-                            Felicitaciones acabas de publicar tu campaña!. Tus clientes pueden acceder escaneando el codigo QR a continuacion o a través del siguiente link:</br> <a href="{{url}}" target="_blank">{{url_complet}}</a>
+                            ¡Felicitaciones! Acabas de publicar tu promoción correctamente. Tus clientes pueden acceder escaneando el código QR  que aparece a continuación o a través del siguiente link:</br> <a href="{{url}}" target="_blank">{{url_complet}}</a>
                             </div>
                            
             </div>
@@ -15,7 +15,7 @@
             <div class="col-lg-12">
                 <div class="ibox float-e-margins">
                     <div class="ibox-title">
-                        <h5>Mi codigo QR </h5>
+                        <h5>Mi Código QR </h5>
                         <div class="ibox-tools">
 
                             <a download="MicodigoQR.png" href="http://chart.apis.google.com/chart?cht=qr&amp;chs=300x300&amp;chl={{url_complet}}&amp;chld=H|0">
@@ -34,9 +34,9 @@
 
                     <div class="ibox-content">
                 <div class="text-center">
-                    <p>Vista previa de tu promocion</p></br>
-                    <a href="{% url 'codeqr_promotion_new' %}/{{id_commerce}}/{{id_promotion}}" ><button class="btn btn-success">Editar Promocion</button></a>
-                    <a href="{{url_obtained}}" target="_blank"><buttton class="btn btn-primary">Ver Promocion</buttton></a>
+                    <p>Vista previa de tu promoción</p></br>
+                    <a href="{% url 'codeqr_promotion_new' %}/{{id_commerce}}/{{id_promotion}}" ><button class="btn btn-success">Editar Promoción</button></a>
+                    <a href="{{url_obtained}}" target="_blank"><buttton class="btn btn-primary">Ver Promoción</buttton></a>
                     <a href="{{url}}" target="_blank" ><button class="btn btn-primary">Ver Registro</button></a>
                 </div>
 

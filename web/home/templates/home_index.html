@@ -70,20 +70,20 @@
             	
                 -->
             	<li class="">
-                    <a target="_blank" href=""><i class="fa fa-qrcode"></i> <span class="nav-label">Codigo QR</span><span class="fa arrow"></span> </a>
+                    <a target="_blank" href=""><i class="fa fa-qrcode"></i> <span class="nav-label">Mi Negocio</span><span class="fa arrow"></span> </a>
                     <ul class="nav nav-second-level collapse">
-                        <li><a href="{% url 'codeqr_commerce' %}">Mis Negocios</a></li>
+                        <li><a href="{% url 'codeqr_commerce' %}">Mis Comercios</a></li>
                         <li><a href="{% url 'codeqr_coupon_all' %}">Mis Clientes</a></li>
-                        <li><a href="{% url 'codeqr_promotion_check' %}">Validar Codigo Promocion</a></li>
-                        <li><a href="{% url 'codeqr_commerce_new' %}">Crear Negocio</a></li>
-                        <li><a href="{% url 'codeqr_promotion_new' %}">Crear Promocion</a></li>
+                        <li><a href="{% url 'codeqr_promotion_check' %}">Validar Código Promoción</a></li>
+                        <li><a href="{% url 'codeqr_commerce_new' %}">Crear Comercio</a></li>
+                        <li><a href="{% url 'codeqr_promotion_new' %}">Crear Promoción</a></li>
                     </ul>
                 </li>
 
                 <li class="">
-                    <a  href=""><i class="fa fa-pie-chart"></i> <span class="nav-label">Metricas</span><span class="fa arrow"></span></a>
+                    <a  href=""><i class="fa fa-pie-chart"></i> <span class="nav-label">Métricas</span><span class="fa arrow"></span></a>
                     <ul class="nav nav-second-level collapse">
-                        <li><a href="{% url 'codeqr_metrics' %}">Metricas promociones</a></li>
+                        <li><a href="{% url 'codeqr_metrics' %}">Métricas promociones</a></li>
                     </ul>
                 </li>
                 	
@@ -101,8 +101,17 @@
         </div>
         
             <ul class="nav navbar-top-links navbar-right">
+
+                {% if plan_inicia %}
                 <li>
-                    <span class="m-r-sm text-muted welcome-message">Bienvenido {{nombre}}!</span>
+                    <a href="{% url 'pay_plans' %}"><span class="btn btn-danger" style="margin-right: 15px;">Mejorar Cuenta</span></a>
+                </li>
+                {% else %}
+
+                {% endif %}
+
+                <li>
+                    <span class="m-r-sm text-muted welcome-message">  Bienvenido {{nombre}}!</span>
                 </li>
                 
                 
@@ -214,7 +223,7 @@
                     All rights reserved.
                 </div>
                 <div>
-                    <strong>Copyright</strong> Codi Company &copy; 2017
+                    <strong>Copyright</strong> Codipay Company &copy; 2017
                 </div>
             </div>
  

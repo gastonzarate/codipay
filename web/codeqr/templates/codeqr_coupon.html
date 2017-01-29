@@ -23,7 +23,6 @@
 <body class="gray-bg">
 
 <div class="lock-word animated fadeInDown">
-    <span class="first-word">OBTENÉ</span><span>AHORA</span>
 </div>
     <div class="middle-box text-center lockscreen animated fadeInDown">
         <div>
@@ -37,14 +36,14 @@
             	{% csrf_token %}
       		
                 <div class="form-group">
-                    {{form.email}}
-            	    {{form.email.errors}}
+                    {{form.name}}
+                    {{form.name.errors}}    
                 </div>
                 <div class="form-group">
-	                {{form.name}}
-	                {{form.name.errors}}    
-          		</div>
-                <button type="submit" class="btn btn-primary block full-width">OBTENER!</button>
+                    {{form.email}}
+                    {{form.email.errors}}
+                </div>
+                <button type="submit" class="btn btn-primary block full-width">OBTENER AHORA</button>
             </form>
         </div>
     </div>
