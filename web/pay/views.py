@@ -117,7 +117,7 @@ def Notifications(sender, **kwargs):
 
 @csrf_exempt
 def return_url(request):
-    return HttpResponseRedirect(reverse('pay_return_url'))
+    return HttpResponseRedirect(reverse('codeqr_metrics'))
 
 def cancel_return(request):
     return HttpResponseRedirect(reverse('pay_plans'))
