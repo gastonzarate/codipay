@@ -74,8 +74,8 @@ class Used(StateCouponPromotion):
 class Promotion(models.Model):
     #Promotion
     commerce = models.ForeignKey(Commerce)
-    promotion = models.CharField(max_length=254)
-    description_promotion = models.CharField(max_length=500, blank=True,null=True)
+    promotion = models.CharField(max_length=60)
+    description_promotion = models.CharField(max_length=90, blank=True,null=True)
     status = models.ForeignKey(StatePromotion)
     #Image
     background = models.ImageField(upload_to='user/backgrounds', blank=True, null=True)

@@ -158,10 +158,13 @@ class PromotionNewForm(FormView):
 
     def get(self,request, **kwargs):
         context = super(PromotionNewForm, self).get_context_data(**kwargs)
-        user = self.request.user
-        context = variablesDashboard(context, user)
+        user = request.user
 
+        context = variablesDashboard(context, user)
+        if user.plan == None:
+            return HttpResponseRedirect(reverse('pay_plans'))
         context['exist_commerce'] = (len(Commerce.objects.filter(user=self.request.user))>0)
+
         context['plan_inicia'] = user.plan.isInicia()
 
         if user == None:
@@ -185,12 +188,13 @@ class PromotionNewForm(FormView):
             promotion.background = None
             promotion.logo = None
 
-        promotion.save()
+        promotion.save(force_insert=True)
+
         extension = '/codeqr/%i/%i/' %(promotion.commerce.id,promotion.id)
         mensaje = get_template("codeqr_email_creation_program.html").render(
-            Context({'name': promotion.commerce.user.get_profile().get_first_name(), 'promotion_name': promotion.promotion, 'url': 'http://www.codipay.co' + extension, 'url_promotion': 'http://www.codipay.co'
+            Context({'name': promotion.commerce.user.get_first_name(), 'promotion_name': promotion.promotion, 'url': 'http://www.codipay.co' + extension, 'url_promotion': 'http://www.codipay.co'
 + reverse('codeqr_promotion')}))
-        asunto = "Felicidades " + promotion.commerce.user.get_profile().get_first_name() + ". ¡Tu programa fue procesado con exito!."
+        asunto = "Felicidades " + promotion.commerce.user.get_first_name() + ". ¡Tu programa fue procesado con exito!."
         send_email(email=promotion.commerce.user.email, asunto=asunto, mensaje=mensaje)
 
         self.request.session['id_promotion'] = promotion.id
@@ -209,7 +213,7 @@ def PromotionEditForm(request,id_commerce,id_promotion):
             promotion.promotion = form.cleaned_data['promotion']
             promotion.description_promotion = form.cleaned_data['description_promotion']
 
-            if not promotion.commerce.user.get_profile().plan.isInicia():
+            if not promotion.commerce.user.plan.isInicia():
                 promotion.background = form.cleaned_data['background']
                 promotion.logo = form.cleaned_data['logo']
 
@@ -222,7 +226,7 @@ def PromotionEditForm(request,id_commerce,id_promotion):
 
     return render(request,'codeqr_promotion_new.html',{'form':form, 'exist_commerce':True,'edit':True,
                                                        'id_promotion': id_promotion, 'id_commerce':id_commerce,
-                                                       'plan_inicia':promotion.commerce.user.get_profile().plan.isInicia()})
+                                                       'plan_inicia':promotion.commerce.user.plan.isInicia()})
 
 
 def PromotionCouponForm(request,id_commerce,id_promotion):
@@ -243,7 +247,7 @@ def PromotionCouponForm(request,id_commerce,id_promotion):
                         coupon.save()
                     else:
                         coupon = coup_aux[0]
-                    if commerce.user.get_profile().plan.isInicia():
+                    if commerce.user.plan.isInicia():
                         mensaje = get_template("codeqr_email_code_free.html").render(Context({'user_name':coupon.name, 'commerce_name': commerce.name_commerce, 'code': coupon.code}))
                     else:
                         mensaje = get_template("codeqr_email_code_premium.html").render(Context({'user_name':coupon.name, 'commerce_name': commerce.name_commerce, 'code': coupon.code}))
@@ -284,7 +288,7 @@ class PreviewPromotionView(TemplateView):
 def PromotionCouponObtained(request,id_commerce,id_promotion):
     commerce = Commerce.objects.get(id=id_commerce)
     promotion = Promotion.objects.get(commerce=commerce,id=id_promotion)
-    freeuser = promotion.commerce.user.get_profile().plan.isInicia()
+    freeuser = promotion.commerce.user.plan.isInicia()
     return render(request, 'codeqr_coupon_obtained.html', {'promotion': promotion,'freeuser': freeuser})
 
 
@@ -320,7 +324,7 @@ def PromotionCouponCheck(request):
     limit_coupon = False
     user = request.user
     context={}
-
+    context = variablesDashboard(context,user)
     if request.method == 'POST':
         form = PromotionCouponCheckForm(request.POST)
         if form.is_valid():
@@ -360,6 +364,14 @@ def PromotionCouponCheck(request):
     context['limit_coupon'] = limit_coupon
 
     return render(request,'codeqr_client_check.html',context)
+
+
+def CommerceDeleted(request):
+    id_commerce = request.GET.get('id_commerce','')
+    commerce = Commerce.objects.get(id=id_commerce)
+    commerce.delete()
+    return HttpResponseRedirect(reverse('codeqr_commerce'))
+
 
 
 class MetricasView(TemplateView):

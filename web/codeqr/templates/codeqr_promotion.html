@@ -63,7 +63,7 @@
                                                     </td>
                                                     <td>
                                                         <a href="{% url 'codeqr_promotion_deleted' %}?id_promotion={{pro.id}}">
-                                                            <i class="fa fa-times-circle"></i>
+                                                            <i class="fa fa-times-circle" onclick="confirmar()"></i>
                                                         </a>
                                                     </td>
                                                 </tr>
@@ -71,7 +71,15 @@
                                                 
                                                 </tbody>
                                             {% else %}
-
+                                                <tbody>
+                                                <td class="client-status">
+                                                        <a href="{% url 'codeqr_promotion_new' %}">
+                                                            <span class="label label-primary">
+                                                                Crear Promocion
+                                                            </span>
+                                                        </a>
+                                                    </td>
+                                                </tbody>
                                             {% endif %}
                                             </table>
                                         </div>
@@ -91,10 +99,20 @@
 <script>
     $(document).ready(function(){
         $('.edit-promotion').click(function(){
-            alert('La promocion debe estar Finalizada para poder editarse');s
+            alert('La promoción debe estar Finalizada para poder editarse');s
             return false;
         });
     });
 </script>
+
+    <script type="text/javascript">
+        
+        function confirmar(){
+
+            confirm("¿Estás seguro que deseas eliminar tu promoción?");
+
+
+        }
+    </script>
 
 {% endblock %}

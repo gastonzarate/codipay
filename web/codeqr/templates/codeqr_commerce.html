@@ -19,16 +19,21 @@
                                             <table class="table table-striped table-hover">
                                             {% if commerces %}
                                                 <tbody>
-                                                {% for neg in commerces %}
+                                                {% for com in commerces %}
                                                 <tr>
-                                                    <td><a href="{% url 'codeqr_commerce_edit' %}?id_commerce={{neg.id}}" class="client-link">{{neg.name_commerce}}</a></td>
-                                                    <td class="client-status">{{neg.city}}</td>
-                                                    <td class="client-status">{{neg.description_commerce}}</td>
+                                                    <td><a href="{% url 'codeqr_commerce_edit' %}?id_commerce={{com.id}}" class="client-link">{{com.name_commerce}}</a></td>
+                                                    <td class="client-status">{{com.city}}</td>
+                                                    <td class="client-status">{{com.description_commerce}}</td>
                                                     <td class="client-status">
-                                                        <a href="{% url 'codeqr_promotion' %}?id_commerce={{neg.id}}">
+                                                        <a href="{% url 'codeqr_promotion' %}?id_commerce={{com.id}}">
                                                             <span class="label label-primary">
                                                                 Ver Promociones
                                                             </span>
+                                                        </a>
+                                                    </td>
+                                                    <td>
+                                                        <a href="{% url 'codeqr_commerce_deleted' %}?id_commerce={{com.id}}">
+                                                            <i class="fa fa-times-circle" onclick="confirmar()"></i>
                                                         </a>
                                                     </td>
                                                                                                        
@@ -55,5 +60,13 @@
             </div>
     </div>
 
+    <script type="text/javascript">
+        
+        function confirmar(){
 
+            confirm("¿Estás seguro que deseas eliminar tu comercio?");
+
+
+        }
+    </script>
 {% endblock %}
