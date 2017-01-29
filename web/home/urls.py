@@ -8,6 +8,9 @@ admin.autodiscover()
 urlpatterns = [
     url(r'^logout/$', logout, {'next_page': '/'}, name="logout_page"),
     url(r'^signup/$', SignupView.as_view(), name='signup_page'),
+    url(r'^terms/and/conditions/$', TermsAndConditionsView.as_view(), name='terms_and_conditions'),
+    url(r'^privaty/policy/$', PrivatyPolicyView.as_view(), name='privaty_policy'),
+
     url(r'^signup/email_sent/$', SignupEmailSentView.as_view(), name='signup_email_sent_page'),
     url(r'^signup/verify/$', SignupVerifyView.as_view(), name='signup_verify'),
     url(r'^signup/verified/$', SignupVerifiedView.as_view(), name='signup_verified_page'),
