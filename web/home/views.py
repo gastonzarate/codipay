@@ -1,6 +1,7 @@
 from __future__ import absolute_import
 
 from django.contrib.auth import authenticate, login, logout
+from django.shortcuts import render
 from django.template import Context
 from django.template.loader import get_template
 
@@ -98,15 +99,14 @@ class LoginView(FormView):
     def get(self, request,**kwargs):
 
         user = request.user
-
-        if user.is_authenticated:
+        if user.is_authenticated():
 
             if user.plan == None or  user.plan.isInicia():
                 return HttpResponseRedirect(reverse('codeqr_commerce'))
             else:
                 return HttpResponseRedirect(reverse('codeqr_metrics'))
 
-        return {'form':LoginForm()}
+        return render(request,self.template_name,{'form':LoginForm()})
 
     def form_valid(self, form):
         email = form.cleaned_data['email']
