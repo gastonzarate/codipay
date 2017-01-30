@@ -48,7 +48,7 @@
                                         <div class="col-sm-10">
                                             
                                             <div class="ibox float-e-margins">
-                                                
+                                                {% if not plan_inicia %}
                                                 <div class="fileinput fileinput-new input-group" data-provides="fileinput" >
 
                                                         <div class="form-control" data-trigger="fileinput"><i class="glyphicon glyphicon-file fileinput-exists"></i> <span class="fileinput-filename"></span></div>
@@ -59,9 +59,11 @@
                                                         <a href="#" class="input-group-addon btn btn-default fileinput-exists" data-dismiss="fileinput">Borrar</a>
 
                                                 </div>
-                                                        <small class="text-navy">Exclusivo plan Crece y Escala (Tamaño recomendado 1280x720px)</small>
-
-                                            
+                                                    {% else %}
+                                                <div class="bg-success p-xs b-r-sm"> Exclusivo solo para planes Inicia y Crece</div>
+                                                    
+                                                    {% endif %}
+                                                <small class="text-navy">Tamaño recomendado 1280x720px</small>
                                             </div>
                                         </div>
 
@@ -79,19 +81,40 @@
                                     <div class="form-group">
                                         
                                         <label class="col-sm-2 control-label">Logo de tu empresa</label>
-                                        <div class="col-sm-10">
-                                            <div class="ibox float-e-margins">
                                                 
+
+                                        <div class="col-sm-10" >
+
+                                            <div class="ibox float-e-margins">
+                                            {% if not plan_inicia %}
                                                 <div class="fileinput fileinput-new input-group" data-provides="fileinput" >
-                                                        <div class="form-control" data-trigger="fileinput"><i class="glyphicon glyphicon-file fileinput-exists"></i> <span class="fileinput-filename"></span></div>
-                                                        <span class="input-group-addon btn btn-default btn-file"><span class="fileinput-new">Abrir</span><span class="fileinput-exists">Cambiar</span>{{form.logo}}</span>
+                                                        <div class="form-control" data-trigger="fileinput" ><i class="glyphicon glyphicon-file fileinput-exists"></i> <span class="fileinput-filename"></span></div>
+
+                                                        
+                                                        <span class="input-group-addon btn btn-default btn-file">
+                                                            
+
+                                                            <span class="fileinput-new">
+                                                                Abrir
+                                                            </span>
+                                                            
+                                                            <span class="fileinput-exists">
+                                                                Cambiar
+                                                            </span>
+                                                            {{form.logo}}
+
+                                                        </span>
+                                                        
                                                         <a href="#" class="input-group-addon btn btn-default fileinput-exists" data-dismiss="fileinput">Borrar</a>
 
                                                 </div>
-                                                        <small class="text-navy">Exclusivo plan Crece y Escala(Tamaño recomendado 128x128px)</small>
-
+                                                {% else %}
+                                                <div class="bg-success p-xs b-r-sm"> Exclusivo solo para planes Inicia y Crece</div>
+                                                {% endif %}
+                                                  <small class="text-navy">Tamaño recomendado 128x128px</small>
                                             </div>
                                         </div>
+                                            
 
                                     </div>
                                     <div class="form-group"><label class="col-sm-2 control-label">Promocion</label>
@@ -129,6 +152,11 @@
                                     </div>
                                 </div>
 
+
+
+
+
+
                                 <script>
                                   function validar(obj){
                                         var d = document.formulario;
@@ -146,7 +174,18 @@
                                     {% if plan_inicia %}
                                         $("#id_background").attr("disabled","disabled");
                                         $("#id_logo").attr("disabled","disabled");
-                                        $('[data-toggle="tooltip"]').tooltip();
+                                        $(".abrir").click(function(){
+                                            alert("Esta funcionalidad sólo está disponible para cuentas premium.")    
+                                        });
+                                        $("#id_background").click(function(){
+                                            alert("Esta funcionalidad sólo está disponible para cuentas premium.")
+                                        });
+                                        $("#id_logo").click(function(){
+                                            alert("Esta funcionalidad sólo está disponible para cuentas premium.")
+                                        });
+                                        $("#btn-abrir1").select(function(){
+                                            alert("Esta funcionalidad sólo está disponible para cuentas premium.")
+                                        })
 
                                     {% else %}
                                         $("#id_background").removeAttr("disabled");
@@ -156,33 +195,6 @@
                                     validar()
                                 });
 
-                                </script>
-                                <script type="text/javascript">
-                                    {% if plan_inicia %}
-                                 $(document).ready(function(){   
-                                    $("#id_background").click(function(){
-
-                                        alert("Esta funcionalidad sólo está disponible para cuentas premium.")
-
-
-                                    });
-                                    $("#id_logo").click(function(){
-
-                                        alert("Esta funcionalidad sólo está disponible para cuentas premium.")
-
-
-                                    });
-
-                                    $("#btn-abrir1").select(function(){
-
-                                        alert("Esta funcionalidad sólo está disponible para cuentas premium.")
-
-
-                                    });
-                                 });   
-                                {% else %}
-
-                                {% endif %}
                                 </script>
                                 {{form.errors}}
                                                       
