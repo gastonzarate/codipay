@@ -51,6 +51,9 @@
 <div style="background: url('{{promotion.get_background_url}}') no-repeat center; background-size: cover; min-height: 150%;">
 
 <img src="{{promotion.get_logo_url}}" style="height: 100px; width: 100px; margin: 30px;" class="img-rounded">
+
+
+
     <div class=" animated fadeInDown" style="margin: 40px;">
         
         
@@ -85,6 +88,15 @@
                     <span class="fa fa-twitter" target='_blank'></span>
                 </a>                                
             </div>
+
+    {% if promotion.commerce.user.plan.isInicia %}
+
+            <div style="margin-top: 50px;">
+                <span class="label label-primary" style="font-weight: bold;">Creado con Codipay</span>
+               <a href="http://www.codipay.co" target="_blank"> <p style="color: #FFF; margin-top: 20px;">¿Te gusta? Crea uno, es facil y ¡Gratis!</p></a>
+
+            </div>
+    {% endif %}        
         </div>
     </div>
 </div>
