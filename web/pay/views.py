@@ -85,7 +85,7 @@ def PayEscala(request):
     return render(request, "pay_end_escala.html", context)
 
 
-def Notifications(sender, **kwargs):
+def NotificationsTest(sender, **kwargs):
     ipn_obj = sender.POST
     if ipn_obj['payment_status'] == ST_PP_COMPLETED:
         # WARNING !
@@ -151,7 +151,7 @@ def Notifications(sender, **kwargs):
     valid_ipn_received.connect(Notifications)
 
 
-def Notifications2(sender, **kwargs):
+def Notifications(sender, **kwargs):
     ipn_obj = sender
     if ipn_obj.payment_status == ST_PP_COMPLETED:
         # WARNING !
