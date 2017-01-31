@@ -1,4 +1,3 @@
-from django.contrib.auth.models import User
 from django.http import Http404
 from django.http import HttpResponseRedirect
 from django.shortcuts import render
@@ -16,6 +15,9 @@ from accounts.models import MyUser
 from accounts.models import Plan
 
 # Create your views here.
+from pay.models import Customer, SubscrCancel,SubscrSignup,SubscrEot
+
+
 class HomePayView(TemplateView):
     template_name = 'pay_plans.html'
 
@@ -47,7 +49,7 @@ def PayCrece(request):
         "notify_url": "http://www.codipay.co/pay/notifications",
         "return_url": "http://www.codipay.co" + reverse('pay_return_url'),
         "cancel_return": "http://www.codipay.co" + reverse('pay_cancel_return'),
-        "custom": user.email
+        "custom": user.username
     }
 
     # Create the instance.
@@ -74,7 +76,7 @@ def PayEscala(request):
         "notify_url": "http://www.codipay.co" + reverse('pay_notifications'),
         "return_url": "http://www.codipay.co" + reverse('pay_return_url'),
         "cancel_return": "http://www.codipay.co" + reverse('pay_cancel_return'),
-        "custom": user.email
+        "custom": user.username
     }
 
     # Create the instance.
@@ -84,6 +86,72 @@ def PayEscala(request):
 
 
 def Notifications(sender, **kwargs):
+    ipn_obj = sender.POST
+    if ipn_obj['payment_status'] == ST_PP_COMPLETED:
+        # WARNING !
+        # Check that the receiver email is the same we previously
+        # set on the business field request. (The user could tamper
+        # with those fields on payment form before send it to PayPal)
+        if ipn_obj['receiver_email'] != os.environ.get('PAYPAL_EMAIL'):
+            # Not a valid payment
+            raise Http404
+
+        # ALSO: for the same reason, you need to check the amount
+        # received etc. are all what you expect.
+        if ipn_obj['item_name'] == "ESCALA" and ipn_obj['mc_gross'] != "49" and ipn_obj['mc_currency'] != "USD":
+            raise Http404
+
+        if ipn_obj['item_name'] == "CRECE" and ipn_obj['mc_gross'] != "7" and ipn_obj['mc_currency'] != "USD":
+            raise Http404
+
+        if ipn_obj['item_name'] != "CRECE" or ipn_obj['item_name'] != "CRECE":
+            raise Http404
+        # Undertake some action depending upon `ipn_obj`.
+
+        # Find to user
+        username = ipn_obj['custom']
+        user = MyUser.objects.get(username=username)
+
+        #Suscription acepted
+        if ipn_obj['txn_type'] == "subscr_signup":
+            # Find to plan
+            plan = Plan.objects.get(name=ipn_obj['item_name'].lower().capitalize())
+            user.plan = plan
+            user.save()
+
+            customer = Customer(user=user,txn_id=ipn_obj['txn_id'],subscr_id=ipn_obj['subscr_id'],subscr_date=ipn_obj['subscr_date'],
+                                subscr_status=SubscrSignup.objects.all().first())
+            customer.save()
+
+            mensaje = get_template("pay_email_premium.html").render(
+                Context({'name': user.get_first_name(), 'url': 'http://www.codipay.co' + reverse('codeqr_promotion_new')}))
+            asunto = "Hola " + user.get_first_name() + ". ¡Felicidades! Ahora tu cuenta es Premium."
+            send_email(email=user.email, asunto=asunto, mensaje=mensaje)
+
+        #Suscription expired
+        elif ipn_obj['txn_type'] == "subscr_eot":
+            pass
+        #Subscription canceled
+        elif ipn_obj['txn_type'] == "subscr_cancel":
+            customer = Customer.objects.get(user=user)
+            customer.subscr_status = SubscrCancel.objects.all().first()
+            customer.subscr_date = ipn_obj['subscr_date']
+            customer.save()
+
+            user.plan = Plan.objects.get(name="Inicia")
+            user.save()
+
+            mensaje = get_template("pay_email_premium.html").render(
+                Context({'name': user.get_first_name(), 'url': 'http://www.codipay.co' + reverse('codeqr_promotion_new')}))
+            asunto = "Hola " + user.get_first_name() + ". Estamos realmente tristes por tu partida ."
+            send_email(email=user.email, asunto=asunto, mensaje=mensaje)
+    else:
+        raise Http404
+
+    valid_ipn_received.connect(Notifications)
+
+
+def Notifications2(sender, **kwargs):
     ipn_obj = sender
     if ipn_obj.payment_status == ST_PP_COMPLETED:
         # WARNING !
@@ -96,24 +164,55 @@ def Notifications(sender, **kwargs):
 
         # ALSO: for the same reason, you need to check the amount
         # received etc. are all what you expect.
+        if ipn_obj.item_name == "ESCALA" and ipn_obj.mc_gross != "49" and ipn_obj.mc_currency != "USD":
+            raise Http404
 
+        if ipn_obj.item_name == "CRECE" and ipn_obj.mc_gross != "7" and ipn_obj.mc_currency != "USD":
+            raise Http404
+
+        if ipn_obj.item_name != "CRECE" or ipn_obj.item_name != "CRECE":
+            raise Http404
         # Undertake some action depending upon `ipn_obj`.
-        email = ipn_obj.custom
-        user = MyUser.objects.get(email=email)
 
-        plan = Plan.objects.get(name=ipn_obj.item_name)
-        user.plan = plan
+        # Find to user
+        username = ipn_obj.custom
+        user = MyUser.objects.get(username=username)
 
-        user.save()
-        mensaje = get_template("pay_email_premium.html").render(
-            Context({'name': user.get_first_name(), 'url': 'http://www.codipay.co' + reverse('codeqr_promotion_new')}))
-        asunto = "Hola " + user.get_first_name() + ". ¡Felicidades! Ahora tu cuenta es Premium."
-        send_email(email=user.email, asunto=asunto, mensaje=mensaje)
+        #Suscription acepted
+        if ipn_obj.txn_type == "subscr_signup":
+            # Find to plan
+            plan = Plan.objects.get(name=ipn_obj.item_name.lower().capitalize())
+            user.plan = plan
+            user.save()
+
+            customer = Customer(user=user,txn_id=ipn_obj.txn_id,subscr_id=ipn_obj.subscr_id,subscr_date=ipn_obj.subscr_date,
+                                subscr_status=SubscrSignup.objects.all().first())
+            customer.save()
+
+            mensaje = get_template("pay_email_premium.html").render(
+                Context({'name': user.get_first_name(), 'url': 'http://www.codipay.co' + reverse('codeqr_promotion_new')}))
+            asunto = "Hola " + user.get_first_name() + ". ¡Felicidades! Ahora tu cuenta es Premium."
+            send_email(email=user.email, asunto=asunto, mensaje=mensaje)
+
+        #Suscription expired
+        elif ipn_obj.txn_type == "subscr_eot":
+            pass
+        #Subscription canceled
+        elif ipn_obj.txn_type == "subscr_cancel":
+            customer = Customer.objects.get(user=user)
+            customer.subscr_status = SubscrCancel.objects.all().first()
+            customer.subscr_date = ipn_obj.subscr_date
+            customer.save()
+
+            user.plan = Plan.objects.get(name="Inicia")
+            user.save()
 
     else:
         raise Http404
 
     valid_ipn_received.connect(Notifications)
+
+
 
 @csrf_exempt
 def return_url(request):
@@ -126,5 +225,4 @@ def PayInicia(request):
     user = request.user
     user.plan = Plan.objects.get(name="Inicia")
     user.save()
-
     return HttpResponseRedirect(reverse('codeqr_commerce'))
