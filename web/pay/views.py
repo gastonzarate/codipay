@@ -141,8 +141,8 @@ def NotificationsTest(sender, **kwargs):
             user.plan = Plan.objects.get(name="Inicia")
             user.save()
 
-            mensaje = get_template("pay_email_premium.html").render(
-                Context({'name': user.get_first_name(), 'url': 'http://www.codipay.co' + reverse('codeqr_promotion_new')}))
+            mensaje = get_template("pay_email_cancel.html").render(
+                Context({'name': user.get_first_name()}))
             asunto = "Hola " + user.get_first_name() + ". Estamos realmente tristes por tu partida ."
             send_email(email=user.email, asunto=asunto, mensaje=mensaje)
     else:
