@@ -318,6 +318,25 @@ class CouponAllView(TemplateView):
         return context
 
 
+class PromotionAllView(TemplateView):
+    template_name = 'codeqr_promotion_all.html'
+
+    def get_context_data(self, **kwargs):
+        context = super(PromotionAllView, self).get_context_data(**kwargs)
+        user = self.request.user
+        context = variablesDashboard(context, user)
+
+        # Code custom here
+        commerce = Commerce.objects.filter(user=self.request.user)
+        promotion = []
+        for com in commerce:
+            promotion+= Promotion.objects.filter(commerce=com)
+
+        context['commerce'] = commerce
+        context['promotions'] = promotion
+        return context
+
+
 def PromotionCouponCheck(request):
     coupon_check = False
     coupon_not_check = False

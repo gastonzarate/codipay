@@ -20,7 +20,6 @@ SOCIAL_AUTH_LINKEDIN_EXTRA_DATA = [('firstName', 'first_name'),
 INSTALLED_APPS += [
     #Debug
     'django_extensions',
-    'debug_toolbar',
 ]
 
 DATABASES = {
