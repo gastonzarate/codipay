@@ -37,15 +37,14 @@
 
                             <a href="{ url 'social:begin' 'google' %}?next={{ request.path }}" class="btn btn-block btn-social btn-google red-social center-block "> <i class="fa fa-google"></i> Ingresa con Google </a>
                             -->
-                            <a href="{% url 'social:begin' 'twitter' %}?next={{ request.path }}" class="btn btn-block btn-social btn-twitter red-social center-block "> <span class="fa fa-twitter"></span> Ingresa con Twitter </a>
+                            <a href="{% url 'social:begin' 'twitter' %}?next={{ request.path }}" class="btn btn-block btn-social btn-twitter red-social center-block "> <span class="fa fa-twitter"></span> {% block nombre_twitter %} Ingresa con Twitter {% endblock %}</a>
 
-                             <a href="{% url 'social:begin' 'facebook' %}?next={{ request.path }}" class="btn btn-block btn-social btn-facebook red-social center-block"> <span class="fa fa-facebook"></span> Ingresa con Facebook </a>
+                             <a href="{% url 'social:begin' 'facebook' %}?next={{ request.path }}" class="btn btn-block btn-social btn-facebook red-social center-block"> <span class="fa fa-facebook"></span> {% block nombre_facebook %} Ingresa con Facebook {% endblock %}</a>
                              {% endblock %}
                         </div>
                         </div>
                         <div class="row">
                         <div class="col-xs-12 col-sm-12 col-md-12 col-lg-12 login-div-form ">
-                            
                             {% block form %}
                             <form method="post" action="{% url 'login_page' %}">
                             

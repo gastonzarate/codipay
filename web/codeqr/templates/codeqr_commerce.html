@@ -43,7 +43,13 @@
                                                 
                                                 </tbody>
                                             {% else %}
-                                                <a href="{% url 'codeqr_commerce_new' %}"><p>No tienen ningun Negocio comienza por crear uno! </p></a>
+                                                <td class="client-status">
+                                                        <a href="{% url 'codeqr_commerce_new' %}">
+                                                            <span class="label label-primary">
+                                                                Crear Comercio
+                                                            </span>
+                                                        </a>
+                                                    </td>
                                             {% endif %}
                                             </table>
                                         </div>

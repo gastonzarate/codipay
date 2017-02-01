@@ -22,14 +22,13 @@ class SignupView(FormView):
 
     def form_valid(self, form):
         first_name = form.cleaned_data['first_name']
-        last_name = form.cleaned_data['last_name']
         email = form.cleaned_data['email']
         password = form.cleaned_data['password']
 
         user = MyUser.objects.filter(email=email)
         code = 0
         if len(user)==0:
-            user = MyUser.objects.create_user(email=email,password=password,last_name=last_name,first_name=first_name,username=email,
+            user = MyUser.objects.create_user(email=email,password=password,first_name=first_name,username=email,
                                               verify_email= False)
 
         else:

@@ -23,16 +23,17 @@ class AddErrorMixin(object):
 class PasswordForm(AddErrorMixin, forms.Form):
     password = forms.CharField(max_length=128, widget=forms.TextInput(attrs={"type":"password","class":"center-block campo-form ",
                                                            "placeholder":"Password","required":True}))
-    password2 = forms.CharField(max_length=128,widget=forms.TextInput(attrs={"type":"password","class":"center-block campo-form ",
-                                                           "placeholder":"Confirmar Password","required":True}))
+    # password2 = forms.CharField(max_length=128,widget=forms.TextInput(attrs={"type":"password","class":"center-block campo-form ",
+    #                                                        "placeholder":"Confirmar Password","required":True}))
 
-    def clean_password2(self):
-        password = self.cleaned_data.get('password', '')
-        password2 = self.cleaned_data['password2']
-        if password != password2:
-            raise forms.ValidationError(
-                _("Las contraseñas no coinciden."))
-        return password2
+    # def clean_password2(self):
+    #     password = self.cleaned_data.get('password', '')
+
+        # password2 = self.cleaned_data['password2']
+        # if password != password2:
+        #     raise forms.ValidationError(
+        #         _("Las contraseñas no coinciden."))
+        # return password2
 
 
 class SignupForm(PasswordForm):
@@ -40,10 +41,10 @@ class SignupForm(PasswordForm):
                                                                                              "class":"center-block campo-form",
                                                                                              "placeholder":"Nombre",
                                                                                              "required":True}))
-    last_name = forms.CharField(max_length=30, required=True, widget=forms.TextInput(attrs={"type":"text",
-                                                                                            "class":"center-block campo-form",
-                                                                                            "placeholder":"Apellido",
-                                                                                            "required":True}))
+    # last_name = forms.CharField(max_length=30, required=True, widget=forms.TextInput(attrs={"type":"text",
+    #                                                                                         "class":"center-block campo-form",
+    #                                                                                         "placeholder":"Apellido",
+    #                                                                                         "required":True}))
     email = forms.EmailField(max_length=255, widget=forms.TextInput(attrs={"type":"email",
                                                                            "class":"center-block campo-form",
                                                                             "placeholder":"E-mail",
