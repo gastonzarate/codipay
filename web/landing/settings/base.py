@@ -60,8 +60,7 @@ INSTALLED_APPS = [
     'paypal.standard',
     'paypal.standard.ipn',
     'paypal.pro',
-    #Celery
-    'djcelery',
+
     # Login social
     'social_django',
 ]
