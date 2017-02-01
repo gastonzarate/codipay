@@ -290,7 +290,7 @@ def PromotionCouponObtained(request,id_commerce,id_promotion):
     promotion = Promotion.objects.get(commerce=commerce,id=id_promotion)
     freeuser = promotion.commerce.user.plan.isInicia()
     url = 'http://www.codipay.co/codeqr/promotion/%s/%s/' % (id_commerce, id_promotion)
-    return render(request, 'codeqr_coupon_obtained.html', {'promotion': promotion,'freeuser': freeuser,'url': url})
+    return render(request, 'codeqr_coupon_obtained.html', {'promotion': promotion,'freeuser': freeuser,'url': url,'id_commerce':id_commerce,'id_promotion':id_promotion})
 
 
 class CouponAllView(TemplateView):
