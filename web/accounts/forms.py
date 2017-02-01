@@ -13,5 +13,4 @@ class MyUserForm(ModelForm):
             'first_name' : forms.TextInput(attrs={'placeholder':'Nombre', 'required': True,'class': 'form-control'}),
             'last_name' : forms.TextInput(attrs={'placeholder': 'Apellido', 'required': True, 'class': 'form-control'}),
             'company' : forms.TextInput(attrs={'placeholder': 'Compañia', 'class': 'form-control'}),
-            'photo' : forms.FileInput(attrs={'class': 'hide','name': 'file','accept': 'image/*','id':'inputImage'}),
         }

@@ -195,7 +195,7 @@ class PromotionNewForm(FormView):
             Context({'name': promotion.commerce.user.get_first_name(), 'promotion_name': promotion.promotion, 'url': 'http://www.codipay.co' + extension, 'url_promotion': 'http://www.codipay.co'
 + reverse('codeqr_promotion')}))
         asunto = "Felicidades " + promotion.commerce.user.get_first_name() + ". ¡Tu programa fue procesado con exito!."
-        send_email(email=promotion.commerce.user.email, asunto=asunto, mensaje=mensaje)
+        #send_email(email=promotion.commerce.user.email, asunto=asunto, mensaje=mensaje)
 
         self.request.session['id_promotion'] = promotion.id
         return super(PromotionNewForm, self).form_valid(form)
