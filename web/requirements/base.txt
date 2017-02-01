@@ -11,3 +11,5 @@ six
 social-auth-app-django
 django-paypal
 Pillow
+celery
+django-celery

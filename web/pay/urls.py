@@ -10,6 +10,6 @@ urlpatterns = [
     url(r'^notifications/$', Notifications,name='pay_notifications'),
     url(r'^return/$', return_url,name='pay_return_url'),
     url(r'^cancel/$', cancel_return, name='pay_cancel_return'),
-    url(r'^test/crece$', TemplateView.as_view(template_name='pay_test.html'), name='pay_cancel_return'),
+    #url(r'^test/crece$', TemplateView.as_view(template_name='pay_test.html'), name='pay_cancel_return'),
 ]
 
