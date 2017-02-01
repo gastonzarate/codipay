@@ -17,13 +17,13 @@ class Plan(models.Model):
     name = models.CharField(max_length=30)
 
     def isInicia(self):
-        return (self.name == "Inicia")
+        return (self.name == "Prueba")
 
     def isCrece(self):
-        return (self.name == "Crece")
+        return (self.name == "Inicia")
 
     def isEscala(self):
-        return (self.name == "Escala")
+        return (self.name == "Crece")
 
     def __str__(self):
         return self.name

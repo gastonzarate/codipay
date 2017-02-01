@@ -45,7 +45,7 @@ def PayCrece(request):
         "src": "1",  # make payments recur
         "sra": "1",  # reattempt payment on payment error
         "no_note": "1",  # remove extra notes (optional)
-        "item_name": "CRECE",
+        "item_name": "Inicia",
         "notify_url": "http://www.codipay.co/pay/notifications",
         "return_url": "http://www.codipay.co" + reverse('pay_return_url'),
         "cancel_return": "http://www.codipay.co" + reverse('pay_cancel_return'),
@@ -72,7 +72,7 @@ def PayEscala(request):
         "src": "1",  # make payments recur
         "sra": "1",  # reattempt payment on payment error
         "no_note": "1",  # remove extra notes (optional)
-        "item_name": "ESCALA",
+        "item_name": "Escala",
         "notify_url": "http://www.codipay.co" + reverse('pay_notifications'),
         "return_url": "http://www.codipay.co" + reverse('pay_return_url'),
         "cancel_return": "http://www.codipay.co" + reverse('pay_cancel_return'),
@@ -98,13 +98,13 @@ def NotificationsTest(sender, **kwargs):
 
         # ALSO: for the same reason, you need to check the amount
         # received etc. are all what you expect.
-        if ipn_obj['item_name'] == "ESCALA" and ipn_obj['mc_gross'] != "49" and ipn_obj['mc_currency'] != "USD":
+        if ipn_obj['item_name'] == "Crece" and ipn_obj['mc_gross'] != "49" and ipn_obj['mc_currency'] != "USD":
             raise Http404
 
-        if ipn_obj['item_name'] == "CRECE" and ipn_obj['mc_gross'] != "7" and ipn_obj['mc_currency'] != "USD":
+        if ipn_obj['item_name'] == "Inicia" and ipn_obj['mc_gross'] != "7" and ipn_obj['mc_currency'] != "USD":
             raise Http404
 
-        if ipn_obj['item_name'] != "CRECE" or ipn_obj['item_name'] != "CRECE":
+        if ipn_obj['item_name'] != "Crece" or ipn_obj['item_name'] != "Inicia":
             raise Http404
         # Undertake some action depending upon `ipn_obj`.
 
@@ -223,6 +223,6 @@ def cancel_return(request):
 
 def PayInicia(request):
     user = request.user
-    user.plan = Plan.objects.get(name="Inicia")
+    user.plan = Plan.objects.get(name="Prueba")
     user.save()
     return HttpResponseRedirect(reverse('codeqr_commerce'))
