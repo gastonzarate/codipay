@@ -71,7 +71,7 @@ class MyUser(AbstractBaseUser, PermissionsMixin):
     date_joined = models.DateTimeField(_('date joined'), default=timezone.now)
     receive_newsletter = models.BooleanField(_('receive newsletter'), default=False)
     company = models.CharField(max_length=254)
-    photo = models.ImageField(upload_to='user/photos', blank=True, null=True)
+    photo = models.FileField(upload_to='user/photos', blank=True, null=True)
     plan = models.ForeignKey(Plan, null=True, blank=True)
     verify_email = models.NullBooleanField(default=True,blank=True,null=True)
 

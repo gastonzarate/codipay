@@ -206,7 +206,12 @@
 
                             </form>
                             {% else %}
-                            <a href="{% url 'codeqr_commerce_new' %}"><p>Primero debes crear tu Negocio. Haz click aqui para hacerlo !</p></a>
+                            
+                                                        <a href="{% url 'codeqr_commerce_new' %}">
+                                                            <span class="label label-primary">
+                                                                Crear Comercio
+                                                            </span>
+                                                        </a>
                             {% endif %}
                         </div>
                     </div>
