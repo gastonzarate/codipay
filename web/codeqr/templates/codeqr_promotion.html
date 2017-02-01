@@ -62,8 +62,8 @@
 
                                                     </td>
                                                     <td>
-                                                        <a href="{% url 'codeqr_promotion_deleted' %}?id_promotion={{pro.id}}">
-                                                            <i class="fa fa-times-circle" onclick="confirmar()"></i>
+                                                        <a href="{% url 'codeqr_promotion_deleted' %}?id_promotion={{pro.id}}" id="eliminar">
+                                                            <i class="fa fa-times-circle"></i>
                                                         </a>
                                                     </td>
                                                 </tr>
@@ -98,21 +98,20 @@
 
 <script>
     $(document).ready(function(){
-        $('.edit-promotion').click(function(){
-            alert('La promoción debe estar Finalizada para poder editarse');s
+        $(".edit-promotion").click(function(){
+            alert('La promoción debe estar Finalizada para poder editarse');
             return false;
+        });
+
+        $("#eliminar").click(function(){
+
+             let confirma = confirm("¿Estás seguro que deseas eliminar tu promoción?");
+             if(!confirma){
+                return false;
+                };
+
         });
     });
 </script>
-
-    <script type="text/javascript">
-        
-        function confirmar(){
-
-            confirm("¿Estás seguro que deseas eliminar tu promoción?");
-
-
-        }
-    </script>
 
 {% endblock %}

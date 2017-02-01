@@ -60,7 +60,7 @@ class LoginForm(AddErrorMixin, forms.Form):
 
 class PasswordResetForm(AddErrorMixin, forms.Form):
     email = forms.EmailField(max_length=255, widget=forms.TextInput(attrs={"type":"email",
-                                                                           "class":"center-block campo-form",
+                                                                           "class":"center-block campo-form form-control",
                                                                            "placeholder":"E-mail",
                                                                            "required":True}))
 

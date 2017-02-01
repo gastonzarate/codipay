@@ -2,7 +2,7 @@ from django.conf.urls import include, url
 from home.views import *
 from django.contrib import admin
 from django.contrib.auth.views import password_reset, password_reset_done, password_reset_confirm,password_reset_complete,logout
-
+from home.forms import PasswordResetForm
 admin.autodiscover()
 
 urlpatterns = [
@@ -17,7 +17,7 @@ urlpatterns = [
     #url(r'^logout/$', 'django.contrib.auth.views.logout',  {'next_page': '/successfully_logged_out/'}),
     url(r'^password/reset/$', password_reset,{'template_name':'home_password_reset.html',
                                               'html_email_template_name':'home_email_reset_password.html',
-                                              'subject_template_name':'home_email_reset_password_subject.txt',
+                                              'subject_template_name':'home_email_reset_password_subject.txt','password_reset_form': PasswordResetForm,
                                               }, name='password_reset_page'),
     url(r'^password/reset/done/$', password_reset_done,{'template_name':'home_password_reset_email_sent.html'},name='password_reset_done'),
     url(r'^password/reset/(?P<uidb64>[0-9A-Za-z_\-]+)/(?P<token>.+)/$', password_reset_confirm,
