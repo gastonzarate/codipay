@@ -1,8 +1,5 @@
 from .base import *
 
-#Google keys
-SOCIAL_AUTH_GOOGLE_OAUTH2_KEY = os.environ.get('SOCIAL_AUTH_GOOGLE_OAUTH2_KEY')
-SOCIAL_AUTH_GOOGLE_OAUTH2_SECRET = os.environ.get('SOCIAL_AUTH_GOOGLE_OAUTH2_SECRET')
 
 #LinkedIn keys
 SOCIAL_AUTH_LINKEDIN_OAUTH2_KEY = os.environ.get('SOCIAL_AUTH_LINKEDIN_OAUTH2_KEY')
@@ -20,7 +17,8 @@ SOCIAL_AUTH_LINKEDIN_EXTRA_DATA = [('firstName', 'first_name'),
 INSTALLED_APPS += [
     #Debug
     'django_extensions',
-    'debug_toolbar',
+    #Celery
+    'djcelery',
 ]
 
 DATABASES = {

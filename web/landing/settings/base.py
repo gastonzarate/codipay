@@ -60,6 +60,7 @@ INSTALLED_APPS = [
     'paypal.standard',
     'paypal.standard.ipn',
     'paypal.pro',
+
     # Login social
     'social_django',
 ]

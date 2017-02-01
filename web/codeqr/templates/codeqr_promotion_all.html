@@ -1,0 +1,93 @@
+{% extends "home_index.html" %}
+
+
+{% block contenido %}
+
+	<div class="wrapper wrapper-content  animated fadeInRight">
+            <div class="row">
+                <div class="col-sm-8">
+                    <div class="ibox">
+                        <div class="ibox-content">
+                            <h2>Mis Promociones</h2>
+                            <div class="clients-list">
+                            <ul class="nav nav-tabs">
+                                <li class=""><a data-toggle="tab" href="#tab-1"><i class="fa fa-user"></i> Clientes</a></li>
+                            </ul>
+                            <div class="tab-content">
+                                <div id="tab-1" class="tab-pane active">
+                                    <div class="full-height-scroll">
+                                        <div class="table-responsive">
+                                            <table class="table table-striped table-hover">
+                                            {% if promotions %}
+                                                <tbody>
+                                                {% for pro in promotions%}
+                                                <td><a  {% if pro.status.isFinished %}
+                                                                href="{% url 'codeqr_promotion_new' %}/{{pro.commerce.id}}/{{pro.id}}
+                                                            {% endif %}"
+                                                           class="client-link
+                                                           {% if pro.status.isActive %}
+                                                                edit-promotion
+                                                            {% endif %}">{{pro.promotion}}</a></td>
+                                                    <td class="client-status">{{pro.status}}</td>
+                                                    <td class="client-status">{{pro.commerce}}</td>
+                                                    <td class="client-status">
+                                                        <a download="MicodigoQR.png"
+                                                           href="http://chart.apis.google.com/chart?cht=qr&amp;chs=300x300&amp;chl={{url_complet}}{{pro.id}}&amp;chld=H|0">
+                                                            <i class="fa fa-download"></i>
+                                                        </a>
+                                                    </td>
+                                                    <td class="client-status"><a href="{{url}}{{pro.id}}" target="_blank">Ver</a></td>
+                                                    <td>
+                                                        <a href="{% url 'codeqr_coupon' %}?id_promotion={{pro.id}}">
+                                                            <span class="label label-primary">
+                                                                Ver Mis Clientes
+                                                            </span>
+                                                        </a>
+                                                    </td>
+                                                    <td>
+                                                        {% if pro.status.isActive %}
+                                                        <a href="{% url 'codeqr_promotion_finished' %}?id_promotion={{pro.id}}" >
+                                                                <span class="label label-danger">
+                                                                    Finalizar
+                                                                </span>
+                                                        </a>
+                                                        {% else %}
+                                                        <a href="{% url 'codeqr_promotion_active' %}?id_promotion={{pro.id}}" >
+                                                                <span class="label label-success">
+                                                                    Activar
+                                                                </span>
+                                                        </a>
+                                                        {% endif %}
+                                                {% endfor %}
+                                                
+                                                </tbody>
+                                            {% else %}
+                                                {% if not commerce %}
+                                                    <a href="{% url 'codeqr_commerce_new' %}">
+                                                        <p>Aun no tienes clientes. Primero debes crear un Negocio.</p>
+                                                    </a>
+                                                {% else %}
+                                                    {% if not promotion %}
+                                                        <a href="{% url 'codeqr_promotion_new' %}">
+                                                            <p>Aun no tienes una promocion. Primero debes crear una Promocion.</p>
+                                                        </a>
+                                                    {% endif %}
+                                                {% endif %}
+
+                                            {% endif %}
+                                            </table>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                
+                            </div>
+
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+    </div>
+
+{% endblock %}
