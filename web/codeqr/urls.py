@@ -7,7 +7,7 @@ urlpatterns = [
     #Logout URL
 
     url(r'^(\d{1,1000000})/(\d{1,1000000})', PromotionCouponForm, name='codeqr_promotion_client'),
-    url(r'^promotion/(\d{1,1000000})/(\d{1,1000000})', login_required(PromotionCouponObtained), name='codeqr_promotion_obtained'),
+    url(r'^promotion/(\d{1,1000000})/(\d{1,1000000})', PromotionCouponObtained, name='codeqr_promotion_obtained'),
     url(r'^promotion/check', login_required(PromotionCouponCheck), name='codeqr_promotion_check'),
     url(r'^promotion/new/(\d{1,1000000})/(\d{1,1000000})', login_required(PromotionEditForm), name='codeqr_promotion_edit'),
     url(r'^promotion/new', login_required(PromotionNewForm.as_view()), name='codeqr_promotion_new'),
