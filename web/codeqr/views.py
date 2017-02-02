@@ -325,6 +325,10 @@ class PromotionAllView(TemplateView):
         for com in commerce:
             promotion+= Promotion.objects.filter(commerce=com)
 
+        extension = '/codeqr/'
+        context['url'] = extension
+        context['url_complet'] = 'www.codipay.co' + extension
+
         context['commerce'] = commerce
         context['promotions'] = promotion
         return context
