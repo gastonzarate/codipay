@@ -1,0 +1,24 @@
+¡BIENVENIDO A CODIPAY!
+
+Hola, {{name}}:
+
+Gracias por regístrate en Codipay. ¡Estamos encantados de poder darte la bienvenida!
+Cada vez son más las personas que emprenden junto a nosotros el emocionante viaje al crecimiento exponencial de sus negocios; sabemos sin embargo que no es fácil lograrlo solos, sin el apoyo de un equipo de expertos que ya lo hayan hecho antes y conozcan el camino para llegar allí. Por ésta razón queremos ponernos a tu disposición para acompañarte en el viaje y agregar valor a través de nuestra experiencia.
+Accede a tu panel de control ahora mismo haciendo click en el siguiente enlace:
+<a href="{{url_panel}}">INICIAR AHORA</a>
+No dudes en ponerte en contacto con nosotros escribiéndonos a soporte@codipay.co en cualquier momento en que consideres necesaria nuestra ayuda. Nuestro equipo sabe cómo hacer que las cosas sucedan y está disponible siempre para ti y tu negocio.
+La mejor manera de descubrir el poder de Codipay es creando tu primer programa de fidelización de clientes, así que:
+¿Qué tal si empiezas a crear ahora mismo tu primer progra de fidelización?
+
+Haz clic en aquí en el siguiente enlace para empezar:
+<a href="{{url_program}}">INCIAR AHORA</a>
+
+Saludos,
+Equipo de Felicidad de Codipay.
+
+PD: Queremos hacerte saber que estaremos en contacto frecuente contigo para compartirte todo lo que sabemos y continuamos aprendiendo acerca de fidelización de clientes, estrategias digitales y crecimiento de negocios.
+
+
+Nuestro equipo de Codipay te ha enviado este correo electrónico.
+Si no quieres recibir más correos de nuestro equipo, puedes Cancelar la Suscripción
+Codipay, Cayetano Silva 170 Código Postal 5003 Córdoba, Argentina.

@@ -1,18 +1,13 @@
 from __future__ import absolute_import
-
 from django.contrib.auth import authenticate, login, logout
 from django.shortcuts import render
-from django.template import Context
-from django.template.loader import get_template
-
 from accounts.models import MyUser, CodeValidator, _generate_code
 from django.core.urlresolvers import reverse
 from django.http import HttpResponseRedirect
 from django.views.generic import TemplateView
 from django.views.generic.base import View
 from django.views.generic.edit import FormView
-
-from home.functions import send_email
+from home.emails import email_verify_password, email_welcome
 from .forms import SignupForm, LoginForm
 
 
@@ -42,13 +37,7 @@ class SignupView(FormView):
         code = CodeValidator(code=_generate_code(), user=user)
         code.save()
 
-        url = 'http://www.codipay.co' + reverse('signup_verify') +'?code=' + str(code.code)
-        mensaje = get_template("home_email_signup.html").render(
-            Context({'name':user.get_first_name(),
-                     'url': url}))
-        asunto = "Hola " + user.get_first_name() + ". Por favor confirma tu correo electrónico."
-
-        send_email(email=user.email, asunto=asunto, mensaje=mensaje)
+        email_verify_password(code,user)
 
         return super(SignupView, self).form_valid(form)
 
@@ -73,23 +62,9 @@ class SignupVerifyView(View):
         code = CodeValidator.objects.filter(user=user)
         code.delete()
 
-        mensaje = get_template("home_email_welcome.html").render(
-            Context({'name': user.get_first_name(),
-                     'url_panel': 'http://www.codipay.co' + reverse('codeqr_commerce'),
-                     'url_program': 'http://www.codipay.co' + reverse('codeqr_commerce_new'),
-                     }))
-        asunto = "Hola " + user.get_first_name() + ". Te damos la bienvenida a Codipay."
-
-        send_email(email=user.email, asunto=asunto, mensaje=mensaje)
+        email_welcome(user)
 
         return HttpResponseRedirect(reverse('signup_verified_page'))
-
-class SignupVerifiedView(TemplateView):
-    template_name = 'home_signup_verified.html'
-
-
-class SignupNotVerifiedView(TemplateView):
-    template_name = 'home_signup_not_verified.html'
 
 class LoginView(FormView):
     template_name = 'home_login.html'
