@@ -109,7 +109,22 @@ class TermsAndPrivacityView(TemplateView):
     template_name = 'home_terms_and_privacity.html'
 
 def Support(request):
-    pass
+    if request.method == 'POST':
+        form = Support(request.POST)
+
+        if form.is_valid():
+            title = form.cleaned_data['title']
+            motive = form.cleaned_data['motive']
+            description = form.cleaned_data['description']
+            image = form.cleaned_data['image']
+
+
+
+
+    else:
+        form = Support()
+
+    return render(request, 'home_support.html', {'form': form})
 
 
         # mensaje = get_template("home_email_confirm_password.html").render(

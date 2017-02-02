@@ -80,10 +80,10 @@ class PasswordChangeForm(PasswordForm):
 
 
 class SupportForm(forms.Form):
-    CHOICES = (('1', 'First',), ('2', 'Second',))
+    CHOICES = (('1', 'Soporte Tecnico',), ('2', 'Soporte Comercial',))
 
     title = forms.CharField(max_length=150, widget=forms.TextInput(attrs={'placeholder':'No puedo crear mi promocion', 'required': True,
                                              'class': 'form-control'}))
-    motive = forms.Select()
-    description = forms.Textarea()
+    motive = forms.Select(choices=CHOICES, attrs={'class':'form-control m-b'})
+    description = forms.Textarea(attrs={'class':'form-control'})
     image = forms.ImageField()
