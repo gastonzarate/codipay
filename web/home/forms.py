@@ -89,7 +89,7 @@ class SupportForm(forms.ModelForm):
         widgets = {
             'title': forms.TextInput(attrs={'required': True, 'class': 'form-control'}),
             'description': forms.TextInput(attrs={'required': True, 'class': 'form-control'}),
-            'motive': forms.ModelChoiceField(widget=forms.Select(attrs={'class':'form-control m-b'}))
+            'motive': forms.Select(attrs={'class':'form-control m-b'})
         }
 
 
