@@ -10,6 +10,9 @@ from django.db import models
 from django.contrib.auth.models import PermissionsMixin
 from django.utils import timezone
 
+from home.emails import email_welcome
+
+
 def _generate_code():
     return binascii.hexlify(os.urandom(20))
 
@@ -32,7 +35,7 @@ class UserManager(BaseUserManager):
     def _create_user(self, username, email, password, is_staff, is_superuser, **extra_fields):
         now = timezone.now()
         if not username:
-            raise ValueError(_('The given username must be set'))
+            raise ValueError(_('El email es necesario'))
         email = self.normalize_email(email)
         user = self.model(username=username, email=email,
                           is_staff=is_staff, is_active=True,
@@ -40,9 +43,20 @@ class UserManager(BaseUserManager):
                           date_joined=now, **extra_fields)
         user.set_password(password)
         user.save(using=self._db)
+
+        if user.email!=None and user.verify_email:
+            email_welcome(user)
+
         return user
 
     def create_user(self, username, email=None, password=None, **extra_fields):
+        #Verify exist email
+        email = self.normalize_email(email)
+        if email!=None:
+            user = MyUser.objects.filter(email=email)
+            if len(user)==1:
+                return user[0]
+
         return self._create_user(username, email, password, False, False,
                                  **extra_fields)
 
@@ -70,7 +84,7 @@ class MyUser(AbstractBaseUser, PermissionsMixin):
                                         'Designates whether this user should be treated as active. Unselect this instead of deleting accounts.'))
     date_joined = models.DateTimeField(_('date joined'), default=timezone.now)
     receive_newsletter = models.BooleanField(_('receive newsletter'), default=False)
-    company = models.CharField(max_length=254)
+    company = models.CharField(max_length=254, blank=True,null=True)
     photo = models.FileField(upload_to='user/photos', blank=True, null=True)
     plan = models.ForeignKey(Plan, null=True, blank=True)
     verify_email = models.NullBooleanField(default=True,blank=True,null=True)

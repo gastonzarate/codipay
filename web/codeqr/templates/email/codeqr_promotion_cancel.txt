@@ -1,0 +1,31 @@
+¡LLEVA TU NEGOCIO A OTRO NIVEL!
+
+Hola, {{name}}:
+
+¿Sabías que aumentar el índice de satisfacción de tus clientes y su apego a tu negocio, podría producir una diferencia en tus márgenes de beneficio de entre un 5% y un 95% ? ¿Cómo esta diferencia podría hacer crecer tu negocio?
+Codipay es una poderosa herramienta de Fidelización de Clientes y Marketing Social, que puede ayudarte a enamorar tus clientes y convertirlos en embajadores de tu marca, producto y/o servicio. En definitivas, Codipay puede ayudarte a crecer tu negocio y llevarlo al siguiente nivel.
+¿Por qué ponerle límites al crecimiento de tu negocio? Haz clic en el siguiente enlace para ingresar a tu panel de control y crear un programa de fidelización que deje a tus clientes con la boca abierta:
+<a href="www.codipay.co{% url'codeqr_promotion_new' %}"> Crear Programa de Fidelización.</a>
+
+Con Codipay es posible optimizar esfuerzos y recursos para obtener resultados reales de crecimiento:
+
+Disminuye tu Costo de Adquisición de Clientes
+Aumenta Tu Porcentaje De Conversión y Márgenes de Beneficios
+Aumenta el Valor del Tiempo de Vida de tus Clientes (CLV)
+Alcanza a tu Audiencia Perfecta a través de la Recomendación Social
+Incrementa exponencialmente tu ROI (Retorno de la Inversión)
+Ayuda a diferenciar tu marca de tus competidores y mejorar tu posición en el mercado
+
+Accede Ahora mismo a tu cuenta y crea un programa de fidelización que te ayude a obtener resultados que siempre has esperado tener en tu negocio:
+
+<a href="www.codipay.co{% url'codeqr_promotion_new' %}">Acceder Ahora.
+
+Recuerda que si necesitas ayuda para crecer tu negocio, puedes ponerte en contacto con nosotros. Nuestro equipo está dispuesto a servirte.
+
+Saludos,
+Ramiro Villada
+Director de Desarrollo de Negocios en Codipay.
+
+Nuestro equipo de Codipay te ha enviado este correo electrónico.
+Si no quieres recibir más correos de nuestro equipo, puedes Cancelar la Suscripción
+Codipay, Cayetano Silva 170 Código Postal 5003 Córdoba, Argentina.

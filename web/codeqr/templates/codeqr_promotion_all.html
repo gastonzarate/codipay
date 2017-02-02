@@ -58,6 +58,12 @@
                                                                 </span>
                                                         </a>
                                                         {% endif %}
+                                                    </td>
+                                                    <td>
+                                                        <a href="{% url 'codeqr_promotion_deleted' %}?id_promotion={{pro.id}}" id="eliminar">
+                                                            <i class="fa fa-times-circle"></i>
+                                                        </a>
+                                                    </td>
                                                 {% endfor %}
                                                 
                                                 </tbody>

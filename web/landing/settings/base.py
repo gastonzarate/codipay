@@ -165,3 +165,47 @@ MEDIA_ROOT = os.path.join(PROJECT_ROOT, "static/media/")
 # https://warehouse.python.org/project/whitenoise/
 STATICFILES_STORAGE = 'whitenoise.storage.CompressedManifestStaticFilesStorage'
 
+
+#Email configuration default
+DEFAULT_EMAIL_FROM = os.environ.get('DEFAULT_EMAIL_FROM')
+DEFAULT_EMAIL_BCC = ''
+EMAIL_HOST = os.environ.get('EMAIL_HOST')
+EMAIL_PORT = os.environ.get('EMAIL_PORT')
+EMAIL_USE_TLS = os.environ.get('EMAIL_USE_TLS')=="True"
+EMAIL_USE_SSL = os.environ.get('EMAIL_USE_SSL')=="True"
+SERVER_EMAIL = os.environ.get('SERVER_EMAIL')
+EMAIL_BACKEND='django.core.mail.backends.smtp.EmailBackend'
+
+#Email default hola@codipay.co
+EMAIL_HOST_USER = os.environ.get('EMAIL_HOST_USER')
+EMAIL_HOST_PASSWORD = os.environ.get('EMAIL_HOST_PASSWORD')
+
+#Email samir.angulo@codipay.co
+EMAIL_HOST_USER_SAMIR_ANGULO = os.environ.get('EMAIL_HOST_USER_SAMIR_ANGULO')
+EMAIL_HOST_PASSWORD_SAMIR_ANGULO = os.environ.get('EMAIL_HOST_PASSWORD_SAMIR_ANGULO')
+
+#Email ramiro.villada@codipay.co
+EMAIL_HOST_USER_RAMIRO_VILLADA = os.environ.get('EMAIL_HOST_USER_RAMIRO_VILLADA')
+EMAIL_HOST_PASSWORD_RAMIRO_VILLADA = os.environ.get('EMAIL_HOST_PASSWORD_RAMIRO_VILLADA')
+
+#Email javier.vidal@codipay.co
+EMAIL_HOST_USER_JAVIER_VIDAL = os.environ.get('EMAIL_HOST_USER_JAVIER_VIDAL')
+EMAIL_HOST_PASSWORD_JAVIER_VIDAL = os.environ.get('EMAIL_HOST_PASSWORD_JAVIER_VIDAL')
+
+#Email gaston.zarate@codipay.co
+EMAIL_HOST_USER_GASTON_ZARATE = os.environ.get('EMAIL_HOST_USER_GASTON_ZARATE')
+EMAIL_HOST_PASSWORD_GASTON_ZARATE = os.environ.get('EMAIL_HOST_PASSWORD_GASTON_ZARATE')
+
+#Email soporte@codipay.co
+EMAIL_HOST_USER_SOPORTE = os.environ.get('EMAIL_HOST_USER_SOPORTE')
+EMAIL_HOST_PASSWORD_SOPORTE = os.environ.get('EMAIL_HOST_PASSWORD_SOPORTE')
+
+#Email finanzas@codipay.co
+EMAIL_HOST_USER_FINANZAS = os.environ.get('EMAIL_HOST_USER_FINANZAS')
+EMAIL_HOST_PASSWORD_FINANZAS = os.environ.get('EMAIL_HOST_PASSWORD_FINANZAS')
+
+#Email finanzas@codipay.co
+EMAIL_HOST_USER_FELICIDAD= os.environ.get('EMAIL_HOST_USER_FELICIDAD')
+EMAIL_HOST_PASSWORD_FELICIDAD = os.environ.get('EMAIL_HOST_PASSWORD_FELICIDAD')
+
+

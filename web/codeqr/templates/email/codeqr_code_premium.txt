@@ -1,0 +1,18 @@
+¡FELICIDADES! AQUÍ TIENES TU CÓDIGO DE DESCUENTO
+
+Hola, {{user_name}}:
+
+Gracias por regístrate en {{commerce_name}}.
+Ya puedes acceder a tu descuento o promoción presentando en el siguiente código:
+{{code}}
+Éste código es personal e intransferible. Una vez validado, será anulado automáticamente por nuestro sistema y no podrá ser usado nuevamente.
+
+
+Saludos,
+{{commerce_name}}.
+
+
+Nuestro equipo de Codipay te ha enviado este correo electrónico.
+Si no quieres recibir más correos de nuestro equipo, puedes Cancelar la Suscripción
+Codipay, Cayetano Silva 170 Código Postal 5003 Córdoba, Argentina.
+

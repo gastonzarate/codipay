@@ -7,8 +7,9 @@ from django.template.loader import get_template
 from django.views.generic import TemplateView, FormView
 from datetime import *
 
+from codeqr.emails import email_premium, email_free, email_promotion_new
 from codeqr.forms import *
-from home.functions import variablesDashboard, send_email
+from home.functions import variablesDashboard
 from codeqr.models import Commerce,Promotion,Active,Finished,Obtained,Used,CouponPromotion,LimitCustomer
 
 
@@ -190,12 +191,7 @@ class PromotionNewForm(FormView):
 
         promotion.save(force_insert=True)
 
-        extension = '/codeqr/%i/%i/' %(promotion.commerce.id,promotion.id)
-        mensaje = get_template("codeqr_email_creation_program.html").render(
-            Context({'name': promotion.commerce.user.get_first_name(), 'promotion_name': promotion.promotion, 'url': 'http://www.codipay.co' + extension, 'url_promotion': 'http://www.codipay.co'
-+ reverse('codeqr_promotion')}))
-        asunto = "Felicidades " + promotion.commerce.user.get_first_name() + ". ¡Tu programa fue procesado con exito!."
-        #send_email(email=promotion.commerce.user.email, asunto=asunto, mensaje=mensaje)
+        email_promotion_new(promotion)
 
         self.request.session['id_promotion'] = promotion.id
         return super(PromotionNewForm, self).form_valid(form)
@@ -248,12 +244,9 @@ def PromotionCouponForm(request,id_commerce,id_promotion):
                     else:
                         coupon = coup_aux[0]
                     if commerce.user.plan.isInicia():
-                        mensaje = get_template("codeqr_email_code_free.html").render(Context({'user_name':coupon.name, 'commerce_name': commerce.name_commerce, 'code': coupon.code}))
+                        email_free(coupon,commerce)
                     else:
-                        mensaje = get_template("codeqr_email_code_premium.html").render(Context({'user_name':coupon.name, 'commerce_name': commerce.name_commerce, 'code': coupon.code}))
-                    asunto = "Hola " + coupon.name + ". Gracias por registrarte."
-                    send_email(email=coupon.email,asunto=asunto,mensaje=mensaje)
-
+                        email_premium(coupon,commerce)
                     return render(request,'codeqr_coupon_obtained.html',{'promotion':promotion})
                 else:
                     return render(request,'codeqr_coupon_used.html',{'promotion':promotion})
