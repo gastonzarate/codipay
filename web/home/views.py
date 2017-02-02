@@ -108,6 +108,8 @@ class LogoutView(View):
 class TermsAndPrivacityView(TemplateView):
     template_name = 'home_terms_and_privacity.html'
 
+def Support(request):
+    pass
 
 
         # mensaje = get_template("home_email_confirm_password.html").render(

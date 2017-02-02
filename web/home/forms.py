@@ -78,3 +78,12 @@ class PasswordChangeForm(PasswordForm):
                                                               "placeholder": "Confirma tu nueva contraseña", "required": True}))
 
 
+
+class SupportForm(forms.Form):
+    CHOICES = (('1', 'First',), ('2', 'Second',))
+
+    title = forms.CharField(max_length=150, widget=forms.TextInput(attrs={'placeholder':'No puedo crear mi promocion', 'required': True,
+                                             'class': 'form-control'}))
+    motive = forms.Select()
+    description = forms.Textarea()
+    image = forms.ImageField()
