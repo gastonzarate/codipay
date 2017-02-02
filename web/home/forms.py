@@ -2,6 +2,9 @@ from django import forms
 from django.forms.forms import NON_FIELD_ERRORS
 from django.utils.translation import ugettext_lazy as _
 
+from home.models import Contact
+
+
 class FormularioConsulta(forms.Form):
     email = forms.EmailField(widget=forms.TextInput(attrs={"type":"email","class":"form-control campo-form-contacto ",
                                                            "placeholder":"E-mail de contacto","required":True}))
@@ -79,11 +82,14 @@ class PasswordChangeForm(PasswordForm):
 
 
 
-class SupportForm(forms.Form):
-    CHOICES = (('1', 'Soporte Tecnico',), ('2', 'Soporte Comercial',))
+class SupportForm(forms.ModelForm):
+    class Meta:
+        model = Contact
+        fields = ['title','description','image','motive']
+        widgets = {
+            'title': forms.TextInput(attrs={'required': True, 'class': 'form-control'}),
+            'description': forms.TextInput(attrs={'required': True, 'class': 'form-control'}),
+            'motive': forms.ModelChoiceField(widget=forms.Select(attrs={'class':'form-control m-b'}))
+        }
 
-    title = forms.CharField(max_length=150, widget=forms.TextInput(attrs={'placeholder':'No puedo crear mi promocion', 'required': True,
-                                             'class': 'form-control'}))
-    motive = forms.Select(choices=CHOICES, attrs={'class':'form-control m-b'})
-    description = forms.Textarea(attrs={'class':'form-control'})
-    image = forms.ImageField()
+

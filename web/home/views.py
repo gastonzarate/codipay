@@ -7,7 +7,9 @@ from django.http import HttpResponseRedirect
 from django.views.generic import TemplateView
 from django.views.generic.base import View
 from django.views.generic.edit import FormView
-from home.emails import email_verify_password, email_welcome
+from home.emails import email_verify_password, email_welcome, email_contact_technical, \
+    email_contact_commercial
+from home.models import Contact
 from .forms import SignupForm, LoginForm
 
 
@@ -109,22 +111,21 @@ class TermsAndPrivacityView(TemplateView):
     template_name = 'home_terms_and_privacity.html'
 
 def Support(request):
+    consult_send = False
     if request.method == 'POST':
         form = Support(request.POST)
 
         if form.is_valid():
-            title = form.cleaned_data['title']
-            motive = form.cleaned_data['motive']
-            description = form.cleaned_data['description']
-            image = form.cleaned_data['image']
-
-
-
-
+            contact = Contact(form)
+            if contact.motive.isTechnical():
+                email_contact_technical(contact)
+            else:
+                email_contact_commercial(contact)
+            consult_send=True
     else:
         form = Support()
 
-    return render(request, 'home_support.html', {'form': form})
+    return render(request, 'home_support.html', {'form': form,'consult_send':consult_send})
 
 
         # mensaje = get_template("home_email_confirm_password.html").render(

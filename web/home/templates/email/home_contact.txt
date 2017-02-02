@@ -1,0 +1,5 @@
+{{contact.title}}
+
+{{contact.description}}
+
+<img src="http://www.codipay.co{{contact.image_url}}">

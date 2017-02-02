@@ -1,4 +1,6 @@
 from django.conf.urls import include, url
+from django.contrib.auth.decorators import login_required
+
 from home.views import *
 from django.contrib import admin
 from django.contrib.auth.views import password_reset, password_reset_done, password_reset_confirm,password_reset_complete,logout
@@ -6,6 +8,7 @@ from home.forms import PasswordResetForm
 admin.autodiscover()
 
 urlpatterns = [
+    url(r'^support/$', login_required(Support),  name="support"),
     url(r'^logout/$', logout, {'next_page': '/'}, name="logout_page"),
     url(r'^signup/$', SignupView.as_view(), name='signup_page'),
     url(r'^terms/and/privacity/$', TermsAndPrivacityView.as_view(), name='terms_and_privacity'),

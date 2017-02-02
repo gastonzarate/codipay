@@ -26,6 +26,24 @@ def email_welcome(user):
 
     send_email(email=user.email, subject=subject,message=message, message_html=message_html)
 
+def email_contact_technical(contact):
+    context = Context({'contact': contact})
+
+    message_html = ""
+    subject = "Soporte Tecnico"
+    message = get_template("email/home_contact.txt").render(context)
+
+    send_email_soporte(email=settings.EMAIL_HOST_USER_SOPORTE, subject=subject, message=message, message_html=message_html)
+
+def email_contact_commercial(contact):
+    context = Context({'contact': contact})
+
+    message_html = ""
+    subject = "Soporte Comercial"
+    message = get_template("email/home_contact.txt").render(context)
+
+    send_email_felicidad(email=settings.EMAIL_HOST_USER_FELICIDAD, subject=subject, message=message, message_html=message_html)
+
 
 def send_email_hola(email, subject,message, message_html,from_email="Codipay"):
     send_email(email,subject,message,message_html,from_email,settings.EMAIL_HOST_USER,settings.EMAIL_HOST_PASSWORD)
