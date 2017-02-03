@@ -20,8 +20,10 @@
                                             <table class="table table-striped table-hover">
                                             {% if promotions %}
                                                 <tbody>
+
                                                 {% for pro in promotions%}
-                                                <td><a  {% if pro.status.isFinished %}
+                                                <tr>
+                                                    <td><a  {% if pro.status.isFinished %}
                                                                 href="{% url 'codeqr_promotion_new' %}/{{pro.commerce.id}}/{{pro.id}}
                                                             {% endif %}"
                                                            class="client-link
@@ -64,8 +66,9 @@
                                                             <i class="fa fa-times-circle"></i>
                                                         </a>
                                                     </td>
+                                                </tr>
                                                 {% endfor %}
-                                                
+
                                                 </tbody>
                                             {% else %}
                                                 {% if not commerce %}

@@ -158,18 +158,17 @@ class PromotionNewForm(FormView):
     form_class = PromotionForm
 
     def get(self,request, **kwargs):
-        context = super(PromotionNewForm, self).get_context_data(**kwargs)
         user = request.user
 
+        context = {'form':PromotionForm(user=request.user)}
         context = variablesDashboard(context, user)
+
         if user.plan == None:
             return HttpResponseRedirect(reverse('pay_plans'))
         context['exist_commerce'] = (len(Commerce.objects.filter(user=self.request.user))>0)
 
         context['plan_inicia'] = user.plan.isInicia()
 
-        if user == None:
-            return HttpResponseRedirect(reverse('pay_plans'))
 
         if user.plan.isInicia():
             commerce = Commerce.objects.filter(user=self.request.user)
@@ -372,7 +371,7 @@ def PromotionCouponCheck(request):
                     promotion.status = LimitCustomer.objects.all().first()
                     promotion.save()
     else:
-        form = PromotionCouponCheckForm()
+        form = PromotionCouponCheckForm(user=user)
 
     context['form']=form
     context['coupon_check'] = coupon_check

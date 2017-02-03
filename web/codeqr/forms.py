@@ -25,6 +25,11 @@ class PromotionForm(ModelForm):
              'commerce': forms.Select(attrs={'class':'form-control m-b'})
          }
 
+    def __init__(self, user=None, **kwargs):
+        super(PromotionForm, self).__init__(**kwargs)
+        if user:
+            self.fields['commerce'].queryset = Commerce.objects.filter(user=user)
+
 class CouponPromotiontForm(ModelForm):
     class Meta:
         model = CouponPromotion
@@ -43,6 +48,8 @@ class PromotionCouponCheckForm(forms.Form):
         'class':'form-control m-b'}))
     code = forms.CharField(widget=forms.TextInput(attrs={'class':'form-control','placeholder':'Código de Promoción'}))
 
-    def __init__(self, *args, **kwargs):
+    def __init__(self, user=None,*args, **kwargs):
         super(PromotionCouponCheckForm,self).__init__(*args,**kwargs)
         self.fields['promotion'].choices = Promotion.objects.none()
+        if user:
+            self.fields['commerce'].queryset = Commerce.objects.filter(user=user)
