@@ -80,7 +80,7 @@
                 </div>
                 <div id="navbar" class="navbar-collapse collapse">
                     <ul class="nav navbar-nav navbar-right">
-                        <li><a class="page-scroll" href="#page-top">Inicio</a></li>
+                        <li><a class="page-scroll" href="#page-top"><i class="fa fa-chevron-up"></i></a></li>
                         <li><a class="page-scroll" href="#features">Características</a></li>
                         <li><a class="page-scroll" href="#pricing">Precio</a></li>
                         <li><a class="page-scroll" href="{% url 'login_page' %}" style="color: #1ab394;">Iniciar Sesión</a></li>
@@ -102,7 +102,7 @@
                     <p>Convierte a tus clientes en embajadores de tu marca.</p>
                     <p>
                         <a class="btn btn-lg btn-primary" href="{% url 'login_page' %}" role="button">INICIAR AHORA</a>
-                        <a class="caption-link" href="{% url 'login_page' %}" role="button"><strong>¡Prueba gratis!</strong></a>
+                        <a class="caption-link" href="{% url 'pay_end_inicia' %}" role="button"><strong>¡Prueba gratis!</strong></a>
                     </p>
                 </div>
                 <div class="carousel-image wow zoomIn">
@@ -152,7 +152,7 @@
             <small>INFLUENCIA</small>
             <h2>Empieza a crecer tu negocio ahora mismo</h2>
             <p>"Haz que tus usuarios y clientes potenciales compartan tu marca, productos y/o servicios con su entorno de influencia, y que lo hagan de forma natural a cambio de una recompensa que ellos perciban de valor: Un ebook, cupones de descuentos, música, vídeos, documentos, entradas a eventos, envíos gratuitos, etc.”</p>
-            <a href="{% url 'login_page' %}" class="btn btn-primary">INICIAR AHORA</a>
+            <a href="{% url 'signup_page' %}" class="btn btn-primary">INICIAR AHORA</a>
         </div>
         <div class="col-lg-6 text-right wow fadeInRight">
             <img src="{% static "land/img/dashboard.png" %}" alt="dashboard" class="img-responsive pull-right" style="padding-top: 15px;" >
@@ -175,8 +175,8 @@
             <div class="col-lg-3 features-text wow fadeInLeft">
                 <small>Fácil e Intuitivo</small>
                 <h2>Marketing Social</h2>
-                <p>Hacemos fácil y asequible la creación de programas y campañas de fidelización y crecimiento de clientes. Realiza A/B testing, analiza tus métricas y optimiza tus resultados.</p>
-                <a href="{% url 'login_page' %}" class="btn btn-primary">INICIAR AHORA</a>
+                <p>Hacemos fácil y accesible la creación de programas y campañas de fidelización y crecimiento de clientes. Realiza A/B testing, analiza tus métricas y optimiza tus resultados.</p>
+                <a href="{% url 'signup_page' %}" class="btn btn-primary">INICIAR AHORA</a>
                 <hr class="hidden-lg hidden-md hidden-sm">
             </div>
             <div class="col-lg-6 text-right m-t-n-lg wow zoomIn">
@@ -187,7 +187,7 @@
                 <h2>Enamora a tus clientes </h2>
                 <p>Un cliente satisfecho estará dispuesto a repetir una compra, recomendar tus productos a otros e incluso pagarte por productos y/o servicios de un mayor precio al adquirido inicialmente. 
                 </p>
-                <a href="{% url 'login_page' %}" class="btn btn-primary">INICIAR AHORA</a>
+                <a href="{% url 'signup_page' %}" class="btn btn-primary">INICIAR AHORA</a>
             </div>
         </div>
     </div>
@@ -215,7 +215,7 @@
                             <h2>1. Crea tu perfil</h2>
                             <p>Registrate y estarás tan sólo a dos pasos de empezar a crecer tu negocio.
                             </p>
-                            <a href="{% url 'login_page' %}" class="btn btn-xs btn-primary"> Iniciar </a>
+                            <a href="{% url 'signup_page' %}" class="btn btn-xs btn-primary"> Iniciar </a>
                             <span class="vertical-date"> Hoy <br/> <small>19:30</small> </span>
                         </div>
                     </div>
@@ -228,7 +228,7 @@
                         <div class="vertical-timeline-content">
                             <h2>2. Crea un programa de fidelización</h2>
                             <p>Promueve una oferta o descuento especial irresistible para tus clientes, y dejalos con la boca abierta. </p>
-                            <a href="{% url 'login_page' %}" class="btn btn-xs btn-primary">Iniciar</a>
+                            <a href="{% url 'signup_page' %}" class="btn btn-xs btn-primary">Iniciar</a>
                             <span class="vertical-date"> Hoy <br/> <small>19:32</small> </span>
                         </div>
                     </div>
@@ -241,7 +241,7 @@
                         <div class="vertical-timeline-content">
                             <h2>3. Comparte</h2>
                             <p>Obtén un link y un codigo QR para cada uno de tus descuentos u ofertas especiales y compártelos con tus clientes.</p>
-                            <a href="{% url 'login_page' %}" class="btn btn-xs btn-primary">Iniciar</a>
+                            <a href="{% url 'signup_page' %}" class="btn btn-xs btn-primary">Iniciar</a>
                             <span class="vertical-date"> Hoy <br/> <small>19:40</small> </span>
                         </div>
                     </div>

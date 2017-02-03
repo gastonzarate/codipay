@@ -1,8 +1,16 @@
 from django.db import models
-
+#
 class Motive(models.Model):
     name = models.CharField(max_length=100)
 
+    def __str__(self):
+        return self.name
+
+def is_technical(self):
+    return (self.name=='Consulta Tecnica')
+
+def is_commercial(self):
+    return (self.name=='Consulta Comercial')
 
 class Contact(models.Model):
     title = models.CharField(max_length=100)
