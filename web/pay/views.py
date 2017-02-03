@@ -31,7 +31,7 @@ class HomePayView(TemplateView):
 
 
 
-def PayCrece(request):
+def PayInicia(request):
     user = request.user
     context = {}
     context = variablesDashboard(context, user)
@@ -48,8 +48,8 @@ def PayCrece(request):
         "no_note": "1",  # remove extra notes (optional)
         "item_name": "Inicia",
         "notify_url": "http://www.codipay.co/pay/notifications",
-        "return_url": "http://www.codipay.co" + reverse('pay_return_url'),
-        "cancel_return": "http://www.codipay.co" + reverse('pay_cancel_return'),
+        "return_url": "http://www.codipay.co" + reverse('pay_return_url_inicia'),
+        "cancel_return": "http://www.codipay.co" + reverse('pay_cancel_return_inicia'),
         "custom": user.id
     }
 
@@ -58,7 +58,7 @@ def PayCrece(request):
     context["form"]= form
     return render(request, "pay_end_crece.html", context)
 
-def PayEscala(request):
+def PayCrece(request):
     user = request.user
     context = {}
     context = variablesDashboard(context, user)
@@ -75,8 +75,8 @@ def PayEscala(request):
         "no_note": "1",  # remove extra notes (optional)
         "item_name": "Escala",
         "notify_url": "http://www.codipay.co" + reverse('pay_notifications'),
-        "return_url": "http://www.codipay.co" + reverse('pay_return_url'),
-        "cancel_return": "http://www.codipay.co" + reverse('pay_cancel_return'),
+        "return_url": "http://www.codipay.co" + reverse('pay_return_url_crece'),
+        "cancel_return": "http://www.codipay.co" + reverse('pay_cancel_return_crece'),
         "custom": user.id
     }
 
@@ -207,16 +207,31 @@ def Notifications(sender, **kwargs):
 
     valid_ipn_received.connect(Notifications)
 
+class PremiumView(TemplateView):
+    template_name = 'home_premium_ok.html'
 
+    def get_context_data(self, **kwargs):
+        context = super(PremiumView, self).get_context_data(**kwargs)
+        user = self.request.user
+        #Code custom here
+        context['isactive'] = user.is_active
+        return context
 
 @csrf_exempt
-def return_url(request):
-    return HttpResponseRedirect(reverse('codeqr_metrics'))
+def return_url_inicia(request):
+    return HttpResponseRedirect(reverse('pay_return_url_inicia'))
 
-def cancel_return(request):
-    return HttpResponseRedirect(reverse('pay_plans'))
+@csrf_exempt
+def return_url_crece(request):
+    return HttpResponseRedirect(reverse('pay_return_url_crece'))
 
-def PayInicia(request):
+def cancel_return_inicia(request):
+    return HttpResponseRedirect(reverse('pay_cancel_return_inicia'))
+
+def cancel_return_crece(request):
+    return HttpResponseRedirect(reverse('pay_cancel_return_crece'))
+
+def PayPrueba(request):
     user = request.user
     user.plan = Plan.objects.get(name="Prueba")
     user.save()

@@ -1,5 +1,5 @@
 from django.contrib import admin
-
+from home.models import *
 
 # Register your models here.
 # class AdminCliente(admin.ModelAdmin):
@@ -17,3 +17,6 @@ from django.contrib import admin
 #
 # admin.site.register(Cliente,AdminCliente)
 # admin.site.register(Grupo,AdminGrupo)
+
+admin.site.register(Contact)
+admin.site.register(Motive)

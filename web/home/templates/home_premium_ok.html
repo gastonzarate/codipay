@@ -1,0 +1,52 @@
+{% load staticfiles %}
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta charset="utf-8">
+    <title>¡Felicidades!</title>
+
+    <link href="{% static "Static_Full_Version/css/bootstrap.min.css" %}" rel="stylesheet">
+    <link href="{% static "Static_Full_Version/font-awesome/css/font-awesome.css" %}" rel="stylesheet">
+
+    <link href="{% static "Static_Full_Version/css/animate.css" %}" rel="stylesheet">
+    <link href="{% static "Static_Full_Version/css/style.css" %}" rel="stylesheet">
+
+</head>
+
+<body class="gray-bg">
+
+
+    <div class="middle-box text-center animated fadeInDown">
+        
+        <h2 class="font-bold" style="margin-bottom: 30px;">¡Felicidades tu cuenta es premium!</h2>
+
+        <div class="error-desc">
+            
+        {% if isactive %}
+
+        <div class="error-desc">
+            Ahora ya puedes empezar a disfrutar de todas las funcionalidades de Codipay </br>
+            <a href="{% url 'codeqr_commerce' %}" class="btn btn-primary m-t">Ingresar</a>
+        </div>
+
+        {% else %}
+            
+        <div class="error-desc">
+            Ingresa ahora mismo a tu correo electronico para confirmar tu cuenta y asi poder disfrutar de todas las funcionalidades de Codipay </br>
+            <a href="index.html" class="btn btn-primary m-t">Ingresar</a>
+        </div>
+        {% endif %}
+        </div>
+    </div>
+
+    <!-- Mainly scripts -->
+    <script src="{% static "Static_Full_Version/js/jquery-2.1.1.js" %}"></script>
+    <script src="{% static "Static_Full_Version/js/bootstrap.min.js" %}"></script>
+
+</body>
+
+</html>

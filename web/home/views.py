@@ -10,7 +10,7 @@ from django.views.generic.edit import FormView
 from home.emails import email_verify_password, email_welcome, email_contact_technical, \
     email_contact_commercial
 from home.models import Contact
-from .forms import SignupForm, LoginForm
+from .forms import SignupForm, LoginForm, SupportForm
 
 
 class SignupView(FormView):
@@ -48,6 +48,23 @@ class SignupView(FormView):
 
 class SignupEmailSentView(TemplateView):
     template_name = 'home_signup_email_sent.html'
+
+
+class PremiumOkView(TemplateView):
+    template_name = 'home_premium_ok.html'
+
+    def get_context_data(self, **kwargs):
+        context = super(PremiumOkView, self).get_context_data(**kwargs)
+        user = self.request.user
+        #Code custom here
+        context['isactive'] = user.is_active
+        return context
+
+
+
+
+
+
 
 class SignupVerifyView(View):
     def get(self, request, format=None):
@@ -113,7 +130,7 @@ class TermsAndPrivacityView(TemplateView):
 def Support(request):
     consult_send = False
     if request.method == 'POST':
-        form = Support(request.POST)
+        form = SupportForm(request.POST)
 
         if form.is_valid():
             contact = Contact(form)
@@ -123,7 +140,7 @@ def Support(request):
                 email_contact_commercial(contact)
             consult_send=True
     else:
-        form = Support()
+        form = SupportForm()
 
     return render(request, 'home_support.html', {'form': form,'consult_send':consult_send})
 
