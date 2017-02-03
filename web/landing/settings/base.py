@@ -23,7 +23,7 @@ SECRET_KEY = os.environ.get('DJANGO_SECRET_KEY')
 
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = os.environ.get("DEBUG")=="True"
-PRODUCTION = os.environ("PRODUCTION")=="True"
+PRODUCTION = os.environ.get("PRODUCTION")=="True"
 
 #Email configuracion login
 AUTH_EMAIL_VERIFICATION = True
