@@ -46,3 +46,7 @@ AUTHENTICATION_BACKENDS = (
     'django.contrib.auth.backends.ModelBackend',
 
 )
+
+
+EMAIL_HOST_USER_DEBUG = os.environ.get('EMAIL_HOST_USER_DEBUG')
+EMAIL_HOST_PASSWORD_DEBUG = os.environ.get('EMAIL_HOST_PASSWORD_DEBUG')
