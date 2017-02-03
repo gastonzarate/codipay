@@ -78,7 +78,7 @@ def send_email_felicidad(email, subject,message, message_html):
 
 
 def send_email(email,subject,message,message_html,from_email,auth_user,auth_password):
-    if not settings.DEBUG:
+    if not settings.PRODUCTION:
         send_mail(subject=subject,message=message, from_email=from_email,auth_user=auth_user,auth_password=auth_password,
                   recipient_list=[email] ,fail_silently=False,html_message=message_html)
     else:
