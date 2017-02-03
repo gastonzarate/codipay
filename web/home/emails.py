@@ -1,5 +1,4 @@
 from django.core.urlresolvers import reverse
-from django.template import Context
 from django.template.loader import get_template
 from django.core.mail import send_mail
 from django.conf import settings
@@ -7,7 +6,7 @@ from django.conf import settings
 
 def email_verify_password(code,user):
     url = 'http://www.codipay.co' + reverse('signup_verify') + '?code=' + str(code.code)
-    context = Context({'name': user.get_first_name(),'url': url})
+    context = {'name': user.get_first_name(),'url': url}
 
     message_html = get_template("email/home_signup.html").render(context)
     subject = "Hola " + user.get_first_name() + ". Por favor confirma tu correo electrónico."
@@ -17,17 +16,17 @@ def email_verify_password(code,user):
 
 
 def email_welcome(user):
-    context = Context({'name': user.get_first_name(),'url_panel': 'http://www.codipay.co' + reverse('codeqr_commerce'),
-                'url_program': 'http://www.codipay.co' + reverse('codeqr_commerce_new')})
+    context = {'name': user.get_first_name(),'url_panel': 'http://www.codipay.co' + reverse('codeqr_commerce'),
+                'url_program': 'http://www.codipay.co' + reverse('codeqr_commerce_new')}
 
-    message_html = get_template("home_welcome.html").render(context)
+    message_html = get_template("email/home_welcome.html").render(context)
     subject = "Hola " + user.get_first_name() + ". Te damos la bienvenida a Codipay."
     message = get_template("email/home_welcome.txt").render(context)
 
-    send_email(email=user.email, subject=subject,message=message, message_html=message_html)
+    send_email_hola(email=user.email, subject=subject,message=message, message_html=message_html)
 
 def email_contact_technical(contact):
-    context = Context({'contact': contact})
+    context = {'contact': contact}
 
     message_html = ""
     subject = "Soporte Tecnico"
@@ -36,7 +35,7 @@ def email_contact_technical(contact):
     send_email_soporte(email=settings.EMAIL_HOST_USER_SOPORTE, subject=subject, message=message, message_html=message_html)
 
 def email_contact_commercial(contact):
-    context = Context({'contact': contact})
+    context = {'contact': contact}
 
     message_html = ""
     subject = "Soporte Comercial"
@@ -78,10 +77,10 @@ def send_email_felicidad(email, subject,message, message_html):
 
 
 def send_email(email,subject,message,message_html,from_email,auth_user,auth_password):
-    if not settings.PRODUCTION:
-        send_mail(subject=subject,message=message, from_email=from_email,auth_user=auth_user,auth_password=auth_password,
+    if settings.PRODUCTION:
+        send_mail(subject=subject,message=message, from_email=auth_user,auth_user=auth_user,auth_password=auth_password,
                   recipient_list=[email] ,fail_silently=False,html_message=message_html)
     else:
-        send_mail(subject=subject, message=message, from_email=from_email, auth_user=settings.EMAIL_HOST_USER_DEBUG,
+        send_mail(subject=subject, message=message, from_email=auth_user, auth_user=settings.EMAIL_HOST_USER_DEBUG,
                   auth_password=settings.EMAIL_HOST_PASSWORD_DEBUG,
                   recipient_list=[email], fail_silently=False, html_message=message_html)

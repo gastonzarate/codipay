@@ -1,6 +1,6 @@
 from django.shortcuts import render
 from ebook.forms import FormularioEbook
-from home.functions import send_email
+
 from ebook.models import EbookDescarga
 
 # Create your views here.
