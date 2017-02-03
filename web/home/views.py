@@ -60,12 +60,6 @@ class PremiumOkView(TemplateView):
         context['isactive'] = user.is_active
         return context
 
-
-
-
-
-
-
 class SignupVerifyView(View):
     def get(self, request, format=None):
         code = request.GET.get('code', '')

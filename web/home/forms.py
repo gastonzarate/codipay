@@ -24,6 +24,7 @@ class AddErrorMixin(object):
 
 
 class PasswordForm(AddErrorMixin, forms.Form):
+
     password = forms.CharField(max_length=128, widget=forms.TextInput(attrs={"type":"password","class":"center-block campo-form ",
                                                            "placeholder":"Password","required":True}))
     # password2 = forms.CharField(max_length=128,widget=forms.TextInput(attrs={"type":"password","class":"center-block campo-form ",

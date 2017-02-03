@@ -31,8 +31,9 @@ urlpatterns = [
     #PayPal
     url(r'^paypal/', include('paypal.standard.ipn.urls')),
     # App Home
-    url(r'^$', TemplateView.as_view(template_name='index.html'), name='inicio'),
+    url(r'^$', TemplateView.as_view(template_name='index.html'), name='index'),
     url(r'^',  include('home.urls')),
+
 
 
 
