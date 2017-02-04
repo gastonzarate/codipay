@@ -38,6 +38,10 @@ PAYPAL_WPP_SIGNATURE = os.environ.get("PAYPAL_WPP_SIGNATURE")
 
 SITE_ID = 1
 
+#Piwik
+PIWIK_DOMAIN_PATH = 'www.codipay.co/piwik'
+PIWIK_SITE_ID = '1'
+ANALYTICAL_AUTO_IDENTIFY=True
 
 # Application definition
 INSTALLED_APPS = [
@@ -61,7 +65,8 @@ INSTALLED_APPS = [
     'paypal.standard',
     'paypal.standard.ipn',
     'paypal.pro',
-
+    #django-analytical
+    'analytical',
     # Login social
     'social_django',
 ]

@@ -1,4 +1,5 @@
-{% load staticfiles %} 
+{% load staticfiles %}
+{% load piwik %}
 <!DOCTYPE html>
 <html>
 
@@ -31,7 +32,7 @@
     <!-- Mainly scripts -->
     <script src="{% static "Static_Full_Version/js/jquery-2.1.1.js" %}"></script>
     <script src="{% static "Static_Full_Version/js/bootstrap.min.js" %}"></script>
-
+{% piwik %}
 </body>
 
 </html>

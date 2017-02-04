@@ -1,4 +1,4 @@
-FROM codi0/ubuntu-base:1.7
+FROM codi0/ubuntu-base:1.8
 
 ARG DJANGO_ENV
 
