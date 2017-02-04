@@ -279,15 +279,15 @@ class PreviewPromotionView(TemplateView):
 
         return context
 
-# def shorten_url(url):
-#
-#     access_key = 'R_337d0afbe648458b86184a4a7efb05ca'
-#     long_url = url
-#     endpoint = 'https://api-ssl.bitly.com/v3/shorten?access_token={0}&longUrl={1}&format=txt'
-#     req = quote_plus(endpoint.format(access_key, long_url))
-#     short_url = urlopen(req).read()
-#
-#     return short_url
+def shorten_url(url):
+
+    access_key = 'R_337d0afbe648458b86184a4a7efb05ca'
+    long_url = quote_plus(url)
+    endpoint = 'https://api-ssl.bitly.com/v3/shorten?access_token={0}&longUrl={1}&format=txt'
+    req = quote_plus(endpoint.format(access_key, long_url))
+    short_url = urlopen(req).read()
+    assert False
+    return short_url
 
 def PromotionCouponObtained(request,id_commerce,id_promotion):
 
@@ -295,9 +295,9 @@ def PromotionCouponObtained(request,id_commerce,id_promotion):
     promotion = Promotion.objects.get(commerce=commerce,id=id_promotion)
     freeuser = promotion.commerce.user.plan.isInicia()
     url = 'http://www.codipay.co/codeqr/promotion/%s/%s/' % (id_commerce, id_promotion)
-    # url_corta = shorten_url(url)
+    url_corta = shorten_url(url)
 
-    return render(request, 'codeqr_coupon_obtained.html', {'promotion': promotion,'freeuser': freeuser,'url': url,'id_commerce':id_commerce,'id_promotion':id_promotion})
+    return render(request, 'codeqr_coupon_obtained.html', {'promotion': promotion,'freeuser': freeuser,'url': url_corta,'id_commerce':id_commerce,'id_promotion':id_promotion})
 
 
 class CouponAllView(TemplateView):
