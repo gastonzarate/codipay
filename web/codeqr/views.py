@@ -12,6 +12,8 @@ from codeqr.forms import *
 from home.functions import variablesDashboard
 from codeqr.models import Commerce,Promotion,Active,Finished,Obtained,Used,CouponPromotion,LimitCustomer
 
+from urllib.parse import urlencode, quote_plus
+from urllib.request import urlopen
 
 class CommerceView(TemplateView):
     template_name = 'codeqr_commerce.html'
@@ -277,11 +279,24 @@ class PreviewPromotionView(TemplateView):
 
         return context
 
+# def shorten_url(url):
+#
+#     access_key = 'R_337d0afbe648458b86184a4a7efb05ca'
+#     long_url = url
+#     endpoint = 'https://api-ssl.bitly.com/v3/shorten?access_token={0}&longUrl={1}&format=txt'
+#     req = quote_plus(endpoint.format(access_key, long_url))
+#     short_url = urlopen(req).read()
+#
+#     return short_url
+
 def PromotionCouponObtained(request,id_commerce,id_promotion):
+
     commerce = Commerce.objects.get(id=id_commerce)
     promotion = Promotion.objects.get(commerce=commerce,id=id_promotion)
     freeuser = promotion.commerce.user.plan.isInicia()
     url = 'http://www.codipay.co/codeqr/promotion/%s/%s/' % (id_commerce, id_promotion)
+    # url_corta = shorten_url(url)
+
     return render(request, 'codeqr_coupon_obtained.html', {'promotion': promotion,'freeuser': freeuser,'url': url,'id_commerce':id_commerce,'id_promotion':id_promotion})
 
 
@@ -444,3 +459,4 @@ class MetricasView(TemplateView):
             context['sales_percent'] = 0
 
         return render(request,self.template_name,context)
+
