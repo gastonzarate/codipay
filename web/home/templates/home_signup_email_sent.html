@@ -10,4 +10,8 @@
 
 {% block error_form %}{% endblock %}
 
-{% block form %}<p>Recuerde hacer click en el enlace para verificar su correo</p>{% endblock %}
+{% block form %}
+    <p>Recuerde hacer click en el enlace para verificar su correo</p>
+    <a href="{% url 'login_page' %}"><button class="login-btn">INGRESAR</button></a>
+
+{% endblock %}
