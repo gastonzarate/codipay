@@ -32,7 +32,7 @@ class SignupView(FormView):
 
         else:
             user=user[0]
-            if user.verify_email:
+            if not user.verify_email:
                 form.add_error(msg="El email ya se encuentra registrado",field="email")
                 return super(SignupView, self).form_invalid(form)
             else:
@@ -145,6 +145,11 @@ def Support(request):
     context['form'] = form
     return render(request, 'home_support.html',context)
 
+class SignupNotVerified(TemplateView):
+    template_name = 'home_signup_not_verified.html'
+
+class SignupVerified(TemplateView):
+    template_name = 'home_signup_verified.html'
 
         # mensaje = get_template("home_email_confirm_password.html").render(
         #     Context({'name': perfil.user.get_first_name(),

@@ -13,6 +13,8 @@ urlpatterns = [
     url(r'^signup/$', SignupView.as_view(), name='signup_page'),
     url(r'^terms/and/privacity/$', TermsAndPrivacityView.as_view(), name='terms_and_privacity'),
     url(r'^signup/email_sent/$', SignupEmailSentView.as_view(), name='signup_email_sent_page'),
+    url(r'^signup/verify/yes/$', SignupVerified.as_view(), name='signup_verified_page'),
+    url(r'^signup/verify/not/$', SignupNotVerified.as_view(), name='signup_not_verified_page'),
     url(r'^signup/verify/$', SignupVerifyView.as_view(), name='signup_verify'),
     url(r'^accounts/login/$', LoginView.as_view(), name='login_page'),
     #url(r'^logout/$', 'django.contrib.auth.views.logout',  {'next_page': '/successfully_logged_out/'}),
