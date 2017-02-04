@@ -1,4 +1,4 @@
-FROM codi0/ubuntu-base:1.6
+FROM codi0/ubuntu-base:1.8
 
 # Install python and pip
 ADD ./web/requirements/base.txt /tmp/requirements.txt

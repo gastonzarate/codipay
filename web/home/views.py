@@ -9,6 +9,7 @@ from django.views.generic.base import View
 from django.views.generic.edit import FormView
 from home.emails import email_verify_password, email_welcome, email_contact_technical, \
     email_contact_commercial
+from home.functions import variablesDashboard
 from home.models import Contact
 from .forms import SignupForm, LoginForm, SupportForm
 
@@ -123,6 +124,8 @@ class TermsAndPrivacityView(TemplateView):
 
 def Support(request):
     consult_send = False
+    context = {}
+    context = variablesDashboard(context,request.user)
     if request.method == 'POST':
         form = SupportForm(request.POST)
 
@@ -136,7 +139,9 @@ def Support(request):
     else:
         form = SupportForm()
 
-    return render(request, 'home_support.html', {'form': form,'consult_send':consult_send})
+    context['consult_send'] = consult_send
+    context['form'] = form
+    return render(request, 'home_support.html',context)
 
 
         # mensaje = get_template("home_email_confirm_password.html").render(
