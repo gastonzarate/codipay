@@ -42,12 +42,16 @@
                                             {% else %}
                                                 {% if not commerce %}
                                                     <a href="{% url 'codeqr_commerce_new' %}">
-                                                        <p>Aun no tienes clientes. Primero debes crear un Negocio.</p>
+                                                        <span class="label label-primary">
+                                                                Crear Comercio
+                                                        </span>
                                                     </a>
                                                 {% else %}
                                                     {% if not promotion %}
                                                         <a href="{% url 'codeqr_promotion_new' %}">
-                                                            <p>Aun no tienes una promocion. Primero debes crear una Promocion.</p>
+                                                            <span class="label label-primary">
+                                                                Crear Promocion
+                                                            </span>
                                                         </a>
                                                     {% else %}
                                                         <a href="{% url 'codeqr_commerce' %}'">
