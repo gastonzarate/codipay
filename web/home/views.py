@@ -1,5 +1,6 @@
 from __future__ import absolute_import
 from django.contrib.auth import authenticate, login, logout
+from django.core.checks import Error
 from django.shortcuts import render
 from accounts.models import MyUser, CodeValidator, _generate_code
 from django.core.urlresolvers import reverse
@@ -32,7 +33,8 @@ class SignupView(FormView):
         else:
             user=user[0]
             if user.verify_email:
-                return HttpResponseRedirect(reverse('login_page'))
+                form.add_error(msg="El email ya se encuentra registrado",field="email")
+                return super(SignupView, self).form_invalid(form)
             else:
                 code = CodeValidator.objects.filter(user=user)
                 code.delete()

@@ -13,3 +13,4 @@ django-paypal
 Pillow
 celery
 django-celery
+django-analytical 
