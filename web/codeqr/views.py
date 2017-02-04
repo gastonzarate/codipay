@@ -219,7 +219,7 @@ def PromotionEditForm(request,id_commerce,id_promotion):
 
             return HttpResponseRedirect(reverse('codeqr_promotion_preview'))
     else:
-        form = PromotionForm(instance=promotion)
+        form = PromotionForm(instance=promotion,user=request.user)
 
     return render(request,'codeqr_promotion_new.html',{'form':form, 'exist_commerce':True,'edit':True,
                                                        'id_promotion': id_promotion, 'id_commerce':id_commerce,

@@ -98,11 +98,11 @@ class MyUser(AbstractBaseUser, PermissionsMixin):
         verbose_name_plural = _('users')
 
     def get_full_name(self):
-        full_name = '%s %s' % (self.first_name, self.last_name)
+        full_name = '%s %s' % (self.get_first_name(), self.get_last_name())
         return full_name.strip()
 
     def get_short_name(self):
-        return self.first_name
+        return self.first_name if self.first_name != None else ""
 
     def photo_url(self):
         if not self.photo or not hasattr(self.photo, 'url'):
@@ -115,7 +115,10 @@ class MyUser(AbstractBaseUser, PermissionsMixin):
 
 
     def get_first_name(self):
-        return "%s" %self.first_name
+        return self.first_name if self.first_name != None else ""
+
+    def get_last_name(self):
+        return self.last_name if self.last_name != None else ""
 
     def get_name_plan(self):
         if self.plan ==None or self.plan.isInicia():
