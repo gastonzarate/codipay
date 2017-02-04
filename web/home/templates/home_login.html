@@ -35,11 +35,11 @@
 
                             <!--<div class=" text-left"> <a href="{ url 'social:begin' backend='linkedin-oauth2' %}?next={{ request.path }}" class="btn btn-block btn-social btn-twitter red-social center-block"> <span class="fa fa-linkedin"></span> Ingresa con Linkedin </a></div>
                             -->
-                            <a href="{% url 'social:begin' 'google-oauth2' %}?next={{ request.path }}" class="btn btn-block btn-social btn-google red-social center-block "> <i class="fa fa-google"></i> Ingresa con Google </a>
+                            <a href="{% url 'social:begin' 'google-oauth2' %}?next={{ request.path }}" class="btn btn-block btn-social btn-google red-social center-block "> <i class="fa fa-google"></i> {% block name_google %} Ingresa con Google {% endblock %} </a>
 
-                            <a href="{% url 'social:begin' 'twitter' %}?next={{ request.path }}" class="btn btn-block btn-social btn-twitter red-social center-block "> <span class="fa fa-twitter"></span> {% block nombre_twitter %} Ingresa con Twitter {% endblock %}</a>
+                            <a href="{% url 'social:begin' 'twitter' %}?next={{ request.path }}" class="btn btn-block btn-social btn-twitter red-social center-block "> <span class="fa fa-twitter"></span> {% block name_twitter %} Ingresa con Twitter {% endblock %}</a>
 
-                             <a href="{% url 'social:begin' 'facebook' %}?next={{ request.path }}" class="btn btn-block btn-social btn-facebook red-social center-block"> <span class="fa fa-facebook"></span> {% block nombre_facebook %} Ingresa con Facebook {% endblock %}</a>
+                             <a href="{% url 'social:begin' 'facebook' %}?next={{ request.path }}" class="btn btn-block btn-social btn-facebook red-social center-block"> <span class="fa fa-facebook"></span> {% block name_facebook %} Ingresa con Facebook {% endblock %}</a>
                              {% endblock %}
                         </div>
                         </div>
