@@ -3,6 +3,7 @@ from django.http import HttpResponseRedirect
 from django.shortcuts import render
 from django.template import Context
 from django.template.loader import get_template
+from django.utils.datetime_safe import date, datetime
 from django.views.decorators.csrf import csrf_exempt
 from django.views.generic import TemplateView
 from home.functions import variablesDashboard
@@ -15,7 +16,7 @@ from accounts.models import MyUser
 from accounts.models import Plan
 
 # Create your views here.
-from pay.emails import email_suscription_premium
+from pay.emails import email_suscription_premium, email_sucription_cancel,email_content_free_plan,email_support_free_user
 from pay.models import Customer, SubscrCancel,SubscrSignup,SubscrEot
 
 
@@ -93,20 +94,24 @@ def NotificationsTest(sender, **kwargs):
         # Check that the receiver email is the same we previously
         # set on the business field request. (The user could tamper
         # with those fields on payment form before send it to PayPal)
+
         if ipn_obj['receiver_email'] != os.environ.get('PAYPAL_EMAIL'):
             # Not a valid payment
             raise Http404
 
         # ALSO: for the same reason, you need to check the amount
         # received etc. are all what you expect.
+        if ipn_obj['item_name'] != "Crece":
+            if ipn_obj['item_name'] != "Inicia":
+                raise Http404
+
         if ipn_obj['item_name'] == "Crece" and ipn_obj['mc_gross'] != "49" and ipn_obj['mc_currency'] != "USD":
             raise Http404
 
         if ipn_obj['item_name'] == "Inicia" and ipn_obj['mc_gross'] != "7" and ipn_obj['mc_currency'] != "USD":
             raise Http404
 
-        if ipn_obj['item_name'] != "Crece" or ipn_obj['item_name'] != "Inicia":
-            raise Http404
+
         # Undertake some action depending upon `ipn_obj`.
 
         # Find to user
@@ -120,14 +125,22 @@ def NotificationsTest(sender, **kwargs):
             user.plan = plan
             user.save()
 
-            customer = Customer(user=user,txn_id=ipn_obj['txn_id'],subscr_id=ipn_obj['subscr_id'],subscr_date=ipn_obj['subscr_date'],
-                                subscr_status=SubscrSignup.objects.all().first())
+            customer = Customer.objects.filter(user=user)
+            if len(customer)==0:
+                customer = Customer(user=user,txn_id=ipn_obj['txn_id'],subscr_id=ipn_obj['subscr_id'],subscr_date=datetime.now(),
+                                    subscr_status=SubscrSignup.objects.all().first())
+            else:
+                customer = customer.first()
+                customer.tnx_id =  ipn_obj['txn_id']
+                customer.subscr_id = ipn_obj['subscr_id']
+                customer.subscr_date = datetime.now()
+                customer.subscr_status = SubscrSignup.objects.all().first()
             customer.save()
 
-            mensaje = get_template("pay_premium.html").render(
-                Context({'name': user.get_first_name(), 'url': 'http://www.codipay.co' + reverse('codeqr_promotion_new')}))
-            asunto = "Hola " + user.get_first_name() + ". ¡Felicidades! Ahora tu cuenta es Premium."
-            send_email(email=user.email, asunto=asunto, mensaje=mensaje)
+            email_suscription_premium(user)
+            email_sucription_cancel(user)
+            email_content_free_plan(user)
+            email_support_free_user(user)
 
         #Suscription expired
         elif ipn_obj['txn_type'] == "subscr_eot":
@@ -142,10 +155,12 @@ def NotificationsTest(sender, **kwargs):
             user.plan = Plan.objects.get(name="Inicia")
             user.save()
 
+            email_sucription_cancel(user)
+
     else:
         raise Http404
 
-    valid_ipn_received.connect(Notifications)
+    render(sender,'pay_plans.html')
 
 
 def Notifications(sender, **kwargs):
@@ -161,14 +176,16 @@ def Notifications(sender, **kwargs):
 
         # ALSO: for the same reason, you need to check the amount
         # received etc. are all what you expect.
+        if ipn_obj.item_name != "Crece":
+            if ipn_obj.item_name != "Inicia":
+                raise Http404
+
         if ipn_obj.item_name == "Crece" and ipn_obj.mc_gross != "49" and ipn_obj.mc_currency != "USD":
             raise Http404
 
         if ipn_obj.item_name == "Inicia" and ipn_obj.mc_gross != "7" and ipn_obj.mc_currency != "USD":
             raise Http404
 
-        if ipn_obj.item_name != "Crece" or ipn_obj.item_name != "Inicia":
-            raise Http404
         # Undertake some action depending upon `ipn_obj`.
 
         # Find to user
@@ -182,8 +199,17 @@ def Notifications(sender, **kwargs):
             user.plan = plan
             user.save()
 
-            customer = Customer(user=user,txn_id=ipn_obj.txn_id,subscr_id=ipn_obj.subscr_id,subscr_date=ipn_obj.subscr_date,
-                                subscr_status=SubscrSignup.objects.all().first())
+            customer = Customer.objects.filter(user=user)
+            if len(customer) == 0:
+                customer = Customer(user=user,txn_id=ipn_obj.txn_id,subscr_id=ipn_obj.subscr_id,subscr_date=ipn_obj.subscr_date,
+                                    subscr_status=SubscrSignup.objects.all().first())
+            else:
+                customer = customer.first()
+                customer.tnx_id = ipn_obj.txn_id
+                customer.subscr_id = ipn_obj.subscr_id
+                customer.subscr_date = ipn_obj.subscr_date
+                customer.subscr_status = SubscrSignup.objects.all().first()
+
             customer.save()
 
             email_suscription_premium(user)
@@ -200,12 +226,12 @@ def Notifications(sender, **kwargs):
             user.plan = Plan.objects.get(name="Inicia")
             user.save()
 
-
-
+            email_sucription_cancel(user)
     else:
         raise Http404
 
     valid_ipn_received.connect(Notifications)
+
 
 class PremiumView(TemplateView):
     template_name = 'home_premium_ok.html'
