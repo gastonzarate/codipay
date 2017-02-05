@@ -49,16 +49,54 @@
                                             
                                             <div class="ibox float-e-margins">
                                                 {% if not plan_inicia %}
-                                                <div class="fileinput fileinput-new input-group" data-provides="fileinput" >
+                                                    {% if promotion.background %}
+                                                        <div class="fileinput input-group fileinput-exists" data-provides="fileinput" >
+                                                                <div class="form-control" data-trigger="fileinput" >
+                                                                    <i class="glyphicon glyphicon-file fileinput-exists"></i>
+                                                                    <span class="fileinput-filename">{{form.background.name}}</span>
+                                                                </div>
 
-                                                        <div class="form-control" data-trigger="fileinput"><i class="glyphicon glyphicon-file fileinput-exists"></i> <span class="fileinput-filename"></span></div>
+
+                                                                <span class="input-group-addon btn btn-default btn-file">
 
 
+                                                                    <span class="fileinput-new">
+                                                                        Abrir
+                                                                    </span>
 
-                                                        <span class="input-group-addon btn btn-default btn-file "><span class="fileinput-new" >Abrir</span><span class="fileinput-exists">Cambiar</span>{{form.background}}</span>
-                                                        <a href="#" class="input-group-addon btn btn-default fileinput-exists" data-dismiss="fileinput">Borrar</a>
+                                                                    <span class="fileinput-exists">
+                                                                        Cambiar
+                                                                    </span>
+                                                                    <input value="" name="" type="hidden">
+                                                                    <input id="id_logo" name="logo" type="file">
+                                                                </span>
 
-                                                </div>
+                                                                <a href="#" class="input-group-addon btn btn-default fileinput-exists" data-dismiss="fileinput">Borrar</a>
+
+                                                        </div>
+                                                    {% else %}
+                                                        <div class="fileinput fileinput-new input-group" data-provides="fileinput" >
+                                                                <div class="form-control" data-trigger="fileinput" ><i class="glyphicon glyphicon-file fileinput-exists"></i> <span class="fileinput-filename"></span></div>
+
+
+                                                                <span class="input-group-addon btn btn-default btn-file">
+
+
+                                                                    <span class="fileinput-new">
+                                                                        Abrir
+                                                                    </span>
+
+                                                                    <span class="fileinput-exists">
+                                                                        Cambiar
+                                                                    </span>
+                                                                    {{form.background}}
+
+                                                                </span>
+
+                                                                <a href="#" class="input-group-addon btn btn-default fileinput-exists" data-dismiss="fileinput">Borrar</a>
+
+                                                        </div>
+                                                    {% endif%}
                                                     {% else %}
                                                 <div class="bg-success p-xs b-r-sm"> Exclusivo para cuentas premium</div>
 
@@ -87,31 +125,58 @@
 
                                             <div class="ibox float-e-margins">
                                             {% if not plan_inicia %}
-                                                <div class="fileinput fileinput-new input-group" data-provides="fileinput" >
-                                                        <div class="form-control" data-trigger="fileinput" ><i class="glyphicon glyphicon-file fileinput-exists"></i> <span class="fileinput-filename"></span></div>
+                                                {% if promotion.logo %}
+                                                    <div class="fileinput input-group fileinput-exists" data-provides="fileinput" >
+                                                            <div class="form-control" data-trigger="fileinput" >
+                                                                <i class="glyphicon glyphicon-file fileinput-exists"></i>
+                                                                <span class="fileinput-filename">{{form.logo.name}}</span>
+                                                            </div>
 
-                                                        
-                                                        <span class="input-group-addon btn btn-default btn-file">
-                                                            
 
-                                                            <span class="fileinput-new">
-                                                                Abrir
+                                                            <span class="input-group-addon btn btn-default btn-file">
+
+
+                                                                <span class="fileinput-new">
+                                                                    Abrir
+                                                                </span>
+
+                                                                <span class="fileinput-exists">
+                                                                    Cambiar
+                                                                </span>
+                                                                <input value="" name="" type="hidden">
+                                                                <input id="id_logo" name="logo" type="file">
                                                             </span>
-                                                            
-                                                            <span class="fileinput-exists">
-                                                                Cambiar
-                                                            </span>
-                                                            {{form.logo}}
 
-                                                        </span>
-                                                        
-                                                        <a href="#" class="input-group-addon btn btn-default fileinput-exists" data-dismiss="fileinput">Borrar</a>
+                                                            <a href="#" class="input-group-addon btn btn-default fileinput-exists" data-dismiss="fileinput">Borrar</a>
 
-                                                </div>
+                                                    </div>
                                                 {% else %}
-                                                <div class="bg-success p-xs b-r-sm"> Exclusivo para cuentas premium</div>
-                                                {% endif %}
-                                                  <small class="text-navy">Tamaño recomendado 128x128px</small>
+                                                    <div class="fileinput fileinput-new input-group" data-provides="fileinput" >
+                                                            <div class="form-control" data-trigger="fileinput" ><i class="glyphicon glyphicon-file fileinput-exists"></i> <span class="fileinput-filename"></span></div>
+
+
+                                                            <span class="input-group-addon btn btn-default btn-file">
+
+
+                                                                <span class="fileinput-new">
+                                                                    Abrir
+                                                                </span>
+
+                                                                <span class="fileinput-exists">
+                                                                    Cambiar
+                                                                </span>
+                                                                {{form.logo}}
+
+                                                            </span>
+
+                                                            <a href="#" class="input-group-addon btn btn-default fileinput-exists" data-dismiss="fileinput">Borrar</a>
+
+                                                    </div>
+                                                {% endif%}
+                                            {% else %}
+                                            <div class="bg-success p-xs b-r-sm"> Exclusivo para cuentas premium</div>
+                                            {% endif %}
+                                              <small class="text-navy">Tamaño recomendado 128x128px</small>
                                             </div>
                                         </div>
                                             

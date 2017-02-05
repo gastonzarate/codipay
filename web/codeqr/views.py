@@ -204,7 +204,7 @@ class PromotionNewForm(FormView):
 def PromotionEditForm(request,id_commerce,id_promotion):
     promotion = Promotion.objects.get(commerce_id=id_commerce,id=id_promotion)
     if request.method == 'POST':
-        form = PromotionForm(request.POST,request.FILES)
+        form = PromotionForm(data=request.POST,files=request.FILES)
         if form.is_valid():
             promotion.commerce = form.cleaned_data['commerce']
             promotion.promotion = form.cleaned_data['promotion']
@@ -220,10 +220,12 @@ def PromotionEditForm(request,id_commerce,id_promotion):
             return HttpResponseRedirect(reverse('codeqr_promotion_preview'))
     else:
         form = PromotionForm(instance=promotion,user=request.user)
-
-    return render(request,'codeqr_promotion_new.html',{'form':form, 'exist_commerce':True,'edit':True,
-                                                       'id_promotion': id_promotion, 'id_commerce':id_commerce,
-                                                       'plan_inicia':promotion.commerce.user.plan.isInicia()})
+    context = {'form':form, 'exist_commerce':True,'edit':True,
+               'id_promotion': id_promotion, 'id_commerce':id_commerce,
+               'plan_inicia':promotion.commerce.user.plan.isInicia(),
+               'promotion':promotion}
+    context = variablesDashboard(context,request.user)
+    return render(request,'codeqr_promotion_new.html',context)
 
 
 def PromotionCouponForm(request,id_commerce,id_promotion):
@@ -295,9 +297,9 @@ def PromotionCouponObtained(request,id_commerce,id_promotion):
     promotion = Promotion.objects.get(commerce=commerce,id=id_promotion)
     freeuser = promotion.commerce.user.plan.isInicia()
     url = 'http://www.codipay.co/codeqr/promotion/%s/%s/' % (id_commerce, id_promotion)
-    url_corta = shorten_url(url)
+    #url_corta = shorten_url(url)
 
-    return render(request, 'codeqr_coupon_obtained.html', {'promotion': promotion,'freeuser': freeuser,'url': url_corta,'id_commerce':id_commerce,'id_promotion':id_promotion})
+    return render(request, 'codeqr_coupon_obtained.html', {'promotion': promotion,'freeuser': freeuser,'id_commerce':id_commerce,'id_promotion':id_promotion})
 
 
 class CouponAllView(TemplateView):
