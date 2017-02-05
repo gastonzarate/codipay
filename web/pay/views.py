@@ -57,7 +57,7 @@ def PayInicia(request):
     # Create the instance.
     form = PayPalPaymentsForm(initial=paypal_dict, button_type="subscribe")
     context["form"]= form
-    return render(request, "pay_end_crece.html", context)
+    return render(request, "pay_end_inicia.html", context)
 
 def PayCrece(request):
     user = request.user
@@ -84,7 +84,7 @@ def PayCrece(request):
     # Create the instance.
     form = PayPalPaymentsForm(initial=paypal_dict, button_type="subscribe")
     context["form"]= form
-    return render(request, "pay_end_escala.html", context)
+    return render(request, "pay_end_crece.html", context)
 
 
 def NotificationsTest(sender, **kwargs):

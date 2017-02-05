@@ -359,7 +359,7 @@ def PromotionCouponCheck(request):
     context={}
     context = variablesDashboard(context,user)
     if request.method == 'POST':
-        form = PromotionCouponCheckForm(request.POST)
+        form = PromotionCouponCheckForm(data=request.POST)
         if form.is_valid():
             promotion = form.cleaned_data['promotion']
             code = form.cleaned_data['code']

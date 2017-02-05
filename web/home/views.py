@@ -107,7 +107,8 @@ class LoginView(FormView):
             login(self.request, user)
 
         else:
-        # Return an 'invalid login' error message.
+            # Return an 'invalid login' error message.
+            form.add_error(msg="El email o password son invalidos", field="email")
             return self.form_invalid(form)
 
         return super(LoginView, self).form_valid(form)

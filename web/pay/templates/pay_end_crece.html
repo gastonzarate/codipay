@@ -4,7 +4,6 @@
 <html lang="es">
 <head>
     
-
     <meta charset="utf-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -48,6 +47,7 @@
     <link href="{% static "land/css/style.css" %}" rel="stylesheet">
 </head>
 <body>
+
 <div class="navbar-wrapper">
         <nav class="navbar navbar-default navbar-fixed-top" role="navigation">
             <div class="container">
@@ -65,19 +65,20 @@
                     {% endif %}
                 </div>
                 <div id="navbar" class="navbar-collapse collapse">
-                    <ul class="nav navbar-nav navbar-right">
+                     <ul class="nav navbar-nav navbar-right">
                         <li><a class="page-scroll" href="{% url 'profile' %}">Perfil</a></li>
                         <li><a class="page-scroll" href="{% url 'codeqr_commerce' %}">Mis negocios</a></li>
-                        {% if plan_inicia %}
+                    {% if plan_inicia %}
                         <li><a class="page-scroll" href="{% url 'codeqr_commerce' %}">Panel de control</a></li>
-                        {% else %}
+                    {% else %}
                         <li><a class="page-scroll" href="{% url 'codeqr_metrics' %}">Panel de control</a></li>
-                        {% endif %}
+                    {% endif %}
                     </ul>
                 </div>
             </div>
         </nav>
 </div>
+
 
 <div class="wrapper wrapper-content animated fadeInRight">
 
@@ -104,16 +105,16 @@
                                             <a data-toggle="collapse" data-parent="#accordion" href="#collapseOne">PayPal</a>
                                         </h5>
                                     </div>
-                                    <div id="collapseOne" class="panel-collapse collapse">
+                                    <div id="collapseOne" class="panel-collapse collapse in">
                                         <div class="panel-body">
 
                                             <div class="row">
                                                 <div class="col-md-10">
-                                                    <h2>INICIA</h2>
-                                                    <strong>Precio:</strong>: <span class="text-navy">$9</span>
+                                                    <h2>CRECE</h2>
+                                                    <strong>Precio:</strong>: <span class="text-navy">$49</span>
 
                                                     <p class="m-t">
-                                                        Si tenes una StartUp, una Pequeña o Mediana Empresa este plan es para ti.
+                                                        Este plan esta diseñado para Grandes Empresas, Agencias o Equipos Profesionales.
                                                     </p>
 
                                                     {{form.render}}
