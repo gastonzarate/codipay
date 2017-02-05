@@ -25,8 +25,9 @@ class PerfilView(FormView):
         user = self.request.user
         user.first_name = form.cleaned_data['first_name']
         user.last_name = form.cleaned_data['last_name']
-        user.photo = form.cleaned_data['photo']
         user.company = form.cleaned_data['company']
+        if self.request.POST.get('change_photo', '') != user.photo_url():
+            user.photo = form.cleaned_data['photo']
 
         user.save()
         return super(PerfilView, self).form_valid(form)

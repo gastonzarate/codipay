@@ -86,7 +86,12 @@
                                                         <div class="fileinput input-group fileinput-exists" data-provides="fileinput" >
                                                                 <div class="form-control" data-trigger="fileinput" >
                                                                     <i class="glyphicon glyphicon-file fileinput-exists"></i>
-                                                                    <span class="fileinput-filename">{{form.photo.name}}</span>
+                                                                    <span class="fileinput-filename">
+                                                                         <a href="{{user.photo_url}}">
+                                                                        Foto cargada <input type="hidden" value="{{user.photo_url}}" name="change_photo" >
+
+                                                                    </a>
+                                                                    </span>
                                                                 </div>
 
 
@@ -101,7 +106,7 @@
                                                                         Cambiar
                                                                     </span>
                                                                     <input value="" name="" type="hidden">
-                                                                    <input id="id_logo" name="logo" type="file">
+                                                                    <input id="id_photo" name="logo" type="file">
                                                                 </span>
 
                                                                 <a href="#" class="input-group-addon btn btn-default fileinput-exists" data-dismiss="fileinput">Borrar</a>
