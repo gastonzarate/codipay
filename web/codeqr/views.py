@@ -431,7 +431,7 @@ class MetricasView(TemplateView):
         prom_finished = 0
         for pro in promotion:
             coupons += CouponPromotion.objects.filter(promotion=pro)
-            coupons_month += CouponPromotion.objects.filter(date__month=datetime.now().month)
+            coupons_month += CouponPromotion.objects.filter(promotion=pro,date__month=datetime.now().month)
             if pro.status.isActive():
                 prom_actives += 1
             elif pro.status.isFinished():
