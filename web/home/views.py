@@ -130,10 +130,10 @@ def Support(request):
     context = {}
     context = variablesDashboard(context,request.user)
     if request.method == 'POST':
-        form = SupportForm(request.POST)
+        form = SupportForm(request.POST,request.FILES)
 
         if form.is_valid():
-            contact = Contact(form)
+            contact = form.save()
             if contact.motive.is_technical():
                 email_contact_technical(contact)
             else:

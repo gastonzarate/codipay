@@ -45,6 +45,8 @@
                         </div>
                         <div class="ibox-content">
                             <form method="post" class="form-horizontal" action="." enctype="multipart/form-data">
+                                {% include "home_form_errors.html" %}
+
                                 <div id="principal">
                                     {% csrf_token %}
 

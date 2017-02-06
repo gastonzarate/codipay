@@ -16,7 +16,7 @@
                     <h5>Soporte</h5>
                 </div>
                 <div class="ibox-content">
-                    <form method="post" class="form-horizontal" action="{% url 'support' %}">
+                    <form method="post" class="form-horizontal" action="{% url 'support' %}" enctype="multipart/form-data">
                         <div id="principal">
                             {% csrf_token %}
                             <div class="hr-line-dashed"></div>
@@ -67,7 +67,7 @@
 
                                     </div>
 
-                            {{form.errors}}
+                          {% include "home_form_errors.html" %}
 
                         <div class="hr-line-dashed"></div>
                     </div>

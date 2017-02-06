@@ -14,6 +14,7 @@
             <script src="{% static "js/jquery-3.1.1.js" %}"></script>
             <link rel="stylesheet" type="text/css" href="{% static "css/estilo-login.css" %}">
             <link rel="icon" type="image/png" href="https://drive.google.com/uc?export=view&id=0B-rEJIRjt7NRTTktU292MzBwVmM" />
+
             {% endblock %}
 
             <title>{% block title %}Log In{% endblock %}</title>
@@ -49,19 +50,16 @@
                             <form method="post" action="{% url 'login_page' %}">
                             
                             {% csrf_token %}
-                            {% block error_form %}
-                            {% if form.errors %}
-                                <font color="red">{{ form.errors }}</font>
                             
-                            {% endif %}
+                            {% block error_form %}
+                            {% include "home_form_errors.html" %}
                             {% endblock %}
+
                             <div class="form-group">
                                 {{form.email}}
-                                {{form.email.errors}}
                             </div>
                             <div class="form-group">
                                 {{form.password}}
-                                {{form.password.errors}}    
                             </div>
                             <button type="submit" class="login-btn">INGRESAR</button>
                             </form>
@@ -70,7 +68,9 @@
                             <p class="registrarse">¿Sin cuenta en CodiPay? <a href="{% url 'signup_page' %}">Regístrate ahora</a></p>
                             {% endblock %}
                             {% endblock %}
+                            
                         </div>
+
                         </div>    
                      
                     </div>
@@ -82,5 +82,8 @@
         </div>
         </div>
         {% piwik %}
+    <script src="{% static "Static_Full_Version/js/bootstrap.min.js" %}"></script>
+    
+  
     </body>
 </html>
