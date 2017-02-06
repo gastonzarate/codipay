@@ -2,9 +2,11 @@ from __future__ import absolute_import
 
 from django.core.urlresolvers import reverse
 
+from accounts.models import MyUser, CodeValidator, _generate_code
 from accounts.serializers import MyUserSerializer
 from django.views.generic import FormView
 from accounts.forms import MyUserForm
+from home.emails import email_verify_password
 from home.functions import variablesDashboard
 
 
@@ -16,6 +18,7 @@ class PerfilView(FormView):
     def get_context_data(self, **kwargs):
         context = super(PerfilView, self).get_context_data(**kwargs)
         user = self.request.user
+
         context = variablesDashboard(context, user)
 
         context['form'] = MyUserForm(instance=user)
@@ -29,6 +32,20 @@ class PerfilView(FormView):
         if self.request.POST.get('change_photo', '') != user.photo_url():
             user.photo = form.cleaned_data['photo']
 
+        email = form.cleaned_data['email']
+        if email !=None or user.email != email :
+            user = MyUser.objects.filter(email=email)
+            code = 0
+            if len(user) == 0:
+                user.email = email
+                user.verify_email = False
+                code = CodeValidator(code=_generate_code(), user=user)
+                code.save()
+                email_verify_password(code, user)
+
+            else:
+                form.add_error(msg="El email ya se encuentra registrado", field="email")
+                return super(PerfilView, self).form_invalid(form)
         user.save()
         return super(PerfilView, self).form_valid(form)
 

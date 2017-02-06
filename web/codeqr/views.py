@@ -161,7 +161,6 @@ class PromotionNewForm(FormView):
 
     def get(self,request, **kwargs):
         user = request.user
-
         context = {'form':PromotionForm(user=request.user)}
         context = variablesDashboard(context, user)
 
