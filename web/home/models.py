@@ -6,11 +6,11 @@ class Motive(models.Model):
     def __str__(self):
         return self.name
 
-def is_technical(self):
-    return (self.name=='Consulta Tecnica')
+    def is_technical(self):
+        return (self.name=='Consulta Tecnica')
 
-def is_commercial(self):
-    return (self.name=='Consulta Comercial')
+    def is_commercial(self):
+        return (self.name=='Consulta Comercial')
 
 class Contact(models.Model):
     title = models.CharField(max_length=100)

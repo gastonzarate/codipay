@@ -134,7 +134,7 @@ def Support(request):
 
         if form.is_valid():
             contact = Contact(form)
-            if contact.motive.isTechnical():
+            if contact.motive.is_technical():
                 email_contact_technical(contact)
             else:
                 email_contact_commercial(contact)
