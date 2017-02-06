@@ -47,6 +47,9 @@
                             <form method="post" class="form-horizontal" action="." enctype="multipart/form-data">
                                 <div id="principal">
                                     {% csrf_token %}
+
+                                    {% include "home_form_errors.html" %}
+
                                     <div class="form-group"><label class="col-sm-2 control-label">Nombre</label>
                                     
 

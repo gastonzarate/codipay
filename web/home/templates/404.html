@@ -1,0 +1,41 @@
+{% load staticfiles %}
+{% load piwik %}
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Codipay | Error 404</title>
+
+    <link href="{% static "Static_Full_Version/css/bootstrap.min.css" %}" rel="stylesheet">
+    <link href="{% static "Static_Full_Version/font-awesome/css/font-awesome.css" %}" rel="stylesheet">
+
+    <link href="{% static "Static_Full_Version/css/animate.css" %}" rel="stylesheet">
+    <link href="{% static "Static_Full_Version/css/style.css" %}" rel="stylesheet">
+
+</head>
+
+<body class="gray-bg">
+
+
+    <div class="middle-box text-center animated fadeInDown">
+        <h1>404</h1>
+        <h3 class="font-bold">Pagina no encontrada</h3>
+
+        <div class="error-desc">
+            Disculpa, la pagina que estas buscando no se ha encontrado. Verifica la URL, entonces haz click en refresh en tu navegador.
+                
+                <button type="submit" class="btn btn-primary">Volver</button>
+        </div>
+    </div>
+
+    <!-- Mainly scripts -->
+    <script src="{% static "Static_Full_Version/js/jquery-2.1.1.js" %}"></script>
+    <script src="{% static "Static_Full_Version/js/bootstrap.min.js" %}"></script>
+    {% piwik %}
+</body>
+
+</html>
