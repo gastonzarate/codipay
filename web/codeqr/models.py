@@ -1,3 +1,5 @@
+from django.utils.crypto import random
+
 from accounts.models import MyUser as User
 from django.db import models
 
@@ -108,5 +110,7 @@ class CouponPromotion(models.Model):
     code = models.CharField(max_length=30)
 
     def set_code(self):
-        self.code = hex((self.id *2) + 1439)[2:]
+        self.code = hex((self.id *2)+random.randrange(start=1,stop=100)  + 1439)[2:]
 
+    def __str__(self):
+        return self.code
