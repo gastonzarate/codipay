@@ -359,10 +359,10 @@ def PromotionCouponCheck(request):
     context={}
     context = variablesDashboard(context,user)
     if request.method == 'POST':
-        form = PromotionCouponCheckForm(data=request.POST)
+        form = PromotionCouponCheckForm(data=request.POST,user=user)
         if form.is_valid():
             promotion = form.cleaned_data['promotion']
-            code = form.cleaned_data['code']
+            code = form.cleaned_data['code'].lower()
             coupon = CouponPromotion.objects.filter(promotion=promotion,code=code)
 
             if len(coupon) > 0:
@@ -370,7 +370,7 @@ def PromotionCouponCheck(request):
                 if coupon.status.isObtained():
                     coupon.status = Used.objects.all().first()
                     coupon.save()
-                    form = PromotionCouponCheckForm()
+                    form = PromotionCouponCheckForm(user=user)
                     coupon_check = True
                 else:
                     coupon_used = True

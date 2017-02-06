@@ -39,7 +39,7 @@ PAYPAL_WPP_SIGNATURE = os.environ.get("PAYPAL_WPP_SIGNATURE")
 SITE_ID = 1
 
 #Piwik
-PIWIK_DOMAIN_PATH = 'www.codipay.co/piwik'
+PIWIK_DOMAIN_PATH = 'piwik.codipay.co'
 PIWIK_SITE_ID = '1'
 ANALYTICAL_AUTO_IDENTIFY=True
 
