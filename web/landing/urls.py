@@ -25,15 +25,13 @@ urlpatterns = [
     #My Apps
     url(r'^pay/',include('pay.urls')),
     url(r'^codeqr/', include('codeqr.urls')),
-    #url(r'^campaña/',include('campania.urls')),
-    #url(r'^landingpage/',include('landingpage.urls')),
-    # url(r'^ebook/', include('ebook.urls')),
     #PayPal
     url(r'^paypal/', include('paypal.standard.ipn.urls')),
+    # Aws
+    url(r'^s3direct/', include('s3direct.urls')),
     # App Home
     url(r'^$', TemplateView.as_view(template_name='index.html'), name='index'),
     url(r'^',  include('home.urls')),
-
 
 
 

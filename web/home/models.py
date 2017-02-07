@@ -1,5 +1,6 @@
 from django.db import models
-#
+from s3direct.fields import S3DirectField
+
 class Motive(models.Model):
     name = models.CharField(max_length=100)
 
@@ -15,7 +16,7 @@ class Motive(models.Model):
 class Contact(models.Model):
     title = models.CharField(max_length=100)
     description = models.TextField()
-    image = models.ImageField(upload_to='support/photos', blank=True, null=True)
+    image = S3DirectField(dest='example_destination', blank=True, null=True)
     motive = models.ForeignKey(Motive)
 
     def image_url(self):

@@ -41,7 +41,7 @@ def PayInicia(request):
     paypal_dict = {
         "cmd": "_xclick-subscriptions",
         "business": os.environ.get('PAYPAL_EMAIL'),
-        "a3": "9",  # monthly price
+        "a3": "0.01",  # monthly price
         "p3": 1,  # duration of each unit (depends on unit)
         "t3": "M",  # duration unit ("M for Month")
         "src": "1",  # make payments recur

@@ -13,4 +13,5 @@ django-paypal
 Pillow
 celery
 django-celery
-django-analytical 
+django-analytical
+django-s3direct
