@@ -210,10 +210,8 @@ def PromotionEditForm(request,id_commerce,id_promotion):
             promotion.description_promotion = form.cleaned_data['description_promotion']
 
             if not promotion.commerce.user.plan.isInicia():
-                if request.POST.get('change_background','') != promotion.get_background_url():
-                    promotion.background = form.cleaned_data['background']
-                if request.POST.get('change_logo', '') != promotion.get_logo_url():
-                    promotion.logo = form.cleaned_data['logo']
+                promotion.background = form.cleaned_data['background']
+                promotion.logo = form.cleaned_data['logo']
 
             promotion.save()
             request.session['id_promotion'] = promotion.id

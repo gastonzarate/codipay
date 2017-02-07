@@ -29,8 +29,7 @@ class PerfilView(FormView):
         user.first_name = form.cleaned_data['first_name']
         user.last_name = form.cleaned_data['last_name']
         user.company = form.cleaned_data['company']
-        if self.request.POST.get('change_photo', '') != user.photo_url():
-            user.photo = form.cleaned_data['photo']
+        user.photo = form.cleaned_data['photo']
 
         email = form.cleaned_data['email']
         if email !=None or user.email != email :

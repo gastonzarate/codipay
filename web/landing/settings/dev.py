@@ -33,12 +33,6 @@ DATABASES = {
 }
 
 AUTHENTICATION_BACKENDS = (
-    # Facebook
-    'social_core.backends.facebook.FacebookOAuth2',
-    # Twitter
-    'social_core.backends.twitter.TwitterOAuth',
-    # Google
-    'social_core.backends.google.GoogleOAuth2',
     # LinkedIn
     'social_core.backends.linkedin.LinkedinOAuth2',
 
@@ -50,3 +44,7 @@ AUTHENTICATION_BACKENDS = (
 
 EMAIL_HOST_USER_DEBUG = os.environ.get('EMAIL_HOST_USER_DEBUG')
 EMAIL_HOST_PASSWORD_DEBUG = os.environ.get('EMAIL_HOST_PASSWORD_DEBUG')
+
+MEDIA_URL = '/static/media/'
+MEDIA_ROOT = os.path.join(PROJECT_ROOT, "static/media/")
+

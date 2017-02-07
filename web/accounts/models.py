@@ -1,14 +1,13 @@
 from __future__ import absolute_import
-
 from django.contrib.auth.base_user import AbstractBaseUser, BaseUserManager
 from django.core.mail import send_mail
 from django.utils.translation import ugettext_lazy as _
 import binascii
 import os
-
 from django.db import models
 from django.contrib.auth.models import PermissionsMixin
 from django.utils import timezone
+from s3direct.fields import S3DirectField
 
 from home.emails import email_welcome
 
@@ -76,7 +75,7 @@ class MyUser(AbstractBaseUser, PermissionsMixin):
                                 )
     first_name = models.CharField(_('first name'), max_length=30, blank=True, null=True)
     last_name = models.CharField(_('last name'), max_length=30, blank=True, null=True)
-    email = models.EmailField(_('email address'), max_length=255, null=True,blank=True)
+    email = models.EmailField(_('email address'), max_length=255)
     is_staff = models.BooleanField(_('staff status'), default=False,
                                    help_text=_('Designates whether the user can log into this admin site.'))
     is_active = models.BooleanField(_('active'), default=True,
@@ -85,7 +84,7 @@ class MyUser(AbstractBaseUser, PermissionsMixin):
     date_joined = models.DateTimeField(_('date joined'), default=timezone.now)
     receive_newsletter = models.BooleanField(_('receive newsletter'), default=False)
     company = models.CharField(max_length=254, blank=True,null=True)
-    photo = models.FileField(upload_to='user/photos', blank=True, null=True)
+    photo = S3DirectField(dest='codipay', blank=True,null=True)
     plan = models.ForeignKey(Plan, null=True, blank=True)
     verify_email = models.NullBooleanField(default=True,blank=True,null=True)
 

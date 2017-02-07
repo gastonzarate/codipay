@@ -69,6 +69,8 @@ INSTALLED_APPS = [
     'analytical',
     # Login social
     'social_django',
+    # Amazon S3
+    's3direct',
 ]
 
 
@@ -163,9 +165,6 @@ STATICFILES_DIRS = [
     os.path.join(PROJECT_ROOT, 'static'),
 
 ]
-MEDIA_URL = '/static/media/'
-MEDIA_ROOT = os.path.join(PROJECT_ROOT, "static/media/")
-
 
 # Simplified static file serving.
 # https://warehouse.python.org/project/whitenoise/
@@ -213,5 +212,4 @@ EMAIL_HOST_PASSWORD_FINANZAS = os.environ.get('EMAIL_HOST_PASSWORD_FINANZAS')
 #Email finanzas@codipay.co
 EMAIL_HOST_USER_FELICIDAD= os.environ.get('EMAIL_HOST_USER_FELICIDAD')
 EMAIL_HOST_PASSWORD_FELICIDAD = os.environ.get('EMAIL_HOST_PASSWORD_FELICIDAD')
-
 
