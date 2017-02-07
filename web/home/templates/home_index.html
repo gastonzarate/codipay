@@ -34,11 +34,13 @@
         <div class="sidebar-collapse">
             <ul class="nav metismenu" id="side-menu">
                 <li class="nav-header">
-                    <div class="dropdown profile-element"> <span>
-                    		<!-- FOTO PERFIL<i class="fa fa-user" style="font-size: 5rem;"></i>-->
+                    <div class="dropdown profile-element"> 
+
+                        <a data-toggle="dropdown" class="dropdown-toggle" href="#">
+                            <span style="background-color: #2f4050;">
+                            <!-- FOTO PERFIL<i class="fa fa-user" style="font-size: 5rem;"></i>-->
                              <img alt="" class="img-circle" src="{{foto}}" style="height: 60px; width: 60px;" /> 
                              </span>
-                        <a data-toggle="dropdown" class="dropdown-toggle" href="#">
                             <span class="clear"> <span class="block m-t-xs"> <strong class="font-bold">{{nombre_completo}}</strong>
                              </span><a href="{% url 'pay_plans' %}" ><small class="text-navy">{{plan}}</small></a></span> </a>
                         <ul class="dropdown-menu animated fadeInRight m-t-xs">
