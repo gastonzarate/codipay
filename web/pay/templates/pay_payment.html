@@ -95,39 +95,35 @@
                         </div>
                         <div class="ibox-content">
 
-                            <div class="panel-group payments-method" id="accordion">
-                                <div class="panel panel-default">
-                                    <div class="panel-heading">
-                                        <div class="pull-right">
-                                            <i class="fa fa-cc-paypal text-success"></i>
-                                        </div>
-                                        <h5 class="panel-title">
-                                            <a data-toggle="collapse" data-parent="#accordion" href="#collapseOne">PayPal</a>
-                                        </h5>
-                                    </div>
-                                    <div id="collapseOne" class="panel-collapse collapse in">
-                                        <div class="panel-body">
+                            <!--<div class="panel-group payments-method" id="accordion">-->
+                                <!--<div class="panel panel-default">-->
+                                    <!--<div class="panel-heading">-->
+                                        <!--<div class="pull-right">-->
+                                            <!--<i class="fa fa-cc-paypal text-success"></i>-->
+                                        <!--</div>-->
+                                        <!--<h5 class="panel-title">-->
+                                            <!--<a data-toggle="collapse" data-parent="#accordion" href="#collapseOne">PayPal</a>-->
+                                        <!--</h5>-->
+                                    <!--</div>-->
+                                    <!--<div id="collapseOne" class="panel-collapse collapse in">-->
+                                        <!--<div class="panel-body">-->
 
-                                            <div class="row">
-                                                <div class="col-md-10">
-                                                    <h2>CRECE</h2>
-                                                    <strong>Precio:</strong>: <span class="text-navy">$49</span>
+                                            <!--<div class="row">-->
+                                                <!--<div class="col-md-10">-->
+                                                    <!--<h2>Crece</h2>-->
+                                                    <!--<strong>Precio:</strong>: <span class="text-navy">$49</span>-->
 
-                                                    <p class="m-t">
-                                                        Este plan esta diseñado para Grandes Empresas, Agencias o Equipos Profesionales.
-                                                    </p>
-                                                    <form  method="post" action="">
-                                                        {{form}}
-                                                        <input type="submit" value="Pay Up">
-                                                    </form>
-                                                </div>
+                                                    <!--<p class="m-t">-->
+                                                        <!--Este plan esta diseñado para Grandes Empresas, Agencias o Equipos Profesionales.-->
+                                                    <!--</p>-->
+                                                                                                    <!--</div>-->
 
-                                            </div>
+                                            <!--</div>-->
 
 
-                                             </div>
-                                    </div>
-                                </div>
+                                             <!--</div>-->
+                                    <!--</div>-->
+                                <!--</div>-->
 
                                 <div class="panel panel-default">
                                     <div class="panel-heading">
@@ -137,7 +133,7 @@
                                             <i class="fa fa-cc-discover text-danger"></i>
                                         </div>
                                         <h5 class="panel-title">
-                                            <a data-toggle="collapse" data-parent="#accordion" href="#collapseTwo">Credit Card</a>
+                                            <a data-toggle="collapse in" data-parent="#accordion" href="#collapseTwo">Credit Card</a>
                                         </h5>
                                     </div>
                                     <div id="collapseTwo" class="panel-collapse collapse in">
@@ -145,32 +141,33 @@
 
                                             <div class="row">
                                                 <div class="col-md-4">
-                                                    <h2>Summary</h2>
-                                                    <strong>Product:</strong>: Name of product <br/>
-                                                    <strong>Price:</strong>: <span class="text-navy">$452.90</span>
+                                                    <h2>Detalle</h2>
+                                                    <strong>Producto:</strong>: Crece <br/>
+                                                    <strong>Precio:</strong>: <span class="text-navy">$47.00</span>
 
-                                                    <p class="m-t">
-                                                        Lorem ipsum dolor sit amet, consectetur adipisicing elit, sed do
-                                                        eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut
-                                                        enim ad minim veniam, quis nostrud exercitation ullamco laboris
-                                                        nisi ut aliquip ex ea commodo consequat.
+                                                    <!--<p class="m-t">-->
+                                                        <!--Lorem ipsum dolor sit amet, consectetur adipisicing elit, sed do-->
+                                                        <!--eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut-->
+                                                        <!--enim ad minim veniam, quis nostrud exercitation ullamco laboris-->
+                                                        <!--nisi ut aliquip ex ea commodo consequat.-->
 
-                                                    </p>
-                                                    <p>
-                                                        Duis aute irure dolor
-                                                        in reprehenderit in voluptate velit esse cillum dolore eu fugiat
-                                                        nulla pariatur. Excepteur sint occaecat cupidatat.
-                                                    </p>
+                                                    <!--</p>-->
+                                                    <!--<p>-->
+                                                        <!--Duis aute irure dolor-->
+                                                        <!--in reprehenderit in voluptate velit esse cillum dolore eu fugiat-->
+                                                        <!--nulla pariatur. Excepteur sint occaecat cupidatat.-->
+                                                    <!--</p>-->
                                                 </div>
                                                 <div class="col-md-8">
 
-                                                    <form role="form" id="payment-form">
+                                                    <form role="form" id="payment-form" method="post" action="">
+                                                        {% include "home_form_errors.html" %}
                                                         <div class="row">
                                                             <div class="col-xs-12">
                                                                 <div class="form-group">
-                                                                    <label>CARD NUMBER</label>
+                                                                    <label>NUMERO DE TARJETA</label>
                                                                     <div class="input-group">
-                                                                        <input type="text" class="form-control" name="Number" placeholder="Valid Card Number" required />
+                                                                        <input type="text" class="form-control" placeholder="Numero de Tarjeta Valido" required id="id_acct" maxlength="20" name="acct" />
                                                                         <span class="input-group-addon"><i class="fa fa-credit-card"></i></span>
                                                                     </div>
                                                                 </div>
@@ -179,28 +176,51 @@
                                                         <div class="row">
                                                             <div class="col-xs-7 col-md-7">
                                                                 <div class="form-group">
-                                                                    <label>EXPIRATION DATE</label>
-                                                                    <input type="text" class="form-control" name="Expiry" placeholder="MM / YY"  required/>
+                                                                    <label>FECHA DE VENCIMIENTO</label></br>
+                                                                    {{form.expdate}}
                                                                 </div>
                                                             </div>
                                                             <div class="col-xs-5 col-md-5 pull-right">
                                                                 <div class="form-group">
-                                                                    <label>CV CODE</label>
-                                                                    <input type="text" class="form-control" name="CVC" placeholder="CVC"  required/>
+                                                                    <label>CV CODIGO</label>
+                                                                    <input type="text" class="form-control"  id="id_cvv2" maxlength="4" name="cvv2" placeholder="CVC"  required/>
+                                                                    {{form.currencycode}}
                                                                 </div>
                                                             </div>
                                                         </div>
                                                         <div class="row">
-                                                            <div class="col-xs-12">
+                                                            <div class="col-xs-7 col-md-7">
                                                                 <div class="form-group">
-                                                                    <label>NAME OF CARD</label>
-                                                                    <input type="text" class="form-control" name="nameCard" placeholder="NAME AND SURNAME"/>
+                                                                    <label>NOMBRE</label>
+                                                                    <input type="text" class="form-control"  id="id_firstname" maxlength="255" name="firstname" placeholder="NOMBRE"/>
+                                                                </div>
+                                                            </div>
+                                                            <div class="col-xs-5 col-md-5 pull-right">
+                                                                <div class="form-group">
+                                                                    <label>APELLIDO</label>
+                                                                        <input type="text" class="form-control"  id="id_lastname" maxlength="255" name="lastname" placeholder="APELLIDO"/>
                                                                 </div>
                                                             </div>
                                                         </div>
                                                         <div class="row">
+                                                            <div class="col-xs-7 col-md-7">
+                                                                <div class="form-group">
+                                                                    <label>CIUDAD</label>
+                                                                    <input type="text" class="form-control"  id="id_city" maxlength="255" name="city"  placeholder="CIUDAD"/>
+                                                                </div>
+                                                            </div>
+                                                            <div class="col-xs-5 col-md-5 pull-right">
+                                                                <div class="form-group">
+                                                                    <label>PAIS</label>
+                                                                        {{form.countrycode}}
+                                                                </div>
+                                                            </div>
+                                                        </div>
+
+
+                                                        <div class="row">
                                                             <div class="col-xs-12">
-                                                                <button class="btn btn-primary" type="submit">Make a payment!</button>
+                                                                <button class="btn btn-primary" type="submit">Pagar!</button>
                                                             </div>
                                                         </div>
                                                     </form>

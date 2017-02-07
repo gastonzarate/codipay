@@ -49,7 +49,7 @@ def buy_my_item(request):
               item=item,                            # what you're selling
               payment_template="pay_payment.html",      # template name for payment
               confirm_template="pay_confirmation.html", # template name for confirmation
-              success_url=reverse('pay_premium_ok'),              # redirect location after success
+              success_url=reverse('pay_return_url_premium'),              # redirect location after success
               nvp_handler=nvp_handler)
     return ppp(request)
 

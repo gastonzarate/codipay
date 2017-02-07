@@ -22,9 +22,6 @@ class Plan(models.Model):
         return (self.name == "Prueba")
 
     def isCrece(self):
-        return (self.name == "Inicia")
-
-    def isEscala(self):
         return (self.name == "Crece")
 
     def __str__(self):
