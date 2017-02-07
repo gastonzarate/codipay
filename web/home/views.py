@@ -54,7 +54,7 @@ class SignupEmailSentView(TemplateView):
 
 
 class PremiumOkView(TemplateView):
-    template_name = 'home_premium_ok.html'
+    template_name = 'pay_premium_ok.html'
 
     def get_context_data(self, **kwargs):
         context = super(PremiumOkView, self).get_context_data(**kwargs)
