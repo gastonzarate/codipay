@@ -84,7 +84,7 @@ class MyUser(AbstractBaseUser, PermissionsMixin):
     date_joined = models.DateTimeField(_('date joined'), default=timezone.now)
     receive_newsletter = models.BooleanField(_('receive newsletter'), default=False)
     company = models.CharField(max_length=254, blank=True,null=True)
-    photo = S3DirectField(dest='example_destination', blank=True,null=True)
+    photo = S3DirectField(dest='codipay', blank=True,null=True)
     plan = models.ForeignKey(Plan, null=True, blank=True)
     verify_email = models.NullBooleanField(default=True,blank=True,null=True)
 

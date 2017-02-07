@@ -165,9 +165,6 @@ STATICFILES_DIRS = [
     os.path.join(PROJECT_ROOT, 'static'),
 
 ]
-MEDIA_URL = '/static/media/'
-MEDIA_ROOT = os.path.join(PROJECT_ROOT, "static/media/")
-
 
 # Simplified static file serving.
 # https://warehouse.python.org/project/whitenoise/

@@ -78,19 +78,45 @@ S3DIRECT_REGION = 'us-west-2'
 # bucket [optional] Specify a different bucket for this particular object.
 # server_side_encryption [optional] Encryption headers for buckets that require it.
 
-S3DIRECT_DESTINATIONS = {
-    'example_destination': {
-        # REQUIRED
-        'key': 'uploads/images',
+def create_filename(filename):
+    import uuid
+    ext = filename.split('.')[-1]
+    filename = '%s.%s' % (uuid.uuid4().hex, ext)
+    return os.path.join('custom', filename)
 
-        # OPTIONAL
-        'auth': lambda u: u.is_staff, # Default allow anybody to upload
-        'allowed': ['image/jpg', 'image/png', 'video/mp4'], # Default allow all mime types
-        'bucket': 'pdf-bucket', # Default is 'AWS_STORAGE_BUCKET_NAME'
-        'acl': 'private', # Defaults to 'public-read'
-        'cache_control': 'max-age=2592000', # Default no cache-control
-        'content_disposition': 'attachment', # Default no content disposition
-        'content_length_range': (5000, 20000000), # Default allow any size
-        'server_side_encryption': 'AES256', # Default no encryption
-    }
+
+S3DIRECT_DESTINATIONS = {
+    # Allow anybody to upload any MIME type
+    'codipay': {
+        'key': '/'
+    },
+
+    # # Allow staff users to upload any MIME type
+    # 'pdfs': {
+    #     'key': 'uploads/pdfs',
+    #     'auth': lambda u: u.is_staff
+    # },
+
+    # Allow anybody to upload jpeg's and png's. Limit sizes to 5kb - 20mb
+    'images': {
+        'key': 'uploads/images',
+        'auth': lambda u: True,
+        'allowed': [
+            'image/jpeg',
+            'image/png'
+        ],
+        'content_length_range': (5000, 20000000),
+    },
+
+    # # Allow authenticated users to upload mp4's
+    # 'videos': {
+    #     'key': 'uploads/videos',
+    #     'auth': lambda u: u.is_authenticated(),
+    #     'allowed': ['video/mp4']
+    # },
+
+    # Allow anybody to upload any MIME type with a custom name function
+    'custom_filename': {
+        'key': create_filename
+    },
 }
