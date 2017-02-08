@@ -39,7 +39,8 @@ def nvp_handler(nvp):
     nvp.user = Plan.objects.get(name='Crece')
 
 def buy_my_item(request):
-    item = {"paymentrequest_0_amt": "0.01",  # amount to charge for item
+    item = {"amt": "1.00",
+            "paymentrequest_0_amt": "1.00",  # amount to charge for item
             "inv": "inventory",         # unique tracking variable paypal
             "custom": request.user.username,       # custom tracking variable for you
             "cancelurl": "http://www.codipay.co" + reverse('pay_cancel_return_premium'),  # Express checkout cancel url
