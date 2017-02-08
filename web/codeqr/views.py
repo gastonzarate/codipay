@@ -107,9 +107,9 @@ class CommerceNewForm(FormView):
 
         if user.plan.isInicia() and len(commerce)==1:
             return HttpResponseRedirect(reverse('pay_plans'))
-        elif user.plan.isEscala() and len(commerce) == 3:
-            return HttpResponseRedirect(reverse('pay_plans'))
-        elif user.plan.isEscala() and len(commerce)==10:
+        # elif user.plan.isEscala() and len(commerce) == 3:
+        #     return HttpResponseRedirect(reverse('pay_plans'))
+        elif user.plan.isCrece() and len(commerce)==10:
             context['limit_commerce'] = True
 
         return render(request,self.template_name,context)
@@ -411,10 +411,10 @@ def PromotionCouponCheck(request):
                     limit_coupon = True
                     promotion.status = LimitCustomer.objects.all().first()
                     promotion.save()
-                if user.plan.isCrece() and len(coupons)>1000:
-                    limit_coupon = True
-                    promotion.status = LimitCustomer.objects.all().first()
-                    promotion.save()
+                # if user.plan.isCrece() and len(coupons)>1000:
+                #     limit_coupon = True
+                #     promotion.status = LimitCustomer.objects.all().first()
+                #     promotion.save()
     else:
         form = PromotionCouponCheckForm(user=user)
 

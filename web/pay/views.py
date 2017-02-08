@@ -36,10 +36,10 @@ class HomePayView(TemplateView):
 def nvp_handler(nvp):
     # This is passed a PayPalNVP object when payment succeeds.
     # This should do something useful!
-    pass
+    nvp.user = Plan.objects.get(name='Crece')
 
 def buy_my_item(request):
-    item = {"paymentrequest_0_amt": "49.00",  # amount to charge for item
+    item = {"paymentrequest_0_amt": "0.01",  # amount to charge for item
             "inv": "inventory",         # unique tracking variable paypal
             "custom": request.user.username,       # custom tracking variable for you
             "cancelurl": "http://www.codipay.co" + reverse('pay_cancel_return_premium'),  # Express checkout cancel url
