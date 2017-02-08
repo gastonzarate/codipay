@@ -326,33 +326,32 @@ class CouponAllView(TemplateView):
 
         return context
 
-    def unruly_passengers_csv(request):
+def ClientsDownloadCsv(request):
 
-        commerce = Commerce.objects.filter(user=request.user)
-        promotion = []
-        for com in commerce:
-            promotion += Promotion.objects.filter(commerce=com)
+    commerce = Commerce.objects.filter(user=request.user)
+    promotion = []
+    for com in commerce:
+        promotion += Promotion.objects.filter(commerce=com)
 
-        coupons = []
-        for pro in promotion:
-            coupons += CouponPromotion.objects.filter(promotion=pro)
+    coupons = []
+    for pro in promotion:
+        coupons += CouponPromotion.objects.filter(promotion=pro)
 
-        dic_clientes = {}
-        # Creamos el objeto Httpresponse con la cabecera CSV apropiada.
-        response = HttpResponse(mimetype='text/csv')
-        response['Content-Disposition'] = 'attachment; filename=clientes.csv'
+    dic_clientes = {}
+    # Creamos el objeto Httpresponse con la cabecera CSV apropiada.
+    response = HttpResponse(content_type='text/csv')
+    response['Content-Disposition'] = 'attachment; filename=clientes.csv'
 
-        # Creamos un escritor CSV usando a HttpResponse como "fichero"
-        writer = csv.writer(response)
-        writer.writerow(['Cliente', 'Email'])
-        for coup in coupons:
+    # Creamos un escritor CSV usando a HttpResponse como "fichero"
+    writer = csv.writer(response)
+    writer.writerow(['Email', 'Cliente'])
+    for coup in coupons:
 
-            if not dic_clientes.has_key(coup.email):
-                dic_clientes[coup.email] = [coup.name]
-                writer.writerow([coup.email, coup.name])
+        if coup.email not in dic_clientes:
+            dic_clientes[coup.email] = [coup.name]
+            writer.writerow([coup.email, coup.name])
 
-        return response
-
+    return response
 
 
 class PromotionAllView(TemplateView):
