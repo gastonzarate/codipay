@@ -32,16 +32,15 @@
             <h3>{{promotion}}</h3>
             <p>{{promotion.description_promotion}}</p>
 
-            <form method="post" class="m-t" role="form" action="./{{promotion.id}}">
+            <form method="post" class="m-t" role="form" action=".">
             	{% csrf_token %}
-      		
+      		     {% include "home_form_errors.html" %}
+
                 <div class="form-group">
                     {{form.name}}
-                    {{form.name.errors}}    
                 </div>
                 <div class="form-group">
                     {{form.email}}
-                    {{form.email.errors}}
                 </div>
                 <button type="submit" class="btn btn-primary block full-width">OBTENER AHORA</button>
             </form>
