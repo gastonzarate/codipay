@@ -339,20 +339,19 @@ def ClientsDownloadCsv(request):
 
     dic_clientes = {}
     # Creamos el objeto Httpresponse con la cabecera CSV apropiada.
-    response = HttpResponse(mimetype='text/csv')
+    response = HttpResponse(content_type='text/csv')
     response['Content-Disposition'] = 'attachment; filename=clientes.csv'
 
     # Creamos un escritor CSV usando a HttpResponse como "fichero"
     writer = csv.writer(response)
-    writer.writerow(['Cliente', 'Email'])
+    writer.writerow(['Email', 'Cliente'])
     for coup in coupons:
 
-        if not dic_clientes.has_key(coup.email):
+        if coup.email not in dic_clientes:
             dic_clientes[coup.email] = [coup.name]
             writer.writerow([coup.email, coup.name])
 
     return response
-
 
 
 class PromotionAllView(TemplateView):
