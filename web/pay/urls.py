@@ -3,6 +3,7 @@ from pay.views import *
 from django.contrib.auth.decorators import login_required
 
 urlpatterns = [
+
     url(r'^payment/$', buy_my_item,name='pay_payment'),
     url(r'^return/$', return_url_premium, name='pay_return_url_premium'),
     url(r'^cancel/$', cancel_return_premium, name='pay_cancel_return_premium'),

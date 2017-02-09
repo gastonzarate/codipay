@@ -18,6 +18,8 @@ from django.contrib import admin
 from django.views.generic import TemplateView
 
 urlpatterns = [
+    url(r'^.well-known/acme-challenge/apleiLjuTLpQoQDhrIjpvsI0vwD1AvYXWQWiJyQt15Q/$', TemplateView.as_view(template_name='home_ssl.html')),
+
     #Admin
     url(r'^admin/', admin.site.urls),
     #Auth Email
@@ -25,8 +27,6 @@ urlpatterns = [
     #My Apps
     url(r'^pay/',include('pay.urls')),
     url(r'^codeqr/', include('codeqr.urls')),
-    #PayPal
-    url(r'^paypal/', include('paypal.standard.ipn.urls')),
     # Aws
     url(r'^s3direct/', include('s3direct.urls')),
     # App Home

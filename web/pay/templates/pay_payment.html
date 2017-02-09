@@ -43,6 +43,9 @@
     <script src="https://oss.maxcdn.com/respond/1.4.2/respond.min.js"></script>
     <![endif]-->
 
+    <!--Mercado Pago-->
+    <script src="https://secure.mlstatic.com/sdk/javascript/v1/mercadopago.js"></script>
+
     <!-- Custom styles for this template -->
     <link href="{% static "land/css/style.css" %}" rel="stylesheet">
 </head>
@@ -155,87 +158,76 @@
                                                 </div>
                                                 <div class="col-md-8">
 
-                                                    <form role="form" id="payment-form" method="post" action=".">
+                                                    <form role="form" id="pay" name="pay" method="post" action="">
                                                         {% csrf_token %}
                                                         {% include "home_form_errors.html" %}
+
                                                         <div class="row">
                                                             <div class="col-xs-12">
                                                                 <div class="form-group">
                                                                     <label>NUMERO DE TARJETA</label>
                                                                     <div class="input-group">
-                                                                        <input type="text" class="form-control" placeholder="Numero de Tarjeta Valido" required id="id_acct" maxlength="20" name="acct" required/>
+                                                                        <input type="text" class="form-control" id="cardNumber" data-checkout="cardNumber" placeholder="4509 9535 6623 3704" required maxlength="20"/>
                                                                         <span class="input-group-addon"><i class="fa fa-credit-card"></i></span>
                                                                     </div>
                                                                 </div>
                                                             </div>
                                                         </div>
                                                         <div class="row">
-                                                            <div class="col-xs-4 col-md-4">
+                                                            <div class="col-xs-7 col-md-7">
                                                                 <div class="form-group">
                                                                     <label>FECHA DE VENCIMIENTO</label></br>
-                                                                    {{form.expdate}}
+                                                                    <div class="row">
+                                                                        <div class="col-md-6">
+                                                                            <input type="text" id="cardExpirationMonth" data-checkout="cardExpirationMonth" placeholder="12" maxlength="2" class="form-control"/>
+                                                                        </div>
+                                                                        <div class="col-md-6">
+                                                                            <input type="text" id="cardExpirationYear" data-checkout="cardExpirationYear" placeholder="2015" maxlength="4" class="form-control"/>
+                                                                        </div>
+                                                                    </div>
                                                                 </div>
                                                             </div>
-                                                            <div class="col-xs-4 col-md-4">
+                                                            <div class="col-xs-5 col-md-5 pull-right">
                                                                 <div class="form-group">
-                                                                    <label>CODIGO POSTAL</label></br>
-                                                                        <input type="text" class="form-control"  id="id_zip" maxlength="32" name="zip"  placeholder="C.P" required/>
+                                                                    <label>CODIGO DE SEGURIDAD</label>
+                                                                    <input type="text" class="form-control" maxlength="4" id="securityCode" data-checkout="securityCode" placeholder="123" required/>
                                                                 </div>
                                                             </div>
-                                                            <div class="col-xs-4 col-md-4 pull-right">
+                                                        </div>
+                                                        <div class="row">
+                                                            <div class="col-xs-12 col-md-12">
                                                                 <div class="form-group">
-                                                                    <label>CV CODIGO</label>
-                                                                    <input type="text" class="form-control"  id="id_cvv2" maxlength="4" name="cvv2" placeholder="CVC"  required/>
-                                                                    {{form.currencycode}}
+                                                                    <label>NOMBRE EN LA TARJETA</label>
+                                                                    <input type="text" class="form-control"  maxlength="255"  id="cardholderName" data-checkout="cardholderName" placeholder="APRO" required/>
                                                                 </div>
                                                             </div>
                                                         </div>
                                                         <div class="row">
                                                             <div class="col-xs-7 col-md-7">
                                                                 <div class="form-group">
-                                                                    <label>NOMBRE</label>
-                                                                    <input type="text" class="form-control"  id="id_firstname" maxlength="255" name="firstname" placeholder="Gaston" required/>
+                                                                    <label>DOCUMENTO</label></br>
+                                                                    <input type="text" id="docNumber" data-checkout="docNumber" placeholder="12345678" maxlength="15"  class="form-control"/>
                                                                 </div>
                                                             </div>
                                                             <div class="col-xs-5 col-md-5 pull-right">
                                                                 <div class="form-group">
-                                                                    <label>APELLIDO</label>
-                                                                        <input type="text" class="form-control"  id="id_lastname" maxlength="255" name="lastname" placeholder="Zarate" required/>
+                                                                    <label>TIPO DE DOCUMENTO</label>
+                                                                     <select id="docType" data-checkout="docType" class="form-control"></select>
                                                                 </div>
                                                             </div>
                                                         </div>
                                                         <div class="row">
-                                                            <div class="col-xs-7 col-md-7">
+                                                            <div class="col-xs-12 col-md-12">
                                                                 <div class="form-group">
-                                                                    <label>PAIS</label></br>
-                                                                    {{form.countrycode}}
-                                                                </div>
-                                                            </div>
-                                                            <div class="col-xs-5 col-md-5 pull-right">
-                                                                <div class="form-group">
-                                                                    <label>CIUDAD</label>
-                                                                         <input type="text" class="form-control"  id="id_city" maxlength="255" name="city"  placeholder="Capital" required/>
-                                                                </div>
-                                                            </div>
-                                                        </div>
-                                                        <div class="row">
-                                                            <div class="col-xs-7 col-md-7">
-                                                                <div class="form-group">
-                                                                    <label>DIRECCION</label>
-                                                                    <input type="text" class="form-control"   id="id_street" maxlength="255" name="street"  placeholder="Soto 1650" required/>
-                                                                </div>
-                                                            </div>
-                                                            <div class="col-xs-5 col-md-5 pull-right">
-                                                                <div class="form-group">
-                                                                    <label>PROVINCIA</label>
-                                                                        <input type="text" class="form-control"   id="id_state" maxlength="255" name="state" placeholder="Cordoba" required/>
+                                                                    <label>EMAIL</label>
+                                                                    <input id="email" class="form-control" name="email" value="test_user_19653727@testuser.com" type="email" placeholder="Su email"/>
                                                                 </div>
                                                             </div>
                                                         </div>
 
                                                         <div class="row">
                                                             <div class="col-xs-12">
-                                                                <button class="btn btn-primary" type="submit">Pagar!</button>
+                                                                <button class="btn btn-primary" type="submit">COMPRAR</button>
                                                             </div>
                                                         </div>
                                                     </form>
@@ -312,6 +304,99 @@
     // Activate WOW.js plugin for animation on scrol
     new WOW().init();
 
+</script>
+<script>
+    Mercadopago.setPublishableKey("TEST-467805b6-3acc-45cc-a3a5-a3259c89f1fa");
+    Mercadopago.getIdentificationTypes();
+</script>
+<script>
+function addEvent(el, eventName, handler){
+    if (el.addEventListener) {
+           el.addEventListener(eventName, handler);
+    } else {
+        el.attachEvent('on' + eventName, function(){
+          handler.call(el);
+        });
+    }
+};
+
+function getBin() {
+    var ccNumber = document.querySelector('input[data-checkout="cardNumber"]');
+    return ccNumber.value.replace(/[ .-]/g, '').slice(0, 6);
+};
+
+function guessingPaymentMethod(event) {
+    var bin = getBin();
+
+    if (event.type == "keyup") {
+        if (bin.length >= 6) {
+            Mercadopago.getPaymentMethod({
+                "bin": bin
+            }, setPaymentMethodInfo);
+        }
+    } else {
+        setTimeout(function() {
+            if (bin.length >= 6) {
+                Mercadopago.getPaymentMethod({
+                    "bin": bin
+                }, setPaymentMethodInfo);
+            }
+        }, 100);
+    }
+};
+
+function setPaymentMethodInfo(status, response) {
+    if (status == 200) {
+        // do somethings ex: show logo of the payment method
+        var form = document.querySelector('#pay');
+
+        if (document.querySelector("input[name=paymentMethodId]") == null) {
+            var paymentMethod = document.createElement('input');
+            paymentMethod.setAttribute('name', "paymentMethodId");
+            paymentMethod.setAttribute('type', "hidden");
+            paymentMethod.setAttribute('value', response[0].id);
+
+            form.appendChild(paymentMethod);
+        } else {
+            document.querySelector("input[name=paymentMethodId]").value = response[0].id;
+        }
+    }
+};
+
+addEvent(document.querySelector('input[data-checkout="cardNumber"]'), 'keyup', guessingPaymentMethod);
+addEvent(document.querySelector('input[data-checkout="cardNumber"]'), 'change', guessingPaymentMethod);
+</script>
+<script>
+doSubmit = false;
+addEvent(document.querySelector('#pay'),'submit',doPay);
+function doPay(event){
+    event.preventDefault();
+    if(!doSubmit){
+        var $form = document.querySelector('#pay');
+
+        Mercadopago.createToken($form, sdkResponseHandler); // The function "sdkResponseHandler" is defined below
+
+        return false;
+    }
+};
+</script>
+<script>
+function sdkResponseHandler(status, response) {
+    if (status != 200 && status != 201) {
+        alert("verify filled data");
+    }else{
+
+        var form = document.querySelector('#pay');
+
+        var card = document.createElement('input');
+        card.setAttribute('name',"token");
+        card.setAttribute('type',"hidden");
+        card.setAttribute('value',response.id);
+        form.appendChild(card);
+        doSubmit=true;
+        form.submit();
+    }
+};
 </script>
 {% piwik %}
 </body>

@@ -8,6 +8,8 @@ from django.contrib.auth.forms import PasswordResetForm
 admin.autodiscover()
 
 urlpatterns = [
+
+
     url(r'^support/$', login_required(Support),  name="support"),
     url(r'^logout/$', logout, {'next_page': '/'}, name="logout_page"),
     url(r'^signup/$', SignupView.as_view(), name='signup_page'),

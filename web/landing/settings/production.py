@@ -120,3 +120,8 @@ S3DIRECT_DESTINATIONS = {
         'key': create_filename
     },
 }
+
+#Segure
+SECURE_SSL_REDIRECT=True
+SESSION_COOKIE_SECURE=True
+CSRF_COOKIE_SECURE=True

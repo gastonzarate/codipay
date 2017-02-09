@@ -29,13 +29,6 @@ PRODUCTION = os.environ.get("PRODUCTION")=="True"
 AUTH_EMAIL_VERIFICATION = True
 AUTH_USER_MODEL = "accounts.MyUser"
 
-
-#PayPal Config
-PAYPAL_TEST = os.environ.get("PAYPAL_TEST")=="True"
-PAYPAL_WPP_USER = os.environ.get("PAYPAL_WPP_USER")
-PAYPAL_WPP_PASSWORD = os.environ.get("PAYPAL_WPP_PASSWORD")
-PAYPAL_WPP_SIGNATURE = os.environ.get("PAYPAL_WPP_SIGNATURE")
-
 SITE_ID = 1
 
 #Piwik
@@ -61,10 +54,6 @@ INSTALLED_APPS = [
     'home',
     'pay',
     'codeqr',
-    #PayPal IPN
-    'paypal.standard',
-    'paypal.standard.ipn',
-    'paypal.pro',
     #django-analytical
     'analytical',
     # Login social
@@ -150,6 +139,7 @@ USE_TZ = True
 
 # Honor the 'X-Forwarded-Proto' header for request.is_secure()
 SECURE_PROXY_SSL_HEADER = ('HTTP_X_FORWARDED_PROTO', 'https')
+
 
 # Allow all host headers
 ALLOWED_HOSTS = ['*']
