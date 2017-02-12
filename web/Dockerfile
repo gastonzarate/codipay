@@ -1,4 +1,4 @@
-FROM codi0/ubuntu-base:1.9
+FROM codi0/ubuntu-base:1.10
 
 ARG DJANGO_ENV
 

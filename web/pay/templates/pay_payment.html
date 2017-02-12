@@ -125,14 +125,12 @@
                                              <!--</div>-->
                                     <!--</div>-->
                                 <!--</div>-->
+                                <div class="pull-right">
+                                        <img src="https://imgmp.mlstatic.com/org-img/banners/ar/medios/online/575X40.jpg" title="MercadoPago - Medios de pago" alt="MercadoPago - Medios de pago" width="575" height="40"/>
+                                </div>
 
                                 <div class="panel panel-default">
-                                    <div class="panel-heading">
-                                        <div class="pull-right">
-                                            <i class="fa fa-cc-amex text-success"></i>
-                                            <i class="fa fa-cc-mastercard text-warning"></i>
-                                            <i class="fa fa-cc-discover text-danger"></i>
-                                        </div>
+                                    <div class="panel-heading" >
                                         <h5 class="panel-title">
                                             <a data-toggle="collapse in" data-parent="#accordion" href="#collapseTwo">Tarjeta de Credito</a>
                                         </h5>
@@ -153,7 +151,7 @@
                                                         El pago es unico, no se corresponde con una suscripcion anual. El mismo otorga
                                                         acceso premium a nuestra herramienta por el periodo de un año a partir de
                                                         la compra. Luego de este periodo debera abonar nuevamente si desea seguir
-                                                        teniendo acceso premium.
+                                                        teniendo acceso premium..
                                                     </p>
                                                 </div>
                                                 <div class="col-md-8">
@@ -161,6 +159,12 @@
                                                     <form role="form" id="pay" name="pay" method="post" action="">
                                                         {% csrf_token %}
                                                         {% include "home_form_errors.html" %}
+                                                        {% if code %}
+                                                            <div class="alert alert-danger alert-dismissable">
+                                                                <button aria-hidden="true" data-dismiss="alert" class="close" type="button">×</button>
+                                                                {{description}} <a class="alert-link" href="#">{{code}}</a>.
+                                                            </div>
+                                                        {% endif %}
 
                                                         <div class="row">
                                                             <div class="col-xs-12">
@@ -216,11 +220,11 @@
                                                                 </div>
                                                             </div>
                                                         </div>
-                                                        <div class="row">
+                                                        <div class="row hidden-xs hidden-lg hidden-sm hidden-md">
                                                             <div class="col-xs-12 col-md-12">
                                                                 <div class="form-group">
                                                                     <label>EMAIL</label>
-                                                                    <input id="email" class="form-control" name="email" value="test_user_19653727@testuser.com" type="email" placeholder="Su email"/>
+                                                                    <input id="email" class="form-control" name="email" value="{{user.email}}" type="email" placeholder="Su email"/>
                                                                 </div>
                                                             </div>
                                                         </div>
@@ -306,7 +310,7 @@
 
 </script>
 <script>
-    Mercadopago.setPublishableKey("TEST-467805b6-3acc-45cc-a3a5-a3259c89f1fa");
+    Mercadopago.setPublishableKey("{{PUBLIC_KEY_MP}}");
     Mercadopago.getIdentificationTypes();
 </script>
 <script>
@@ -383,7 +387,7 @@ function doPay(event){
 <script>
 function sdkResponseHandler(status, response) {
     if (status != 200 && status != 201) {
-        alert("verify filled data");
+        alert("Verifique la informacion ingresada");
     }else{
 
         var form = document.querySelector('#pay');

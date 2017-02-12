@@ -1,12 +1,14 @@
+from django.core.urlresolvers import reverse
+from django.http import HttpResponseRedirect
 from django.shortcuts import render
 from django.views.decorators.csrf import csrf_exempt
 from django.views.generic import TemplateView
 from home.functions import variablesDashboard
 from accounts.models import Plan
-
 import mercadopago
 import json
-
+from pay.models import Customer
+import os
 
 class HomePayView(TemplateView):
     template_name = 'pay_plans.html'
@@ -19,24 +21,44 @@ class HomePayView(TemplateView):
         return context
 
 
-
-
-@csrf_exempt
 def buy_my_item(request):
-    mp = mercadopago.MP("TEST-3761354172957919-012118-169105b73ddca5dcc714f2e79c96e5e4__LA_LD__-128936919")
-    payment = mp.post("/v1/payments", {
-        "transaction_amount": 1,
-        "token": request.POST.get('token',''),
-        "description": "Crece",
-        "installments": 1,
-        "payment_method_id": "visa",
-        "payer": {
-            "email": "test_user_19653727@testuser.com"
-        }
-    });
-    json.dumps(payment, indent=4)
 
-    return render(request,'pay_payment.html')
+    code = None
+    description = None
+    user = request.user
+    if request.POST.get('token',''):
+        mp = mercadopago.MP(os.environ.get('ACCESS_TOKEN_MP'))
+
+        dic = {
+            "transaction_amount": 1,
+            "token": request.POST.get('token',''),
+            "installments": 1,
+            "description": "Crece",
+            "payment_method_id": request.POST.get('paymentMethodId',''),
+            "payer": {
+                "email": user.email
+            },
+            "external_reference": user.username,
+            "statement_descriptor": "CODIPAY - Año Premium",
+        }
+        payment = mp.post("/v1/payments", dic )
+        json.dumps(payment, indent=4)
+
+        if payment['status'] != 401:
+            code = payment['response']['cause'][0]['code']
+            description = payment['response']['cause'][0]['description']
+
+            if code == 200:
+                request.user.plan = Plan.objects.get(name="Crece")
+                customer = Customer(user=request.user)
+                customer.save()
+                return HttpResponseRedirect(reverse('pay_return_url_premium'))
+        else:
+            code=401
+            description = payment['response']['message']
+            assert False
+
+    return render(request,'pay_payment.html',{'code':code,'description':description,'PUBLIC_KEY_MP': os.environ.get('PUBLIC_KEY_MP')})
 
 
 @csrf_exempt

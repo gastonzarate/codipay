@@ -87,7 +87,6 @@ class LoginView(FormView):
     form_class = LoginForm
 
     def get(self, request,**kwargs):
-
         user = request.user
         if user.is_authenticated():
 
