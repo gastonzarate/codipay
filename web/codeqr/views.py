@@ -57,6 +57,7 @@ class CouponView(TemplateView):
 
         # Code custom here
         promotion = Promotion.objects.get(id=self.request.GET.get('id_promotion',''))
+        context['id_promotion'] = promotion.id
         context['coupons'] = CouponPromotion.objects.filter(promotion=promotion)
         extension = '/codeqr/%i/%i/' % (promotion.commerce.id, promotion.id)
         context['url_complet'] = 'www.codypay.co' + extension
@@ -332,6 +333,30 @@ def ClientsDownloadCsv(request):
     promotion = []
     for com in commerce:
         promotion += Promotion.objects.filter(commerce=com)
+
+    coupons = []
+    for pro in promotion:
+        coupons += CouponPromotion.objects.filter(promotion=pro)
+
+    dic_clientes = {}
+    # Creamos el objeto Httpresponse con la cabecera CSV apropiada.
+    response = HttpResponse(content_type='text/csv')
+    response['Content-Disposition'] = 'attachment; filename=clientes.csv'
+
+    # Creamos un escritor CSV usando a HttpResponse como "fichero"
+    writer = csv.writer(response)
+    writer.writerow(['Email', 'Cliente'])
+    for coup in coupons:
+
+        if coup.email not in dic_clientes:
+            dic_clientes[coup.email] = [coup.name]
+            writer.writerow([coup.email, coup.name])
+
+    return response
+
+def ClientsPromotionDownloadCsv(request,id_promotion):
+
+    promotion = Promotion.objects.filter(id=id_promotion)
 
     coupons = []
     for pro in promotion:

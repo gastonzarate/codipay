@@ -31,32 +31,32 @@ def buy_my_item(request):
 
         dic = {
             "transaction_amount": 1,
-            "token": request.POST.get('token',''),
+            "token": "%s" %request.POST.get('token',''),
             "installments": 1,
             "description": "Crece",
             "payment_method_id": request.POST.get('paymentMethodId',''),
             "payer": {
-                "email": user.email
+                "email": "codicero@gmail.com"
             },
             "external_reference": user.username,
             "statement_descriptor": "CODIPAY - Año Premium",
+            "currency_id": "USD",
         }
         payment = mp.post("/v1/payments", dic )
         json.dumps(payment, indent=4)
 
-        if payment['status'] != 401:
-            code = payment['response']['cause'][0]['code']
-            description = payment['response']['cause'][0]['description']
-
-            if code == 200:
+        if payment['status'] == 201:
+            if payment['response']['status'] == 'approved':
                 request.user.plan = Plan.objects.get(name="Crece")
                 customer = Customer(user=request.user)
                 customer.save()
                 return HttpResponseRedirect(reverse('pay_return_url_premium'))
+            else:
+                description = payment['response']['status']
+                code = 201
         else:
-            code=401
-            description = payment['response']['message']
-            assert False
+            code = payment['response']['cause'][0]['code']
+            description = payment['response']['cause'][0]['description']
 
     return render(request,'pay_payment.html',{'code':code,'description':description,'PUBLIC_KEY_MP': os.environ.get('PUBLIC_KEY_MP')})
 

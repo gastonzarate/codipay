@@ -9,6 +9,16 @@
                     <div class="ibox">
                         <div class="ibox-content">
                             <h2>Mis Clientes</h2>
+                            <div class="ibox-tools">
+                                <a href="mailto:{% for coupon in coupons%}{{coupon.email}},{% endfor %}">
+                                    Enviar Email
+                                </a>
+                                |
+                                <a href="{% url 'codeqr_promotion_csv' id_promotion=id_promotion %}" >
+                                    Descargar CSV <i class="fa fa-download"></i>
+                                </a>
+                            </div>
+
                             <div class="clients-list">
                             <ul class="nav nav-tabs">
                                 <li class=""><a data-toggle="tab" href="#tab-1"><i class="fa fa-user"></i> Clientes</a></li>
