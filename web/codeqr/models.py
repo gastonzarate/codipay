@@ -99,6 +99,9 @@ class Promotion(models.Model):
     def __str__(self):
         return self.promotion
 
+    def get_hex(self):
+        return hex(self.id+1000)[2:]
+
 
 
 class CouponPromotion(models.Model):

@@ -16,6 +16,7 @@ Including another URLconf
 from django.conf.urls import url,include
 from django.contrib import admin
 from django.views.generic import TemplateView
+from codeqr.views import PromotionCouponForm
 
 urlpatterns = [
     url(r'^.well-known/acme-challenge/apleiLjuTLpQoQDhrIjpvsI0vwD1AvYXWQWiJyQt15Q/$', TemplateView.as_view(template_name='home_ssl.html')),
@@ -29,6 +30,7 @@ urlpatterns = [
     url(r'^codeqr/', include('codeqr.urls')),
     # Aws
     url(r'^s3direct/', include('s3direct.urls')),
+    url(r'^([a-f0-9]{1,1000000})/$', PromotionCouponForm, name='codeqr_promotion_client'),
     # App Home
     url(r'^$', TemplateView.as_view(template_name='index.html'), name='index'),
     url(r'^',  include('home.urls')),

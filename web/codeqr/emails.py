@@ -22,9 +22,8 @@ def email_free(coupon,commerce):
     send_email_hola(email=coupon.email,subject=subject,message=message,message_html=message_html)
 
 def email_promotion_new(promotion):
-    extension = '/codeqr/%i/%i/' % (promotion.commerce.id, promotion.id)
     context = {'name': promotion.commerce.user.get_first_name(), 'promotion_name': promotion.promotion,
-             'url': 'http://www.codipay.co' + extension, 'url_promotion': 'http://www.codipay.co'+ reverse('codeqr_promotion')}
+             'url': 'http://www.codipay.co/%s' + promotion.get_hex(), 'url_promotion': 'http://www.codipay.co'+ reverse('codeqr_promotion')}
 
     message_html = get_template("email/codeqr_creation_program.html").render(context)
     message = get_template("email/codeqr_creation_program.txt").render(context)

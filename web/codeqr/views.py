@@ -1,12 +1,9 @@
 import csv
-
 from django.core.urlresolvers import reverse
 from django.http import Http404
 from django.http import HttpResponse
 from django.http import HttpResponseRedirect
 from django.shortcuts import render
-from django.template import Context
-from django.template.loader import get_template
 from django.views.generic import TemplateView, FormView
 from datetime import *
 
@@ -15,8 +12,6 @@ from codeqr.forms import *
 from home.functions import variablesDashboard
 from codeqr.models import Commerce,Promotion,Active,Finished,Obtained,Used,CouponPromotion,LimitCustomer
 
-from urllib.parse import urlencode, quote_plus
-from urllib.request import urlopen
 
 class CommerceView(TemplateView):
     template_name = 'codeqr_commerce.html'
@@ -40,9 +35,7 @@ class PromotionView(TemplateView):
         #Code custom here
         commerce = Commerce.objects.get(id=self.request.GET.get('id_commerce', ''))
         context['promotions'] = Promotion.objects.filter(commerce=commerce)
-        extension = '/codeqr/%i/' % (commerce.id)
-        context['url'] = extension
-        context['url_complet'] = 'www.codipay.co' + extension
+        context['url_complet'] = 'codipay.co'
 
         return context
 
@@ -59,8 +52,7 @@ class CouponView(TemplateView):
         promotion = Promotion.objects.get(id=self.request.GET.get('id_promotion',''))
         context['id_promotion'] = promotion.id
         context['coupons'] = CouponPromotion.objects.filter(promotion=promotion)
-        extension = '/codeqr/%i/%i/' % (promotion.commerce.id, promotion.id)
-        context['url_complet'] = 'www.codypay.co' + extension
+        context['url_complet'] = 'codypay.co/%s' %promotion.get_hex()
         return context
 
 
@@ -231,9 +223,10 @@ def PromotionEditForm(request,id_commerce,id_promotion):
     return render(request,'codeqr_promotion_new.html',context)
 
 
-def PromotionCouponForm(request,id_commerce,id_promotion):
-    commerce = Commerce.objects.get(id=id_commerce)
-    promotion = Promotion.objects.get(commerce=commerce,id=id_promotion)
+def PromotionCouponForm(request,id_promotion_hex):
+    id_promotion = int("0x%s"%id_promotion_hex, 16)-1000
+    promotion = Promotion.objects.get(id=id_promotion)
+    commerce = promotion.commerce
     if promotion.status.isActive():
         if request.method == 'POST':
             form = CouponPromotiontForm(request.POST)
@@ -275,24 +268,14 @@ class PreviewPromotionView(TemplateView):
 
         id_commerce = promotion.commerce.id
 
-        extension = '/codeqr/%i/%i/' %(id_commerce,id_promotion)
         context['url_obtained'] = '/codeqr/promotion/%i/%i/' % (id_commerce, id_promotion)
-        context['url'] = extension
-        context['url_complet'] = 'www.codipay.co' + extension
+        context['url'] = promotion.get_hex()
+        context['url_complet'] = 'codipay.co/%s' % promotion.get_hex()
         context['id_commerce'] = id_commerce
         context['id_promotion'] = id_promotion
 
         return context
 
-def shorten_url(url):
-
-    access_key = 'R_337d0afbe648458b86184a4a7efb05ca'
-    long_url = quote_plus(url)
-    endpoint = 'https://api-ssl.bitly.com/v3/shorten?access_token={0}&longUrl={1}&format=txt'
-    req = quote_plus(endpoint.format(access_key, long_url))
-    short_url = urlopen(req).read()
-    assert False
-    return short_url
 
 def PromotionCouponObtained(request,id_commerce,id_promotion):
 
@@ -395,7 +378,7 @@ class PromotionAllView(TemplateView):
 
         extension = '/codeqr/'
         context['url'] = extension
-        context['url_complet'] = 'www.codipay.co' + extension
+        context['url_complet'] = 'codipay.co/'
 
         context['commerce'] = commerce
         context['promotions'] = promotion
