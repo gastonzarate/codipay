@@ -21,7 +21,9 @@ class PerfilView(FormView):
 
         context = variablesDashboard(context, user)
 
-        context['form'] = MyUserForm(instance=user)
+        if not context['form'].errors:
+            context['form'] = MyUserForm(instance=user)
+
         return context
 
     def form_valid(self, form):
@@ -32,7 +34,7 @@ class PerfilView(FormView):
         user.photo = form.cleaned_data['photo']
 
         email = form.cleaned_data['email']
-        if email !=None or user.email != email :
+        if email !=None and user.email != email :
             user = MyUser.objects.filter(email=email)
             code = 0
             if len(user) == 0:
@@ -43,7 +45,7 @@ class PerfilView(FormView):
                 email_verify_password(code, user)
 
             else:
-                form.add_error(msg="El email ya se encuentra registrado", field="email")
+                form.add_error("email","El email ya se encuentra registrado")
                 return super(PerfilView, self).form_invalid(form)
         user.save()
         return super(PerfilView, self).form_valid(form)
