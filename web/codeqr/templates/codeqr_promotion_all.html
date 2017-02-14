@@ -1,11 +1,18 @@
 {% extends "home_index.html" %}
+{% load staticfiles %}
+
+
+{% block head %}
+    {{block.super}}
+    <script src="{% static 'js/promotion_confirm.js' %}"></script>
+{% endblock %}
 
 
 {% block contenido %}
 
 	<div class="wrapper wrapper-content  animated fadeInRight">
             <div class="row">
-                <div class="col-sm-8">
+                <div class="col-sm-12">
                     <div class="ibox">
                         <div class="ibox-content">
                             <h2>Mis Promociones</h2>
@@ -23,49 +30,10 @@
 
                                                 {% for pro in promotions%}
                                                 <tr>
-                                                    <td><a  {% if pro.status.isFinished %}
-                                                                href="{% url 'codeqr_promotion_new' %}/{{pro.commerce.id}}/{{pro.id}}
-                                                            {% endif %}"
-                                                           class="client-link
-                                                           {% if pro.status.isActive %}
-                                                                edit-promotion
-                                                            {% endif %}">{{pro.promotion}}</a></td>
-                                                    <td class="client-status">{{pro.status}}</td>
+                                                    {% include 'codeqr_promotion_list_column.html' %}
                                                     <td class="client-status">{{pro.commerce}}</td>
-                                                    <td class="client-status">
-                                                        <a download="MicodigoQR.png"
-                                                           href="http://chart.apis.google.com/chart?cht=qr&amp;chs=300x300&amp;chl={{url_complet}}{{pro.get_hex}}&amp;chld=H|0">
-                                                            <i class="fa fa-download"></i>
-                                                        </a>
-                                                    </td>
-                                                    <td class="client-status"><a href="/{{pro.get_hex}}" target="_blank">Ver</a></td>
-                                                    <td>
-                                                        <a href="{% url 'codeqr_coupon' %}?id_promotion={{pro.id}}">
-                                                            <span class="label label-primary">
-                                                                Ver Mis Clientes
-                                                            </span>
-                                                        </a>
-                                                    </td>
-                                                    <td>
-                                                        {% if pro.status.isActive %}
-                                                        <a href="{% url 'codeqr_promotion_finished' %}?id_promotion={{pro.id}}" >
-                                                                <span class="label label-danger">
-                                                                    Finalizar
-                                                                </span>
-                                                        </a>
-                                                        {% else %}
-                                                        <a href="{% url 'codeqr_promotion_active' %}?id_promotion={{pro.id}}" >
-                                                                <span class="label label-success">
-                                                                    Activar
-                                                                </span>
-                                                        </a>
-                                                        {% endif %}
-                                                    </td>
-                                                    <td>
-                                                        <a href="{% url 'codeqr_promotion_deleted' %}?id_promotion={{pro.id}}" id="eliminar">
-                                                            <i class="fa fa-times-circle"></i>
-                                                        </a>
-                                                    </td>
+                                                    {% include 'codeqr_promotion_list_column_2.html' %}
+
                                                 </tr>
                                                 {% endfor %}
 

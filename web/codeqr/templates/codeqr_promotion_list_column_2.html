@@ -1,0 +1,39 @@
+{% if  pro.status.isActive %}
+<td class="client-status">
+    <a download="MicodigoQR.png"
+       href="http://chart.apis.google.com/chart?cht=qr&amp;chs=300x300&amp;chl={{url_complet}}{{pro.get_hex}}&amp;chld=H|0">
+        <i class="fa fa-download"></i>
+    </a>
+</td>
+<td class="client-status"><a href="/{{pro.get_hex}}" target="_blank">Ver</a></td>
+{% else %}
+    <td>-</td>
+    <td>-</td>
+{% endif %}
+<td>
+    <a href="{% url 'codeqr_coupon' %}?id_promotion={{pro.id}}">
+        <span class="label label-primary">
+            Ver Mis Clientes
+        </span>
+    </a>
+</td>
+<td>
+    {% if pro.status.isActive %}
+    <a href="{% url 'codeqr_promotion_finished' %}?id_promotion={{pro.id}}" >
+            <span class="label label-danger">
+                Finalizar
+            </span>
+    </a>
+    {% else %}
+    <a href="{% url 'codeqr_promotion_active' %}?id_promotion={{pro.id}}" >
+            <span class="label label-success">
+                Activar
+            </span>
+    </a>
+    {% endif %}
+</td>
+<td>
+    <a href="{% url 'codeqr_promotion_deleted' %}?id_promotion={{pro.id}}" class="eliminar">
+        <i class="fa fa-times-circle"></i>
+    </a>
+</td>

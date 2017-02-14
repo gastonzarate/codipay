@@ -51,6 +51,7 @@ class CouponView(TemplateView):
         # Code custom here
         promotion = Promotion.objects.get(id=self.request.GET.get('id_promotion',''))
         context['id_promotion'] = promotion.id
+        context['name_promotion'] = promotion.promotion
         context['coupons'] = CouponPromotion.objects.filter(promotion=promotion)
         context['url_complet'] = 'codypay.co/%s' %promotion.get_hex()
         return context

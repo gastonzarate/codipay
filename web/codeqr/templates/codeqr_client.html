@@ -1,71 +1,68 @@
 {% extends "home_index.html" %}
 
-
 {% block contenido %}
 
-	<div class="wrapper wrapper-content  animated fadeInRight">
-            <div class="row">
-                <div class="col-sm-8">
-                    <div class="ibox">
-                        <div class="ibox-content">
-                            <h2>Mis Clientes</h2>
-                            <div class="ibox-tools">
-                                <a href="mailto:{% for coupon in coupons%}{{coupon.email}},{% endfor %}">
-                                    Enviar Email
-                                </a>
-                                |
-                                <a href="{% url 'codeqr_promotion_csv' id_promotion=id_promotion %}" >
-                                    Descargar CSV <i class="fa fa-download"></i>
-                                </a>
-                            </div>
+<div class="wrapper wrapper-content  animated fadeInRight">
+    <div class="row">
+        <div class="col-sm-12">
+            <div class="ibox">
+                <div class="ibox-content">
+                    <h2>Clientes de {{name_promotion}}</h2>
+                    <div class="ibox-tools">
+                        <a href="mailto:{% for coupon in coupons%}{{coupon.email}},{% endfor %}">
+                            Enviar Email
+                        </a>
+                        |
+                        <a href="{% url 'codeqr_promotion_csv' id_promotion=id_promotion %}" >
+                            Descargar CSV <i class="fa fa-download"></i>
+                        </a>
+                    </div>
 
-                            <div class="clients-list">
-                            <ul class="nav nav-tabs">
-                                <li class=""><a data-toggle="tab" href="#tab-1"><i class="fa fa-user"></i> Clientes</a></li>
-                            </ul>
-                            <div class="tab-content">
-                                <div id="tab-1" class="tab-pane active">
-                                    <div class="full-height-scroll">
-                                        <div class="table-responsive">
-                                            <table class="table table-striped table-hover">
-                                            {% if coupons %}
-                                                <tbody>
-                                                {% for coupon in coupons%}
-                                                <tr>
-                                                    <td><a data-toggle="tab" href="#company-2" class="client-link">{{coupon.email}}</a></td>
-                                                    <td class="client-status">{{coupon.name}}</td>
-                                                    <td class="client-status">{{coupon.date}}</td>
-                                                    <td class="client-status">
-                                                    {% if coupon.status.isObtained %}
-                                                        <span class="label label-warning">{{coupon.status}}</span>
-                                                    {% else %}
-                                                        <span class="label label-primary">{{coupon.status}}</span>
-                                                    {% endif %}
-                                                    </td>
-                                                </tr>
-                                                {% endfor %}
-                                                
-                                                </tbody>
-                                            {% else %}
-                                                <a download="MicodigoQR.png"
-                                                   href="http://chart.apis.google.com/chart?cht=qr&amp;chs=300x300&amp;chl={{url_complet}}&amp;chld=H|0">
-                                                    <p>Aun no tienes clientes. Prueba descargando el CodigoQR desde este link, y
-                                                    ofreciendolo  a tus Clientes.</p>
-                                                </a>
+                    <div class="clients-list">
+                        <ul class="nav nav-tabs">
+                            <li class=""><a data-toggle="tab" href="#tab-1"><i class="fa fa-user"></i> Clientes</a></li>
+                        </ul>
+                        <div class="tab-content">
+                            <div id="tab-1" class="tab-pane active">
+                                <div class="full-height-scroll">
+                                    <div class="table-responsive">
+                                        <table class="table table-striped table-hover">
+                                        {% if coupons %}
+                                            <tbody>
+                                            {% for coupon in coupons%}
+                                            <tr>
+                                                <td><a data-toggle="tab" href="#company-2" class="client-link">{{coupon.email}}</a></td>
+                                                <td class="client-status">{{coupon.name}}</td>
+                                                <td class="client-status">{{coupon.date}}</td>
+                                                <td class="client-status">
+                                                {% if coupon.status.isObtained %}
+                                                    <span class="label label-warning">{{coupon.status}}</span>
+                                                {% else %}
+                                                    <span class="label label-primary">{{coupon.status}}</span>
+                                                {% endif %}
+                                                </td>
+                                            </tr>
+                                            {% endfor %}
 
-                                            {% endif %}
-                                            </table>
-                                        </div>
+                                            </tbody>
+                                        {% else %}
+                                            <a download="MicodigoQR.png"
+                                               href="http://chart.apis.google.com/chart?cht=qr&amp;chs=300x300&amp;chl={{url_complet}}&amp;chld=H|0">
+                                                <p>Aun no tienes clientes. Prueba descargando el CodigoQR desde este link, y
+                                                ofreciendolo  a tus Clientes.</p>
+                                            </a>
+
+                                        {% endif %}
+                                        </table>
                                     </div>
                                 </div>
-
-                                
-                            </div>
-
                             </div>
                         </div>
                     </div>
                 </div>
-
+            </div>
+        </div>
+    </div>
+</div>
 
 {% endblock %}

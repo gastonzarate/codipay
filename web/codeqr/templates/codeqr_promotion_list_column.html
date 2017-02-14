@@ -1,0 +1,8 @@
+<td><a  {% if pro.status.isFinished %}
+        href="{% url 'codeqr_promotion_new' %}/{{pro.commerce.id}}/{{pro.id}}
+    {% endif %}"
+   class="client-link
+   {% if pro.status.isActive %}
+        edit-promotion
+    {% endif %}">{{pro.promotion}}</a></td>
+<td class="client-status">{{pro.status}}</td>
