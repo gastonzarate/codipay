@@ -36,7 +36,7 @@
                             {% if exist_commerce %}
                             <form method="post" class="form-horizontal" action="
                             {% if edit %}
-                                {% url 'codeqr_promotion_new' %}/{{id_commerce}}/{{id_promotion}}
+                                {% url 'codeqr_promotion_new' %}{{id_commerce}}/{{id_promotion}}
                             {% else %}
                                 {% url 'codeqr_promotion_new' %}
                             {% endif %}

@@ -93,7 +93,7 @@ class Promotion(models.Model):
     def get_logo_url(self):
         if not self.logo or not hasattr(self.logo, 'url'):
             '''Default image logo'''
-            return '/static/Images/Logo_Final_Codi.png'
+            return '/static/Images/Logo_Final_Codi.jpg'
         return self.logo.url
 
     def __str__(self):

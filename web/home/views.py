@@ -34,7 +34,7 @@ class SignupView(FormView):
         else:
             user=user[0]
             if not user.verify_email:
-                form.add_error(msg="El email ya se encuentra registrado",field="email")
+                form.add_error("email","El email ya se encuentra registrado")
                 return super(SignupView, self).form_invalid(form)
             else:
                 code = CodeValidator.objects.filter(user=user)
@@ -71,7 +71,7 @@ class SignupTrialView(FormView):
         else:
             user=user[0]
             if not user.verify_email:
-                form.add_error(msg="El email ya se encuentra registrado",field="email")
+                form.add_error("email","El email ya se encuentra registrado")
                 return super(SignupTrialView, self).form_invalid(form)
             else:
                 code = CodeValidator.objects.filter(user=user)
@@ -168,7 +168,7 @@ class LoginView(FormView):
 
         else:
             # Return an 'invalid login' error message.
-            form.add_error(msg="El email o password son invalidos", field="email")
+            form.add_error("email","El email o password son invalidos")
             return self.form_invalid(form)
 
         return super(LoginView, self).form_valid(form)
