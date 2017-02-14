@@ -1,8 +1,9 @@
 from __future__ import absolute_import
 from django.contrib.auth import authenticate, login, logout
-from django.core.checks import Error
 from django.shortcuts import render
-from accounts.models import MyUser, CodeValidator, _generate_code
+from django.utils.timezone import now
+
+from accounts.models import MyUser, CodeValidator, _generate_code, Plan
 from django.core.urlresolvers import reverse
 from django.http import HttpResponseRedirect
 from django.views.generic import TemplateView
@@ -11,7 +12,7 @@ from django.views.generic.edit import FormView
 from home.emails import email_verify_password, email_welcome, email_contact_technical, \
     email_contact_commercial
 from home.functions import variablesDashboard
-from home.models import Contact
+from pay.models import Customer
 from .forms import SignupForm, LoginForm, SupportForm
 
 
@@ -48,6 +49,65 @@ class SignupView(FormView):
 
     def get_success_url(self):
         return reverse('signup_email_sent_page')
+
+class SignupTrialView(FormView):
+    template_name = 'home_signup_trial.html'
+    form_class = SignupForm
+
+    def form_valid(self, form):
+        first_name = form.cleaned_data['first_name']
+        email = form.cleaned_data['email']
+        password = form.cleaned_data['password']
+
+        user = MyUser.objects.filter(email=email)
+        code = 0
+        if len(user)==0:
+            customer = Customer(days=14)
+            customer.save()
+            user = MyUser.objects.create_user(email=email,password=password,first_name=first_name,username=email,
+                                              verify_email= False,plan=Plan.objects.get(name="Crece"),customer=customer)
+            customer.user=user
+            customer.save()
+        else:
+            user=user[0]
+            if not user.verify_email:
+                form.add_error(msg="El email ya se encuentra registrado",field="email")
+                return super(SignupTrialView, self).form_invalid(form)
+            else:
+                code = CodeValidator.objects.filter(user=user)
+                code.delete()
+
+        code = CodeValidator(code=_generate_code(), user=user)
+        code.save()
+
+        email_verify_password(code,user)
+
+        return super(SignupTrialView, self).form_valid(form)
+
+    def get_success_url(self):
+        return reverse('signup_email_sent_page')
+
+
+def TrialSocial(request):
+    user = request.user
+
+    today = now()
+    date_joined = user.date_joined
+
+    y = date_joined.year
+    m = date_joined.month
+    y2 = today.year
+    m2=today.month
+
+    if y == y2 and m == m2:
+        customer = Customer(days=14,user=user)
+        customer.save()
+        user.set_plan_premium()
+        user.customer = customer
+        user.save()
+
+    return HttpResponseRedirect(reverse('codeqr_metrics'))
+
 
 class SignupEmailSentView(TemplateView):
     template_name = 'home_signup_email_sent.html'

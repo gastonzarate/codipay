@@ -12,6 +12,8 @@ urlpatterns = [
 
     url(r'^support/$', login_required(Support),  name="support"),
     url(r'^logout/$', logout, {'next_page': '/'}, name="logout_page"),
+    url(r'^signup/trial/social/$', login_required(TrialSocial), name='signup_page_trial_social'),
+    url(r'^signup/trial/$', SignupTrialView.as_view(), name='signup_page_trial'),
     url(r'^signup/$', SignupView.as_view(), name='signup_page'),
     url(r'^terms/and/privacity/$', TermsAndPrivacityView.as_view(), name='terms_and_privacity'),
     url(r'^signup/email_sent/$', SignupEmailSentView.as_view(), name='signup_email_sent_page'),

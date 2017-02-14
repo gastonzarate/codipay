@@ -1,0 +1,8 @@
+{% extends 'home_signup.html'%}
+
+{% block next_linkedin %}{% url 'signup_page_trial_social' %}{% endblock %}
+{% block next_google %}{% url 'signup_page_trial_social' %}{% endblock %}
+{% block next_facebook %}{% url 'signup_page_trial_social' %}{% endblock %}
+{% block next_twitter %}{% url 'signup_page_trial_social' %}{% endblock %}
+
+{% block form_action %}{% url 'signup_page_trial' %}{% endblock %}

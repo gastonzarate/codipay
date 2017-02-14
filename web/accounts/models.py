@@ -10,6 +10,7 @@ from django.utils import timezone
 from s3direct.fields import S3DirectField
 
 from home.emails import email_welcome
+from pay.models import Customer
 
 
 def _generate_code():
@@ -28,7 +29,8 @@ class Plan(models.Model):
         return self.name
 
 class UserManager(BaseUserManager):
-    def _create_user(self, username, email, password, is_staff, is_superuser, **extra_fields):
+    def _create_user(self, username, email, password, is_staff, is_superuser,plan=Plan.objects.get(name="Prueba"), **extra_fields):
+
         now = timezone.now()
         if not username:
             raise ValueError(_('El email es necesario'))
@@ -36,6 +38,7 @@ class UserManager(BaseUserManager):
         user = self.model(username=username, email=email,
                           is_staff=is_staff, is_active=True,
                           is_superuser=is_superuser, last_login=now,
+                          plan=plan,
                           date_joined=now, **extra_fields)
         user.set_password(password)
         user.save(using=self._db)
@@ -84,6 +87,7 @@ class MyUser(AbstractBaseUser, PermissionsMixin):
     photo = S3DirectField(dest='codipay', blank=True,null=True)
     plan = models.ForeignKey(Plan, null=True, blank=True)
     verify_email = models.NullBooleanField(default=True,blank=True,null=True)
+    customer = models.OneToOneField(Customer,blank=True,null=True)
 
 
     USERNAME_FIELD = 'username'
@@ -130,6 +134,12 @@ class MyUser(AbstractBaseUser, PermissionsMixin):
         self.is_active = True
         self.save(force_update=True,update_fields=['verify_email','is_active'])
         return self
+
+    def set_plan_prueba(self):
+        self.plan = Plan.objects.get(name="Prueba")
+
+    def set_plan_premium(self):
+        self.plan = Plan.objects.get(name="Crece")
 
 class CodeValidator(models.Model):
     code = models.CharField(max_length=40, primary_key=True)

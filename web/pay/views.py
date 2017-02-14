@@ -30,7 +30,7 @@ def buy_my_item(request):
         mp = mercadopago.MP(os.environ.get('ACCESS_TOKEN_MP'))
 
         dic = {
-            "transaction_amount": 1,
+            "transaction_amount": 47*float(os.environ.get('DOLAR')),
             "token": "%s" %request.POST.get('token',''),
             "installments": 1,
             "description": "Crece",
@@ -40,16 +40,17 @@ def buy_my_item(request):
             },
             "external_reference": user.username,
             "statement_descriptor": "CODIPAY - Año Premium",
-            "currency_id": "USD",
         }
         payment = mp.post("/v1/payments", dic )
         json.dumps(payment, indent=4)
 
         if payment['status'] == 201:
             if payment['response']['status'] == 'approved':
-                request.user.plan = Plan.objects.get(name="Crece")
-                customer = Customer(user=request.user)
+                customer = Customer(user=user)
                 customer.save()
+                user.plan = Plan.objects.get(name="Crece")
+                user.customer = customer
+                user.save()
                 return HttpResponseRedirect(reverse('pay_return_url_premium'))
             else:
                 description = payment['response']['status']
@@ -63,12 +64,12 @@ def buy_my_item(request):
 
 @csrf_exempt
 def return_url_premium(request):
-    return render(request,'pay_premium_ok',{})
+    return render(request,'pay_premium_ok.html',{})
 
 
 @csrf_exempt
 def cancel_return_premium(request):
-    return render(request,'pay_plans',{})
+    return render(request,'pay_plans.html',{})
 
 
 

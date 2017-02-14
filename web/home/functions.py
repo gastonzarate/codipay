@@ -3,6 +3,10 @@ from django.http import HttpResponseRedirect
 
 
 def variablesDashboard(context,user):
+    if user.customer != None and user.customer.is_finish():
+        user.set_plan_prueba()
+        user.save()
+
     context['nombre_completo'] = user.get_full_name()
     context['nombre'] = user.get_first_name()
     context['foto'] = user.photo_url()

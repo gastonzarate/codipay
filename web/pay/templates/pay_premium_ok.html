@@ -27,7 +27,7 @@
 
         <div class="error-desc">
             
-        {% if isactive %}
+        {% if user.is_active %}
 
         <div class="error-desc">
             Ahora ya puedes empezar a disfrutar de todas las funcionalidades de Codipay </br>
@@ -37,8 +37,8 @@
         {% else %}
             
         <div class="error-desc">
-            Ingresa ahora mismo a tu correo electronico para confirmar tu cuenta y asi poder disfrutar de todas las funcionalidades de Codipay </br>
-            <a href="index.html" class="btn btn-primary m-t">Ingresar</a>
+            Verifica tu correo electronico para confirmar tu cuenta y asi poder disfrutar de todas las funcionalidades de Codipay </br>
+            <a href="{% url 'login_page' %}" class="btn btn-primary m-t">Ingresar</a>
         </div>
         {% endif %}
         </div>
