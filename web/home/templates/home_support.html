@@ -19,6 +19,14 @@
                     <form method="post" class="form-horizontal" action="{% url 'support' %}" enctype="multipart/form-data">
                         <div id="principal">
                             {% csrf_token %}
+                            {% if consult_send %}
+                            <div class="ibox-content">
+                                <div class="alert alert-success alert-dismissable">
+                                    <button aria-hidden="true" data-dismiss="alert" class="close" type="button">×</button>
+                                    El mensaje ha sido enviado. En un periodo maximo de 72hs nos comunicaremos contigo.
+                                </div>
+                            </div>
+                            {% endif %}
                             <div class="hr-line-dashed"></div>
                             <div class="form-group"><label class="col-sm-2 control-label">Tipo</label>
                                 <div class="col-sm-10">{{form.motive}}</div>
@@ -53,71 +61,10 @@
                                 <button class="btn btn-primary" type="submit">Enviar</button>
                             </div>
                         </div>
-                        <!--
-                        {% if coupon_check %}
-                            <div class="ibox-content">
-                                <div class="alert alert-success alert-dismissable">
-                                    <button aria-hidden="true" data-dismiss="alert" class="close" type="button">×</button>
-                                    El cupón es valido.
-                                </div>
-                            </div>
-                        {% endif %}
-                        {% if coupon_not_check %}
-                            <div class="alert alert-danger alert-dismissable">
-                                <button aria-hidden="true" data-dismiss="alert" class="close" type="button">×</button>
-                                El cupón no es válido.
-                            </div>
-                        {% endif %}
-                        {% if coupon_used %}
-                            <div class="alert alert-warning alert-dismissable">
-                                <button aria-hidden="true" data-dismiss="alert" class="close" type="button">×</button>
-                                El cupón ya ha sido utilizado.
-                            </div>
-                        {% endif %}
-                        {% if limit_coupon %}
-                            <div class="alert alert-danger alert-dismissable">
-                                <button aria-hidden="true" data-dismiss="alert" class="close" type="button">×</button>
-                                Ha llegado al limite de clientes para tu plan.<a class="alert-link" href="{% url 'pay_plans' %}">Ver Planes.</a>
-                            </div>
-                        {% endif %}
-                        -->
                     </form>
                 </div>
             </div>
         </div>
     </div>
-
-<script>
-    $(document).ready(function() {
-        $("#id_commerce").on("change", getPromotions);
-        getPromotions();
-
-    });
-
-        function getPromotions() {
-            var commerceId = $("#id_commerce").val();
-            if (commerceId) {
-                // Eliminamos las opciones anteriores del select
-                $("#id_promotion").html("");
-                var request = $.ajax({
-                    type: "GET",
-                    url: "{% url 'get_promotions' %}",
-                    data: {
-                        "commerce_id": commerceId,
-                    },
-                });
-                request.done(function(response) {
-                    // Agregamos los resultados al select
-                    $("#id_promotion").html(response.promotions);
-                    $("#id_promotion").trigger("change");
-                });
-            } else {
-                $("#id_promotion").html("<option value='' selected='selected'>---------</option>");
-                $("#id_promotion").trigger("change");
-            }
-        }
-
-</script>
-
 
 {% endblock %}
