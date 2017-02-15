@@ -142,6 +142,7 @@ class MyUser(AbstractBaseUser, PermissionsMixin):
     def set_plan_premium(self):
         self.plan = Plan.objects.get(name="Crece")
 
+
 class CodeValidator(models.Model):
     code = models.CharField(max_length=40, primary_key=True)
     user = models.ForeignKey(MyUser)

@@ -1,0 +1,37 @@
+[
+{
+    "model": "codeqr.active",
+    "fields": {
+        "name": "Activa"
+    },
+    "pk": 1
+},
+{
+    "model": "codeqr.finished",
+    "fields": {
+        "name": "Finalizada"
+    },
+    "pk": 2
+},
+{
+    "model": "codeqr.limitcustomer",
+    "fields": {
+        "name": "Limite Clientes"
+    },
+    "pk": 3
+},
+{
+    "model": "codeqr.obtained",
+    "fields": {
+        "name": "Obtenido"
+    },
+    "pk": 1
+},
+{
+    "model": "codeqr.used",
+    "fields": {
+        "name": "Usado"
+    },
+    "pk": 2
+}
+]

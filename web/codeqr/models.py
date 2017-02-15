@@ -112,6 +112,9 @@ class CouponPromotion(models.Model):
     promotion = models.ForeignKey(Promotion)
     code = models.CharField(max_length=30)
 
+    def __str__(self):
+        return self.email
+
     def set_code(self):
         self.code = hex((self.id *2)+random.randrange(start=1,stop=100)  + 1439)[2:]
 

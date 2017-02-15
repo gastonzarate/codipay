@@ -15,8 +15,9 @@ $(document).ready(function () {
         }, 500);
         event.preventDefault();
     });
+	
 
+	// Activate WOW.js plugin for animation on scrol
+	new WOW().init();
 });
 
-// Activate WOW.js plugin for animation on scrol
-new WOW().init();

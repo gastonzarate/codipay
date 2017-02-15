@@ -19,8 +19,11 @@ class Contact(models.Model):
     image = S3DirectField(dest='example_destination', blank=True, null=True)
     motive = models.ForeignKey(Motive)
 
+    def __str__(self):
+        return self.title
+
     def image_url(self):
-        if not self.image or not hasattr(self.image, 'url'):
+        if not self.image:
             '''You need to add a default photo'''
-            return '/static/Images/default_photo.png'
+            return ''
         return self.image.url

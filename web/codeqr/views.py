@@ -34,7 +34,7 @@ class PromotionView(TemplateView):
 
         #Code custom here
         commerce = Commerce.objects.get(id=self.request.GET.get('id_commerce', ''))
-        context['promotions'] = Promotion.objects.filter(commerce=commerce)
+        context['promotions'] = Promotion.objects.filter(commerce=commerce).order_by('-promotion')
         context['url_complet'] = 'codipay.co'
 
         return context
@@ -373,10 +373,10 @@ class PromotionAllView(TemplateView):
         context = variablesDashboard(context, user)
 
         # Code custom here
-        commerce = Commerce.objects.filter(user=self.request.user)
+        commerce = Commerce.objects.filter(user=self.request.user).order_by('-name')
         promotion = []
         for com in commerce:
-            promotion+= Promotion.objects.filter(commerce=com)
+            promotion+= Promotion.objects.filter(commerce=com).order_by('-promotion')
 
         extension = '/codeqr/'
         context['url'] = extension

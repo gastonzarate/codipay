@@ -19,3 +19,5 @@ class Customer(models.Model):
     def date_finish(self):
         return (now().date()+timedelta(days=self.remaining_days()))
 
+    def __str__(self):
+        return self.user.username
