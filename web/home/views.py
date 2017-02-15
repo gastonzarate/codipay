@@ -217,7 +217,7 @@ def Unsubscribe(request):
     user.subscribe_email = False
     user.save()
 
-    render(request,'home_unsubscribe.html')
+    return render(request,'home_unsubscribe.html',{})
 
 
 
