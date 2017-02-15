@@ -23,7 +23,9 @@ def email_free(coupon,commerce):
 
 def email_promotion_new(promotion):
     context = {'name': promotion.commerce.user.get_first_name(), 'promotion_name': promotion.promotion,
-             'url': 'https://www.codipay.co/%s' + promotion.get_hex(), 'url_promotion': 'https://www.codipay.co'+ reverse('codeqr_promotion')}
+                'url': 'https://www.codipay.co' + reverse(viewname='codeqr_promotion_edit',
+                                                          args=(promotion.commerce.id,promotion.id)) ,
+                'url_promotion': 'https://www.codipay.co'+ reverse('codeqr_promotion')}
 
     message_html = get_template("email/codeqr_creation_program.html").render(context)
     message = get_template("email/codeqr_creation_program.txt").render(context)
