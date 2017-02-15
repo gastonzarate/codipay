@@ -29,8 +29,9 @@ class Plan(models.Model):
         return self.name
 
 class UserManager(BaseUserManager):
-    def _create_user(self, username, email, password, is_staff, is_superuser,plan=Plan.objects.get(name="Prueba"), **extra_fields):
-
+    def _create_user(self, username, email, password, is_staff, is_superuser,plan=None, **extra_fields):
+        if plan== None:
+            plan  = Plan.objects.get(name="Prueba")
         now = timezone.now()
         if not username:
             raise ValueError(_('El email es necesario'))

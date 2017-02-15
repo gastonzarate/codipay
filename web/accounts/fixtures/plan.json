@@ -1,0 +1,16 @@
+[
+{
+    "model": "accounts.plan",
+    "fields": {
+        "name": "Prueba"
+    },
+    "pk": 1
+},
+{
+    "model": "accounts.plan",
+    "fields": {
+        "name": "Crece"
+    },
+    "pk": 2
+}
+]
