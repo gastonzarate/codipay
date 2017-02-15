@@ -1,3 +1,4 @@
+from django.conf import settings
 from django.conf.urls import include, url
 from django.contrib.auth.decorators import login_required
 
@@ -25,7 +26,9 @@ urlpatterns = [
     url(r'^password/reset/$', password_reset,{'template_name':'home_password_reset.html',
                                               'email_template_name':'email/home_reset_password.txt',
                                               'html_email_template_name':'email/home_reset_password.html',
-                                              'subject_template_name':'email/home_reset_password_subject.txt','password_reset_form': PasswordResetForm,
+                                              'subject_template_name':'email/home_reset_password_subject.txt',
+                                              'password_reset_form': PasswordResetForm,
+                                              'from_email': settings.EMAIL_HOST_USER,
                                               }, name='password_reset_page'),
     url(r'^password/reset/done/$', password_reset_done,{'template_name':'home_password_reset_email_sent.html'},name='password_reset_done'),
     url(r'^password/reset/(?P<uidb64>[0-9A-Za-z_\-]+)/(?P<token>.+)/$', password_reset_confirm,
