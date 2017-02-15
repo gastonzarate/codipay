@@ -373,7 +373,7 @@ class PromotionAllView(TemplateView):
         context = variablesDashboard(context, user)
 
         # Code custom here
-        commerce = Commerce.objects.filter(user=self.request.user).order_by('-name')
+        commerce = Commerce.objects.filter(user=self.request.user).order_by('-name_commerce')
         promotion = []
         for com in commerce:
             promotion+= Promotion.objects.filter(commerce=com).order_by('-promotion')

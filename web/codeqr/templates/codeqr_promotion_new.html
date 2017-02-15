@@ -3,24 +3,6 @@
 
 {% block head %} 
     {{block.super}}
-    <script src="{% static "Static_Full_Version/js/plugins/metisMenu/jquery.metisMenu.js" %}"></script>
-    <script src="{% static "Static_Full_Version/js/plugins/slimscroll/jquery.slimscroll.min.js" %}"></script>
-
-    <!-- Custom and plugin javascript -->
-    <script src="{% static "Static_Full_Version/js/inspinia.js" %}"></script>
-    <script src="{% static "Static_Full_Version/js/plugins/pace/pace.min.js" %}"></script>
-
-
-    <link href="{% static "Static_Full_Version/css/bootstrap.min.css" %}" rel="stylesheet">
-    <link href="{% static "Static_Full_Version/font-awesome/css/font-awesome.css" %}" rel="stylesheet">
-
-    <link href="{% static "Static_Full_Version/css/animate.css" %}" rel="stylesheet">
-    <link href="{% static "Static_Full_Version/css/style.css" %}" rel="stylesheet">
-
-
-    <script src="{% static "Static_Full_Version/js/jquery-2.1.1.js" %}" ></script>
-    <script src="{% static "Static_Full_Version/js/bootstrap.min.js" %}" ></script>
-
     {{form.media}}
     
 {% endblock %}
@@ -120,7 +102,7 @@
 
                                     <div class="col-sm-10">
                                         
-                                        <div><label> <input type="checkbox"  value="1" id="optionsRadios1" name="optionsRadios" onclick="javascript:validar(this);"> Estoy en posesión de todos los derechos del contenido de mi campaña publicada a traves de Codipay. </label></div>
+                                        <div><label> <input type="checkbox"  value="1" id="optionsRadios1" name="optionsRadios"> Estoy en posesión de todos los derechos del contenido de mi campaña publicada a traves de Codipay. </label></div>
                                         
                                     </div>
                                 </div>
@@ -128,48 +110,7 @@
 
 
 
-
-
-                                <script>
-                                  function validar(obj){
-                                        var d = document.formulario;
-                                        if(obj.checked==true){
-                                            d.boton.disabled = false;
-                                        }else{
-                                            d.boton.disabled= true;
-                                        }
-                                   }
-
-                                </script>
-
-                                <script>
-                                $(document).ready(function(){
-                                    {% if plan_inicia %}
-                                        $("#id_background").attr("disabled","disabled");
-                                        $("#id_logo").attr("disabled","disabled");
-                                        $(".abrir").click(function(){
-                                            alert("Esta funcionalidad sólo está disponible para cuentas premium.")    
-                                        });
-                                        $("#id_background").click(function(){
-                                            alert("Esta funcionalidad sólo está disponible para cuentas premium.")
-                                        });
-                                        $("#id_logo").click(function(){
-                                            alert("Esta funcionalidad sólo está disponible para cuentas premium.")
-                                        });
-                                        $("#btn-abrir1").select(function(){
-                                            alert("Esta funcionalidad sólo está disponible para cuentas premium.")
-                                        })
-
-                                    {% else %}
-                                        $("#id_background").removeAttr("disabled");
-                                        $("#id_logo").removeAttr("disabled");
-                                    {% endif %}
-
-                                    validar()
-                                });
-
-                                </script>
-                                    {% include "home_form_errors.html" %}
+                 {% include "home_form_errors.html" %}
                              
                                                       
                                 <div class="form-group">
@@ -192,4 +133,29 @@
                 </div>
         </div>
 {% endblock %}	
-	
+
+{% block javascript_custom %}
+
+
+
+                                <script>
+                                $(document).ready(function(){
+                                    function activar(){
+                                          var d = document.formulario;
+                                        if($("#optionsRadios1").is(":checked")===true){
+                                            d.boton.disabled = false;
+                                        }else{
+                                            d.boton.disabled= true;
+                                        }
+                                    };
+                                    $("#optionsRadios1").click(function(){
+
+                                      activar();
+                                   });
+
+
+                                });
+
+                                </script>
+
+{% endblock %}

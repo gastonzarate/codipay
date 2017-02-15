@@ -32,8 +32,8 @@
                                                         </a>
                                                     </td>
                                                     <td>
-                                                        <a href="{% url 'codeqr_commerce_deleted' %}?id_commerce={{com.id}}" id="eliminar">
-                                                            <i class="fa fa-times-circle" onclick="confirmar()"></i>
+                                                        <a href="{% url 'codeqr_commerce_deleted' %}?id_commerce={{com.id}}" class="eliminar">
+                                                            <i class="fa fa-times-circle" ></i>
                                                         </a>
                                                     </td>
                                                                                                        
@@ -65,19 +65,21 @@
                 </div>
             </div>
     </div>
+{% endblock %}
+
+{% block javascript_custom %}
 
     <script type="text/javascript">
-        
+
         $(document).ready(function(){
-       
 
-        $("#eliminar").click(function(){
 
-             let confirma = confirm("¿Estás seguro que deseas eliminar tu promoción?");
+        $(".eliminar").click(function(){
+
+             let confirma = confirm("¿Estás seguro que deseas eliminar tu comercio?");
              if(!confirma){
                 return false;
             };
-
         });
     });
     </script>

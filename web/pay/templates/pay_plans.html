@@ -23,17 +23,6 @@
 
     <link href="{% static "land/font-awesome/css/font-awesome.min.css" %}" rel="stylesheet">
 
-    <!-- Mainly scripts -->
-    <script src="{% static "land/js/jquery-2.1.1.js" %}"></script>
-    <script src="{% static "land/js/bootstrap.min.js" %}"></script>
-    <script src="{% static "land/js/plugins/metisMenu/jquery.metisMenu.js" %}"></script>
-    <script src="{% static "land/js/plugins/slimscroll/jquery.slimscroll.min.js" %}"></script>
-
-    <!-- Custom and plugin javascript -->
-    <script src="{% static "land/js/inspinia.js" %}"></script>
-    <script src="{% static "land/js/plugins/pace/pace.min.js" %}"></script>
-    <script src="{% static "land/js/plugins/wow/wow.min.js" %}"></script>
-
 
     <!-- HTML5 shim and Respond.js for IE8 support of HTML5 elements and media queries -->
     <!--[if lt IE 9]>
@@ -229,61 +218,16 @@
         </div>
 
         </div>
-        <script>
 
-    $(document).ready(function () {
+    <!-- Mainly scripts -->
+    <script src="{% static "land/js/jquery-2.1.1.js" %}"></script>
+    <script src="{% static "land/js/bootstrap.min.js" %}"></script>
 
-        $('body').scrollspy({
-            target: '.navbar-fixed-top',
-            offset: 80
-        });
+    <!-- Custom and plugin javascript -->
+    <script src="{% static "land/js/inspinia.js" %}"></script>
+    <script src="{% static "land/js/pace.min.js" %}"></script>
+    <script src="{% static "land/js/wow.min.js" %}"></script>
 
-        // Page scrolling feature
-        $('a.page-scroll').bind('click', function(event) {
-            var link = $(this);
-            $('html, body').stop().animate({
-                scrollTop: $(link.attr('href')).offset().top - 50
-            }, 500);
-            event.preventDefault();
-            $("#navbar").collapse('hide');
-        });
-    });
-
-    var cbpAnimatedHeader = (function() {
-        var docElem = document.documentElement,
-                header = document.querySelector( '.navbar-default' ),
-                didScroll = false,
-                changeHeaderOn = 000;
-                $(header).addClass('navbar-scroll')
-        function init() {
-            window.addEventListener( 'scroll', function( event ) {
-                if( !didScroll ) {
-                    didScroll = true;
-                    setTimeout( scrollPage, 250 );
-                }
-            }, false );
-        }
-        function scrollPage() {
-            var sy = scrollY();
-            if ( sy >= changeHeaderOn ) {
-                $(header).addClass('navbar-scroll')
-            }
-            else {
-                $(header).removeClass('navbar-scroll')
-            }
-            didScroll = false;
-        }
-        function scrollY() {
-            return window.pageYOffset || docElem.scrollTop;
-        }
-        init();
-
-    })();
-
-    // Activate WOW.js plugin for animation on scrol
-    new WOW().init();
-
-</script>
 {% piwik %}
 </body>
 </html>
