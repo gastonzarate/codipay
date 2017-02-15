@@ -11,6 +11,4 @@ Saludos,
 Samir Angulo
 CEO & Co-Fundador en Codipay.
 
-Nuestro equipo de Codipay te ha enviado este correo electrónico.
-Si no quieres recibir más correos de nuestro equipo, puedes Cancelar la Suscripción
-Codipay, Cayetano Silva 170 Código Postal 5003 Córdoba, Argentina.
+{% include 'email/home_footer_unsubscribe.txt' %}

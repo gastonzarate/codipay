@@ -19,6 +19,4 @@ Equipo de Felicidad de Codipay.
 PD: Queremos hacerte saber que estaremos en contacto frecuente contigo para compartirte todo lo que sabemos y continuamos aprendiendo acerca de fidelización de clientes, estrategias digitales y crecimiento de negocios.
 
 
-Nuestro equipo de Codipay te ha enviado este correo electrónico.
-Si no quieres recibir más correos de nuestro equipo, puedes Cancelar la Suscripción
-Codipay, Cayetano Silva 170 Código Postal 5003 Córdoba, Argentina.
+{% include 'email/home_footer.txt' %}

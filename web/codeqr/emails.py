@@ -23,13 +23,13 @@ def email_free(coupon,commerce):
 
 def email_promotion_new(promotion):
     context = {'name': promotion.commerce.user.get_first_name(), 'promotion_name': promotion.promotion,
-             'url': 'http://www.codipay.co/%s' + promotion.get_hex(), 'url_promotion': 'http://www.codipay.co'+ reverse('codeqr_promotion')}
+             'url': 'https://www.codipay.co/%s' + promotion.get_hex(), 'url_promotion': 'https://www.codipay.co'+ reverse('codeqr_promotion')}
 
     message_html = get_template("email/codeqr_creation_program.html").render(context)
     message = get_template("email/codeqr_creation_program.txt").render(context)
     subject = "Felicidades " + promotion.commerce.user.get_first_name() + ". ¡Tu programa fue procesado con exito!."
 
-    send_email_hola(email=promotion.commerce.user.email, subject=subject, message=message,message_html=message_html)
+    send_email_hola(email=promotion.commerce.user.email, subject=subject, message=message,message_html=message_html, user=promotion.commerce.user)
 
 def email_promotion_cancel(promotion):
     context = {'name': promotion.commerce.user.get_first_name()}
@@ -38,13 +38,4 @@ def email_promotion_cancel(promotion):
     message = get_template("email/codeqr_promotion_cancel.txt").render(context)
     subject = "Hola " + promotion.commerce.user.get_first_name() + ". Estás a punto de llevar tu negocio a otro nivel."
 
-    send_email_ramiro_villada(email=promotion.commerce.user.email, subject=subject, message=message,message_html=message_html)
-
-def email_promotion_cancel(promotion):
-    context = {'name': promotion.commerce.user.get_first_name()}
-
-    message_html = get_template("email/codeqr_promotion_cancel.html").render(context)
-    message = get_template("email/codeqr_promotion_cancel.txt").render(context)
-    subject = "Hola " + promotion.commerce.user.get_first_name() + ". Estás a punto de llevar tu negocio a otro nivel."
-
-    send_email_ramiro_villada(email=promotion.commerce.user.email, subject=subject, message=message,message_html=message_html)
+    send_email_ramiro_villada(email=promotion.commerce.user.email, subject=subject, message=message,message_html=message_html,user=promotion.commerce.user)

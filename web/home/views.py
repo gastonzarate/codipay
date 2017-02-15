@@ -212,6 +212,16 @@ class SignupNotVerified(TemplateView):
 class SignupVerified(TemplateView):
     template_name = 'home_signup_verified.html'
 
+def Unsubscribe(request):
+    user = request.user
+    user.subscribe_email = False
+    user.save()
+
+    render(request,'home_unsubscribe.html')
+
+
+
+
         # mensaje = get_template("home_email_confirm_password.html").render(
         #     Context({'name': perfil.user.get_first_name(),
         #              'url': 'http://www.codipay.co' + reverse('signup_page')}))

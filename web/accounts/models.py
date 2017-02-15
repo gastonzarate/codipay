@@ -88,7 +88,7 @@ class MyUser(AbstractBaseUser, PermissionsMixin):
     plan = models.ForeignKey(Plan, null=True, blank=True)
     verify_email = models.NullBooleanField(default=True,blank=True,null=True)
     customer = models.OneToOneField(Customer,blank=True,null=True)
-
+    subscribe_email = models.NullBooleanField(default=True,blank=True,null=True)
 
     USERNAME_FIELD = 'username'
     REQUIRED_FIELDS = ['email', ]

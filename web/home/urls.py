@@ -9,7 +9,7 @@ admin.autodiscover()
 
 urlpatterns = [
 
-
+    url(r'^unsubscribe/$', login_required(Unsubscribe), name="unsubscribe"),
     url(r'^support/$', login_required(Support),  name="support"),
     url(r'^logout/$', logout, {'next_page': '/'}, name="logout_page"),
     url(r'^signup/trial/social/$', login_required(TrialSocial), name='signup_page_trial_social'),

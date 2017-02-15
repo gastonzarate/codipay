@@ -11,7 +11,7 @@ def email_suscription_premium(user):
     subject = "Hola " + user.get_first_name() + ". ¡Felicidades! Ahora tu cuenta es Premium."
     message = get_template("email/pay_premium.txt").render(context)
 
-    send_email_hola(email=user.email, subject=subject, message=message,message_html=message_html)
+    send_email_hola(email=user.email, subject=subject, message=message,message_html=message_html,user=user)
 
 
 def email_sucription_cancel(user):
@@ -21,7 +21,7 @@ def email_sucription_cancel(user):
     subject = "Hola " + user.get_first_name() + ". Estamos realmente tristes por tu partida ."
     message = get_template("email/pay_cancel.txt").render(context)
 
-    send_email_samir_angulo(email=user.email, subject=subject, message=message,message_html=message_html)
+    send_email_samir_angulo(email=user.email, subject=subject, message=message,message_html=message_html,user=user)
 
 
 def email_content_free_plan(user):
@@ -31,7 +31,7 @@ def email_content_free_plan(user):
     subject = "La Fórmula Del Éxito Para Tu Negocio."
     message = get_template("email/pay_content_free_plan.txt").render(context)
 
-    send_email_samir_angulo(email=user.email, subject=subject, message=message, message_html=message_html)
+    send_email_samir_angulo(email=user.email, subject=subject, message=message, message_html=message_html,user=user)
 
 def email_support_free_user(user):
     context = {'name': user.get_first_name()}
@@ -40,4 +40,4 @@ def email_support_free_user(user):
     subject = "Hola "+ user.get_first_name() +". ¿Estás midiendo el crecimiento de tu negocio? "
     message = get_template("email/pay_support_free_user.txt").render(context)
 
-    send_email_samir_angulo(email=user.email, subject=subject, message=message, message_html=message_html)
+    send_email_samir_angulo(email=user.email, subject=subject, message=message, message_html=message_html,user=user)
