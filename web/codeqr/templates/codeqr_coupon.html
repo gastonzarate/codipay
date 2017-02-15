@@ -11,7 +11,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <meta property="og:title" content="{{promotion}}" />
-    <meta property="og:image" content="http://www.codipay.co{{promotion.get_background_url}}" />
+    <meta property="og:image" content="https://www.codipay.co{{promotion.get_background_url}}" />
     <meta property="og:description" content="{{promotion.description_promotion}}" />
     
     <title>Beneficio</title>
@@ -63,6 +63,7 @@
             <form method="post" class="m-t" role="form" action=".">
             	{% csrf_token %}
       		     {% include "home_form_errors.html" %}
+
 
                 <div class="form-group">
                     {{form.name}}
