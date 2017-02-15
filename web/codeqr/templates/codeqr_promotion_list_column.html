@@ -1,5 +1,5 @@
 <td><a  {% if pro.status.isFinished %}
-        href="{% url 'codeqr_promotion_new' %}/{{pro.commerce.id}}/{{pro.id}}
+        href="{% url 'codeqr_promotion_new' %}{{pro.commerce.id}}/{{pro.id}}
     {% endif %}"
    class="client-link
    {% if pro.status.isActive %}

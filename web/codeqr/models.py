@@ -85,16 +85,16 @@ class Promotion(models.Model):
 
 
     def get_background_url(self):
-        if not self.background or not hasattr(self.background, 'url'):
+        if not self.background:
             '''Default image background'''
             return '/static/Images/background_example3.jpg'
-        return self.background.url
+        return self.background
 
     def get_logo_url(self):
-        if not self.logo or not hasattr(self.logo, 'url'):
+        if not self.logo:
             '''Default image logo'''
             return '/static/Images/Logo_Final_Codi.jpg'
-        return self.logo.url
+        return self.logo
 
     def __str__(self):
         return self.promotion

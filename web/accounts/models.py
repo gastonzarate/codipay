@@ -106,10 +106,10 @@ class MyUser(AbstractBaseUser, PermissionsMixin):
         return self.first_name if self.first_name != None else ""
 
     def photo_url(self):
-        if not self.photo or not hasattr(self.photo, 'url'):
+        if not self.photo:
             '''You need to add a default photo'''
             return '/static/Images/default_photo.png'
-        return self.photo.url
+        return self.photo
 
     def email_user(self, subject, message, from_email=None):
         send_mail(subject, message, from_email, [self.email],fail_silently=False)

@@ -54,6 +54,17 @@ class SignupTrialView(FormView):
     template_name = 'home_signup_trial.html'
     form_class = SignupForm
 
+    def get(self, request,**kwargs):
+        context = super(SignupTrialView, self).get_context_data(**kwargs)
+
+        user = request.user
+        if user.is_authenticated():
+            if user.plan == None or user.plan.isInicia():
+                return HttpResponseRedirect(reverse('codeqr_commerce'))
+            else:
+                return HttpResponseRedirect(reverse('codeqr_metrics'))
+        return render(request,self.template_name,context)
+
     def form_valid(self, form):
         first_name = form.cleaned_data['first_name']
         email = form.cleaned_data['email']
