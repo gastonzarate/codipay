@@ -4,6 +4,15 @@ from django.core.mail import send_mail
 from django.conf import settings
 
 
+def email_notify_change_password(user):
+    context = {'name': user.get_first_name(),
+                 'url': 'https://www.codipay.co' + reverse('signup_page')}
+    mensaje = get_template("email/home_confirm_password.html").render(context)
+    asunto = "Confirmación Cambio de Contraseña"
+
+    send_email(email=user.email, asunto=asunto, mensaje=mensaje)
+
+
 def email_verify_password(code,user):
     url = 'http://www.codipay.co' + reverse('signup_verify') + '?code=' + str(code.code)
     context = {'name': user.get_first_name(),'url': url}

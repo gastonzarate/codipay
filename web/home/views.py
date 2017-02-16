@@ -1,6 +1,7 @@
 from __future__ import absolute_import
+
 from django.contrib.auth import authenticate, login, logout
-from django.shortcuts import render
+from django.shortcuts import render, resolve_url
 from django.utils.timezone import now
 
 from accounts.models import MyUser, CodeValidator, _generate_code, Plan
@@ -232,11 +233,4 @@ def Unsubscribe(request):
 
 
 
-
-        # mensaje = get_template("home_email_confirm_password.html").render(
-        #     Context({'name': perfil.user.get_first_name(),
-        #              'url': 'http://www.codipay.co' + reverse('signup_page')}))
-        # asunto = "Confirmación Cambio de Contraseña"
-        #
-        # send_email(email=perfil.user.email, asunto=asunto, mensaje=mensaje)
 
