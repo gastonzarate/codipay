@@ -1,6 +1,7 @@
 from __future__ import absolute_import
 
 from django.core.urlresolvers import reverse
+from django.http import HttpResponseRedirect
 
 from accounts.models import MyUser, CodeValidator, _generate_code
 from accounts.serializers import MyUserSerializer
@@ -52,4 +53,11 @@ class PerfilView(FormView):
 
     def get_success_url(self):
         return reverse('profile')
+
+def DeleteUser(request):
+    user = request.user
+    user.is_active = False
+    user.save()
+
+    return HttpResponseRedirect(reverse('logout_page'))
 

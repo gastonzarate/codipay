@@ -11,11 +11,11 @@
 
 
 
-        
+
             <div class="row m-b-lg m-t-lg">
                 <div class="col-sm-6">
                     <div class="ibox float-e-margins">
-                    
+
 
                     <div class="profile-image">
                         <img src="{{foto}}" class="img-circle circle-border m-b-md" alt="profile">
@@ -42,7 +42,7 @@
                                 {% endif %}
                             </div>
                         </div>
-                    
+
                     </div>
                     </div>
                 </div>
@@ -135,11 +135,22 @@
                             <div class="text-center">
                             <a data-toggle="modal" class="btn btn-success" href="{% url 'password_reset_page' %}">Cambiar contraseña</a>
                             </div>
-                            
+
                         </div>
+                        <div class="ibox-content">
+                            <div class="text-center">
+                            <a data-toggle="modal" class="text-danger eliminar" href="{% url 'delete_user' %}">Eliminar Cuenta</a>
+                            </div>
+
+                        </div>
+
                     </div>
                 </div>
-
     </div>
+
+{% endblock %}
+
+{% block javascript_custom %}
+<script src="{% static 'js/user_confirm.js' %}"></script>
 
 {% endblock %}

@@ -12,6 +12,12 @@
                             {% with promotions|first as p %}
                             <h2>Promociones de {{p.commerce}}</h2>
                             {% endwith %}
+                            <div class="ibox-tools">
+                                <a href="{% url 'codeqr_promotion_new' %}" style="{max-width:50px;}">
+                                    <button type="button" class="btn btn-primary m-r-sm"><i class="fa fa-plus"></i></button>
+                                </a>
+                            </div>
+
                             <div class="clients-list">
                             <ul class="nav nav-tabs">
                                 <li class=""><a data-toggle="tab" href="#tab-1"><i class="fa fa-flag"></i> Mis Promociones</a></li>

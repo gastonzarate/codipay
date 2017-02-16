@@ -175,6 +175,9 @@ class LoginView(FormView):
         password = form.cleaned_data['password']
 
         user = authenticate(username=email, password=password)
+        if not user.is_active:
+            user.is_active = True
+            user.save()
         if user is not None and user.verify_email:
             login(self.request, user)
 
