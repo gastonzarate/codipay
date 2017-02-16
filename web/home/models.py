@@ -16,7 +16,7 @@ class Motive(models.Model):
 class Contact(models.Model):
     title = models.CharField(max_length=100)
     description = models.TextField()
-    image = S3DirectField(dest='example_destination', blank=True, null=True)
+    image = S3DirectField(dest='codipay', blank=True, null=True)
     motive = models.ForeignKey(Motive)
 
     def __str__(self):

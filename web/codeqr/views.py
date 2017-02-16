@@ -35,7 +35,7 @@ class PromotionView(TemplateView):
         #Code custom here
         commerce = Commerce.objects.get(id=self.request.GET.get('id_commerce', ''))
         context['promotions'] = Promotion.objects.filter(commerce=commerce).order_by('-promotion')
-        context['url_complet'] = 'codipay.co'
+        context['url_complet'] = 'www.codipay.co'
 
         return context
 
@@ -54,7 +54,7 @@ class CouponView(TemplateView):
         context['id_promotion'] = promotion.id
         context['name_promotion'] = promotion.promotion
         context['coupons'] = CouponPromotion.objects.filter(promotion=promotion)
-        context['url_complet'] = 'codypay.co/%s' %promotion.get_hex()
+        context['url_complet'] = 'www.codypay.co/%s' %promotion.get_hex()
         return context
 
 
@@ -272,7 +272,7 @@ class PreviewPromotionView(TemplateView):
 
         context['url_obtained'] = '/codeqr/promotion/%i/%i/' % (id_commerce, id_promotion)
         context['url'] = "/%s"  %promotion.get_hex()
-        context['url_complet'] = 'codipay.co/%s' % promotion.get_hex()
+        context['url_complet'] = 'www.codipay.co/%s' % promotion.get_hex()
         context['id_commerce'] = id_commerce
         context['id_promotion'] = id_promotion
 
@@ -380,7 +380,7 @@ class PromotionAllView(TemplateView):
 
         extension = '/codeqr/'
         context['url'] = extension
-        context['url_complet'] = 'codipay.co/'
+        context['url_complet'] = 'www.codipay.co/'
 
         context['commerce'] = commerce
         context['promotions'] = promotion

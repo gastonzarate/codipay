@@ -2,12 +2,6 @@
 {% load staticfiles %}
 
 
-{% block head %}
-    {{block.super}}
-    <script src="{% static 'js/promotion_confirm.js' %}"></script>
-{% endblock %}
-
-
 {% block contenido %}
 
 	<div class="wrapper wrapper-content  animated fadeInRight">
@@ -64,4 +58,9 @@
             </div>
     </div>
 
+{% endblock %}
+
+
+{% block javascript_custom %}
+   <script src="{% static 'js/promotion_confirm.js' %}"></script>
 {% endblock %}

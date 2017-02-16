@@ -20,4 +20,4 @@ class Customer(models.Model):
         return (now().date()+timedelta(days=self.remaining_days()))
 
     def __str__(self):
-        return self.user.email
+        return self.user.username if self.user!=None else 'Sin Usuario Asignado'
