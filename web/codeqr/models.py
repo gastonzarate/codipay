@@ -1,5 +1,5 @@
 from django.utils.crypto import random
-
+from s3direct.fields import S3DirectField
 from accounts.models import MyUser as User
 from django.db import models
 
@@ -80,8 +80,8 @@ class Promotion(models.Model):
     description_promotion = models.CharField(max_length=90, blank=True,null=True)
     status = models.ForeignKey(StatePromotion)
     #Image
-    background = models.ImageField(upload_to='user/backgrounds', blank=True, null=True)
-    logo = models.ImageField(upload_to='user/logos', blank=True, null=True)
+    background = S3DirectField(dest='codipay', blank=True,null=True)
+    logo = S3DirectField(dest='codipay', blank=True,null=True)
 
 
     def get_background_url(self):

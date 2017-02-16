@@ -20,4 +20,4 @@ class Customer(models.Model):
         return (now().date()+timedelta(days=self.remaining_days()))
 
     def __str__(self):
-        return self.user.username
+        return self.user
