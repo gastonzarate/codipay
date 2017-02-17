@@ -98,7 +98,7 @@ $(document).ready(function () {
 
     // Append config box / Only for demo purpose
    // Uncomment on server mode to enable XHR calls
-   // $.get("/static/Static_Full_Version/skin-config.html", function (data) {
+  //  $.get("/static/Static_Full_Version/skin-config.html", function (data) {
    //     if (!$('body').hasClass('no-skin-config'))
    //         $('body').append(data);
    // });

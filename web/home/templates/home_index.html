@@ -26,9 +26,9 @@
     {% endblock %}
 </head>
 
-<body id="body" class="md-skin  fixed-sidebar fixed-nav">
+<body id="body" class="fixed-sidebar">
     <div id="wrapper">
-    <nav class="navbar-default navbar-static-side" role="navigation">
+    <nav class="navbar-default navbar-static-side " role="navigation">
         <div class="sidebar-collapse">
             <ul class="nav metismenu" id="side-menu">
                 <li class="nav-header">
@@ -46,7 +46,7 @@
                             </span>
                         </a>
                         <ul class="dropdown-menu animated fadeInRight m-t-xs">
-                            <li><a href="{% url 'pay_plans' %}">Suscripciones</a></li>
+                            <li><a href="{% url 'pay_plans' %}">Suscripcion</a></li>
                             <li><a href="{% url 'profile' %}">Ajustes Perfil</a></li>
                            <li class="divider"></li>
                             <li><a href="{% url 'logout_page' %}">Salir</a></li>
@@ -59,32 +59,33 @@
                     </div>
                 </li>
 
-            	<li>
+            	<li class="{% block negocio %} {% endblock %}">
                     <a href="">
                         <i class="fa fa-qrcode"></i>
                         <span class="nav-label">Mi Negocio</span>
                         <span class="fa arrow"></span>
                     </a>
-                    <ul class="nav nav-second-level collapse">
-                        <li><a href="{% url 'codeqr_promotion_check' %}">Validar Código Promoción</a></li>
-                        <li><a href="{% url 'codeqr_commerce' %}">Mis Comercios</a></li>
-                        <li><a href="{% url 'codeqr_promotion_all' %}">Mis Promociones</a></li>
-                        <li><a href="{% url 'codeqr_coupon_all' %}">Mis Clientes</a></li>
+
+                    <ul class="nav nav-second-level collapse {% block negocio_in %} {% endblock %}">
+                        <li class="{% block validar_codigo %} {% endblock %}"><a href="{% url 'codeqr_promotion_check' %}">Validar Código Promoción</a></li>
+                        <li class="{% block comercios %} {% endblock %}"><a href="{% url 'codeqr_commerce' %}">Mis Comercios</a></li>
+                        <li class="{% block promociones %} {% endblock %}"><a href="{% url 'codeqr_promotion_all' %}">Mis Promociones</a></li>
+                        <li class="{% block clientes %} {% endblock %}"><a href="{% url 'codeqr_coupon_all' %}">Mis Clientes</a></li>
                     </ul>
                 </li>
 
-                <li>
+                <li class="{% block metricas %} {% endblock %}">
                     <a  href="">
                         <i class="fa fa-pie-chart"></i>
                         <span class="nav-label">Métricas</span>
                         <span class="fa arrow"></span>
                     </a>
-                    <ul class="nav nav-second-level collapse">
-                        <li><a href="{% url 'codeqr_metrics' %}">Métricas promociones</a></li>
+                    <ul class="nav nav-second-level collapse {% block metricas_in %} {% endblock %}">
+                        <li class="{% block metricas_promociones %} {% endblock %}"><a href="{% url 'codeqr_metrics' %}">Métricas promociones</a></li>
                     </ul>
                 </li>
                 	
-                <li>
+                <li class="{% block soporte %} {% endblock %}">
                     <a  href="{% url 'support' %}">
                         <i class="fa fa-users"></i>
                         <span class="nav-label">Soporte</span>
@@ -96,7 +97,7 @@
 
     <div id="page-wrapper" class="gray-bg">
         <div class="row border-bottom">
-            <nav class="navbar navbar-fixed-top" role="navigation" style="margin-bottom: 0">
+            <nav class="navbar navbar-static-top white-bg" role="navigation" style="margin-bottom: 0">
                 <div class="navbar-header">
                     <a id="side-nav" class="navbar-minimalize minimalize-styl-2 btn btn-primary" href="#">
                         <i class="fa fa-bars"></i>
@@ -187,7 +188,7 @@
                     </div>
                 </div>
 
-			{% endblock %}             
+			{% endblock %}
              <div class="footer">
                 <div class="pull-right">
                     Todos los derechos reservados.
@@ -207,7 +208,6 @@
     <script src="{% static "Static_Full_Version/js/jquery-2.1.1.js" %}"></script>
     <script src="{% static "Static_Full_Version/js/bootstrap.min.js" %}"></script>
     <script src="{% static "Static_Full_Version/js/plugins/metisMenu/jquery.metisMenu.js" %} "></script>
-    <script src="{% static "js/home_index_js.js" %}"></script>
 
     <!-- Flot -->
     <script src="{% static "Static_Full_Version/js/plugins/flot/jquery.flot.js" %}"></script>

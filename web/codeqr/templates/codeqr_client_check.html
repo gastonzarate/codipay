@@ -8,6 +8,11 @@
 
 
 {% endblock %}
+
+{% block negocio %}active{% endblock %}
+{% block negocio_in %}in{% endblock %}
+{% block validar_codigo %}active{% endblock %}
+
 {% block contenido %}
 <div class="wrapper wrapper-content animated fadeInRight">
     <div class="row">
@@ -75,6 +80,7 @@
             </div>
         </div>
 </div>
+
 <script>
     $(document).ready(function() {
         $("#id_commerce").on("change", getPromotions);
@@ -109,3 +115,4 @@
 
 
 {% endblock %}
+
