@@ -248,9 +248,11 @@ def PromotionCouponForm(request,id_promotion_hex):
                         email_free(coupon,commerce)
                     else:
                         email_premium(coupon,commerce)
-                    return render(request,'codeqr_coupon_obtained.html',{'promotion':promotion})
+                    return render(request,'codeqr_coupon_obtained.html',{'promotion':promotion,
+                                                                         'url':'www.codipay.co/%s' % promotion.get_hex()})
                 else:
-                    return render(request,'codeqr_coupon_used.html',{'promotion':promotion})
+                    return render(request,'codeqr_coupon_used.html',{'promotion':promotion,
+                                                                     'url':'www.codipay.co/%s' % promotion.get_hex()})
         else:
             form = CouponPromotiontForm()
         return render(request,'codeqr_coupon.html',{'form':form,'promotion':promotion})
@@ -285,7 +287,11 @@ def PromotionCouponObtained(request,id_commerce,id_promotion):
     promotion = Promotion.objects.get(commerce=commerce,id=id_promotion)
     freeuser = promotion.commerce.user.plan.isInicia()
 
-    return render(request, 'codeqr_coupon_obtained.html', {'promotion': promotion,'freeuser': freeuser,'id_commerce':id_commerce,'id_promotion':id_promotion})
+    return render(request, 'codeqr_coupon_obtained.html', {'promotion': promotion,
+                                                           'freeuser': freeuser,
+                                                           'id_commerce':id_commerce,
+                                                           'id_promotion':id_promotion,
+                                                           'url':'www.codipay.co/%s' % promotion.get_hex()})
 
 
 class CouponAllView(TemplateView):
