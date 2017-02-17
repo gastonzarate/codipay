@@ -234,7 +234,7 @@ def PromotionCouponForm(request,id_promotion_hex):
             form = CouponPromotiontForm(request.POST)
             if form.is_valid():
                 coupon = form.save(commit=False)
-                coup_aux = CouponPromotion.objects.filter(email=coupon.email)
+                coup_aux = CouponPromotion.objects.filter(email=coupon.email,promotion=promotion)
                 if len(coup_aux)==0 or coup_aux[0].status.isObtained():
                     if len(coup_aux)==0:
                         coupon.promotion = promotion
