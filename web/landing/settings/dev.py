@@ -14,11 +14,30 @@ SOCIAL_AUTH_LINKEDIN_EXTRA_DATA = [('firstName', 'first_name'),
                                    ('emailAddress', 'email_address')]
 
 
+# Allow all host headers
+ALLOWED_HOSTS = ['*']
+
+#Piwik
+PIWIK_DOMAIN_PATH = 'piwik.codipay.co'
+PIWIK_SITE_ID = '1'
+ANALYTICAL_AUTO_IDENTIFY=True
+
+
+# Extra places for collectstatic to find static files.
+STATICFILES_DIRS = [
+    os.path.join(PROJECT_ROOT, 'static'),
+]
+
 INSTALLED_APPS += [
     #Debug
     'django_extensions',
     #Celery
     'djcelery',
+    # Disable Django's own staticfiles handling in favour of WhiteNoise, for
+    # greater consistency between gunicorn and `./manage.py runserver`. See:
+    # http://whitenoise.evans.io/en/stable/django.html#using-whitenoise-in-development
+    'whitenoise.runserver_nostatic',
+    'django.contrib.staticfiles',
 ]
 
 DATABASES = {

@@ -1,1 +1,1 @@
-web: gunicorn landing.wsgi
+web: gunicorn landing.wsgi --log-file -

@@ -18,6 +18,8 @@ from django.contrib import admin
 from django.views.generic import TemplateView
 from codeqr.views import PromotionCouponForm
 
+handler404 = 'home.views.handler404'
+
 urlpatterns = [
     url(r'^.well-known/acme-challenge/apleiLjuTLpQoQDhrIjpvsI0vwD1AvYXWQWiJyQt15Q/$', TemplateView.as_view(template_name='home_ssl.html')),
 

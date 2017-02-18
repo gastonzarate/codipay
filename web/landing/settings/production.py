@@ -1,6 +1,18 @@
 from .base import *
 import dj_database_url
 
+
+INSTALLED_APPS += [
+    'whitenoise.runserver_nostatic',
+    'django.contrib.staticfiles',
+]
+
+# Extra places for collectstatic to find static files.
+STATICFILES_DIRS = [
+    os.path.join(PROJECT_ROOT, 'static'),
+]
+
+
 #Facebook Keys
 SOCIAL_AUTH_FACEBOOK_KEY = os.environ.get('SOCIAL_AUTH_FACEBOOK_KEY')
 SOCIAL_AUTH_FACEBOOK_SECRET = os.environ.get('SOCIAL_AUTH_FACEBOOK_SECRET')
@@ -40,7 +52,7 @@ AUTHENTICATION_BACKENDS = (
 )
 
 
-ALLOWED_HOSTS = ['www.codipay.co','codipay.co']
+ALLOWED_HOSTS = ["codipay.herokuapp.com","codipay.co"]
 #Segure
 SECURE_SSL_REDIRECT=True
 SESSION_COOKIE_SECURE=True

@@ -235,5 +235,6 @@ def Unsubscribe(request):
     return render(request,'home_unsubscribe.html',{})
 
 
-
+def handler404(request):
+    return render(request, '404.html')
 
