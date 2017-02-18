@@ -16,4 +16,4 @@ Recuerda que si necesitas ayuda para crecer tu negocio, puedes ponerte en contac
 Saludos,
 Equipo de Felicidad de Codipay.
 
-{% include 'email/home_footer.txt' %}
+{% include 'email/home_footer_unsubscribe.txt' %}

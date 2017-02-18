@@ -12,4 +12,4 @@ Equipo de Felicidad de Codipay.
 
 PD: Creado con Codipay, una poderosa herramienta de Fidelización De Clientes y Marketing social, que te permite crear experiencias atractivas, únicas y memorables, que harán que tus clientes te amen y se conviertan en embajadores de tu marca. <a href="www.codipay.co">Saber más</a>
 
-{% include 'email/home_footer.txt' %}
+{% include 'email/home_footer_unsubscribe.txt' %}

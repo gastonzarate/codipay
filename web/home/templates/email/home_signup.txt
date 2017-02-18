@@ -13,4 +13,4 @@ Saludos,
 Equipo de Felicidad de Codipay.
 
 
-{% include 'email/home_footer.txt' %}
+{% include 'email/home_footer_unsubscribe.txt' %}

@@ -19,4 +19,4 @@ Equipo de Felicidad de Codipay.
 PD: Queremos hacerte saber que estaremos en contacto frecuente contigo para compartirte todo lo que sabemos y continuamos aprendiendo acerca de fidelización de clientes, estrategias digitales y crecimiento de negocios.
 
 
-{% include 'email/home_footer.txt' %}
+{% include 'email/home_footer_unsubscribe.txt' %}
