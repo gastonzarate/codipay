@@ -1,0 +1,235 @@
+@media (max-width: 481px){
+
+.libro{
+
+	width: 200px;
+	height: 320px;
+}
+
+.logo{
+
+	width: 50px;
+	height: 50px;
+}
+
+.titulo{
+
+	font-size: 1.2em;
+	text-align: center;
+	font-family: spartan;
+
+}
+
+
+.subtitulo{
+
+	font-size: 0.9em;
+}
+
+.cuerpo{
+
+	display: block;
+}
+
+p{
+
+	font-size: 0.9em;
+}
+
+.tituloform{
+
+	font-size: 0.88em;
+}
+
+.campoform{
+
+	width: 80%;
+}
+
+.btn-descargar{
+
+	width: 80%;
+	font-size: 9pt;
+}
+
+.btn-conocer{
+
+	width: 80%;
+	font-size: 9pt;
+}
+
+}
+
+
+
+
+@media (min-width: 481px){
+
+
+.titulo{
+
+	font-family: spartan;
+	font-size: 1.8em;
+	
+	}
+
+.subtitulo{
+
+	font-size: 1.3rem;
+}
+
+
+.descripcion{
+
+	font-size: 1.3rem;
+	}
+
+
+.libro{
+
+	width: 270px;
+	height: 450px;
+}
+
+.logo{
+
+
+	width: 80px;
+	height: 80px;
+}
+
+.campoform{
+
+	width: 80%;
+}
+
+
+.btn-descargar{
+
+	width: 98%;
+}
+
+.btn-conocer{
+
+	width: 98%;
+}
+
+}
+
+
+@font-face{ 
+
+	font-family: 'spartan';
+	src: url("fonts/LeagueSpartan-Bold.a6509aa31612.otf");
+}
+
+
+@font-face{
+	font-family: 'arimo';
+	src: url("fonts/Arimo-Regular.61b544857df9.ttf");
+}
+
+@font-face{
+
+	font-family: 'opensans';
+	src: url("fonts/OpenSans-Regular.629a55a7e793.ttf");
+}
+
+.logo{
+
+	padding-top: 1%;
+	padding-left: 1%;
+}
+
+
+
+body{
+
+	max-width: 100%;
+}
+
+.row{
+
+	width: 100%;
+}
+
+p{
+
+	font-family: arimo;
+	color: #666666;
+}
+
+
+
+.barraSup{
+
+	margin-bottom: 2%;
+}
+
+.titulo{
+
+	font-family: spartan;
+	margin-bottom: 40px;
+}
+.subtitulo{
+
+	font-weight: bold;
+	color: #FF0A40;
+	padding-bottom: 3%;
+	
+
+}
+
+
+.tituloForm{
+
+	color: #FF0A40;
+	font-weight: bold;
+
+}
+
+.campoform{
+
+	border: 2px solid #666666;
+	border-radius: 26px;
+	height: 40px;
+	min-width: 150px;
+		
+	text-align: center;
+}
+
+.btn-descargar{
+
+	min-width: 250px;
+	height: 40px;
+	border-radius: 22px;
+	background-color: #FF0A40;
+	color: #FFFFFF;
+	font-weight: bold;
+	max-width: 350px;
+	margin-bottom: 40px;
+
+}
+
+.btn-descargar:hover{
+
+	background-color: #10AFE0;
+	color: #FFFFFF;
+}
+
+.btn-conocer{
+	min-width: 250px;
+	height: 40px;
+	border-radius: 22px;
+	color: #FFF;
+	background-color: #10AFE0;
+	font-weight: bold;
+	max-width: 350px;
+	margin-bottom: 30px;
+}
+
+.btn-conocer:hover{
+
+	background-color: #FF0A40;
+	color: #FFF;
+}

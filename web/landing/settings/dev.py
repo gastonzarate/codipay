@@ -17,10 +17,6 @@ SOCIAL_AUTH_LINKEDIN_EXTRA_DATA = [('firstName', 'first_name'),
 # Allow all host headers
 ALLOWED_HOSTS = ['*']
 
-#Piwik
-PIWIK_DOMAIN_PATH = 'piwik.codipay.co'
-PIWIK_SITE_ID = '1'
-ANALYTICAL_AUTO_IDENTIFY=True
 
 
 # Extra places for collectstatic to find static files.

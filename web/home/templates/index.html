@@ -1,4 +1,4 @@
-{% load staticfiles %}
+{% load static from staticfiles %}
 {% load piwik %}
 <!DOCTYPE html>
 <html lang="en">
@@ -94,7 +94,7 @@
                     <p>Convierte a tus clientes en embajadores de tu marca.</p>
                     <p>
                         <a class="btn btn-lg btn-primary" href="{% url 'signup_page_trial' %}" role="button">INICIAR AHORA</a>
-                        <a class="caption-link" href="{% url 'signup_page_trial' %}" role="button"><strong>¡Prueba gratis!</strong></a>
+                        <a class="caption-link" href="{% url 'signup_page_trial' %}" role="button"><strong>¡Prueba 14 dias gratis!</strong></a>
                     </p>
                 </div>
                 <div class="carousel-image wow zoomIn">
@@ -275,6 +275,7 @@ referencia y no en un anuncio. </br> Fideliza a tus clientes y haz que compartan
                 <div class="navy-line"></div>
                 <h1>Precios</h1>
                 <p>Sin planes de permanencia, puedes pausar o suspender tu suscripción en cualquier momento.</p>
+                <span class="navy"><h4>¡Prueba 14 dias gratis! No necesitas tarjeta de crédito.</h4></span>
             </div>
         </div>
         <div class="row">
@@ -370,7 +371,8 @@ referencia y no en un anuncio. </br> Fideliza a tus clientes y haz que compartan
                        Ideal para Emprendedores, Startups, Pequeñas y Medianas Empresas.
                     </li>
                     <li class="pricing-price">
-                        <span>US$47</span> / año
+                        <span>US$47</span> / año </br>
+                        <span ><small>Oferta de lanzamiento</small></span>
                     </li>
                     <li>
                         Promociones Ilimitadas
@@ -397,7 +399,7 @@ referencia y no en un anuncio. </br> Fideliza a tus clientes y haz que compartan
                     </li>
 
                     <li class="plan-action">
-                        <a class="btn btn-primary btn-xs" href="{% url 'pay_payment' %}">Iniciar Ahora</a>
+                        <a class="btn btn-primary btn-xs" href="{% url 'signup_page_trial' %}">Iniciar Ahora</a>
                     </li>
                 </ul>
             </div>
@@ -421,6 +423,8 @@ referencia y no en un anuncio. </br> Fideliza a tus clientes y haz que compartan
 <script src="{% static "land/js/cbpAnimatedHeader.js" %}"></script>
 <script src="{% static "land/js/inspinia.js" %}"></script>
 <script src="{% static "land/js/wow.min.js" %}"></script>
+
+
 {% piwik %}
 </body>
 </html>

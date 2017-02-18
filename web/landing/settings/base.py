@@ -31,6 +31,11 @@ AUTH_USER_MODEL = "accounts.MyUser"
 
 SITE_ID = 1
 
+#Piwik
+PIWIK_DOMAIN_PATH = 'piwik.codipay.co'
+PIWIK_SITE_ID = '1'
+ANALYTICAL_AUTO_IDENTIFY=True
+
 
 # Application definition
 INSTALLED_APPS = [
@@ -142,13 +147,16 @@ SECURE_PROXY_SSL_HEADER = ('HTTP_X_FORWARDED_PROTO', 'https')
 from whitenoise import WhiteNoise
 # Static files (CSS, JavaScript, Images)
 # https://docs.djangoproject.com/en/1.9/howto/static-files/
+BASE_DIR = os.path.dirname(os.path.dirname(__file__))
+PROJECT_ROOT = os.path.dirname(os.path.abspath(__file__))
+
 
 STATIC_ROOT = os.path.join(PROJECT_ROOT, 'staticfiles')
 STATIC_URL = '/static/'
 
 # Extra places for collectstatic to find static files.
 STATICFILES_DIRS = [
-    os.path.join(PROJECT_ROOT, 'staticfiles'),
+    os.path.join(PROJECT_ROOT, 'static'),
 ]
 
 # Simplified static file serving.

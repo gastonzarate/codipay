@@ -319,8 +319,12 @@ class CouponAllView(TemplateView):
         return context
 
 def ClientsDownloadCsv(request):
+    user = request.user
+    if user.plan.isInicia():
+        return HttpResponseRedirect(reverse('pay_plans'))
 
-    commerce = Commerce.objects.filter(user=request.user)
+
+    commerce = Commerce.objects.filter(user=user)
     promotion = []
     for com in commerce:
         promotion += Promotion.objects.filter(commerce=com)

@@ -1,1 +1,1 @@
-web: gunicorn landing.wsgi --log-file -
+web: python manage.py collectstatic --noinput; gunicorn landing.wsgi --log-file -
