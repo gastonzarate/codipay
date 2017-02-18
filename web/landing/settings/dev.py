@@ -18,11 +18,17 @@ SOCIAL_AUTH_LINKEDIN_EXTRA_DATA = [('firstName', 'first_name'),
 ALLOWED_HOSTS = ['*']
 
 
+STATIC_ROOT = os.path.join(BASE_DIR, 'staticfiles')
+STATIC_URL = '/static/'
 
 # Extra places for collectstatic to find static files.
 STATICFILES_DIRS = [
     os.path.join(PROJECT_ROOT, 'static'),
 ]
+
+SESSION_COOKIE_SECURE = False
+CSRF_COOKIE_SECURE = False
+SECURE_SSL_REDIRECT = False
 
 INSTALLED_APPS += [
     #Debug

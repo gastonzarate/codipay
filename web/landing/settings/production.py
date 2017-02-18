@@ -8,17 +8,13 @@ INSTALLED_APPS += [
      'django.contrib.staticfiles',
 ]
 
-BASE_DIR = os.path.dirname(os.path.dirname(__file__))
-PROJECT_ROOT = os.path.dirname(os.path.abspath(__file__))
-
-STATIC_ROOT = os.path.join(PROJECT_ROOT, 'staticfiles')
+STATIC_ROOT = os.path.join(BASE_DIR, 'staticfiles')
 STATIC_URL = '/static/'
 
 # Extra places for collectstatic to find static files.
 STATICFILES_DIRS = [
     os.path.join(PROJECT_ROOT, 'static'),
 ]
-
 
 #STATICFILES_STORAGE = 'django.contrib.staticfiles.storage.ManifestStaticFilesStorage'
 STATICFILES_STORAGE = 'whitenoise.django.GzipManifestStaticFilesStorage'
@@ -63,11 +59,10 @@ AUTHENTICATION_BACKENDS = (
 
 
 #Segure
+# Honor the 'X-Forwarded-Proto' header for request.is_secure()
 SECURE_SSL_REDIRECT=True
 SESSION_COOKIE_SECURE=True
 CSRF_COOKIE_SECURE=True
-#CSRF_COOKIE_DOMAIN=os.environ.get('CSRF_COOKIE_DOMAIN')
-#CSRF_TRUSTED_ORIGINS = ['.codipay.co']
 
 
 DATABASES = {
