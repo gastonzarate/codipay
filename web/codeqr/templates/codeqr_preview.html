@@ -5,16 +5,23 @@
 {% block negocio_in %}in{% endblock %}
 {% block promociones %}active{% endblock %}
 
+{% block head %}
+    {{block.super}}
+    {% include 'codeqr_meta_social_networks.html' %}
+
+{% endblock %}
 
 {% block contenido %}
 
+{% include 'codeqr_script_social_networks.html' %}
 <div class="wrapper wrapper-content animated fadeInRight">
             
             <div class="ibox-content">
                             <div class="text-center">
                             ¡Felicitaciones! Acabas de publicar tu promoción correctamente. Tus clientes pueden acceder escaneando el código QR  que aparece a continuación o a través del siguiente link:</br> <a href="{{url}}" target="_blank">{{url_complet}}</a>
+
                             </div>
-                           
+                            <div class="text-center">{% include 'codeqr_buttons_social_networks.html' %}</div>
             </div>
 
             <div class="row">

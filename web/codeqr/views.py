@@ -277,6 +277,7 @@ class PreviewPromotionView(TemplateView):
         context['url_complet'] = 'www.codipay.co/%s' % promotion.get_hex()
         context['id_commerce'] = id_commerce
         context['id_promotion'] = id_promotion
+        context['promotion'] = promotion
 
         return context
 

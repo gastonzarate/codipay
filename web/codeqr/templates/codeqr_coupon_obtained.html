@@ -7,63 +7,25 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-
-        <!-- Etiquetas compartir redes sociales -->
-
-
     <html prefix="og: http://ogp.me/ns#">
 
 
 <!-- Open Graph -->
-    <meta property="og:title" content="{{promotion}}" />
-    <meta property="og:image" content="{{promotion.get_background_url}}" />
-    <meta property="og:description" content="{{promotion.description_promotion}}" />
-    <link href="{{promotion.get_background_url}}" rel="image_src" />
-
-    <meta name="twitter:card" content="summary">
-    <meta name="twitter:title" content="{{promotion}}">
-    <meta name="twitter:description" content="{{promotion.description_promotion}}">
-    <meta name="twitter:site" content="{{url}}">
-    <meta name="twitter:creator" content="Codipay">
-    <meta name="twitter:image" content="{{promotion.get_background_url}}">
-
+    {% include 'codeqr_meta_social_networks.html' %}
 
     <title>Descarga</title>
 
-    <link href="{% static "Static_Full_Version/css/bootstrap.min.css" %}" rel="stylesheet">
-    <link href="{% static "Static_Full_Version/font-awesome/css/font-awesome.css" %}" rel="stylesheet">
-    <link href="{% static "css/bootstrap-social.css" %}" rel="stylesheet">
-    <link href="{% static "Static_Full_Version/css/animate.css" %}" rel="stylesheet">
-    <link href="{% static "Static_Full_Version/css/style.css" %}" rel="stylesheet">
+    <link href="{% static 'Static_Full_Version/css/bootstrap.min.css' %}" rel="stylesheet">
+    <link href="{% static 'Static_Full_Version/font-awesome/css/font-awesome.css' %}" rel="stylesheet">
+    <link href="{% static 'css/bootstrap-social.css' %}" rel="stylesheet">
+    <link href="{% static 'Static_Full_Version/css/animate.css' %}" rel="stylesheet">
+    <link href="{% static 'Static_Full_Version/css/style.css' %}" rel="stylesheet">
 
 </head>
 
 <body class="gray-bg" style=" min-height: 100%;">
 
-<div id="fb-root"></div>
-<script>(function(d, s, id) {
-  var js, fjs = d.getElementsByTagName(s)[0];
-  if (d.getElementById(id)) return;
-  js = d.createElement(s); js.id = id;
-  js.src = "//connect.facebook.net/es_ES/sdk.js#xfbml=1&version=v2.8";
-  fjs.parentNode.insertBefore(js, fjs);
-}(document, 'script', 'facebook-jssdk'));</script>
-<script>window.twttr = (function(d, s, id) {
-  var js, fjs = d.getElementsByTagName(s)[0],
-    t = window.twttr || {};
-  if (d.getElementById(id)) return t;
-  js = d.createElement(s);
-  js.id = id;
-  js.src = "https://platform.twitter.com/widgets.js";
-  fjs.parentNode.insertBefore(js, fjs);
-
-  t._e = [];
-  t.ready = function(f) {
-    t._e.push(f);
-  };
-
-  return t;
-}(document, "script", "twitter-wjs"));</script>
+{% include 'codeqr_script_social_networks.html' %}
 
 <div style="background: url('{{promotion.get_background_url}}') no-repeat center; background-size: cover; min-height: 150%;">
 
@@ -84,7 +46,7 @@
                 <h1 class="font-bold" style="font-size: 2rem; font-weight: bold;"><span style=" color: #FFF;">{{promotion}} </span></h1>
             </div>
 
-        <div class="compartir">
+        <div>
             
             <p style="color: #FFF; font-size: 1.5rem; margin-top: 60px;">{{promotion.description_promotion}}</p>
 
@@ -95,51 +57,11 @@
             </p>
             <div>
                 
-                <!--
-                <a class="fb-xfbml-parse-ignore " target="_blank" href="https://www.facebook.com/sharer/sharer.php?u=http%3A%2F%2Fwww.codipay.co%2Fcodeqr%2Fpromotion%2F{{id_commerce}}%2F{{id_promotion}}&amp;src=sdkpreparse"><div class=" btn btn-social-icon btn-facebook" data-href="{{url}}" data-layout="" data-size="small" data-mobile-iframe="true"><span class="fa fa-facebook"></span></div></a>-->
-
-                <div class="fb-share-button" data-href="https://www.codipay.co/{{promotion.get_hex}}" data-layout="button" data-size="small" data-mobile-iframe="true"><a class="fb-xfbml-parse-ignore" target="_blank" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fwww.codipay.co%2F{{promotion.get_hex}}&amp;src=sdkpreparse">Compartir</a></div>
-                <!--
-                <a href="http://www.linkedin.com/shareArticle?url=www.codipay.co" class="btn btn-social-icon btn-linkedin" target='_blank'>
-                    <span class="fa fa-linkedin"></span>
-                </a>
-                -->
-                
-
-                {% if promotion.commerce.user.plan.isInicia %}
-                
-                <a class="twitter-share-button"
-                  href="https://twitter.com/share"
-                  data-size="small"
-                  data-text="{{promotion}}"
-                  data-hashtags="{{promotion.commerce}}"
-                  data-via="Codipay_co"
-                  data-url="{{url}}"
-                  data-related="twitterapi,twitter">
-                  Tweet
-                </a>
-
-                {% else %}
-
-                <a class="twitter-share-button"
-                  href="https://twitter.com/share"
-                  data-size="small"
-                  data-text="{{promotion}}"
-                  data-hashtags="{{promotion.commerce}}"
-                  data-url="{{url}}"
-                  data-related="twitterapi,twitter">
-                  Tweet
-                </a>
-
-                {% endif %}  
-
-                <!--<a href="http://twitter.com/share?url=www.codipay.co" class="btn btn-social-icon btn-twitter">
-                    <span class="fa fa-twitter" target='_blank'></span>
-                </a>  -->
+            {% include 'codeqr_buttons_social_networks.html' %}
 
             </div>
 
-    {% if promotion.commerce.user.plan.isInicia %}
+            {% if promotion.commerce.user.plan.isInicia %}
 
             <div style="margin-top: 50px;">
                 <span class="label label-primary" style="font-weight: bold;">Creado con Codipay</span>
