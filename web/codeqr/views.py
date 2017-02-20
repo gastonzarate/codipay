@@ -206,7 +206,7 @@ def PromotionEditForm(request,id_commerce,id_promotion):
             promotion.commerce = form.cleaned_data['commerce']
             promotion.promotion = form.cleaned_data['promotion']
             promotion.description_promotion = form.cleaned_data['description_promotion']
-
+            promotion.status = Active.objects.all().first()
             if not promotion.commerce.user.plan.isInicia():
                 promotion.background = form.cleaned_data['background']
                 promotion.logo = form.cleaned_data['logo']

@@ -1,65 +1,46 @@
 {% load staticfiles %}
 {% load piwik %}
-<html>
+
+<!DOCTYPE html>
+<html prefix="og: http://ogp.me/ns#">
 
 <head>
     <link rel="icon" type="image/png" href="https://drive.google.com/uc?export=view&id=0B-rEJIRjt7NRTTktU292MzBwVmM" />
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <html prefix="og: http://ogp.me/ns#">
-
-
-<!-- Open Graph -->
-    {% include 'codeqr_meta_social_networks.html' %}
 
     <title>Descarga</title>
 
+    {% include 'codeqr_meta_social_networks.html' %}
+
     <link href="{% static 'Static_Full_Version/css/bootstrap.min.css' %}" rel="stylesheet">
     <link href="{% static 'Static_Full_Version/font-awesome/css/font-awesome.css' %}" rel="stylesheet">
-    <link href="{% static 'css/bootstrap-social.css' %}" rel="stylesheet">
     <link href="{% static 'Static_Full_Version/css/animate.css' %}" rel="stylesheet">
     <link href="{% static 'Static_Full_Version/css/style.css' %}" rel="stylesheet">
 
 </head>
 
-<body class="gray-bg" style=" min-height: 100%;">
 
+<body class="gray-bg" style="background: url('{{promotion.get_background_url}}') no-repeat center; background-size:cover">
 {% include 'codeqr_script_social_networks.html' %}
 
-<div style="background: url('{{promotion.get_background_url}}') no-repeat center; background-size: cover; min-height: 150%;">
+<div class="lock-word animated fadeInDown">
+</div>
 
-<img src="{{promotion.get_logo_url}}" style="height: 100px; width: 100px; margin: 30px;" class="img-rounded">
-
-
-
-    <div class=" animated fadeInDown" style="margin: 40px;">
-        
-        
-        
-      
-            <div class="hidden-xs">
-                <h1 class="font-bold" style="font-size: 4rem; font-weight: bold;"><span style=" color: #FFF;">{{promotion}} </span></h1>
+    <div class="text-center lockscreen animated fadeInDown" >
+        <div class="" style="padding-top: 10%;">
+            <div class="m-b-md">
+            <img alt="image" class="img-circle circle-border" src="{{promotion.get_logo_url}}" style="height: 128px; width: 128px; ">
             </div>
-            
-            <div class="hidden-sm hidden-md hidden-lg">
-                <h1 class="font-bold" style="font-size: 2rem; font-weight: bold;"><span style=" color: #FFF;">{{promotion}} </span></h1>
-            </div>
-
-        <div>
-            
-            <p style="color: #FFF; font-size: 1.5rem; margin-top: 60px;">{{promotion.description_promotion}}</p>
-
-            <p style="color: #FFF; font-size: 1.5rem; margin-top: 60px;font-weight:bold;">
-                {% block instructions %}
+            <h2 class="text-white m-t-xl"><strong>{{promotion}}</strong></h2>
+            <h4 class="text-white ">{{promotion.description_promotion}}</h4>
+            <p class="m-t-xl text-white">
+            {% block instructions %}
                 TE ENVIAMOS UN EMAIL CON EL CODIGO PARA QUE CANJEES TU PROMOCIÓN
-                {% endblock %}
+            {% endblock %}
             </p>
-            <div>
-                
             {% include 'codeqr_buttons_social_networks.html' %}
-
-            </div>
 
             {% if promotion.commerce.user.plan.isInicia %}
 
@@ -68,11 +49,14 @@
                <a href="http://www.codipay.co" target="_blank"> <p style="color: #FFF; margin-top: 20px;">¿Te gusta? Crea uno, es facil y ¡Gratis!</p></a>
 
             </div>
-    {% endif %}        
+            {% endif %}
+
         </div>
     </div>
 </div>
     <!-- Mainly scripts -->
+    <script src="{% static "Static_Full_Version/js/jquery-2.1.1.js" %}"></script>
+    <script src="{% static "Static_Full_Version/js/bootstrap.min.js" %}"></script>
     {% piwik %}
 </body>
 
