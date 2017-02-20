@@ -16,14 +16,14 @@
 
 
     <!-- Bootstrap core CSS -->
-    <link href="{% static "land/css/bootstrap.min.css" %}" rel="stylesheet">
+    <link href="{% static 'land/css/bootstrap.min.css' %}" rel="stylesheet">
 
     <!-- Animation CSS -->
-    <link href="{% static "land/css/animate.min.css" %}" rel="stylesheet">
+    <link href="{% static 'land/css/animate.min.css' %}" rel="stylesheet">
 
-    <link href="{% static "land/font-awesome/css/font-awesome.min.css" %}" rel="stylesheet">
+    <link href="{% static 'land/font-awesome/css/font-awesome.min.css' %}" rel="stylesheet">
 
-    <link href="{% static "Static_Full_Version/css/plugins/toastr/toastr.min.css" %}" rel="stylesheet">
+    <link href="{% static 'Static_Full_Version/css/plugins/toastr/toastr.min.css' %}" rel="stylesheet">
 
 
 
@@ -35,7 +35,7 @@
 
 
     <!-- Custom styles for this template -->
-    <link href="{% static "land/css/style.css" %}" rel="stylesheet">
+    <link href="{% static 'land/css/style.css' %}" rel="stylesheet">
 </head>
 <body>
 
@@ -130,22 +130,22 @@
                                                 <div class="col-md-4">
                                                     <h2>Detalle</h2>
                                                     <strong>Producto</strong> Suscripcion Anual<br/>
-                                                    <strong>Precio</strong> <span class="text-navy">$47.00 USD</span>
+                                                    <strong>Precio</strong> <span class="text-navy">$97.00 USD</span>
 
                                                     <p class="m-t">
                                                         Ideal para Emprendedores, Startups, Pequeñas y Medianas Empresas.
                                                     </p>
                                                     <p>
                                                         <small>
-                                                        El pago es unico, corresponde a una suscripcion anual. El mismo otorga
-                                                        acceso premium a nuestra herramienta por el periodo de un año a partir de
-                                                        la compra. Luego de este periodo debera abonar nuevamente si desea seguir
-                                                        teniendo acceso premium.
+                                                            El pago es único y corresponde a una suscripción anual.
+                                                            El mismo otorga acceso premium a nuestra herramienta por el periodo
+                                                            de un año a partir de la compra. Luego de este periodo deberá renovar
+                                                            su suscripción.
                                                         </small>
                                                     </p>
                                                     <p >
                                                         <small>
-                                                            El monto de sera convertido en ARS respecto a la cotizacion del dia y sera debitado en ARS.
+                                                            El monto sera convertido en ARS (Pesos Argentinos) de acuerdo a la cotización del día, y sera debitado en ARS.
                                                         </small>
                                                     </p>
                                                 </div>
@@ -197,7 +197,7 @@
                                                             <div class="col-xs-12 col-md-12">
                                                                 <div class="form-group">
                                                                     <label>NOMBRE EN LA TARJETA</label>
-                                                                    <input type="text" class="form-control"  maxlength="255"  id="cardholderName" data-checkout="cardholderName" placeholder="APRO" required/>
+                                                                    <input type="text" class="form-control"  maxlength="255"  id="cardholderName" data-checkout="cardholderName" placeholder="GASTON ZARATE" required/>
                                                                 </div>
                                                             </div>
                                                         </div>
@@ -225,8 +225,12 @@
                                                         </div>
 
                                                         <div class="row">
-                                                            <div class="col-xs-12">
+                                                            <div class="col-xs-7 col-sm-3 col-md-3">
                                                                 <button class="btn btn-primary" type="submit"><i class="fa fa-lock"></i> COMPRAR</button>
+                                                            </div>
+                                                            <div class="col-xs-5 col-sm-9 col-md-9">
+                                                                <img src="{% static 'Images/pay_protegida.png' %}" alt="Compra Protegida"  style="width: 42px; height:42px;">
+                                                                <small>Pago protegido con mercado pago</small>
                                                             </div>
                                                         </div>
                                                     </form>
@@ -250,13 +254,13 @@
 </div>
 </div>
     <!-- Mainly scripts -->
-    <script src="{% static "land/js/jquery-2.1.1.js" %}"></script>
-    <script src="{% static "land/js/bootstrap.min.js" %}"></script>
+    <script src="{% static 'land/js/jquery-2.1.1.js' %}"></script>
+    <script src="{% static 'land/js/bootstrap.min.js' %}"></script>
 
     <!-- Custom and plugin javascript -->
-    <script src="{% static "land/js/inspinia.js" %}"></script>
-    <script src="{% static "land/js/pace.min.js" %}"></script>
-    <script src="{% static "land/js/wow.min.js" %}"></script>
+    <script src="{% static 'land/js/inspinia.js' %}"></script>
+    <script src="{% static 'land/js/pace.min.js' %}"></script>
+    <script src="{% static 'land/js/wow.min.js' %}"></script>
 
     <!--Mercado Pago-->
     <script src="https://secure.mlstatic.com/sdk/javascript/v1/mercadopago.js"></script>
