@@ -276,6 +276,7 @@ class PreviewPromotionView(TemplateView):
         context['url'] = "/%s"  %promotion.get_hex()
         context['url_complet'] = 'www.codipay.co/%s' % promotion.get_hex()
         context['id_commerce'] = id_commerce
+        context['url_tweet'] = 'https://www.codipay.co/%s' % promotion.get_hex()
         context['id_promotion'] = id_promotion
         context['promotion'] = promotion
 
@@ -292,7 +293,7 @@ def PromotionCouponObtained(request,id_commerce,id_promotion):
                                                            'freeuser': freeuser,
                                                            'id_commerce':id_commerce,
                                                            'id_promotion':id_promotion,
-                                                           'url':'https://www.codipay.co/%s' % promotion.get_hex()})
+                                                           'url_tweet':'https://www.codipay.co/%s' % promotion.get_hex()})
 
 
 class CouponAllView(TemplateView):
