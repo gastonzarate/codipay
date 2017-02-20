@@ -1,4 +1,6 @@
-
+{% load staticfiles %}
+<link href="{% static 'css/bootstrap-social.css' %}" rel="stylesheet">
+<link href="{% static 'css/font-awesome.css' %}" rel="stylesheet">
 <meta property="og:title" content="{{promotion}}" />
 <meta property="og:image" content="{{promotion.get_background_url}}" />
 <meta property="og:description" content="{{promotion.description_promotion}}" />
