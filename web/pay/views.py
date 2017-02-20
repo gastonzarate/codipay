@@ -30,7 +30,7 @@ def buy_my_item(request):
         mp = mercadopago.MP(os.environ.get('ACCESS_TOKEN_MP'))
 
         dic = {
-            "transaction_amount": 47*float(os.environ.get('DOLAR')),
+            "transaction_amount": 97*float(os.environ.get('DOLAR')),
             "token": "%s" %request.POST.get('token',''),
             "installments": 1,
             "description": "Crece",
