@@ -2,6 +2,15 @@ from .base import *
 import dj_database_url
 
 
+#Segure
+# Honor the 'X-Forwarded-Proto' header for request.is_secure()
+SECURE_PROXY_SSL_HEADER = ('HTTP_X_FORWARDED_PROTO', 'https')
+SECURE_SSL_REDIRECT=True
+SESSION_COOKIE_SECURE=True
+CSRF_COOKIE_SECURE=True
+
+ADMINS=[('Soporte', EMAIL_HOST_USER_SOPORTE)]
+
 ALLOWED_HOSTS = ['www.codipay.co',]
 
 INSTALLED_APPS += [
@@ -56,15 +65,6 @@ AUTHENTICATION_BACKENDS = (
     'django.contrib.auth.backends.ModelBackend',
 
 )
-
-
-#Segure
-# Honor the 'X-Forwarded-Proto' header for request.is_secure()
-SECURE_PROXY_SSL_HEADER = ('HTTP_X_FORWARDED_PROTO', 'https')
-SECURE_SSL_REDIRECT=True
-SESSION_COOKIE_SECURE=True
-CSRF_COOKIE_SECURE=True
-
 
 
 DATABASES = {
