@@ -249,10 +249,10 @@ def PromotionCouponForm(request,id_promotion_hex):
                     else:
                         email_premium(coupon,commerce)
                     return render(request,'codeqr_coupon_obtained.html',{'promotion':promotion,
-                                                                         'url':'https://www.codipay.co/%s' % promotion.get_hex()})
+                                                                         'url_tweet':'https://www.codipay.co/%s' % promotion.get_hex()})
                 else:
                     return render(request,'codeqr_coupon_used.html',{'promotion':promotion,
-                                                                     'url':'https://www.codipay.co/%s' % promotion.get_hex()})
+                                                                     'url_tweet':'https://www.codipay.co/%s' % promotion.get_hex()})
         else:
             form = CouponPromotiontForm()
         return render(request,'codeqr_coupon.html',{'form':form,'promotion':promotion})
