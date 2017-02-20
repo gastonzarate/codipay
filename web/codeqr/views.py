@@ -34,6 +34,10 @@ class PromotionView(TemplateView):
 
         #Code custom here
         commerce = Commerce.objects.get(id=self.request.GET.get('id_commerce', ''))
+
+        if user != commerce.user:
+            raise Http404
+
         context['promotions'] = Promotion.objects.filter(commerce=commerce).order_by('-promotion')
         context['url_complet'] = 'www.codipay.co'
 
@@ -50,6 +54,10 @@ class CouponView(TemplateView):
 
         # Code custom here
         promotion = Promotion.objects.get(id=self.request.GET.get('id_promotion',''))
+
+        if user != promotion.commerce.user:
+            raise Http404
+
         context['promotion'] = promotion
         context['id_promotion'] = promotion.id
         context['name_promotion'] = promotion.promotion
@@ -62,6 +70,9 @@ def FinishedPromotion(request):
     id_promotion = request.GET.get('id_promotion', '')
     promotion = Promotion.objects.get(id=id_promotion)
 
+    if request.user != promotion.commerce.user:
+        raise Http404
+
     promotion.status = Finished.objects.all().first()
     promotion.save()
     url = "%s?id_commerce=%i" %(reverse('codeqr_promotion'),promotion.commerce_id)
@@ -70,6 +81,10 @@ def FinishedPromotion(request):
 def DeletedPromotion(request):
     id_promotion = request.GET.get('id_promotion', '')
     promotion = Promotion.objects.get(id=id_promotion)
+
+    if request.user != promotion.commerce.user:
+        raise Http404
+
     url = "%s?id_commerce=%i" %(reverse('codeqr_promotion'),promotion.commerce_id)
     promotion.delete()
     return HttpResponseRedirect(url)
@@ -78,6 +93,10 @@ def DeletedPromotion(request):
 def ActivePromotion(request):
     id_promotion = request.GET.get('id_promotion', '')
     promotion = Promotion.objects.get(id=id_promotion)
+
+    if request.user != promotion.commerce.user:
+        raise Http404
+
     if promotion.status.isLimitCustomer():
         return HttpResponseRedirect(reverse('pay_plans'))
 
@@ -133,6 +152,10 @@ class CommerceEditForm(FormView):
 
         id_commerce = self.request.GET.get('id_commerce','')
         commerce = Commerce.objects.get(id=id_commerce)
+
+        if user != commerce.user:
+            raise Http404
+
         context['form'] = CommerceForm(instance=commerce)
         context['edit'] = True
         context['id_commerce'] = id_commerce
@@ -201,6 +224,10 @@ class PromotionNewForm(FormView):
 
 def PromotionEditForm(request,id_commerce,id_promotion):
     promotion = Promotion.objects.get(commerce_id=id_commerce,id=id_promotion)
+
+    if request.user != promotion.commerce.user:
+        raise Http404
+
     if request.method == 'POST':
         form = PromotionForm(data=request.POST,files=request.FILES)
         if form.is_valid():
@@ -274,6 +301,9 @@ class PreviewPromotionView(TemplateView):
         id_promotion = int(self.request.session['id_promotion'])
         promotion = Promotion.objects.get(id=id_promotion)
 
+        if user != promotion.commerce.user:
+            raise Http404
+
         id_commerce = promotion.commerce.id
 
         context['url_obtained'] = '/codeqr/promotion/%i/%i/' % (id_commerce, id_promotion)
@@ -289,6 +319,10 @@ class PreviewPromotionView(TemplateView):
 def PromotionCouponObtained(request,id_commerce,id_promotion):
 
     commerce = Commerce.objects.get(id=id_commerce)
+
+    if request.user != commerce.user:
+        raise Http404
+
     promotion = Promotion.objects.get(commerce=commerce,id=id_promotion)
     freeuser = promotion.commerce.user.plan.isInicia()
 
@@ -357,6 +391,9 @@ def ClientsPromotionDownloadCsv(request,id_promotion):
 
     promotion = Promotion.objects.filter(id=id_promotion)
 
+    if len(promotion)>0 and request.user != promotion[0].commerce.user:
+        raise Http404
+
     coupons = []
     for pro in promotion:
         coupons += CouponPromotion.objects.filter(promotion=pro)
@@ -388,6 +425,10 @@ class PromotionAllView(TemplateView):
 
         # Code custom here
         commerce = Commerce.objects.filter(user=self.request.user).order_by('-name_commerce')
+
+        if len(commerce)>0 and user != commerce[0].user:
+            raise Http404
+
         promotion = []
         for com in commerce:
             promotion+= Promotion.objects.filter(commerce=com).order_by('-promotion')
@@ -453,6 +494,9 @@ def PromotionCouponCheck(request):
 def CommerceDeleted(request):
     id_commerce = request.GET.get('id_commerce','')
     commerce = Commerce.objects.get(id=id_commerce)
+    if request.user != commerce.user:
+        raise Http404
+
     commerce.delete()
     return HttpResponseRedirect(reverse('codeqr_commerce'))
 
