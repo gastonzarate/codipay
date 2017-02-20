@@ -18,13 +18,14 @@ from django.conf.urls import url,include
 from django.contrib import admin
 from django.views.generic import TemplateView
 from codeqr.views import PromotionCouponForm
+from django.views.static import serve
 handler404 = 'home.views.handler404'
 
 urlpatterns = [
     url(r'^.well-known/acme-challenge/apleiLjuTLpQoQDhrIjpvsI0vwD1AvYXWQWiJyQt15Q/$', TemplateView.as_view(template_name='home_ssl.html')),
 
     #Admin
-    url(r'^static/(?P<path>.*)$', 'django.views.static.serve',{'document_root': settings.STATIC_ROOT,'show_indexes':settings.DEBUG}),
+    url(r'^static/(?P<path>.*)$', serve,{'document_root': settings.STATIC_ROOT,'show_indexes':settings.DEBUG}),
     url(r'^admin/', admin.site.urls),
     #Auth Email
     url(r'^accounts/', include('accounts.urls')),

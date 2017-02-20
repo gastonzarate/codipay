@@ -14,6 +14,7 @@ urlpatterns = [
     url(r'^promotion/active/$', login_required(ActivePromotion), name='codeqr_promotion_active'),
     url(r'^promotion/finished/$', login_required(FinishedPromotion), name='codeqr_promotion_finished'),
     url(r'^promotion/deleted/$', login_required(DeletedPromotion), name='codeqr_promotion_deleted'),
+    url(r'^promotion/preview/(?P<id_promotion>\d{1,1000000})$', login_required(ShowPreviewPromotionView), name='codeqr_promotion__show_preview'),
     url(r'^promotion/preview/$', login_required(PreviewPromotionView.as_view()), name='codeqr_promotion_preview'),
     url(r'^commerce/deleted/$', login_required(CommerceDeleted), name='codeqr_commerce_deleted'),
     url(r'^commerce/new/$', login_required(CommerceNewForm.as_view()), name='codeqr_commerce_new'),

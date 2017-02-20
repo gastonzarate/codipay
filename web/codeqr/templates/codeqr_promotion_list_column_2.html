@@ -5,7 +5,7 @@
         <i class="fa fa-download"></i>
     </a>
 </td>
-<td class="client-status"><a href="/{{pro.get_hex}}" target="_blank">Ver</a></td>
+<td class="client-status"><a href="{% url 'codeqr_promotion__show_preview' id_promotion=pro.id %}" target="_blank">Ver</a></td>
 {% else %}
     <td>-</td>
     <td>-</td>

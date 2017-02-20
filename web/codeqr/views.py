@@ -248,16 +248,19 @@ def PromotionCouponForm(request,id_promotion_hex):
                         email_free(coupon,commerce)
                     else:
                         email_premium(coupon,commerce)
-                    return render(request,'codeqr_coupon_obtained.html',{'promotion':promotion,
-                                                                         'url_tweet':'https://www.codipay.co/%s' % promotion.get_hex()})
+                    return render(request,'codeqr_coupon_obtained.html',{'promotion':promotion,})
                 else:
-                    return render(request,'codeqr_coupon_used.html',{'promotion':promotion,
-                                                                     'url_tweet':'https://www.codipay.co/%s' % promotion.get_hex()})
+                    return render(request,'codeqr_coupon_used.html',{'promotion':promotion,})
         else:
             form = CouponPromotiontForm()
         return render(request,'codeqr_coupon.html',{'form':form,'promotion':promotion})
     else:
         raise Http404
+
+def ShowPreviewPromotionView(request,id_promotion):
+    request.session['id_promotion'] = id_promotion
+    return HttpResponseRedirect(reverse('codeqr_promotion_preview'))
+
 
 class PreviewPromotionView(TemplateView):
     template_name = 'codeqr_preview.html'
@@ -267,7 +270,7 @@ class PreviewPromotionView(TemplateView):
         user = self.request.user
         context = variablesDashboard(context, user)
 
-        id_promotion = self.request.session['id_promotion']
+        id_promotion = int(self.request.session['id_promotion'])
         promotion = Promotion.objects.get(id=id_promotion)
 
         id_commerce = promotion.commerce.id
@@ -276,7 +279,6 @@ class PreviewPromotionView(TemplateView):
         context['url'] = "/%s"  %promotion.get_hex()
         context['url_complet'] = 'www.codipay.co/%s' % promotion.get_hex()
         context['id_commerce'] = id_commerce
-        context['url_tweet'] = 'https://www.codipay.co/%s' % promotion.get_hex()
         context['id_promotion'] = id_promotion
         context['promotion'] = promotion
 
@@ -292,8 +294,7 @@ def PromotionCouponObtained(request,id_commerce,id_promotion):
     return render(request, 'codeqr_coupon_obtained.html', {'promotion': promotion,
                                                            'freeuser': freeuser,
                                                            'id_commerce':id_commerce,
-                                                           'id_promotion':id_promotion,
-                                                           'url_tweet':'https://www.codipay.co/%s' % promotion.get_hex()})
+                                                           'id_promotion':id_promotion,})
 
 
 class CouponAllView(TemplateView):
