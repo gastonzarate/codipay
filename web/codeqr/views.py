@@ -61,6 +61,7 @@ class CouponView(TemplateView):
 def FinishedPromotion(request):
     id_promotion = request.GET.get('id_promotion', '')
     promotion = Promotion.objects.get(id=id_promotion)
+
     promotion.status = Finished.objects.all().first()
     promotion.save()
     url = "%s?id_commerce=%i" %(reverse('codeqr_promotion'),promotion.commerce_id)

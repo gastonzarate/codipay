@@ -17,6 +17,7 @@ from pay.models import Customer
 from .forms import SignupForm, LoginForm, SupportForm
 
 
+
 class SignupView(FormView):
     template_name = 'home_signup.html'
     form_class = SignupForm
