@@ -61,10 +61,6 @@ def send_email_samir_angulo(email, subject,message, message_html,from_email="Sam
     send_email(email,subject,message,message_html,from_email,settings.EMAIL_HOST_USER_SAMIR_ANGULO ,settings.EMAIL_HOST_PASSWORD_SAMIR_ANGULO)
 
 
-def send_email_ramiro_villada(email, subject,message, message_html,from_email="Ramiro de Codipay",user=None):
-    send_email(email,subject,message,message_html,from_email,settings.EMAIL_HOST_USER_RAMIRO_VILLADA ,settings.EMAIL_HOST_PASSWORD_RAMIRO_VILLADA)
-
-
 def send_email_javier_vidal(email, subject,message, message_html,from_email="Javier de Codipay",user=None):
     send_email(email,subject,message,message_html,from_email,settings.EMAIL_HOST_USER_JAVIER_VIDAL,settings.EMAIL_HOST_PASSWORD_JAVIER_VIDAL)
 

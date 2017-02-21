@@ -1,6 +1,6 @@
 from django.core.urlresolvers import reverse
 from django.template.loader import get_template
-from home.emails import send_email_hola, send_email_ramiro_villada
+from home.emails import send_email_hola
 
 
 def email_premium(coupon,commerce):
@@ -40,4 +40,4 @@ def email_promotion_cancel(promotion):
     message = get_template("email/codeqr_promotion_cancel.txt").render(context)
     subject = "Hola " + promotion.commerce.user.get_first_name() + ". Estás a punto de llevar tu negocio a otro nivel."
 
-    send_email_ramiro_villada(email=promotion.commerce.user.email, subject=subject, message=message,message_html=message_html,user=promotion.commerce.user)
+    send_email_hola(email=promotion.commerce.user.email, subject=subject, message=message,message_html=message_html,user=promotion.commerce.user)
