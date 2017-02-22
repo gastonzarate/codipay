@@ -50,6 +50,7 @@ INSTALLED_APPS = [
     'home',
     'pay',
     'codeqr',
+    'blog',
     #django-analytical
     'analytical',
     # Login social
