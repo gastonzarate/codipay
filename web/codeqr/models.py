@@ -79,6 +79,9 @@ class Promotion(models.Model):
     promotion = models.CharField(max_length=60)
     description_promotion = models.CharField(max_length=90, blank=True,null=True)
     status = models.ForeignKey(StatePromotion)
+    date_finish = models.DateField(blank=True,null=True)
+    max_coupons = models.IntegerField(blank=True,null=True)
+
     #Image
     background = S3DirectField(dest='codipay', blank=True,null=True)
     logo = S3DirectField(dest='codipay', blank=True,null=True)

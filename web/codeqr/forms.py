@@ -1,5 +1,7 @@
 from django.forms import ModelForm
 from django import forms
+from django.utils.timezone import now
+
 from codeqr.models import Commerce,CouponPromotion,Promotion
 
 class CommerceForm(ModelForm):
@@ -17,13 +19,16 @@ class CommerceForm(ModelForm):
 class PromotionForm(ModelForm):
     class Meta:
         model = Promotion
-        fields = ['promotion','description_promotion','background','logo','commerce']
+        fields = ['promotion','description_promotion','background','logo','commerce','date_finish','max_coupons']
         widgets = {
              'promotion': forms.TextInput(attrs={'placeholder':'25% de descuento en maderas del hogar', 'required': True,
                                              'class': 'form-control', 'maxlength': '60'}),
              'description_promotion': forms.TextInput(attrs={'placeholder':'Promocion valida hasta el dia 17/5', 'required': True, 'class':'form-control','autocomplete':'off', 'maxlength': '90'}),
-             'commerce': forms.Select(attrs={'class':'form-control m-b'})
-         }
+             'commerce': forms.Select(attrs={'class':'form-control m-b'}),
+             'date_finish': forms.TextInput(attrs={'class': 'form-control', 'type':'date','data-mask':"99/99/9999"}),
+             'max_coupons': forms.TextInput(attrs={'placeholder': '50', 'class': 'form-control','type':'number' , 'maxlength': '9'}),
+
+        }
 
     def __init__(self, user=None, **kwargs):
         super(PromotionForm, self).__init__(**kwargs)
