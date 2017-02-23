@@ -38,7 +38,13 @@ class PromotionView(TemplateView):
         if user != commerce.user:
             raise Http404
 
-        context['promotions'] = Promotion.objects.filter(commerce=commerce).order_by('-promotion')
+        promotions = Promotion.objects.filter(commerce=commerce).order_by('-promotion')
+        for pro in promotions:
+            pro.verify_date()
+
+        context['promotions'] = promotions
+
+
         context['url_complet'] = 'www.codipay.co'
 
         return context
@@ -58,10 +64,13 @@ class CouponView(TemplateView):
         if user != promotion.commerce.user:
             raise Http404
 
+        coupons=CouponPromotion.objects.filter(promotion=promotion)
+        set_context_coupons(context, coupons)
+
         context['promotion'] = promotion
         context['id_promotion'] = promotion.id
         context['name_promotion'] = promotion.promotion
-        context['coupons'] = CouponPromotion.objects.filter(promotion=promotion)
+        context['coupons'] = coupons
         context['url_complet'] = 'www.codypay.co/%s' %promotion.get_hex()
         return context
 
@@ -102,6 +111,9 @@ def ActivePromotion(request):
 
     promotion.status = Active.objects.all().first()
     promotion.save()
+
+    promotion.verify_date()
+
     url = "%s?id_commerce=%i" %(reverse('codeqr_promotion'),promotion.commerce_id)
     return HttpResponseRedirect(url)
 
@@ -205,6 +217,11 @@ class PromotionNewForm(FormView):
 
     def form_valid(self, form):
         promotion = form.save(commit=False)
+
+        if not promotion.is_date_valid():
+            form.add_error("date_finish", "La fecha debe ser posterior a la actual")
+            return super(PromotionNewForm, self).form_invalid(form)
+
         promotion.status = Active.objects.all().first()
 
         if promotion.commerce.user.plan.isInicia():
@@ -234,17 +251,24 @@ def PromotionEditForm(request,id_commerce,id_promotion):
             promotion.commerce = form.cleaned_data['commerce']
             promotion.promotion = form.cleaned_data['promotion']
             promotion.description_promotion = form.cleaned_data['description_promotion']
+
+            promotion.date_finish = form.cleaned_data['date_finish']
+            promotion.terms_and_conditions = form.cleaned_data['terms_and_conditions']
+            promotion.max_coupons = form.cleaned_data['max_coupons']
             promotion.status = Active.objects.all().first()
             if not promotion.commerce.user.plan.isInicia():
                 promotion.background = form.cleaned_data['background']
                 promotion.logo = form.cleaned_data['logo']
 
-            promotion.save()
-            request.session['id_promotion'] = promotion.id
-
-            return HttpResponseRedirect(reverse('codeqr_promotion_preview'))
+            if promotion.is_date_valid():
+                promotion.save()
+                request.session['id_promotion'] = promotion.id
+                return HttpResponseRedirect(reverse('codeqr_promotion_preview'))
+            else:
+                form.add_error("date_finish", "La fecha debe ser posterior a la actual")
     else:
         form = PromotionForm(instance=promotion,user=request.user)
+
     context = {'form':form, 'exist_commerce':True,'edit':True,
                'id_promotion': id_promotion, 'id_commerce':id_commerce,
                'plan_inicia':promotion.commerce.user.plan.isInicia(),
@@ -257,6 +281,9 @@ def PromotionCouponForm(request,id_promotion_hex):
     id_promotion = int("0x%s"%id_promotion_hex, 16)-1000
     promotion = Promotion.objects.get(id=id_promotion)
     commerce = promotion.commerce
+
+    promotion.verify_date()
+
     if promotion.status.isActive():
         if request.method == 'POST':
             form = CouponPromotiontForm(request.POST)
@@ -270,6 +297,13 @@ def PromotionCouponForm(request,id_promotion_hex):
                         coupon.save()
                         coupon.set_code()
                         coupon.save()
+
+                        promotion.total_coupons = promotion.total_coupons + 1
+                        if promotion.total_coupons >= promotion.max_coupons:
+                            promotion.status = Finished.objects.all().first()
+
+                        promotion.save()
+
                     else:
                         coupon = coup_aux[0]
                     if commerce.user.plan.isInicia():
@@ -283,7 +317,7 @@ def PromotionCouponForm(request,id_promotion_hex):
             form = CouponPromotiontForm()
         return render(request,'codeqr_coupon.html',{'form':form,'promotion':promotion})
     else:
-        raise Http404
+        return render(request,'codeqr_coupon_finish.html',{'promotion':promotion,})
 
 def ShowPreviewPromotionView(request,id_promotion):
     request.session['id_promotion'] = id_promotion
@@ -350,11 +384,32 @@ class CouponAllView(TemplateView):
         for pro in promotion:
             coupons += CouponPromotion.objects.filter(promotion=pro)
 
+        set_context_coupons(context,coupons)
+
         context['coupons'] = coupons
         context['commerce'] = commerce
         context['promotion'] = promotion
 
         return context
+
+def set_context_coupons(context,coupons):
+    obtained = 0
+    used = 0
+    coupons_used = []
+    coupons_obtained = []
+    for cop in coupons:
+        if cop.status.isUsed():
+            used += 1
+            coupons_used += [cop]
+        else:
+            obtained += 1
+            coupons_obtained += [cop]
+
+    context['used'] = used
+    context['obtained'] = obtained
+    context['coupons_used'] = coupons_used
+    context['coupons_obtained'] = coupons_obtained
+
 
 def ClientsDownloadCsv(request):
     user = request.user
@@ -431,7 +486,11 @@ class PromotionAllView(TemplateView):
 
         promotion = []
         for com in commerce:
-            promotion+= Promotion.objects.filter(commerce=com).order_by('-promotion')
+            aux = Promotion.objects.filter(commerce=com).order_by('-promotion')
+            for pro in aux:
+                pro.verify_date()
+            promotion+= aux
+
 
         extension = '/codeqr/'
         context['url'] = extension
@@ -557,3 +616,6 @@ class MetricasView(TemplateView):
 
         return render(request,self.template_name,context)
 
+def TermsAndConditionsPromotion(request,id_promotion):
+    promotion = Promotion.objects.get(id=id_promotion)
+    return render(request,'codeqr_promotion_tyc.html',{'promotion':promotion})

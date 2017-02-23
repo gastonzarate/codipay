@@ -38,8 +38,9 @@
                 TE ENVIAMOS UN EMAIL CON EL CODIGO PARA QUE CANJEES TU PROMOCIÓN
             {% endblock %}
             </p>
-            {% include 'codeqr_buttons_social_networks.html' %}
-
+            {% block social_buttons %}
+                {% include 'codeqr_buttons_social_networks.html' %}
+            {% endblock %}
             {% if promotion.commerce.user.plan.isInicia %}
 
             <div style="margin-top: 50px;">

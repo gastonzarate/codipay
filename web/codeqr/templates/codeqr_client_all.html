@@ -9,19 +9,12 @@
 
 	<div class="wrapper wrapper-content  animated fadeInRight">
             <div class="row">
-                <div class="col-sm-8">
+                <div class="col-sm-12">
                     <div class="ibox">
                         <div class="ibox-content">
                             <h2>Mis Clientes</h2>
                             <div class="ibox-tools">
-                                {% if user.isInicia %}
-                                <a href="{% url 'pay_plans' %}">
-                                {% else %}
-                                <a href="mailto:{% for coupon in coupons%}{{coupon.email}},{% endfor %}">
-                                {% endif %}
-                                    Enviar Email
-
-                                </a>
+                                {% include 'codeqr_coupon_send_email.html' %}
                                 |
                                 <a href="{% url 'codeqr_download_csv' %}" >
                                     Descargar CSV <i class="fa fa-download"></i>

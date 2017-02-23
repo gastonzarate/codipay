@@ -1,4 +1,6 @@
+from django.conf import settings
 from django.utils.crypto import random
+from django.utils.timezone import now
 from s3direct.fields import S3DirectField
 from accounts.models import MyUser as User
 from django.db import models
@@ -79,8 +81,10 @@ class Promotion(models.Model):
     promotion = models.CharField(max_length=60)
     description_promotion = models.CharField(max_length=90, blank=True,null=True)
     status = models.ForeignKey(StatePromotion)
-    date_finish = models.DateField(blank=True,null=True)
-    max_coupons = models.IntegerField(blank=True,null=True)
+    date_finish = models.DateField(settings.DATE_INPUT_FORMATS,blank=True,null=True)
+    total_coupons = models.PositiveIntegerField(default=0)
+    max_coupons = models.PositiveIntegerField(blank=True,null=True)
+    terms_and_conditions = models.TextField(max_length=5000,blank=True,null=True)
 
     #Image
     background = S3DirectField(dest='codipay', blank=True,null=True)
@@ -105,6 +109,17 @@ class Promotion(models.Model):
     def get_hex(self):
         return hex(self.id+1000)[2:]
 
+    def is_date_valid(self):
+        if self.date_finish != None:
+            days_now = (now().date() - self.date_finish).days
+            return (days_now<0)
+        else:
+            return True
+
+    def verify_date(self):
+        if not self.status.isFinished and not self.is_date_valid():
+            self.status = Finished.objects.all().first()
+            self.save()
 
 
 class CouponPromotion(models.Model):

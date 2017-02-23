@@ -10,6 +10,16 @@
     <td>-</td>
     <td>-</td>
 {% endif %}
+{% if pro.date_finish %}
+    <td>{{pro.date_finish}}</td>
+{% else %}
+    <td>Sin Fecha</td>
+{% endif %}
+{% if pro.max_coupons %}
+    <td>{{pro.max_coupons}}</td>
+{% else %}
+    <td>Sin Limite</td>
+{% endif %}
 <td>
     <a href="{% url 'codeqr_coupon' %}?id_promotion={{pro.id}}">
         <span class="label label-primary">
