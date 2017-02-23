@@ -32,7 +32,7 @@ AUTH_USER_MODEL = "accounts.MyUser"
 SITE_ID = 1
 
 #Piwik
-PIWIK_DOMAIN_PATH = 'piwik.codipay.co'
+PIWIK_DOMAIN_PATH = 'codipay.piwik.pro'
 PIWIK_SITE_ID = '1'
 ANALYTICAL_AUTO_IDENTIFY=True
 
