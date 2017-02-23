@@ -14,7 +14,7 @@
                     <div class="ibox">
                         <div class="ibox-content">
                             {% with promotions|first as p %}
-                            <h2>Promociones de {{p.commerce}}</h2>
+                            <h2>Ofertas de {{p.commerce}}</h2>
                             {% endwith %}
                             <div class="ibox-tools">
                                 <a href="{% url 'codeqr_promotion_new' %}" style="{max-width:50px;}">
@@ -24,7 +24,7 @@
 
                             <div class="clients-list">
                             <ul class="nav nav-tabs">
-                                <li class="active"><a data-toggle="tab" href="#tab-1"><i class="fa fa-flag"></i>Promociones</a></li>
+                                <li class="active"><a data-toggle="tab" href="#tab-1"><i class="fa fa-flag"></i>Ofertas</a></li>
                             </ul>
                             <div class="tab-content">
                                 <div id="tab-1" class="tab-pane active">

@@ -13,6 +13,7 @@
             <div class="ibox">
                 <div class="ibox-content">
                     <h2>Clientes de {{name_promotion}}</h2>
+                    <br>
                     <div class="ibox-tools">
                         {% include 'codeqr_coupon_send_email.html' %}
                         |
@@ -41,7 +42,7 @@
                                                 {% if coupon.status.isObtained %}
                                                     <span class="label label-warning">{{coupon.status}}</span>
                                                 {% else %}
-                                                    <span class="label label-primary">{{coupon.status}}</span>
+                                                    <span class="label label-primary">&nbsp;&nbsp;{{coupon.status}}&nbsp;&nbsp;</span>
                                                 {% endif %}
                                                 </td>
                                             </tr>

@@ -34,16 +34,16 @@
                                                 {% for coupon in coupons%}
                                                 <tr>
                                                     <td><a data-toggle="tab" href="#company-2" class="client-link">{{coupon.email}}</a></td>
-                                                    <td class="client-status">{{coupon.promotion.commerce}}</td>
-                                                    <td class="client-status">{{coupon.promotion}}</td>
                                                     <td class="client-status">{{coupon.name}}</td>
+                                                    <td class="client-status">{{coupon.promotion}}</td>
+                                                    <td class="client-status">{{coupon.promotion.commerce}}</td>
                                                     <td class="client-status">{{coupon.date}}</td>
 
                                                     <td class="client-status">
                                                     {% if coupon.status.isObtained %}
                                                         <span class="label label-warning">{{coupon.status}}</span>
                                                     {% else %}
-                                                        <span class="label label-primary">{{coupon.status}}</span>
+                                                        <span class="label label-primary">&nbsp;&nbsp;{{coupon.status}}&nbsp;&nbsp;</span>
                                                     {% endif %}
                                                     </td>
                                                 </tr>

@@ -3,7 +3,7 @@
 {% else %}
         <a href="mailto:{% for coupon in coupons_used %}{{coupon.email}},{% endfor %}">
 {% endif %}
-<span class="label label-primary">Usado</span> Enviar Email( {{used}} )
+<span class="label label-primary">&nbsp;&nbsp;Usado&nbsp;&nbsp;</span> Enviar Email ( {{used}} )
 </a>
 |
 {% if user.isInicia %}
@@ -19,7 +19,7 @@
 {% else %}
     <a href="mailto:{% for coupon in coupons%}{{coupon.email}},{% endfor %}">
 {% endif %}
-    Enviar Email(
+    <span class="label label-success">&nbsp;&nbsp;Todos&nbsp;&nbsp;</span> Enviar Email (
     {% if coupon.promotion.total_coupons %}
         {{coupon.promotion.total_coupons}}
     {% else %}

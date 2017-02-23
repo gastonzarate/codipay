@@ -18,7 +18,7 @@
                 <div class="col-lg-12">
                     <div class="ibox float-e-margins">
                         <div class="ibox-title">
-                            <h5>Configuraciones de la portada</small></h5>
+                            <h5>Creación de la oferta</small></h5>
                         </div>
                         <div class="ibox-content">
                             {% if exist_commerce %}
@@ -41,7 +41,7 @@
                                     </div>
 
 
-                                    <div class="form-group"><label class="col-sm-2 control-label">Promocion</label>
+                                    <div class="form-group"><label class="col-sm-2 control-label">Oferta</label>
                                     
                                         <div class="col-sm-10">{{form.promotion}}
                                         <small class="text-navy">Max. 60 caracteres.</small>
@@ -51,7 +51,7 @@
                                     </div>
                                     
 
-                                    <div class="form-group"><label class="col-sm-2 control-label">Descripcion de la promocion</label>
+                                    <div class="form-group"><label class="col-sm-2 control-label">Descripción de la oferta</label>
                                     
 
                                         <div class="col-sm-10">{{form.description_promotion}}
@@ -105,13 +105,13 @@
 
                                 <div class="hr-line-dashed"></div>
 
-                                    <div class="col-xs-offset-1">
+                                    <div class="col-sm-offset-2">
                                         <a  data-toggle="collapse" data-target="#config-advance">
                                             <p class="text-navy"><i class="fa fa-plus"></i> Configuraciones Avanzadas</p>
                                         </a>
                                     </div>
                                     <div class="collapse" id="config-advance">
-                                        <div class="form-group"><label class="col-sm-2 control-label">Fecha de finalizacion</label>
+                                        <div class="form-group"><label class="col-sm-2 control-label">Fecha de finalización</label>
 
 
                                             <div class="col-sm-10">
@@ -121,7 +121,7 @@
 
                                         </div>
 
-                                        <div class="form-group"><label class="col-sm-2 control-label">Cantidad maxima de clientes</label>
+                                        <div class="form-group"><label class="col-sm-2 control-label">Cantidad máxima de clientes</label>
 
 
                                             <div class="col-sm-10">{{form.max_coupons}}
@@ -130,7 +130,7 @@
 
                                         </div>
 
-                                        <div class="form-group"><label class="col-sm-2 control-label">Cantidad maxima de clientes</label>
+                                        <div class="form-group"><label class="col-sm-2 control-label">Términos y condiciones</label>
 
 
                                             <div class="col-sm-10">{{form.terms_and_conditions}}
@@ -143,15 +143,6 @@
                                     <div class="hr-line-dashed"></div>
 
 
-                                 <div class="form-group"><label class="col-sm-2 control-label">Terminos y condiciones <br/>
-                                    <a href=" {% url 'terms_and_privacity' %}" target="_blank"><small class="text-navy">Ver</small></a></label>
-
-                                    <div class="col-sm-10">
-                                        
-                                        <div><label> <input type="checkbox"  value="1" id="optionsRadios1" name="optionsRadios"> Estoy en posesión de todos los derechos del contenido de mi campaña publicada a traves de Codipay. </label></div>
-                                        
-                                    </div>
-                                </div>
 
 
                  {% include "home_form_errors.html" %}
@@ -159,7 +150,7 @@
                                                       
                                 <div class="form-group">
                                     <div class="col-sm-4 col-sm-offset-6">
-                                        <button class="btn btn-primary" type="submit" name="boton" disabled>Publicar!</button>
+                                        <button class="btn btn-primary" type="submit" name="boton" >Publicar!</button>
                                     </div>
                                 </div>
 
@@ -179,28 +170,3 @@
     </div>
 {% endblock %}	
 
-{% block javascript_custom %}
-
-
-
-                                <script>
-                                $(document).ready(function(){
-                                    function activar(){
-                                          var d = document.formulario;
-                                        if($("#optionsRadios1").is(":checked")===true){
-                                            d.boton.disabled = false;
-                                        }else{
-                                            d.boton.disabled= true;
-                                        }
-                                    };
-                                    $("#optionsRadios1").click(function(){
-
-                                      activar();
-                                   });
-
-
-                                });
-
-                                </script>
-
-{% endblock %}

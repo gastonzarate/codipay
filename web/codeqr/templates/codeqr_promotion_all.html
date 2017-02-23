@@ -20,7 +20,7 @@
                     <div class="ibox">
 
                         <div class="ibox-content">
-                            <h2>Mis Promociones</h2>
+                            <h2>Mis Ofertas</h2>
                             <div class="ibox-tools">
                                 <a href="{% url 'codeqr_promotion_new' %}" style="{max-width:50px;}">
                                     <button type="button" class="btn btn-primary m-r-sm"><i class="fa fa-plus"></i></button>
@@ -36,6 +36,18 @@
                                     <div class="full-height-scroll">
                                         <div class="table-responsive">
                                             <table class="table table-striped table-hover">
+                                                <thead>
+                                                    <th>Ofertas</th>
+                                                    <th>Estado</th>
+                                                    <th>Comercio</th>
+                                                    <th>QR</th>
+                                                    <th>Previa</th>
+                                                    <th>Finalización</th>
+                                                    <th>Clientes max.</th>
+                                                    <th></th>
+                                                    <th></th>
+                                                    <th></th>
+                                                </thead>
                                             {% if promotions %}
                                                 <tbody>
 
