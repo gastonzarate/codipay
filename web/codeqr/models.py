@@ -85,6 +85,7 @@ class Promotion(models.Model):
     total_coupons = models.PositiveIntegerField(default=0)
     max_coupons = models.PositiveIntegerField(blank=True,null=True)
     terms_and_conditions = models.TextField(max_length=5000,blank=True,null=True)
+    hashtag_twitter = models.CharField(max_length=25,blank=True,null=True)
 
     #Image
     background = S3DirectField(dest='codipay', blank=True,null=True)

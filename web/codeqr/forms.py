@@ -20,7 +20,7 @@ class PromotionForm(ModelForm):
     class Meta:
         model = Promotion
         fields = ['promotion','description_promotion','background','logo','commerce','date_finish','max_coupons',
-                  'terms_and_conditions']
+                  'terms_and_conditions', 'hashtag_twitter']
         widgets = {
              'promotion': forms.TextInput(attrs={'placeholder':'25% en pinturas para el hogas', 'required': True,
                                              'class': 'form-control', 'maxlength': '60'}),
@@ -28,7 +28,11 @@ class PromotionForm(ModelForm):
              'commerce': forms.Select(attrs={'class':'form-control m-b'}),
              'date_finish': forms.DateInput(attrs={'class': 'form-control', 'type':'date','data-mask':"99/99/9999"}),
              'max_coupons': forms.TextInput(attrs={'placeholder': '50', 'class': 'form-control','type':'number' , 'maxlength': '9', 'min':'0'}),
-             'terms_and_conditions': forms.Textarea(attrs={'class':'form-control', 'maxlength': '5000'})
+             'terms_and_conditions': forms.Textarea(attrs={'class':'form-control', 'maxlength': '5000'}),
+             'hashtag_twitter': forms.TextInput(
+                attrs={'placeholder': 'tuHashtag', 'required': True, 'class': 'form-control', 'maxlength': '25',
+                       'pattern' : '|^[a-zA-ZñÑ]*$|', 'title':'Ingrese solo caracteres permitidos'}),
+
         }
 
     def __init__(self, user=None, **kwargs):

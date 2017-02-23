@@ -255,6 +255,7 @@ def PromotionEditForm(request,id_commerce,id_promotion):
             promotion.date_finish = form.cleaned_data['date_finish']
             promotion.terms_and_conditions = form.cleaned_data['terms_and_conditions']
             promotion.max_coupons = form.cleaned_data['max_coupons']
+            promotion.hashtag_twitter = form.cleaned_data['hashtag_twitter']
             promotion.status = Active.objects.all().first()
             if not promotion.commerce.user.plan.isInicia():
                 promotion.background = form.cleaned_data['background']
