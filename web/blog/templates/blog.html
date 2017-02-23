@@ -7,10 +7,10 @@
     <meta charset="utf-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="description" content="">
-    <meta name="author" content="">
-
-    <title>Blog | Codipay</title>
+    <meta name="description" content="Conseguir más clientes en las redes sociales, es un gran desafío que podría estar haciendo crecer tu negocio ahora mismo si lo haces correctamente.">
+    <meta name="Keywords" content="Cómo conseguir más clientes">
+    <link rel="icon" type="image/png" href="https://drive.google.com/uc?export=view&id=0B-rEJIRjt7NRTTktU292MzBwVmM" />
+    <title>Aprende cómo conseguir más clientes en las redes sociales | Codipay</title>
 
     <!-- Bootstrap Core CSS -->
     <link href="{% static 'vendor/bootstrap/css/bootstrap.min.css' %}" rel="stylesheet">
@@ -37,14 +37,14 @@
     {% include 'blog_navbar.html' %}
     <!-- Page Header -->
     <!-- Set your background image for this header on the line below. -->
-    <header class="intro-header" style="background-image: url('{% static "img/home-bg.jpg" %}')">
+    <header class="intro-header" style="background-image: url('{% static "img/Como_Conseguir_Mas_Clientes_Blog_Codipay.png" %}')">
         <div class="container">
             <div class="row">
                 <div class="col-lg-8 col-lg-offset-2 col-md-10 col-md-offset-1">
                     <div class="site-heading">
-                        <h1>Codipay</h1>
+                        <h1>Cómo conseguir más clientes</h1>
                         <hr class="small">
-                        <span class="subheading">Si buscas crecer tu negocio, este es el lugar perfecto</span>
+                        <span class="subheading">Aprende cómo hacerlo y comienza a crecer tu negocio ahora mismo</span>
                     </div>
                 </div>
             </div>
@@ -67,7 +67,8 @@
                     <p class="post-meta">Posteado por <a href="{% url 'index' %}">Codipay</a> el dia 21 de febrero de 2017</p>
                 </div>
                 <hr>
-                <div class="post-preview">
+                <!-- 
+<div class="post-preview">
                     <a href="post.html">
                         <h2 class="post-title">
                             I believe every human has a finite number of heartbeats. I don't intend to waste any of mine.
@@ -106,6 +107,7 @@
                         <a href="#">Older Posts &rarr;</a>
                     </li>
                 </ul>
+
             </div>
         </div>
     </div>
@@ -113,41 +115,7 @@
     <hr>
 
     <!-- Footer -->
-    <footer>
-        <div class="container">
-            <div class="row">
-                <div class="col-lg-8 col-lg-offset-2 col-md-10 col-md-offset-1">
-                    <ul class="list-inline text-center">
-                        <li>
-                            <a href="#">
-                                <span class="fa-stack fa-lg">
-                                    <i class="fa fa-circle fa-stack-2x"></i>
-                                    <i class="fa fa-twitter fa-stack-1x fa-inverse"></i>
-                                </span>
-                            </a>
-                        </li>
-                        <li>
-                            <a href="#">
-                                <span class="fa-stack fa-lg">
-                                    <i class="fa fa-circle fa-stack-2x"></i>
-                                    <i class="fa fa-facebook fa-stack-1x fa-inverse"></i>
-                                </span>
-                            </a>
-                        </li>
-                        <li>
-                            <a href="#">
-                                <span class="fa-stack fa-lg">
-                                    <i class="fa fa-circle fa-stack-2x"></i>
-                                    <i class="fa fa-github fa-stack-1x fa-inverse"></i>
-                                </span>
-                            </a>
-                        </li>
-                    </ul>
-                    <p class="copyright text-muted">Copyright &copy; Codipay 2017</p>
-                </div>
-            </div>
-        </div>
-    </footer>
+    {% include 'blog_footer.html' %}
 
     <!-- jQuery -->
     <script src="{% static 'vendor/jquery/jquery.min.js' %}"></script>
