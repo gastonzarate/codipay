@@ -5,4 +5,4 @@ inicio/__pycache__/admin.cpython-35.pyc
 *~
 *.pyc
 *.env
-/web/staticfiles/
+web/staticfiles/
