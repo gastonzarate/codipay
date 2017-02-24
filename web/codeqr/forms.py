@@ -30,7 +30,7 @@ class PromotionForm(ModelForm):
              'max_coupons': forms.TextInput(attrs={'placeholder': '50', 'class': 'form-control','type':'number' , 'maxlength': '9', 'min':'0'}),
              'terms_and_conditions': forms.Textarea(attrs={'class':'form-control', 'maxlength': '5000'}),
              'hashtag_twitter': forms.TextInput(
-                attrs={'placeholder': 'tuHashtag', 'required': True, 'class': 'form-control', 'maxlength': '25',
+                attrs={'placeholder': 'tuHashtag', 'class': 'form-control', 'maxlength': '25',
                        'pattern' : '|^[a-zA-ZñÑ]*$|', 'title':'Ingrese solo caracteres permitidos'}),
 
         }
