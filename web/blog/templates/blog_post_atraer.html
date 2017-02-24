@@ -4,6 +4,7 @@
 
 <head>
 
+
     <meta charset="utf-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -13,6 +14,10 @@
     <link rel="icon" type="image/png" href="https://drive.google.com/uc?export=view&id=0B-rEJIRjt7NRTTktU292MzBwVmM" />
 
     <title>Cómo atraer más clientes desde Facebook | Codipay</title>
+
+
+
+    
 
     <!-- Bootstrap Core CSS -->
     <link href="{% static 'vendor/bootstrap/css/bootstrap.min.css' %}" rel="stylesheet">
@@ -36,44 +41,24 @@
     <link href="{% static 'css/bootstrap-social.css' %}" rel="stylesheet">
     <link href="{% static 'css/font-awesome.css' %}" rel="stylesheet">
     <meta property="og:title" content="Cómo atraer más clientes desde Facebook" />
-    <meta property="og:image" content="{% static "img/Como_atraer_mas_clientes_a_traves_de_facebook_codipay.png" %}" />
+    <meta property="og:image" content="{% static "img/Como_atraer_mas_clientes_a_traves_de_facebook_codipay_share.png" %}" />
     <meta property="og:description" content="Crece tu negocio usando la red social más grande del mundo." />
-    <link href="{% static "img/Como_atraer_mas_clientes_a_traves_de_facebook_codipay.png" %}" rel="image_src" />
+    <link href="{% static "img/Como_atraer_mas_clientes_a_traves_de_facebook_codipay_share.png" %}" rel="image_src" />
 
     <meta name="twitter:card" content="summary">
     <meta name="twitter:title" content="Cómo atraer más clientes desde Facebook">
     <meta name="twitter:description" content="Crece tu negocio usando la red social más grande del mundo.">
     <meta name="twitter:creator" content="Codipay">
-    <meta name="twitter:image" content="{% static "img/Como_atraer_mas_clientes_a_traves_de_facebook_codipay.png" %}">
+    <meta name="twitter:image" content="{% static "img/Como_atraer_mas_clientes_a_traves_de_facebook_codipay_share.png" %}">
+
+ 
+    
 </head>
 
 <body>
 
 
-<div id="fb-root"></div>
-<script>(function(d, s, id) {
-  var js, fjs = d.getElementsByTagName(s)[0];
-  if (d.getElementById(id)) return;
-  js = d.createElement(s); js.id = id;
-  js.src = "//connect.facebook.net/es_ES/sdk.js#xfbml=1&version=v2.8";
-  fjs.parentNode.insertBefore(js, fjs);
-}(document, 'script', 'facebook-jssdk'));</script>
-<script>window.twttr = (function(d, s, id) {
-  var js, fjs = d.getElementsByTagName(s)[0],
-    t = window.twttr || {};
-  if (d.getElementById(id)) return t;
-  js = d.createElement(s);
-  js.id = id;
-  js.src = "https://platform.twitter.com/widgets.js";
-  fjs.parentNode.insertBefore(js, fjs);
-
-  t._e = [];
-  t.ready = function(f) {
-    t._e.push(f);
-  };
-
-  return t;
-}(document, "script", "twitter-wjs"));</script>
+{% include 'blog_script_social_networks.html' %}
 
 
 
@@ -140,6 +125,8 @@
 
                     <p>Con toda esta información, ya puedes definir una estrategia y avanzar hacia tus objetivos. A continuación de comparto algunas de las acciones que puedes y deberías estar tomando ahora mismo para atraer más clientes a tu negocio a través de facebook.</p>
 
+                     <img class="img-responsive" src="{% static 'img/Como_atraer_mas_clientes_a_traves_de_facebook_codipay_1.png' %}" alt="Como atraer mas clientes a traves de facebook imagen">
+
                     <h2 class="section-heading">Tips</h2>
 
                     <ul>
@@ -183,6 +170,8 @@
 
                     </ul>
 
+                     <img class="img-responsive" src="{% static 'img/Como_atraer_mas_clientes_a_traves_de_facebook_codipay_2.png' %}" alt="Como atraer mas clientes a traves de facebook imagen2">
+
                     <h2 class="section-heading">Algunas otras recomendaciones importantes</h2>
 
                     <ul>
@@ -208,7 +197,7 @@
                         </li>
                     </ul>
 
-                    <p><a href="{% url 'index' %}" target="_blank">Codipay</a> puede ayudarte enormemente a atraer más clientes en facebook y llevarlos hasta tu negocio físico. <a href="{% url 'index' %}" target="_blank">Saber más</a>. </p>
+                     <img class="img-responsive" src="{% static 'img/Como_atraer_mas_clientes_a_traves_de_facebook_codipay_3.png' %}" alt="Como atraer mas clientes a traves de facebook imagen3">
 
                     <h2 class="section-heading">Aún hay más</h2>
 
@@ -246,15 +235,51 @@
                         <li>Por último, ingresa ahora mismo a <a href="{% url 'index' %}" target="_blank"></a>Codipay y descubre cómo puede ayudarte a atraer más clientes desde Facebook. Empieza a crecer tu negocio ahora mismo. <a href="{% url 'index' %}" target="_blank"></a>Saber más.</li>
                     </ul>
 
-                    <p><a href="{% url 'index' %}" target="_blank">Codipay</a> puede ayudarte enormemente a atraer más clientes en facebook y llevarlos hasta tu negocio físico. <a href="{% url 'index' %}" target="_blank">Saber más</a>. </p>
+                    <img class="img-responsive" src="{% static 'img/Como_atraer_mas_clientes_a_traves_de_facebook_codipay_4.png' %}" alt="Como atraer mas clientes a traves de facebook imagen4">
 
+                    <p><a href="{% url 'index' %}" target="_blank">Codipay</a> puede ayudarte enormemente a atraer más clientes en facebook y llevarlos hasta tu negocio físico. <a href="{% url 'index' %}" target="_blank">Saber más</a>. </p>
+ 
                     
-                        <img class="img-responsive" src="{% static 'img/post-sample-image.jpg' %}" alt="">
                     
                     
                 </div>
             </div>
         </div>
+        <div class="loginColumns animated fadeInDown">
+        <div class="row" style="background-color: #222;">
+
+            <div class="col-sm-6 col-sm-offset-3 col-md-6 col-md-offset-3 col-lg-4 col-lg-offset-4" >
+                <div class="ibox-content">
+                    <form class="m-t" role="form" action="index.html">
+
+                        <p class="text-muted text-center" style="color: #FFF; font-size: 1em;">
+                            <small>Actualizaciones</small>
+                        </p>
+
+                         <p class="text-muted text-center" style="color: #a9a9a9; font-size: 0.8em; margin-top: 0px;">
+                            <small>Recibe consejos sobre comercio electrónico, mercadotecnia online, negocios y màs. </small>
+                        </p>
+
+                        <div class="form-group">
+                            <input type="text" class="form-control" placeholder="Nombre" required="">
+                        </div>
+                        <div class="form-group">
+                            <input type="email" class="form-control" placeholder="Email" required="">
+                        </div>
+                        <button type="submit" class="btn block full-width m-b center-block" style="background-color: #1ab394; color: #FFF;">Recibe Actualizaciones</button>
+
+
+                        <p class="text-center " style="color: #a9a9a9; font-size: 0.8em;">
+                            <small>Te puedes dar de baja en cualquier momento</small>
+                        </p>
+                    </form>
+                  
+                </div>
+            </div>
+        </div>
+       
+    </div>
+
     </article>
 
     <hr>
@@ -266,7 +291,7 @@
                 <div class="col-lg-8 col-lg-offset-2 col-md-10 col-md-offset-1">
                     <ul class="list-inline text-center">
                         <li>
-                            <a href="https://twitter.com/share?text=Cómo atraer más clientes desde Facebook&url=https://www.codipay.co/blog/como-atraer-mas-clientes-desde-facebook/&via=Codipay_co">
+                            <a target="popup" onClick="window.open(this.href, this.target, 'width=350,height=420'); return false;" href="https://twitter.com/share?text=Cómo atraer más clientes desde Facebook&url=https://www.codipay.co/blog/como-atraer-mas-clientes-desde-facebook/&via=Codipay_co">
                                 <span class="fa-stack fa-lg">
                                     <i class="fa fa-circle fa-stack-2x"></i>
                                     <i class="fa fa-twitter fa-stack-1x fa-inverse"></i>
