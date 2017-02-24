@@ -103,8 +103,7 @@ class Promotion(models.Model):
             return '/static/Images/Logo_Final_Codi.jpg'
         return self.logo
 
-    def __str__(self):
-        return self.promotion
+
 
     def get_hex(self):
         return hex(self.id+1000)[2:]
