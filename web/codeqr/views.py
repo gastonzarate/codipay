@@ -299,8 +299,9 @@ def PromotionCouponForm(request,id_promotion_hex):
                         coupon.set_code()
                         coupon.save()
 
-                        promotion.total_coupons = promotion.total_coupons + 1
-                        if promotion.total_coupons >= promotion.max_coupons:
+                        aux = int(promotion.total_coupons) + 1
+                        promotion.total_coupons = aux
+                        if promotion.max_coupons!=None and  promotion.total_coupons >= promotion.max_coupons:
                             promotion.status = Finished.objects.all().first()
 
                         promotion.save()
