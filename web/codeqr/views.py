@@ -255,6 +255,7 @@ def PromotionEditForm(request,id_commerce,id_promotion):
             promotion.date_finish = form.cleaned_data['date_finish']
             promotion.terms_and_conditions = form.cleaned_data['terms_and_conditions']
             promotion.max_coupons = form.cleaned_data['max_coupons']
+            promotion.hashtag_twitter = form.cleaned_data['hashtag_twitter']
             promotion.status = Active.objects.all().first()
             if not promotion.commerce.user.plan.isInicia():
                 promotion.background = form.cleaned_data['background']
@@ -298,8 +299,9 @@ def PromotionCouponForm(request,id_promotion_hex):
                         coupon.set_code()
                         coupon.save()
 
-                        promotion.total_coupons = promotion.total_coupons + 1
-                        if promotion.total_coupons >= promotion.max_coupons:
+                        aux = int(promotion.total_coupons) + 1
+                        promotion.total_coupons = aux
+                        if promotion.max_coupons!=None and  promotion.total_coupons >= promotion.max_coupons:
                             promotion.status = Finished.objects.all().first()
 
                         promotion.save()

@@ -19,11 +19,5 @@
 {% else %}
     <a href="mailto:{% for coupon in coupons%}{{coupon.email}},{% endfor %}">
 {% endif %}
-    <span class="label label-success">&nbsp;&nbsp;Todos&nbsp;&nbsp;</span> Enviar Email (
-    {% if coupon.promotion.total_coupons %}
-        {{coupon.promotion.total_coupons}}
-    {% else %}
-    0
-    {% endif %}
-    )
+    <span class="label label-success">&nbsp;&nbsp;Todos&nbsp;&nbsp;</span> Enviar Email ( {{coupons|length}} )
 </a>
