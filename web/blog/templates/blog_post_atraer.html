@@ -19,6 +19,8 @@
 
 
 
+    <link href="https://fonts.googleapis.com/css?family=Mada" rel="stylesheet">
+
     
 
     <!-- Bootstrap Core CSS -->
@@ -76,7 +78,27 @@
         color: #1ab394;
     }
 
+    .email{
+        height: 52px;
+        width: 100% !important;
+    }
 
+    .form-inline .form-group{
+        width:100%;
+    }
+
+    .btn{
+        width: 100%;
+    }
+
+    form{
+        margin-bottom: 100px;
+    }
+
+    img{
+        margin-top: 50px;
+        margin-bottom: 50px;
+    }
 </style>
     <!-- Navigation -->
     {% include 'blog_navbar.html' %}
@@ -245,39 +267,51 @@
                     
                     
                 </div>
+
             </div>
-        </div>
-        <div class="loginColumns animated fadeInDown">
-        <div class="row" style="background-color: #222;">
+            <div class="row">
+                <div class="col-lg-8 col-lg-offset-2 col-md-10 col-md-offset-1">
 
-            <div class="col-sm-6 col-sm-offset-3 col-md-6 col-md-offset-3 col-lg-4 col-lg-offset-4" >
-                <div class="ibox-content">
-                    <form method="post" class="m-t" action="{% url 'blog_post_atraer' %}">
-                        {% csrf_token %}
-                        <p class="text-muted text-center" style="color: #FFF; font-size: 1em;">
-                            <small>Actualizaciones</small>
-                        </p>
+            <div class="loginColumns animated fadeInDown">
+                <div class="row" style="background-color: #222;font-family:'Mada',sans-serif;padding-bottom: 10px;">
 
-                         <p class="text-muted text-center" style="color: #a9a9a9; font-size: 0.8em; margin-top: 0px;">
-                            <small>Recibe todos nuestros consejos y contenidos sobre marketing online, comercio electrónico, social media, negocios y más.</small>
-                        </p>
+                    <div class='col-sm-10 col-sm-offset-1 col-md-10 col-md-offset-1 col-lg-10 col-lg-offset-1' >
+                        <div class="ibox-content">
+                            <form method="post" class="m-t form-inline" action="{% url 'blog_post_atraer' %}">
+                                {% csrf_token %}
+                                <p class="text-muted text-center" style="color: #FFF; font-size: 1.1em;">
+                                <small>Actualizaciones</small>
+                                </p>
 
-                        <div class="form-group">
-                            {{ form.email }}
+                                 <p class="text-muted text-center" style="color: #a9a9a9; font-size: 0.9em; margin-top: -10px;">
+                                    <small>Recibe todos nuestros consejos y contenidos sobre marketing online, comercio </br> electrónico, social media, negocios y más.</small>
+                                </p>
+
+                                    <div class="col-md-7 col-sm-7">
+                                        <div class="form-group">
+                                            {{ form.email }}
+                                        </div>
+                                    </div>
+                                    <div class="col-md-5 col-sm-5">
+                                        <button type="submit" class="btn" style="background-color: #1ab394; color: #FFF;">Si, quiero</button>
+                                    </div>
+
+
+                              </form>
+                              <p class="text-center " style="color: #a9a9a9; font-size: 0.8em;">
+                                    <small>Te puedes dar de baja en cualquier momento</small>
+                              </p>
+
+                            </div>
+
                         </div>
-                        <button type="submit" class="btn block full-width m-b center-block" style="background-color: #1ab394; color: #FFF;">Recibir Actualizaciones</button>
-
-
-                        <p class="text-center " style="color: #a9a9a9; font-size: 0.8em;">
-                            <small>Te puedes dar de baja en cualquier momento</small>
-                        </p>
-                    </form>
-                  
+                    </div>
                 </div>
             </div>
+            </div>
+            </div>
         </div>
-       
-    </div>
+
 
     </article>
 
