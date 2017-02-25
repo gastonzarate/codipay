@@ -45,15 +45,17 @@
     <link href="{% static 'css/bootstrap-social.css' %}" rel="stylesheet">
     <link href="{% static 'css/font-awesome.css' %}" rel="stylesheet">
     <meta property="og:title" content="Cómo atraer más clientes desde Facebook" />
-    <meta property="og:image" content="{% static 'img/Como_atraer_mas_clientes_a_traves_de_facebook_codipay_share.png' %}" />
+    <meta property="og:image" content="https://www.codipay.co{% static 'img/Como_atraer_mas_clientes_a_traves_de_facebook_codipay_share.png' %}" />
     <meta property="og:description" content="Crece tu negocio usando la red social más grande del mundo." />
-    <link href="{% static 'img/Como_atraer_mas_clientes_a_traves_de_facebook_codipay_share.png' %}" rel="image_src" />
+    <meta property="og:url" content="https://www.codipay.co{% url 'blog_post_atraer' %}" />
+
+    <link href="https://www.codipay.co{% static 'img/Como_atraer_mas_clientes_a_traves_de_facebook_codipay_share.png' %}" rel="image_src" />
 
     <meta name="twitter:card" content="summary">
     <meta name="twitter:title" content="Cómo atraer más clientes desde Facebook">
     <meta name="twitter:description" content="Crece tu negocio usando la red social más grande del mundo.">
     <meta name="twitter:creator" content="Codipay">
-    <meta name="twitter:image" content="{% static 'img/Como_atraer_mas_clientes_a_traves_de_facebook_codipay_share.png' %}">
+    <meta name="twitter:image" content="https://www.codipay.co{% static 'img/Como_atraer_mas_clientes_a_traves_de_facebook_codipay_share.png' %}">
 
  
     
@@ -63,8 +65,6 @@
 
 
 {% include 'blog_script_social_networks.html' %}
-
-
 
 <style>
 

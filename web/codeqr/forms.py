@@ -26,7 +26,7 @@ class PromotionForm(ModelForm):
                                              'class': 'form-control', 'maxlength': '60'}),
              'description_promotion': forms.TextInput(attrs={'placeholder':'Describe tu oferta', 'required': True, 'class':'form-control','autocomplete':'off', 'maxlength': '90'}),
              'commerce': forms.Select(attrs={'class':'form-control m-b'}),
-             'date_finish': forms.DateInput(attrs={'class': 'form-control', 'type':'date','data-mask':"99/99/9999"}),
+             'date_finish': forms.DateInput(attrs={'class': 'form-control', 'type':'text','data-mask':"99/99/9999"}),
              'max_coupons': forms.TextInput(attrs={'placeholder': '50', 'class': 'form-control','type':'number' , 'maxlength': '9', 'min':'0'}),
              'terms_and_conditions': forms.Textarea(attrs={'class':'form-control', 'maxlength': '5000'}),
              'hashtag_twitter': forms.TextInput(
