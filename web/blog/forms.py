@@ -8,6 +8,6 @@ class SuscriptoForm(ModelForm):
         model = Suscripto
         fields = ['email']
         widgets = {
-            'email': forms.TextInput(attrs={'placeholder': 'Email', 'required': True,
+            'email': forms.TextInput(attrs={'placeholder': 'Tu Email', 'required': True,
                        'class': 'form-control email', 'type': 'email', }),
         }
