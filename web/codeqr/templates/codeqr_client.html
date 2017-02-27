@@ -32,6 +32,12 @@
                                     <div class="table-responsive">
                                         <table class="table table-striped table-hover">
                                         {% if coupons %}
+                                            <thead>
+                                                <th>Email</th>
+                                                <th>Nombre</th>
+                                                <th>Fecha Obtención</th>
+                                                <th>Estado</th>
+                                            </thead>
                                             <tbody>
                                             {% for coupon in coupons%}
                                             <tr>
