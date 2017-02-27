@@ -127,9 +127,6 @@ class MyUser(AbstractBaseUser, PermissionsMixin):
         else:
             return "Cuenta Premium"
 
-    def set_code(self):
-        self.code = _generate_code()
-
     def activate_email(self):
         self.verify_email = True
         self.is_active = True

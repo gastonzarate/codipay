@@ -66,6 +66,25 @@
 
 {% include 'blog_script_social_networks.html' %}
 
+{% if form.errors %}
+<script>
+    alert("{% include 'blog_form_errors.txt' %}");
+</script>
+{% endif %}
+
+
+{% if exist %}
+<script>
+    alert("El email ya se encuentra registrado");
+</script>
+{% endif %}
+
+{% if suscripto %}
+    <script>
+        alert("Gracias por suscribirse. Verifique su email para confirmar la suscripción.");
+    </script>
+{% endif %}
+
 <style>
 
     ul:not(.nav) li, ol li{
