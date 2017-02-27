@@ -38,9 +38,9 @@
     <a class="btn btn-block btn-social btn-twitter center-block m-t-xs "
       style="max-width:140px;"
       {% if promotion.commerce.user.plan.isInicia %}
-        href="https://twitter.com/share?text={{promotion}}&hashtags={% if not promotion.hashtag_twitter %}{{promotion.commerce.name_commerce|trim}}{% else %}{{promotion.hashtag_twitter}}{% endif %}&url=https://www.codipay.co/{{promotion.get_hex}}&via=Codipay_co"
+        href="https://twitter.com/share?text={{promotion.promotion|replace_blank_get}}&hashtags={% if not promotion.hashtag_twitter %}{{promotion.commerce.name_commerce|trim}}{% else %}{{promotion.hashtag_twitter}}{% endif %}&url=https://www.codipay.co/{{promotion.get_hex}}&via=Codipay_co"
        {% else %}
-       href="https://twitter.com/share?text={{promotion}}&hashtags={% if not promotion.hashtag_twitter %}{{promotion.commerce.name_commerce|trim}}{% else %}{{promotion.hashtag_twitter}}{% endif %}&url=https://www.codipay.co/{{promotion.get_hex}}"
+       href="https://twitter.com/share?text={{promotion.promotion|replace_blank_get}}&hashtags={% if not promotion.hashtag_twitter %}{{promotion.commerce.name_commerce|trim}}{% else %}{{promotion.hashtag_twitter}}{% endif %}&url=https://www.codipay.co/{{promotion.get_hex}}"
       {% endif %}
       data-related="twitterapi,twitter"
        target="popup" onClick="window.open(this.href, this.target, 'width=350,height=420'); return false;"
