@@ -509,6 +509,8 @@ def PromotionCouponCheck(request):
     coupon_used = False
     limit_coupon = False
     user = request.user
+    uses = 0
+
     context={}
     context = variablesDashboard(context,user)
     if request.method == 'POST':
@@ -525,6 +527,9 @@ def PromotionCouponCheck(request):
                     coupon.save()
                     form = PromotionCouponCheckForm(user=user)
                     coupon_check = True
+                    coupon.uses += 1
+                    uses = coupon.uses
+
                 else:
                     coupon_used = True
             else:
@@ -548,6 +553,7 @@ def PromotionCouponCheck(request):
     context['coupon_not_check'] = coupon_not_check
     context['coupon_used'] = coupon_used
     context['limit_coupon'] = limit_coupon
+    context['uses'] = uses
 
     return render(request,'codeqr_client_check.html',context)
 

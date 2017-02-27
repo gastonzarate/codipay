@@ -129,6 +129,8 @@ class CouponPromotion(models.Model):
     status = models.ForeignKey(StateCouponPromotion)
     promotion = models.ForeignKey(Promotion)
     code = models.CharField(max_length=30)
+    uses = models.IntegerField(default=0)
+
 
     def __str__(self):
         return self.email
