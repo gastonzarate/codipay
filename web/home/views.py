@@ -35,7 +35,7 @@ class SignupView(FormView):
 
         else:
             user=user[0]
-            if not user.verify_email:
+            if user.verify_email:
                 form.add_error("email","El email ya se encuentra registrado")
                 return super(SignupView, self).form_invalid(form)
             else:

@@ -1,0 +1,44 @@
+{% load staticfiles %}
+{% load piwik %}
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Blog Codipay | Subscripto</title>
+
+    <link href="{% static "Static_Full_Version/css/bootstrap.min.css" %}" rel="stylesheet">
+    <link href="{% static "Static_Full_Version/font-awesome/css/font-awesome.css" %}" rel="stylesheet">
+
+    <link href="{% static "Static_Full_Version/css/animate.css" %}" rel="stylesheet">
+    <link href="{% static "Static_Full_Version/css/style.css" %}" rel="stylesheet">
+
+</head>
+
+<body class="gray-bg">
+
+
+    <div class="middle-box text-center animated fadeInDown">
+        <h1>Bien!</h1>
+        <h3 class="font-bold">Se ha subscripto correctamente de las notificaciones del blog de Codipay</h3>
+
+        <div class="error-desc">
+            <p>El email {{email}} fue correctamente subscripto.</p>
+            <p>Puedes probar nuestra herramienta gratuita por 14 dias haciendo click en el siguente enlace: </p>
+            <p><a href="{% url 'signup_page_trial' %}" class="btn btn-primary m-t">Registrarse</a></p>
+
+            <p>O si prefieres puede volver al blog: </p>
+            <p><a href="{% url 'blog' %}" class="btn btn-primary m-t">Blog</a></p>
+        </div>
+    </div>
+
+    <!-- Mainly scripts -->
+    <script src="{% static "Static_Full_Version/js/jquery-2.1.1.js" %}"></script>
+    <script src="{% static "Static_Full_Version/js/bootstrap.min.js" %}"></script>
+    {% piwik %}
+</body>
+
+</html>

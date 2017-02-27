@@ -26,4 +26,4 @@ class Contact(models.Model):
         if not self.image:
             '''You need to add a default photo'''
             return ''
-        return self.image.url
+        return self.image

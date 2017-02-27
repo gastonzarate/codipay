@@ -5,7 +5,9 @@ from django.contrib.auth.decorators import login_required
 urlpatterns = [
 
     url(r'^$', BlogView.as_view(), name='blog'),
+    url(r'^verify/email/$', VerifyEmail, name='blog_verify_email'),
+    url(r'^unsubscribe/', BlogUnsubscribe, name='blog_unsubscribe'),
     url(r'^about/$', AboutView.as_view(), name='blog_about'),
-    url(r'^como-atraer-mas-clientes-desde-facebook/$', PostAtraerView.as_view(), name='blog_post_atraer'),
+    url(r'^como-atraer-mas-clientes-desde-facebook/$', PostAtraerView, name='blog_post_atraer'),
 
 ]
