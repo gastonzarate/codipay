@@ -22,7 +22,7 @@ class PromotionForm(ModelForm):
         fields = ['promotion','description_promotion','background','logo','commerce','date_finish','max_coupons',
                   'terms_and_conditions', 'hashtag_twitter']
         widgets = {
-             'promotion': forms.TextInput(attrs={'placeholder':'25% en pinturas para el hogas', 'required': True,
+             'promotion': forms.TextInput(attrs={'placeholder':'25% en pinturas para el hogar', 'required': True,
                                              'class': 'form-control', 'maxlength': '60'}),
              'description_promotion': forms.TextInput(attrs={'placeholder':'Describe tu oferta', 'required': True, 'class':'form-control','autocomplete':'off', 'maxlength': '90'}),
              'commerce': forms.Select(attrs={'class':'form-control m-b'}),
