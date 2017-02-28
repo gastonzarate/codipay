@@ -1,6 +1,6 @@
 from django.conf.urls import patterns, url
 from blog.views import *
-from django.contrib.auth.decorators import login_required
+from django.views.generic import TemplateView
 
 urlpatterns = [
 
@@ -9,5 +9,6 @@ urlpatterns = [
     url(r'^unsubscribe/', BlogUnsubscribe, name='blog_unsubscribe'),
     url(r'^about/$', AboutView.as_view(), name='blog_about'),
     url(r'^como-atraer-mas-clientes-desde-facebook/$', PostAtraerView, name='blog_post_atraer'),
+#    url(r'^ver/', TemplateView.as_view(template_name="blog_confirmed_email.html"), name='blog_unsubscribe'),
 
 ]
