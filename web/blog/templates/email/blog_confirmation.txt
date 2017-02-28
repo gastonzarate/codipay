@@ -1,7 +1,7 @@
 ¡CONFIRMA TU CORREO ELECTRÓNICO!
 
 Hola, {{name}}, por favor confirma tu correo electrónico.
-Gracias por suscribirte. Puedes acceder al blog y empezar a crecer tu negocio hoy mismo. Has elegido el camino correcto para hacerlo. Para empezar, por favor confirma tu correo electrónico.
+Gracias por suscribirte a las notificaciones de Codipay. Para empezar, por favor confirma tu correo electrónico.
 Para confirmar, por favor haz click en el siguiente enlace:
 <a href="{{url}}">Confirmar Correo Electrónico</a>
 

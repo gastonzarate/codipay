@@ -23,15 +23,13 @@
 
     <div class="middle-box text-center animated fadeInDown">
         <h1>Bien!</h1>
-        <h3 class="font-bold">Se ha subscripto correctamente de las notificaciones del blog de Codipay</h3>
+         <img src="{% static 'img/Vender_mas_a_traves_de_las_redes_sociales_1.png' %}" alt="laptop" class="img-responsive"/>
+         <h3 class="font-bold">Haz completado correctamente tu suscripción a las notificaciones de Codipay</h3>
 
         <div class="error-desc">
-            <p>El email {{email}} fue correctamente subscripto.</p>
-            <p>Puedes probar nuestra herramienta gratuita por 14 dias haciendo click en el siguente enlace: </p>
-            <p><a href="{% url 'signup_page_trial' %}" class="btn btn-primary m-t">Registrarse</a></p>
-
-            <p>O si prefieres puede volver al blog: </p>
-            <p><a href="{% url 'blog' %}" class="btn btn-primary m-t">Blog</a></p>
+            <p>¿Te gustaria empezar a vender a través de las Redes Sociales? Prueba nuestra increible herramienta de forma
+            gratuita por 14 dias. No necesitas tarjeta de crédito.</p>
+            <p><a href="{% url 'signup_page_trial' %}" class="btn btn-primary m-t">Iniciar Ahora</a></p>
         </div>
     </div>
 
