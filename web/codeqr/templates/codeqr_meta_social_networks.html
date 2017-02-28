@@ -2,14 +2,20 @@
 <link href="{% static 'css/bootstrap-social.css' %}" rel="stylesheet">
 <link href="{% static 'css/font-awesome.css' %}" rel="stylesheet">
 <meta property="og:title" content="{{promotion}}" />
-<meta property="og:image" content="{{promotion.get_background_url}}" />
 <meta property="og:description" content="{{promotion.description_promotion}}" />
 <meta property="og:url" content="https://www.codipay.co{{promotion.get_hex}}" />
-<link href="https://www.codipay.co{{promotion.get_background_url}}" rel="image_src" />
+{% if promotion.background %}
+    <meta property="og:image" content="{{promotion.get_background_url}}" />
+    <link href="{{promotion.get_background_url}}" rel="image_src" />
+    <meta name="twitter:image" content="{{promotion.get_background_url}}">
+{% else %}
+    <meta property="og:image" content="https://www.codipay.co{{promotion.get_background_url}}" />
+    <link href="https://www.codipay.co{{promotion.get_background_url}}" rel="image_src" />
+    <meta name="twitter:image" content="https://www.codipay.co{{promotion.get_background_url}}">
 
+{% endif %}
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="{{promotion}}">
 <meta name="twitter:description" content="{{promotion.description_promotion}}">
 <meta name="twitter:site" content="{{url}}">
 <meta name="twitter:creator" content="Codipay">
-<meta name="twitter:image" content="{{promotion.get_background_url}}">
