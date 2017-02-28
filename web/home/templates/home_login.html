@@ -36,11 +36,11 @@
 
                             <!--<div class=" text-left"> <a href="{ url 'social:begin' backend='linkedin-oauth2' %}?next={% block next_linkedin %}{{ request.path }}{% endblock %}" class="btn btn-block btn-social btn-twitter red-social center-block"> <span class="fa fa-linkedin"></span> Ingresa con Linkedin </a></div>
                             -->
-                            <a href="{% url 'social:begin' 'google-oauth2' %}?next={% block next_google %}{{ request.path }}{% endblock %}" class="btn btn-block btn-social btn-google red-social center-block "> <i class="fa fa-google"></i> {% block name_google %} Ingresa con Google {% endblock %} </a>
+                            <a href="{% url 'social:begin' 'google-oauth2' %}?next={% block next_google %}{{ request.path }}" onclick="javascript:_paq.push(['usuario', 'regresa']);{% endblock %}" class="btn btn-block btn-social btn-google red-social center-block "> <i class="fa fa-google"></i> {% block name_google %} Ingresa con Google {% endblock %} </a>
 
-                            <a href="{% url 'social:begin' 'twitter' %}?next={% block next_twitter %}{{ request.path }}{% endblock %}" class="btn btn-block btn-social btn-twitter red-social center-block "> <span class="fa fa-twitter"></span> {% block name_twitter %} Ingresa con Twitter {% endblock %}</a>
+                            <a href="{% url 'social:begin' 'twitter' %}?next={% block next_twitter %}{{ request.path }}" onclick="javascript:_paq.push(['usuario', 'regresa']);{% endblock %}" class="btn btn-block btn-social btn-twitter red-social center-block "> <span class="fa fa-twitter"></span> {% block name_twitter %} Ingresa con Twitter {% endblock %}</a>
 
-                             <a href="{% url 'social:begin' 'facebook' %}?next={% block next_facebook %}{{ request.path }}{% endblock %}" class="btn btn-block btn-social btn-facebook red-social center-block"> <span class="fa fa-facebook"></span> {% block name_facebook %} Ingresa con Facebook {% endblock %}</a>
+                            <a href="{% url 'social:begin' 'facebook' %}?next={% block next_facebook %}{{ request.path }}" onclick="javascript:_paq.push(['usuario', 'regresa']);{% endblock %}" class="btn btn-block btn-social btn-facebook red-social center-block"> <span class="fa fa-facebook"></span> {% block name_facebook %} Ingresa con Facebook {% endblock %}</a>
                              {% endblock %}
                         </div>
                         </div>
@@ -61,7 +61,7 @@
                             <div class="form-group">
                                 {{form.password}}
                             </div>
-                            <button type="submit" class="login-btn">INGRESAR</button>
+                            <button type="submit" class="login-btn" {% if user.is_authenticated %} onclick="javascript:_paq.push(['usuario', 'regresa']);" {% endif %}>INGRESAR</button>
                             </form>
                             <p class="olvido-pass"><a href="{% url 'password_reset_page' %}">Olvidé mi contraseña</a><br></p>
                             {% block registro %}

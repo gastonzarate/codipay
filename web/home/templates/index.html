@@ -19,8 +19,7 @@
     <meta property="og:description" content="Vender a través de las redes sociales nunca antes fue tan fácil. Convierte completos desconocidos en clientes frecuentes y clientes en verdaderos fans." />
     <meta property="og:image" content="https://www.codipay.co{% static 'img/Como_atraer_mas_clientes_a_traves_de_facebook_codipay_0.png' %}" />
     <link href="https://www.codipay.co{% static 'img/Como_atraer_mas_clientes_a_traves_de_facebook_codipay_0.png' %}" rel="image_src" />
-    <meta name="description" content="Vender a través de las redes sociales nunca antes fue tan fácil. Convierte completos desconocidos en clientes frecuentes y clientes en verdaderos fans.
-">
+    <meta name="description" content="Vender a través de las redes sociales nunca antes fue tan fácil. Convierte completos desconocidos en clientes frecuentes y clientes en verdaderos fans.">
     <meta name="Keywords" content="Vender a través de las redes sociales">
     
 
@@ -70,7 +69,7 @@
                         <li><a class="page-scroll" href="#features">Características</a></li>
                         <li><a class="page-scroll" href="#pricing">Precio</a></li>
                         <li><a class="page-scroll" href="{% url 'blog' %}">Blog</a></li>
-                        <li><a class="page-scroll" href="{% url 'login_page' %}" style="color: #1ab394;">Iniciar Sesión</a></li>
+                        <li><a class="page-scroll" href="{% url 'login_page' %}" style="color: #1ab394;"  {% if user.is_authenticated %} onclick="javascript:_paq.push(['usuario', 'regresa']);" {% endif %}>Iniciar Sesión</a></li>
                     </ul>
                 </div>
             </div>
@@ -88,7 +87,7 @@
                     <h1>CRECE TU NEGOCIO.</br>EMPIEZA A VENDER A TRAVÉS</br>DE LAS REDES SOCIALES</h1>
                     <p>ES SIMPLE, RÁPIDO Y SEGURO.</p>
                     <p>
-                        <a class="btn btn-lg btn-primary" href="{% url 'signup_page_trial' %}" role="button">INICIAR AHORA</a>
+                        <a class="btn btn-lg btn-primary" href="{% url 'signup_page_trial' %}"  role="button" {% if user.is_authenticated %} onclick="javascript:_paq.push(['usuario', 'regresa']);" {% endif %}>INICIAR AHORA</a>
                         <a class="caption-link" href="{% url 'signup_page_trial' %}" role="button"><strong>¡Prueba 14 días gratis!</strong></a>
                     </p>
                 </div>
@@ -141,7 +140,7 @@
             <p>Haz que las personas compartan tu marca, productos y/o servicios con su entorno de
                 influencia a través de sus redes sociales favoritas: Facebook, Instagram, Twitter, YouTube,
                 SnapChat, LinkedIn y Pinterest.</p>
-            <a href="{% url 'signup_page_trial' %}" class="btn btn-primary">INICIAR AHORA</a>
+            <a href="{% url 'signup_page_trial' %}" class="btn btn-primary" {% if user.is_authenticated %} onclick="javascript:_paq.push(['usuario', 'regresa']);" {% endif %}>INICIAR AHORA</a>
         </div>
         <div class="col-lg-6 text-right wow fadeInRight">
             <img src="{% static 'img/Vender_mas_a_traves_de_las_redes_sociales_3.png' %}" alt="dashboard" class="img-responsive pull-right" style="padding-top: 15px;" >
@@ -167,7 +166,7 @@
                 <h2>Marketing Social</h2>
                 <p>Hacemos fácil y accesible la creación de programas de fidelización y promociones
                    especiales para tus clientes en las redes sociales. Conoce mejor a tus clientes y optimiza tus resultados.</p>
-                <a href="{% url 'signup_page_trial' %}" class="btn btn-primary">INICIAR AHORA</a>
+                <a href="{% url 'signup_page_trial' %}" class="btn btn-primary" {% if user.is_authenticated %} onclick="javascript:_paq.push(['usuario', 'regresa']);" {% endif %}>INICIAR AHORA</a>
                 <hr class="hidden-lg hidden-md hidden-sm">
             </div>
             <div class="col-lg-6 text-right m-t-n-lg wow zoomIn">
@@ -179,7 +178,7 @@
                 <p>Un cliente satisfecho estará dispuesto a
                     repetir una compra, recomendar tus productos a otros, e incluso pagarte por
                     productos y/o servicios de un precio mayor al adquirirlo inicialmente.</p>
-                <a href="{% url 'signup_page_trial' %}" class="btn btn-primary">INICIAR AHORA</a>
+                <a href="{% url 'signup_page_trial' %}" class="btn btn-primary" {% if user.is_authenticated %} onclick="javascript:_paq.push(['usuario', 'regresa']);" {% endif %}>INICIAR AHORA</a>
             </div>
         </div>
     </div>
@@ -206,7 +205,7 @@
                         <div class="vertical-timeline-content">
                             <h2>1. Crea tu perfil</h2>
                             <p>Regístrate en Codipay con tu email o con tu red social favorita.</p>
-                            <a href="{% url 'signup_page_trial' %}" class="btn btn-xs btn-primary"> Iniciar </a>
+                            <a href="{% url 'signup_page_trial' %}" class="btn btn-xs btn-primary" {% if user.is_authenticated %} onclick="javascript:_paq.push(['usuario', 'regresa']);" {% endif %}> Iniciar </a>
                             <span class="vertical-date"> Hoy <br/> <small>19:30</small> </span>
                         </div>
                     </div>
@@ -219,7 +218,7 @@
                         <div class="vertical-timeline-content">
                             <h2>2. Crea una oferta</h2>
                             <p>Promueve una promoción o un descuento especial para tus potenciales clientes.</p>
-                            <a href="{% url 'signup_page_trial' %}" class="btn btn-xs btn-primary">Iniciar</a>
+                            <a href="{% url 'signup_page_trial' %}" class="btn btn-xs btn-primary" {% if user.is_authenticated %} onclick="javascript:_paq.push(['usuario', 'regresa']);" {% endif %}>Iniciar</a>
                             <span class="vertical-date"> Hoy <br/> <small>19:32</small> </span>
                         </div>
                     </div>
@@ -232,7 +231,7 @@
                         <div class="vertical-timeline-content">
                             <h2>3. Comparte</h2>
                             <p>Comienza a atraer cientos de nuevos clientes a tu negocio.</p>
-                            <a href="{% url 'signup_page_trial' %}" class="btn btn-xs btn-primary">Iniciar</a>
+                            <a href="{% url 'signup_page_trial' %}" class="btn btn-xs btn-primary" {% if user.is_authenticated %} onclick="javascript:_paq.push(['usuario', 'regresa']);" {% endif %}>Iniciar</a>
                             <span class="vertical-date"> Hoy <br/> <small>19:40</small> </span>
                         </div>
                     </div>
@@ -397,7 +396,7 @@
                     </li>
 
                     <li class="plan-action">
-                        <a class="btn btn-primary btn-xs" href="{% url 'signup_page_trial' %}">Probar Gratis</a>
+                        <a class="btn btn-primary btn-xs" href="{% url 'signup_page_trial' %}" {% if user.is_authenticated %} onclick="javascript:_paq.push(['usuario', 'regresa']);" {% endif %}>Probar Gratis</a>
                     </li>
                 </ul>
             </div>
