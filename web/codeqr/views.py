@@ -524,11 +524,11 @@ def PromotionCouponCheck(request):
                 coupon = coupon[0]
                 if coupon.status.isObtained():
                     coupon.status = Used.objects.all().first()
-                    coupon.save()
                     form = PromotionCouponCheckForm(user=user)
                     coupon_check = True
                     coupon.uses += 1
                     uses = coupon.uses
+                    coupon.save()
 
                 else:
                     coupon_used = True
