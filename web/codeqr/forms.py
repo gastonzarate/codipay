@@ -56,7 +56,7 @@ class PromotionCouponCheckForm(forms.Form):
         'class':'form-control m-b'}))
     promotion = forms.ModelChoiceField(queryset=Promotion.objects.all(),widget=forms.Select(attrs={
         'class':'form-control m-b'}))
-    code = forms.CharField(widget=forms.TextInput(attrs={'class':'form-control','placeholder':'Código de Promoción'}))
+    code = forms.CharField(widget=forms.TextInput(attrs={'class':'form-control','placeholder':'Código de Oferta'}))
 
     def __init__(self, user=None,*args, **kwargs):
         super(PromotionCouponCheckForm,self).__init__(*args,**kwargs)
