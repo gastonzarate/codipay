@@ -36,6 +36,7 @@
                                                 <th>Email</th>
                                                 <th>Nombre</th>
                                                 <th>Fecha Obtención</th>
+                                                <th>Usos</th>
                                                 <th>Estado</th>
                                             </thead>
                                             <tbody>
@@ -44,6 +45,7 @@
                                                 <td><a data-toggle="tab" href="#company-2" class="client-link">{{coupon.email}}</a></td>
                                                 <td class="client-status">{{coupon.name}}</td>
                                                 <td class="client-status">{{coupon.date}}</td>
+                                                <td class="client-status">{{coupon.uses}}</td>
                                                 <td class="client-status">
                                                 {% if coupon.status.isObtained %}
                                                     <span class="label label-warning">{{coupon.status}}</span>
