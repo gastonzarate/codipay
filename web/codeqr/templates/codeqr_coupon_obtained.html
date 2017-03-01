@@ -21,8 +21,7 @@
 
 </head>
 
-
-<body class="gray-bg" style="background: url('{{promotion.get_background_url}}') no-repeat center; background-size:cover; ">
+<body class="gray-bg body-aguanta" style="background-size:100% 100%; background-image: url('{{promotion.get_background_url}}'); background-repeat: no-repeat;min-height:480px;">
 {% include 'codeqr_script_social_networks.html' %}
 
 <div class="container">
@@ -35,11 +34,12 @@
             <h4 class="text-white ">{{promotion.description_promotion}}</h4>
             <p class="m-t-xl text-white">
             {% block instructions %}
-                TU CÓDIGO ES:</br></br><strong style="font-size:2rem;">{{coupon.client_promotion.code|upper}}</strong></br></br>
+                TU CÓDIGO ES:</br></br><strong style="font-size:2rem;">{% if coupon.client_promotion %}
+                {{coupon.client_promotion.code|upper}}{% else %}ABC{% endif %}</strong></br></br>
                 {% if coupon.client_promotion.verified %}
                     <small>YA PUEDES OBTENER TU OFERTA PRESENTANDOLO EN EL COMERCIO ADHERIDO.</br>{% if coupon.client_promotion.subscribe_email %} TE ENVIAMOS UN EMAIL CON EL CODIGO PARA QUE NO SE TE OLVIDE. {% endif %}</small>
                 {% else %}
-                    ENVIAMOS UN EMAIL A TU CORREO PARA QUE VERIFIQUES TU CUENTA.</br> RECUERDA QUE NO PODRAS USAR LA OFERTA SI NO COMPLETAS ESTE PASO. ¡SOLO LO HARAS UNA VEZ!
+                    ENVIAMOS UN EMAIL A TU CORREO PARA QUE VERIFIQUES TU CUENTA Y PUEDAS ACCEDER A LA OFERTA.
                 {% endif %}
             {% endblock %}
             </p>

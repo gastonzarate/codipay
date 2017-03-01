@@ -6,6 +6,13 @@
  *   version 2.6.2
  *
 */
+@media only screen and (max-height: 640px) {
+    .body-aguanta{
+            background-size:150% 150% !important;
+    }
+}
+
+
 h1,
 h2,
 h3,
