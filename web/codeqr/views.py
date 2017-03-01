@@ -7,7 +7,7 @@ from django.shortcuts import render
 from django.views.generic import TemplateView, FormView
 from datetime import *
 
-from codeqr.emails import email_premium, email_free, email_promotion_new
+from codeqr.emails import email_premium, email_free, email_promotion_new, email_confirm_email
 from codeqr.forms import *
 from home.functions import variablesDashboard
 from codeqr.models import Commerce,Promotion,Active,Finished,Obtained,Used,CouponPromotion,LimitCustomer
@@ -251,6 +251,7 @@ def PromotionEditForm(request,id_commerce,id_promotion):
             promotion.commerce = form.cleaned_data['commerce']
             promotion.promotion = form.cleaned_data['promotion']
             promotion.description_promotion = form.cleaned_data['description_promotion']
+            promotion.limit_for_person = form.cleaned_data['limit_for_person']
 
             promotion.date_finish = form.cleaned_data['date_finish']
             promotion.terms_and_conditions = form.cleaned_data['terms_and_conditions']
@@ -289,14 +290,19 @@ def PromotionCouponForm(request,id_promotion_hex):
         if request.method == 'POST':
             form = CouponPromotiontForm(request.POST)
             if form.is_valid():
-                coupon = form.save(commit=False)
-                coup_aux = CouponPromotion.objects.filter(email=coupon.email,promotion=promotion)
-                if len(coup_aux)==0 or coup_aux[0].status.isObtained():
+                client = form.save(commit=False)
+                client_aux = ClientPromotion.objects.filter(email=client.email)
+                if len(client_aux)==0:
+                    client = client.save()
+                    client.set_code()
+                    client.save()
+                else:
+                    client = client_aux.first()
+
+                coup_aux = CouponPromotion.objects.filter(client_promotion=client,promotion=promotion)
+                if len(coup_aux)==0 or coup_aux.first().status.isObtained():
                     if len(coup_aux)==0:
-                        coupon.promotion = promotion
-                        coupon.status = Obtained.objects.all().first()
-                        coupon.save()
-                        coupon.set_code()
+                        coupon = CouponPromotion(promotion = promotion,status = Obtained.objects.all().first(),client_promotion=client)
                         coupon.save()
 
                         aux = int(promotion.total_coupons) + 1
@@ -307,14 +313,20 @@ def PromotionCouponForm(request,id_promotion_hex):
                         promotion.save()
 
                     else:
-                        coupon = coup_aux[0]
+                        coupon = coup_aux.first()
+
+                    if not coupon.client_promotion.verified:
+                        email_confirm_email(coupon,commerce)
+
                     if commerce.user.plan.isInicia():
                         email_free(coupon,commerce)
                     else:
                         email_premium(coupon,commerce)
-                    return render(request,'codeqr_coupon_obtained.html',{'promotion':promotion,})
+
+                    return render(request,'codeqr_coupon_obtained.html',{'promotion':promotion,'coupon':coupon})
+
                 else:
-                    return render(request,'codeqr_coupon_used.html',{'promotion':promotion,})
+                    return render(request,'codeqr_coupon_used.html',{'promotion':promotion,'coupon':coup_aux.first()})
         else:
             form = CouponPromotiontForm()
         return render(request,'codeqr_coupon.html',{'form':form,'promotion':promotion})

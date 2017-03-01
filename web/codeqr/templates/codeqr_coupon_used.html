@@ -1,5 +1,10 @@
 {% extends 'codeqr_coupon_obtained.html' %}
 
 {% block instructions %}
-YA HAS OBTENIDO ESTE BENEFICIO
+{% if coupon.isLimitUses %}
+    HAS ALCANZADO EL LIMITE DE USOS ESTABLECIDO PARA ESTA OFERTA.
+{% else %}
+    HAS OBTENIDO ESTA OFERTA {{coupon.uses}} VECES. TU CODIGO ES {{coupon.client.code|upper}}. RECUERDA QUE PUEDES UTILIZAR
+    {% if promotion.limit_for_person %} {{promotion.limit_for_person}} {% else %} ILIMITADAS {% endif %}VECES ESTE BENEFICIO.
+{% endif %}
 {% endblock %}

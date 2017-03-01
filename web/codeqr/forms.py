@@ -2,7 +2,8 @@ from django.conf import settings
 from django.forms import ModelForm
 from django import forms
 
-from codeqr.models import Commerce,CouponPromotion,Promotion
+from codeqr.models import Commerce,CouponPromotion,Promotion, ClientPromotion
+
 
 class CommerceForm(ModelForm):
     class Meta:
@@ -20,7 +21,7 @@ class PromotionForm(ModelForm):
     class Meta:
         model = Promotion
         fields = ['promotion','description_promotion','background','logo','commerce','date_finish','max_coupons',
-                  'terms_and_conditions', 'hashtag_twitter']
+                  'terms_and_conditions', 'hashtag_twitter','limit_for_person']
         widgets = {
              'promotion': forms.TextInput(attrs={'placeholder':'25% en pinturas para el hogar', 'required': True,
                                              'class': 'form-control', 'maxlength': '60'}),
@@ -28,9 +29,10 @@ class PromotionForm(ModelForm):
              'commerce': forms.Select(attrs={'class':'form-control m-b'}),
              'date_finish': forms.DateInput(attrs={'class': 'form-control', 'type':'text','data-mask':"99/99/9999"}),
              'max_coupons': forms.TextInput(attrs={'placeholder': '50', 'class': 'form-control','type':'number' , 'maxlength': '9', 'min':'0'}),
+             'limit_for_person': forms.TextInput(attrs={'placeholder': '3','class': 'form-control','type':'number', 'maxlength': '9', 'min':'0'}),
              'terms_and_conditions': forms.Textarea(attrs={'class':'form-control', 'maxlength': '5000'}),
              'hashtag_twitter': forms.TextInput(
-                attrs={'placeholder': 'tuHashtag', 'class': 'form-control', 'maxlength': '25',
+                attrs={'placeholder': 'Ingresa aqui tu Hashtag. Por defecto es #TuComercio.', 'class': 'form-control', 'maxlength': '25',
                        'pattern' : '|^[a-zA-ZñÑ]*$|', 'title':'Ingrese solo caracteres permitidos'}),
 
         }
@@ -42,7 +44,7 @@ class PromotionForm(ModelForm):
 
 class CouponPromotiontForm(ModelForm):
     class Meta:
-        model = CouponPromotion
+        model = ClientPromotion
         fields = ['email','name']
         widgets = {
             'email': forms.TextInput(attrs={'placeholder': 'Email', 'required': True,

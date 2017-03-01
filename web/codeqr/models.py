@@ -60,6 +60,9 @@ class StateCouponPromotion(models.Model):
     def isUsed(self):
         return (self.name=='Usado')
 
+    def isLimitUses(self):
+        return (self.name=='Limite Usos')
+
     def __str__(self):
         return self.name
 
@@ -68,11 +71,13 @@ class Obtained(StateCouponPromotion):
     def isObtained(self):
         return True
 
-
 class Used(StateCouponPromotion):
     def isUsed(self):
         return True
 
+class LimitUses(StateCouponPromotion):
+    def isUses(self):
+        return True
 
 
 class Promotion(models.Model):
@@ -86,7 +91,7 @@ class Promotion(models.Model):
     max_coupons = models.PositiveIntegerField(blank=True,null=True)
     terms_and_conditions = models.TextField(max_length=5000,blank=True,null=True)
     hashtag_twitter = models.CharField(max_length=25,blank=True,null=True)
-
+    limit_for_person = models.PositiveIntegerField(null=True, blank=True)
     #Image
     background = S3DirectField(dest='codipay', blank=True,null=True)
     logo = S3DirectField(dest='codipay', blank=True,null=True)
@@ -121,22 +126,37 @@ class Promotion(models.Model):
             self.status = Finished.objects.all().first()
             self.save()
 
+class ClientPromotion(models.Model):
+    name = models.CharField(max_length=254,)
+    email = models.EmailField(max_length=254)
+    code = models.CharField(max_length=30)
+    verified = models.NullBooleanField(default=False)
+
+    def set_code(self):
+        self.code = hex(self.id)[2:]
+
 
 class CouponPromotion(models.Model):
-    name = models.CharField(max_length=254)
-    email = models.EmailField(max_length=254)
+    client_promotion = models.ForeignKey(ClientPromotion,default=None,null=True,blank=True)
     date = models.DateField(auto_now_add=True, blank=True)
-    status = models.ForeignKey(StateCouponPromotion)
     promotion = models.ForeignKey(Promotion)
-    code = models.CharField(max_length=30)
+    status = models.ForeignKey(StateCouponPromotion)
     uses = models.IntegerField(default=0)
 
+    def get_name_client(self):
+        return  self.client_promotion.name
+
+    def get_email_client(self):
+        return  self.client_promotion.email
 
     def __str__(self):
         return self.email
 
-    def set_code(self):
-        self.code = hex((self.id *2)+random.randrange(start=1,stop=100)  + 1439)[2:]
 
     def __str__(self):
         return self.code
+
+
+class CodeValidatorClientPromotion(models.Model):
+    code = models.CharField(max_length=40, primary_key=True)
+    client_promotion = models.ForeignKey(ClientPromotion)

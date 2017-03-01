@@ -2,6 +2,14 @@ from django.core.urlresolvers import reverse
 from django.template.loader import get_template
 from home.emails import send_email_hola
 
+def email_confirm_email(coupon,commerce):
+    context = {'name':coupon.name, 'commerce_name': commerce.name, 'url':''}
+
+    message_html = get_template("email/codeqr_confirm_email.html").render(context)
+    subject= "Hola " + coupon.name + ". Por favor verifica tu correo."
+    message = get_template("email/codeqr_confirm_email.txt").render(context)
+
+    send_email_hola(email=coupon.email,subject=subject,message=message,message_html=message_html,from_email=commerce.name_commerce)
 
 def email_premium(coupon,commerce):
     context = {'user_name':coupon.name, 'commerce_name': commerce.name_commerce, 'code': coupon.code.upper()}

@@ -2,14 +2,15 @@
 
 Hola, {{user_name}}:
 
-Gracias por regístrate en {{commerce_name}} a través del servicio de Codipay.
+Gracias por regístrarte en {{commerce_name}} a través del servicio de Codipay.
 Ya puedes acceder a tu descuento o promoción presentando el siguiente código en {{commerce_name}}:
 {{code}}
-Éste código es personal e intransferible. Una vez validado, será anulado automáticamente por nuestro sistema y no podrá ser usado nuevamente.
+Éste código es personal,único e intransferible.
 
 Saludos,
 Equipo de Felicidad de Codipay.
 
-PD: Creado con Codipay, una poderosa herramienta de Fidelización De Clientes y Marketing social, que te permite crear experiencias atractivas, únicas y memorables, que harán que tus clientes te amen y se conviertan en embajadores de tu marca. <a href="www.codipay.co">Saber más</a>
+PD: Creado con Codipay, una poderosa herramienta para vender a través de las redes sociales. Convierte completos desconocidos en clientes frecuentes y clientes en verdaderos fans.<a href="www.codipay.co">Saber más</a>
 
 {% include 'email/home_footer_unsubscribe.txt' %}
+

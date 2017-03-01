@@ -35,7 +35,12 @@
             <h4 class="text-white ">{{promotion.description_promotion}}</h4>
             <p class="m-t-xl text-white">
             {% block instructions %}
-                TE ENVIAMOS UN EMAIL CON EL CODIGO PARA QUE CANJEES TU PROMOCIÓN
+                TU CODIGO ES {{coupon.client.code|upper}}.
+                {% if coupon.client.verified %}
+                    YA PUEDES OBTENER TU OFERTA PRESENTANDOLO EN EL COMERCIO ADHERIDO. TE ENVIAMOS UN EMAIL CON EL CODIGO PARA QUE NO SE TE OLVIDE.
+                {% else %}
+                    ENVIAMOS UN EMAIL A TU CORREO PARA QUE VERIFIQUES TU CUENTA. RECUERDA QUE NO PODRAS USAR LA OFERTA SI NO COMPLETAS ESTE PASO. ¡SOLO LO HARAS UNA VEZ!
+                {% endif %}
             {% endblock %}
             </p>
             {% block social_buttons %}
