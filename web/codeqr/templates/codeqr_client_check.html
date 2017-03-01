@@ -58,7 +58,7 @@
                             {% if coupon_not_check %}
                                 <div class="alert alert-danger alert-dismissable">
                                     <button aria-hidden="true" data-dismiss="alert" class="close" type="button">×</button>
-                                    El cupón no es válido.{% if coupon_valid_email %} El cliente no ha verificado su email.{% endif %}
+                                    El cupón no es válido.{% if not coupon_valid_email %} El cliente no ha verificado su email.{% endif %}
                                     {% if coupon_limit_error %} Ha alcanzado el limite establecido por persona.{% endif %}
                                 </div>
                             {% endif %}

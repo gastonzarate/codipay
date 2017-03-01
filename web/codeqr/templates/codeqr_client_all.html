@@ -34,6 +34,7 @@
                                                     <th>Email</th>
                                                     <th>Nombre</th>
                                                     <th>Oferta</th>
+                                                    <th>Usos</th>
                                                     <th>Negocio</th>
                                                     <th>Fecha Obtención</th>
                                                     <th>Estado</th>
@@ -41,9 +42,10 @@
                                                 <tbody>
                                                 {% for coupon in coupons%}
                                                 <tr>
-                                                    <td><a data-toggle="tab" href="#company-2" class="client-link">{{coupon.email}}</a></td>
-                                                    <td class="client-status">{{coupon.name}}</td>
+                                                    <td><a data-toggle="tab" href="#company-2" class="client-link">{{coupon.client_promotion.email}}</a></td>
+                                                    <td class="client-status">{{coupon.client_promotion.name}}</td>
                                                     <td class="client-status">{{coupon.promotion.promotion}}</td>
+                                                    <td class="client-status">{{coupon.uses}}</td>
                                                     <td class="client-status">{{coupon.promotion.commerce}}</td>
                                                     <td class="client-status">{{coupon.date}}</td>
 

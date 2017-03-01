@@ -295,7 +295,7 @@ def PromotionCouponForm(request,id_promotion_hex):
                 client = form.save(commit=False)
                 client_aux = ClientPromotion.objects.filter(email=client.email)
                 if len(client_aux)==0:
-                    client = client.save()
+                    client.save()
                     client.set_code()
                     client.save()
                 else:
@@ -319,17 +319,18 @@ def PromotionCouponForm(request,id_promotion_hex):
 
                     if not coupon.client_promotion.verified:
                         code = CodeValidatorClientPromotion.objects.filter(client_promotion=client)
-                        if len(code>0):
+                        if len(code)>0:
                             code.delete()
 
                         code = CodeValidatorClientPromotion(code=_generate_code(), client_promotion=client)
                         code.save()
                         email_confirm_email(coupon,commerce,code)
 
-                    if commerce.user.plan.isInicia():
-                        email_free(coupon,commerce)
-                    else:
-                        email_premium(coupon,commerce)
+                    if client.subscribe_email:
+                        if commerce.user.plan.isInicia():
+                            email_free(coupon,commerce)
+                        else:
+                            email_premium(coupon,commerce)
 
                     return render(request,'codeqr_coupon_obtained.html',{'promotion':promotion,'coupon':coupon})
 
@@ -351,9 +352,9 @@ def ClientVerifyEmail(request):
     if len(code_validator) != 1:
         return render(request,'codeqr_client_not_confirmed_email.html')
 
-    client = code_validator.first().client_promotion.activate_email()
+    client = code_validator.first().client_promotion.activate()
 
-    code = CodeValidatorClientPromotion.objects.filter(client=client)
+    code = CodeValidatorClientPromotion.objects.filter(client_promotion=client)
     code.delete()
 
     return render(request,'codeqr_client_confirm_email.html')
@@ -483,9 +484,9 @@ def ClientsDownloadCsv(request):
     writer.writerow(['Email', 'Cliente'])
     for coup in coupons:
 
-        if coup.email not in dic_clientes:
-            dic_clientes[coup.email] = [coup.name]
-            writer.writerow([coup.email, coup.name])
+        if coup.client_promotion.email not in dic_clientes:
+            dic_clientes[coup.client_promotion.email] = [coup.client_promotion.name]
+            writer.writerow([coup.client_promotion.email, coup.client_promotion.name])
 
     return response
 
@@ -510,9 +511,9 @@ def ClientsPromotionDownloadCsv(request,id_promotion):
     writer.writerow(['Email', 'Cliente'])
     for coup in coupons:
 
-        if coup.email not in dic_clientes:
-            dic_clientes[coup.email] = [coup.name]
-            writer.writerow([coup.email, coup.name])
+        if coup.client_promotion.email not in dic_clientes:
+            dic_clientes[coup.client_promotion.email] = [coup.client_promotion.name]
+            writer.writerow([coup.client_promotion.email, coup.client_promotion.name])
 
     return response
 
@@ -553,7 +554,7 @@ def PromotionCouponCheck(request):
     coupon_not_check = False
     coupon_used = False
     coupon_limit_error = False
-    coupon_valid_email= False
+    coupon_valid_email= True
     coupon_limit_warning = False
     user = request.user
     uses = 0
@@ -567,13 +568,13 @@ def PromotionCouponCheck(request):
             code = form.cleaned_data['code'].lower()
             client = ClientPromotion.objects.filter(code=code)
 
-            if len(client) ==1:
+            if len(client) == 1:
                 client = client.first()
                 coupon = CouponPromotion.objects.filter(promotion=promotion,client_promotion=client)
 
-                if len(coupon) > 0:
+                if len(coupon) > 0 and coupon.first().client_promotion.verified:
 
-                    coupon = coupon[0]
+                    coupon = coupon.first()
 
                     if coupon.status.isObtained():
                         coupon.status = Used.objects.all().first()
@@ -581,20 +582,26 @@ def PromotionCouponCheck(request):
                         coupon_check = True
                         coupon.uses += 1
                         coupon.save()
-                        uses = coupon.uses
 
                     else:
-                        if coupon.uses +1 > coupon.limit_for_person:
+                        if coupon.promotion.limit_for_person!=None and coupon.uses +1 > coupon.promotion.limit_for_person:
                             coupon_not_check =True
                             coupon_limit_error = True
-                        elif coupon.uses +1 == coupon.limit_for_person:
+                        elif coupon.promotion.limit_for_person!=None and coupon.uses +1 == coupon.promotion.limit_for_person:
+                            coupon.uses += 1
+                            coupon.save()
+                            coupon_check = True
                             coupon_limit_warning = True
                             coupon_used = True
                         else:
+                            coupon.uses += 1
+                            coupon.save()
                             coupon_used = True
+                    uses = coupon.uses
+
                 else:
                     coupon_not_check = True
-                    coupon_valid_email = coupon.first().verified
+                    coupon_valid_email = coupon.first().client_promotion.verified if len(coupon)==1 else "True"
             else:
                 coupon_not_check = True
 

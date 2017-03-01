@@ -6,6 +6,7 @@ class AdminDefault(admin.ModelAdmin):
 
 admin.site.register(Commerce,AdminDefault)
 admin.site.register(Promotion,AdminDefault)
+admin.site.register(ClientPromotion,AdminDefault)
 admin.site.register(Finished,AdminDefault)
 admin.site.register(LimitCustomer,AdminDefault)
 admin.site.register(Active,AdminDefault)

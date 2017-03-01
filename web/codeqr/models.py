@@ -130,6 +130,12 @@ class ClientPromotion(models.Model):
     def set_code(self):
         self.code = hex(self.id)[2:]
 
+    def __str__(self):
+        return self.email
+
+    def activate(self):
+        self.verified=True
+        self.save()
 
 class CouponPromotion(models.Model):
     client_promotion = models.ForeignKey(ClientPromotion,default=None,null=True,blank=True)
@@ -145,11 +151,7 @@ class CouponPromotion(models.Model):
         return  self.client_promotion.email
 
     def __str__(self):
-        return self.email
-
-
-    def __str__(self):
-        return self.code
+        return self.client_promotion.email
 
 
 class CodeValidatorClientPromotion(models.Model):

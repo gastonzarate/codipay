@@ -35,11 +35,11 @@
             <h4 class="text-white ">{{promotion.description_promotion}}</h4>
             <p class="m-t-xl text-white">
             {% block instructions %}
-                TU CODIGO ES {{coupon.client.code|upper}}.
-                {% if coupon.client.verified %}
-                    YA PUEDES OBTENER TU OFERTA PRESENTANDOLO EN EL COMERCIO ADHERIDO. TE ENVIAMOS UN EMAIL CON EL CODIGO PARA QUE NO SE TE OLVIDE.
+                TU CÓDIGO ES:</br></br><strong style="font-size:2rem;">{{coupon.client_promotion.code|upper}}</strong></br></br>
+                {% if coupon.client_promotion.verified %}
+                    <small>YA PUEDES OBTENER TU OFERTA PRESENTANDOLO EN EL COMERCIO ADHERIDO.</br>{% if coupon.client_promotion.subscribe_email %} TE ENVIAMOS UN EMAIL CON EL CODIGO PARA QUE NO SE TE OLVIDE. {% endif %}</small>
                 {% else %}
-                    ENVIAMOS UN EMAIL A TU CORREO PARA QUE VERIFIQUES TU CUENTA. RECUERDA QUE NO PODRAS USAR LA OFERTA SI NO COMPLETAS ESTE PASO. ¡SOLO LO HARAS UNA VEZ!
+                    ENVIAMOS UN EMAIL A TU CORREO PARA QUE VERIFIQUES TU CUENTA.</br> RECUERDA QUE NO PODRAS USAR LA OFERTA SI NO COMPLETAS ESTE PASO. ¡SOLO LO HARAS UNA VEZ!
                 {% endif %}
             {% endblock %}
             </p>

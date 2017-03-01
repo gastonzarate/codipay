@@ -42,8 +42,8 @@
                                             <tbody>
                                             {% for coupon in coupons%}
                                             <tr>
-                                                <td><a data-toggle="tab" href="#company-2" class="client-link">{{coupon.email}}</a></td>
-                                                <td class="client-status">{{coupon.name}}</td>
+                                                <td><a data-toggle="tab" href="#company-2" class="client-link">{{coupon.client_promotion.email}}</a></td>
+                                                <td class="client-status">{{coupon.client_promotion.name}}</td>
                                                 <td class="client-status">{{coupon.date}}</td>
                                                 <td class="client-status">{{coupon.uses}}</td>
                                                 <td class="client-status">
