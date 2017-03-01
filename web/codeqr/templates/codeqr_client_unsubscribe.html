@@ -8,7 +8,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>Codipay | Email Confirmado</title>
+    <title>Blog Codipay | Unsubscribe</title>
 
     <link href="{% static "Static_Full_Version/css/bootstrap.min.css" %}" rel="stylesheet">
     <link href="{% static "Static_Full_Version/font-awesome/css/font-awesome.css" %}" rel="stylesheet">
@@ -22,13 +22,12 @@
 
 
     <div class="middle-box text-center animated fadeInDown">
-        <h1>Felicidades!</h1>
-         <img src="{% static 'img/Vender_mas_a_traves_de_las_redes_sociales_1.png' %}" alt="laptop" class="img-responsive"/>
-         <h3 class="font-bold">Haz completado correctamente la verificacion de tu email.</h3>
+        <h1>:'(</h1>
+        <h3 class="font-bold">Se ha desubscripto correctamente de las notificaciones del blog de Codipay</h3>
 
         <div class="error-desc">
-            <p>Ahora puedes acceder a todas las ofertas que solicites, sin necesidad de realizar este paso de nuevo.</p>
-            <p><a href="{% url 'signup_page_trial' %}" class="btn btn-primary m-t">Iniciar Ahora</a></p>
+            El email {{email}} fue correctamente desubscripto. <br/>
+            Si te arrepientes de esta desición puedes volver a suscribirte en: <br/><a href="{% url 'blog' %}" class="btn btn-primary m-t">Blog</a>
         </div>
     </div>
 

@@ -58,13 +58,14 @@
                             {% if coupon_not_check %}
                                 <div class="alert alert-danger alert-dismissable">
                                     <button aria-hidden="true" data-dismiss="alert" class="close" type="button">×</button>
-                                    El cupón no es válido.
+                                    El cupón no es válido.{% if coupon_valid_email %} El cliente no ha verificado su email.{% endif %}
+                                    {% if coupon_limit_error %} Ha alcanzado el limite establecido por persona.{% endif %}
                                 </div>
                             {% endif %}
                             {% if coupon_used %}
                                 <div class="alert alert-warning alert-dismissable">
                                     <button aria-hidden="true" data-dismiss="alert" class="close" type="button">×</button>
-                                    El cupón ha sido utilizado {{uses}} veces.
+                                    El cupón ha sido utilizado {{uses}} veces.{% if coupon_limit_warning  %} Con este uso se alcanza el limite establecido por persona.{% endif %}
                                 </div>
                             {% endif %}
                             {% if limit_coupon %}

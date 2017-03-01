@@ -7,10 +7,12 @@ from django.shortcuts import render
 from django.views.generic import TemplateView, FormView
 from datetime import *
 
+from accounts.models import _generate_code
 from codeqr.emails import email_premium, email_free, email_promotion_new, email_confirm_email
 from codeqr.forms import *
 from home.functions import variablesDashboard
-from codeqr.models import Commerce,Promotion,Active,Finished,Obtained,Used,CouponPromotion,LimitCustomer
+from codeqr.models import Commerce,Promotion,Active,Finished,Obtained,Used,CouponPromotion,LimitCustomer, \
+    CodeValidatorClientPromotion
 
 
 class CommerceView(TemplateView):
@@ -316,7 +318,13 @@ def PromotionCouponForm(request,id_promotion_hex):
                         coupon = coup_aux.first()
 
                     if not coupon.client_promotion.verified:
-                        email_confirm_email(coupon,commerce)
+                        code = CodeValidatorClientPromotion.objects.filter(client_promotion=client)
+                        if len(code>0):
+                            code.delete()
+
+                        code = CodeValidatorClientPromotion(code=_generate_code(), client_promotion=client)
+                        code.save()
+                        email_confirm_email(coupon,commerce,code)
 
                     if commerce.user.plan.isInicia():
                         email_free(coupon,commerce)
@@ -332,6 +340,31 @@ def PromotionCouponForm(request,id_promotion_hex):
         return render(request,'codeqr_coupon.html',{'form':form,'promotion':promotion})
     else:
         return render(request,'codeqr_coupon_finish.html',{'promotion':promotion,})
+
+
+def ClientVerifyEmail(request):
+    code = request.GET.get('code', '')
+    code = code[2:len(code) - 1]
+    code_validator = CodeValidatorClientPromotion.objects.filter(code=code)
+
+    # Handle other error responses from API
+    if len(code_validator) != 1:
+        return render(request,'codeqr_client_not_confirmed_email.html')
+
+    client = code_validator.first().client_promotion.activate_email()
+
+    code = CodeValidatorClientPromotion.objects.filter(client=client)
+    code.delete()
+
+    return render(request,'codeqr_client_confirm_email.html')
+
+def ClientUnsubscribe(request):
+    cod = request.GET.get('cod','')
+    client = ClientPromotion.objects.get(email=cod)
+    client.subscribe_email = False
+    client.save()
+    return render(request, 'codeqr_client_unsubscribe.html', {'email': client.email})
+
 
 def ShowPreviewPromotionView(request,id_promotion):
     request.session['id_promotion'] = id_promotion
@@ -519,7 +552,9 @@ def PromotionCouponCheck(request):
     coupon_check = False
     coupon_not_check = False
     coupon_used = False
-    limit_coupon = False
+    coupon_limit_error = False
+    coupon_valid_email= False
+    coupon_limit_warning = False
     user = request.user
     uses = 0
 
@@ -530,20 +565,36 @@ def PromotionCouponCheck(request):
         if form.is_valid():
             promotion = form.cleaned_data['promotion']
             code = form.cleaned_data['code'].lower()
-            coupon = CouponPromotion.objects.filter(promotion=promotion,code=code)
+            client = ClientPromotion.objects.filter(code=code)
 
-            if len(coupon) > 0:
-                coupon = coupon[0]
-                if coupon.status.isObtained():
-                    coupon.status = Used.objects.all().first()
-                    form = PromotionCouponCheckForm(user=user)
-                    coupon_check = True
-                    coupon.uses += 1
-                    uses = coupon.uses
-                    coupon.save()
+            if len(client) ==1:
+                client = client.first()
+                coupon = CouponPromotion.objects.filter(promotion=promotion,client_promotion=client)
 
+                if len(coupon) > 0:
+
+                    coupon = coupon[0]
+
+                    if coupon.status.isObtained():
+                        coupon.status = Used.objects.all().first()
+                        form = PromotionCouponCheckForm(user=user)
+                        coupon_check = True
+                        coupon.uses += 1
+                        coupon.save()
+                        uses = coupon.uses
+
+                    else:
+                        if coupon.uses +1 > coupon.limit_for_person:
+                            coupon_not_check =True
+                            coupon_limit_error = True
+                        elif coupon.uses +1 == coupon.limit_for_person:
+                            coupon_limit_warning = True
+                            coupon_used = True
+                        else:
+                            coupon_used = True
                 else:
-                    coupon_used = True
+                    coupon_not_check = True
+                    coupon_valid_email = coupon.first().verified
             else:
                 coupon_not_check = True
 
@@ -564,7 +615,9 @@ def PromotionCouponCheck(request):
     context['coupon_check'] = coupon_check
     context['coupon_not_check'] = coupon_not_check
     context['coupon_used'] = coupon_used
-    context['limit_coupon'] = limit_coupon
+    context['coupon_limit_warning'] = coupon_limit_warning
+    context['coupon_valid_email'] = coupon_valid_email
+    context['coupon_limit_error'] = coupon_limit_error
     context['uses'] = uses
 
     return render(request,'codeqr_client_check.html',context)

@@ -60,9 +60,6 @@ class StateCouponPromotion(models.Model):
     def isUsed(self):
         return (self.name=='Usado')
 
-    def isLimitUses(self):
-        return (self.name=='Limite Usos')
-
     def __str__(self):
         return self.name
 
@@ -75,9 +72,6 @@ class Used(StateCouponPromotion):
     def isUsed(self):
         return True
 
-class LimitUses(StateCouponPromotion):
-    def isUses(self):
-        return True
 
 
 class Promotion(models.Model):
@@ -131,6 +125,7 @@ class ClientPromotion(models.Model):
     email = models.EmailField(max_length=254)
     code = models.CharField(max_length=30)
     verified = models.NullBooleanField(default=False)
+    subscribe_email = models.NullBooleanField(default=True)
 
     def set_code(self):
         self.code = hex(self.id)[2:]

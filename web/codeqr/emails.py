@@ -2,8 +2,10 @@ from django.core.urlresolvers import reverse
 from django.template.loader import get_template
 from home.emails import send_email_hola
 
-def email_confirm_email(coupon,commerce):
-    context = {'name':coupon.name, 'commerce_name': commerce.name, 'url':''}
+def email_confirm_email(coupon,commerce,code):
+    url = 'http://www.codipay.co' + reverse('codeqr_client_verify_email') + '?code=' + str(code.code)
+
+    context = {'name':coupon.name, 'commerce_name': commerce.name, 'url':url,'cod':coupon.clien_promotion.email}
 
     message_html = get_template("email/codeqr_confirm_email.html").render(context)
     subject= "Hola " + coupon.name + ". Por favor verifica tu correo."
@@ -12,7 +14,8 @@ def email_confirm_email(coupon,commerce):
     send_email_hola(email=coupon.email,subject=subject,message=message,message_html=message_html,from_email=commerce.name_commerce)
 
 def email_premium(coupon,commerce):
-    context = {'user_name':coupon.name, 'commerce_name': commerce.name_commerce, 'code': coupon.code.upper()}
+    context = {'user_name':coupon.name, 'commerce_name': commerce.name_commerce, 'code': coupon.code.upper(),
+               'cod': coupon.clien_promotion.email}
 
     message_html = get_template("email/codeqr_code_premium.html").render(context)
     subject= "Hola " + coupon.name + ". Gracias por registrarte."
@@ -21,7 +24,8 @@ def email_premium(coupon,commerce):
     send_email_hola(email=coupon.email,subject=subject,message=message,message_html=message_html,from_email=commerce.name_commerce)
 
 def email_free(coupon,commerce):
-    context = {'user_name': coupon.name, 'commerce_name': commerce.name_commerce, 'code': coupon.code}
+    context = {'user_name': coupon.name, 'commerce_name': commerce.name_commerce, 'code': coupon.code,
+               'cod': coupon.clien_promotion.emailp}
 
     message_html = get_template("email/codeqr_code_free.html").render(context)
     subject= "Hola " + coupon.name + ". Gracias por registrarte."

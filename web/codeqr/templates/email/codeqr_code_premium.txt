@@ -12,4 +12,4 @@ Saludos,
 {{commerce_name}}.
 
 
-{% include 'email/home_footer_unsubscribe.txt' %}
+{% include 'email/codeqr_client_footer_unsubscribe.txt' %}

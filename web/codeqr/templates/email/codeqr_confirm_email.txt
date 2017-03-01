@@ -12,4 +12,4 @@ Saludos,
 Equipo de Felicidad de Codipay.
 
 
-{% include 'email/home_footer_unsubscribe.txt' %}
+{% include 'email/codeqr_client_footer_unsubscribe.txt' %}
