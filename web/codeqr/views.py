@@ -1,11 +1,14 @@
 import csv
+
 from django.core.urlresolvers import reverse
-from django.http import Http404
+from django.http import Http404, request
 from django.http import HttpResponse
 from django.http import HttpResponseRedirect
 from django.shortcuts import render
 from django.views.generic import TemplateView, FormView
 from datetime import *
+
+from pip._vendor import requests
 
 from accounts.models import _generate_code
 from codeqr.emails import email_premium, email_free, email_promotion_new, email_confirm_email
@@ -390,10 +393,19 @@ class PreviewPromotionView(TemplateView):
 
         context['url_obtained'] = '/codeqr/promotion/%i/%i/' % (id_commerce, id_promotion)
         context['url'] = "/%s"  %promotion.get_hex()
-        context['url_complet'] = 'www.codipay.co/%s' % promotion.get_hex()
         context['id_commerce'] = id_commerce
         context['id_promotion'] = id_promotion
         context['promotion'] = promotion
+
+        if settings.PRODUCTION:
+            r = requests.post("https://www.googleapis.com/urlshortener/v1/url",
+                              params={"key": "AIzaSyBjBkKdDRQhc1aWkZTcspgUhgQ2a2SWFG8"},
+                              data='{"longUrl": "www.codipay.co/%s }' % promotion.get_hex(),
+                              headers={"Content-Type": "application/json"})
+            url = (r.json()["id"])
+            context['url_complet'] = url
+        else:
+            context['url_complet'] = 'www.codipay.co/%s' % promotion.get_hex()
 
         return context
 
