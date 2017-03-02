@@ -3,7 +3,7 @@
 Hola, {{user_name}}:
 
 Gracias por regístrarte en {{commerce_name}} a través del servicio de Codipay.
-Ya puedes acceder a tu descuento o promoción presentando el siguiente código en {{commerce_name}}:
+Ya puedes acceder a "{{promotion}}" presentando el siguiente código en {{commerce_name}}:
 {{code}}
 Éste código es personal,único e intransferible.
 

@@ -14,7 +14,7 @@ def email_confirm_email(coupon,commerce,code):
     send_email_hola(email=coupon.client_promotion.email,subject=subject,message=message,message_html=message_html,from_email=commerce.name_commerce)
 
 def email_premium(coupon,commerce):
-    context = {'user_name':coupon.client_promotion.name, 'commerce_name': commerce.name_commerce, 'code': coupon.client_promotion.code.upper(),
+    context = {'user_name':coupon.client_promotion.name, 'commerce_name': commerce.name_commerce, 'promotion':coupon.promotion, 'code': coupon.client_promotion.code.upper(),
                'cod': coupon.client_promotion.email}
 
     message_html = get_template("email/codeqr_code_premium.html").render(context)
@@ -24,7 +24,7 @@ def email_premium(coupon,commerce):
     send_email_hola(email=coupon.client_promotion.email,subject=subject,message=message,message_html=message_html,from_email=commerce.name_commerce)
 
 def email_free(coupon,commerce):
-    context = {'user_name': coupon.client_promotion.name, 'commerce_name': commerce.name_commerce, 'code': coupon.client_promotion.code,
+    context = {'user_name': coupon.client_promotion.name, 'commerce_name': commerce.name_commerce, 'promotion':coupon.promotion, 'code': coupon.client_promotion.code,
                'cod': coupon.client_promotion.email}
 
     message_html = get_template("email/codeqr_code_free.html").render(context)
