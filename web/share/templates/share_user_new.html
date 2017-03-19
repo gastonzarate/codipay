@@ -1,0 +1,90 @@
+{% extends "home_index.html" %}
+{% load staticfiles %}    
+   
+{% block head %}
+    {{block.super}}
+   
+    <script src="{% static 'js/jquery-3.1.1.js' %}"></script>
+
+{% endblock %}
+
+{% block negocio %}active{% endblock %}
+{% block negocio_in %}in{% endblock %}
+{% block comercios %}active{% endblock %}
+
+{% block contenido %}
+<div class="wrapper wrapper-content animated fadeInRight">
+    <div class="row">
+        <div class="col-lg-12">
+            <div class="ibox float-e-margins">
+                <div class="ibox-title">
+                    <h5>Crear Nuevo Usuario</small></h5>
+                </div>
+                <div class="ibox-content">
+                    {% if limit_commerce %}
+                        <p>Has alcanzado el límite de usuarios o sucursales. Para agregar más contáctate con nosotros.</p>
+                    {% else %}
+                    <form method="post" class="form-horizontal" action="
+                        {% if not edit %}
+                            {% url 'share_user_new' %}
+                        {% else %}
+                            {% url 'share_user_edit' pk_user_share=user.get_pk %}
+                        {% endif %}
+                            ">
+                        <div id="principal">
+                            {% csrf_token %}
+                            <div class="form-group">
+                                <label class="col-sm-2 control-label">Nombre de tu usuario</label>
+                                <div class="col-sm-10">{{form.name}}</div>
+                            </div>
+                            <div class="hr-line-dashed"></div>
+                            <div class="form-group">
+                                <label class="col-sm-2 control-label">Página de Facebook</label>
+                                <div class="col-sm-10">{{form.facebook_page}}</div>
+                            </div>
+                            <div class="form-group">
+                                <label class="col-sm-2 control-label">Página de Twitter</label>
+                                <div class="col-sm-10">{{form.twitter_page}}</div>
+                            </div>
+                            <div class="form-group">
+                                <label class="col-sm-2 control-label">Canal de Youtube</label>
+                                <div class="col-sm-10">{{form.youtube_channel}}</div>
+                            </div>
+                            <div class="hr-line-dashed"></div>
+                            <div class="form-group">
+                                <label class="col-sm-2 control-label">Dirección</label>
+                                <div class="col-sm-10">{{form.address}}</div>
+                            </div>
+                            <div class="hr-line-dashed"></div>
+                            <div class="col-sm-10" >
+                                <div class="ibox float-e-margins">
+                                    {% if not user.get_plan.is_free %}
+                                        {{form.logo}}
+                                    {% else %}
+                                        <div class="bg-success p-xs b-r-sm"> Exclusivo para cuentas premium</div>
+                                    {% endif %}
+                                    <small class="text-navy">Tamaño recomendado 128x128px</small>
+                                </div>
+                            </div>
+                            {% include "home_form_errors.html" %}
+                            <div class="hr-line-dashed"></div>
+                        </div>
+                        <div class="form-group">
+                            <div class="col-sm-4 col-sm-offset-6">
+                                <button class="btn btn-primary" type="submit">
+                                    {% if not edit %}
+                                        Crear
+                                    {% else %}
+                                        Modificar
+                                    {% endif %}
+                                </button>
+                            </div>
+                        </div>
+                    </form>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -18,15 +18,24 @@ def _generate_code():
 
 class Plan(models.Model):
     name = models.CharField(max_length=30)
+    description = models.CharField(max_length=254)
 
-    def isInicia(self):
-        return (self.name == "Prueba")
-
-    def isCrece(self):
-        return (self.name == "Crece")
+    class Meta:
+        abstract = True
 
     def __str__(self):
         return self.name
+
+    def is_free(self):
+        return False
+
+class Free(Plan):
+    def is_free(self):
+        return True
+
+class Premium(Plan):
+    def is_premium(self):
+        return True
 
 class UserManager(BaseUserManager):
     def _create_user(self, username, email, password, is_staff, is_superuser,plan=None, **extra_fields):
@@ -126,6 +135,9 @@ class MyUser(AbstractBaseUser, PermissionsMixin):
             return "Cuenta Gratuita"
         else:
             return "Cuenta Premium"
+
+    def get_plan(self):
+        return self.plan
 
     def activate_email(self):
         self.verify_email = True

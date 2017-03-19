@@ -1,0 +1,134 @@
+{% extends "home_index.html" %}
+
+
+{% block negocio %}active{% endblock %}
+{% block negocio_in %}in{% endblock %}
+{% block comercios %}active{% endblock %}
+
+
+{% block contenido %}
+<div class="wrapper wrapper-content  animated fadeInRight">
+    <div class="row">
+        <div class="col-sm-12">
+            <div class="ibox">
+                <div class="ibox-content">
+                    <h2>Mis Usuarios</h2>
+                    <div class="ibox-tools">
+                        <a href="{% url 'share_user_new' %}" style="{max-width:50px;}">
+                            <button type="button" class="btn btn-primary m-r-sm"><i class="fa fa-plus"></i></button>
+                        </a>
+                    </div>
+                    <div class="clients-list">
+                        <ul class="nav nav-tabs">
+                            <li class="active"><a data-toggle="tab" href="#tab-1"><i class="fa fa-briefcase"></i>Usuarios</a></li>
+                        </ul>
+                        <div class="tab-content">
+                            <div id="tab-1" class="tab-pane active">
+                                <div class="full-height-scroll">
+                                    <div class="table-responsive">
+                                        <table class="table table-striped table-hover">
+                                            {% if users_share %}
+                                            <thead>
+                                                <th>Nombre</th>
+                                                <th>Logo</th>
+                                                <th>Facebook</th>
+                                                <th>Twitter</th>
+                                                <th>Youtube</th>
+                                                <th>Dirección</th>
+                                                <th></th>
+                                                <th></th>
+                                            </thead>
+                                            <tbody>
+                                            {% for us in users_share %}
+                                                <tr>
+                                                    <td>
+                                                        <a href="{% url 'share_user_edit' user_pk={{us.get_pk}} %}" class="client-link">
+                                                            {{us.get_name}}
+                                                        </a>
+                                                    </td>
+                                                    <td class="client-status">
+                                                    {% if us.get_logo %}
+                                                        <a href="{{us.get_logo}}" class="client-link" target="_blank">
+                                                            <i class="glyphicon glyphicon-picture"></i>
+                                                        </a>
+                                                        {% else %}
+                                                        <i class="fa fa-times" aria-hidden="true"></i>
+                                                        {% endif %}
+                                                    </td>
+                                                    <td class="client-status">
+                                                        {% if us.get_facebook_page %}
+                                                        <a href="https://www.facebook.com/{{us.get_facebook_page}}" class="client-link btn btn-social-icon btn-facebook" target="_blank">
+                                                            <span class="fa fa-facebook"></span>
+                                                        </a>
+                                                        {% else %}
+                                                        <i class="fa fa-times" aria-hidden="true"></i>
+                                                        {% endif %}
+                                                    </td>
+                                                    <td class="client-status">
+                                                        {% if us.get_twitter_page %}
+                                                        <a href="https://www.twitter.com/{{us.get_twitter_page}}" class="client-link btn btn-social-icon btn-twitter" target="_blank">
+                                                            <span class="fa fa-twitter"></span>
+                                                        </a>
+                                                        {% else %}
+                                                        <i class="fa fa-times" aria-hidden="true"></i>
+                                                        {% endif %}
+                                                    </td>
+                                                    <td class="client-status">
+                                                        {% if us.get_youtube_channel %}
+                                                        <a href="https://www.youtube.com/channel/{{us.get_youtube_channel}}" class="client-link btn btn-social-icon btn-youtube" target="_blank">
+                                                            <span class="fa fa-youtube"></span>
+                                                        </a>
+                                                    {% else %}
+                                                    <i class="fa fa-times" aria-hidden="true"></i>
+                                                    {% endif %}
+                                                    </td>
+                                                    <td class="client-status">{{us.get_address}}</td>
+                                                    <td class="client-status">
+                                                        <a href="{% url 'share_offer_list' user_share_pk={{us.get_pk}} %}">
+                                                            <span class="label label-primary">
+                                                                Ver Ofertas
+                                                            </span>
+                                                        </a>
+                                                    </td>
+                                                    <td class="client-status">
+                                                        <a href="{% url 'share_file_list' user_share_pk={{us.get_pk}} %}">
+                                                            <span class="label label-primary">
+                                                                Ver Campañas
+                                                            </span>
+                                                        </a>
+                                                    </td>
+                                                    <td>
+                                                        <a href="{% url 'share_user_deleted' id_user={{us.get_pk}} %}" class="delete">
+                                                            <i class="fa fa-times-circle" ></i>
+                                                        </a>
+                                                    </td>
+                                                </tr>
+                                                {% endfor %}
+                                                {% else %}
+                                                <tr>
+                                                    <td class="client-status">
+                                                        <a href="{% url 'share_user_new' %}">
+                                                            <span class="label label-primary">
+                                                                Crear Usuario
+                                                            </span>
+                                                        </a>
+                                                    </td>
+                                                </tr>
+                                            {% endif %}
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block javascript_custom %}
+<script src="{% static 'share/js/share_user_all.js' %}"></script>
+{% endblock %}

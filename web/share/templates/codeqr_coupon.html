@@ -1,0 +1,157 @@
+{% load staticfiles %}
+{% load piwik %}
+{% load poll_extras %}
+
+<!DOCTYPE html>
+<html>
+
+<head>
+    <link rel="icon" type="image/png" href="https://drive.google.com/uc?export=view&id=0B-rEJIRjt7NRTTktU292MzBwVmM" />
+
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Beneficio</title>
+
+    {% include 'codeqr_meta_social_networks.html' %}
+
+    <link href="{% static 'Static_Full_Version/css/bootstrap.min.css' %}" rel="stylesheet">
+    <link href="{% static 'Static_Full_Version/font-awesome/css/font-awesome.css' %}" rel="stylesheet">
+
+    <link href="{% static 'Static_Full_Version/css/animate.css' %}" rel="stylesheet">
+    <link href="{% static 'Static_Full_Version/css/style.css' %}" rel="stylesheet">
+    <link type="text/css" rel="stylesheet" href="{% static 'css/pandalocker.2.1.0.min.css' %}">
+</head>
+
+<body class="gray-bg align-ver">
+
+<div class="lock-word animated fadeInDown ">
+</div>
+    <div class="text-center lockscreen animated fadeInDown ">
+        <div>
+            <div class="m-b-md">
+            <img alt="image" class="img-circle circle-border" src="{{promotion.get_logo_url}}" style="height: 128px; width: 128px; ">
+            </div>
+            <h3>{{promotion.promotion}}</h3>
+            <p>{{promotion.description_promotion}}</p>
+
+            <div id="lock-my-div" style="display: none;">
+
+                <form method="post" class="m-t " role="form" action=".">
+                    {% csrf_token %}
+                     {% include "home_form_errors.html" %}
+
+                        <div class="form-group center-block" style="max-width:300px;">
+                            {{form.name}}
+                        </div>
+
+                        <div class="form-group center-block" style="max-width:300px;">
+                            {{form.email}}
+                        </div>
+                        <button type="submit" class="btn btn-primary block full-width center-block" style="max-width:300px;">OBTENER AHORA</button>
+
+                </form>
+            </div>
+
+            </br>
+            {% if promotion.terms_and_conditions %}
+                <small >Al obtener esta promoción acepto los <a class="text-navy" href="{% url 'codeqr_promotion_tyc' id_promotion=promotion.id %}" target="_blank">Términos y condiciones</a></small>
+            {% endif %}
+        </div>
+    </div>
+    <style>
+        .align-ver{
+            display: flex;
+            justify-content: center;
+            align-content: center;
+            flex-direction: column;
+        }
+        .onp-sl-flat{
+            background-color: transparent ;
+        }
+        .onp-sl-outer-wrap{
+            background-color: transparent ;
+        }
+
+        .onp-sl-inner-wrap{
+            background-color: transparent !important;
+        }
+    </style>
+    <!-- Mainly scripts -->
+    <script src="{% static 'Static_Full_Version/js/jquery-2.1.1.js' %}"></script>
+    <script src="{% static 'Static_Full_Version/js/bootstrap.min.js' %}"></script>
+    <script src="{% static 'js/jquery.ui.highlight.min.js' %}"></script>
+    <script src="{% static 'js/pandalocker.2.1.0.min.js' %}"></script>
+    <script>
+        jQuery(document).ready(function ($) {
+           $('#lock-my-div').sociallocker({
+            text:{
+               header: 'Comparte',
+               message: 'Por favor comparte en tu red social favorita para obtener el beneficio.'
+            },
+            theme: 'flat',
+            demo: true,
+            facebook:{
+
+               like:{
+                  url: 'https://www.facebook.com/{{promotion.facebook_page}}',
+                  title: 'Me gusta',
+                  theConfirmIssue: true
+               },
+               share:{
+                  url: 'https://www.codipay.co/{{promotion.get_hex}}',
+                  title: 'Compartir'
+               },
+               appId: '1788142668104874',
+               lang: 'es_ES'
+            },
+            google:{
+               plus:{
+                  url: '{{promotion.google_page}}',
+                  title: '+1 '
+               },
+               share:{
+                  url: 'https://www.codipay.co/{{promotion.get_hex}}',
+                  title: 'Compartir'
+               },
+               lang: 'es'
+            },
+            twitter:{
+               tweet:{
+                  url: 'https://www.codipay.co/{{promotion.get_hex}}',
+                  text: '{{promotion.promotion}} #{% if not promotion.hashtag_twitter %}{{promotion.commerce.name_commerce|trim}}{% else %}{{promotion.hashtag_twitter}}{% endif %}',
+                  via: '{{promotion.twitter_via}}',
+                  title: 'Tweet'
+               },
+               follow:{
+                  url: '{{promotion.twitter_page}}',
+                  title: 'Seguir'
+               },
+               lang: 'es'
+            },
+            linkedin:{
+               share:{
+                  url: 'https://www.codipay.co/{{promotion.get_hex}}',
+                  title: 'Compartir'
+               }
+            },
+            youtube:{
+               subscribe:{
+                  channelId: '{{promotion.youtube_channel}}',
+                  clientId: ' 869307717555-k22pd0b9uvo9hbvh86pp3i3e3cl3219b.apps.googleusercontent.com',
+                  title: 'Suscribirse'
+               }
+            },
+            buttons:{
+               order: ["facebook-like","facebook-share","google-plus","google-share","twitter-tweet","twitter-follow","linkedin-share","youtube-subscribe"],
+               counters: false,
+               lazy: false
+            },
+            lang: 'es_ES'
+           });
+        });
+    </script>
+    {% piwik %}
+</body>
+
+</html>

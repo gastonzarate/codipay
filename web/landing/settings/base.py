@@ -49,7 +49,7 @@ INSTALLED_APPS = [
     'accounts',
     'home',
     'pay',
-    'codeqr',
+    'share',
     'blog',
     #django-analytical
     'analytical',
@@ -93,11 +93,11 @@ TEMPLATES = [
                 'django.contrib.auth.context_processors.auth',
                 'django.contrib.messages.context_processors.messages',
                 'django.core.context_processors.debug',
-                'django.core.context_processors.csrf',
                 'django.core.context_processors.i18n',
                 'django.core.context_processors.media',
                 'django.core.context_processors.static',
                 'django.core.context_processors.request',
+                'home.context_processors',
 
                 # Python Social Auth Context Processors
                 'social_django.context_processors.backends',

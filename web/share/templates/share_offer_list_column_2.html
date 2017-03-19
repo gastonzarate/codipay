@@ -1,0 +1,49 @@
+{% if  offer.get_status.is_active %}
+<td class="client-status">
+    <a download="MicodigoQR.png"
+       href="http://chart.apis.google.com/chart?cht=qr&amp;chs=300x300&amp;chl={{url_complet}}{{offer.get_hex}}&amp;chld=H|0">
+        <i class="fa fa-download"></i>
+    </a>
+</td>
+<td class="client-status"><a href="{% url 'shere_offer_show_preview' pk_offer=offer.get_pk %}" >Ver</a></td>
+{% else %}
+    <td>-</td>
+    <td>-</td>
+{% endif %}
+{% if offer.get_date_finish %}
+    <td>{{offer.get_date_finish}}</td>
+{% else %}
+    <td>Sin Fecha</td>
+{% endif %}
+{% if offer.get_max_coupons %}
+    <td>{{pro.get_max_coupons}}</td>
+{% else %}
+    <td>Sin Limite</td>
+{% endif %}
+<td>
+    <a href="{% url 'share_coupon' pk_offer=offer.get_pk %}">
+        <span class="label label-primary">
+            Ver Mis Clientes
+        </span>
+    </a>
+</td>
+<td>
+    {% if offer.get_status.is_active %}
+    <a href="{% url 'share_offer_finished' pk_offer=offer.get_pk %}" >
+            <span class="label label-danger">
+                Finalizar
+            </span>
+    </a>
+    {% else %}
+    <a href="{% url 'share_offer_active' pk_offer=offer.get_pk %}" >
+            <span class="label label-success">
+                Activar
+            </span>
+    </a>
+    {% endif %}
+</td>
+<td>
+    <a href="{% url 'share_offer_deleted' pk_offer=offer.get_pk %}" class="eliminar">
+        <i class="fa fa-times-circle"></i>
+    </a>
+</td>

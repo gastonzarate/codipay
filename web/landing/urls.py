@@ -19,7 +19,7 @@ from django.contrib import admin
 from django.views.generic import TemplateView
 
 import blog
-from codeqr.views import PromotionCouponForm
+from share.views import PromotionCouponForm
 from django.views.static import serve
 handler404 = 'home.views.handler404'
 
@@ -33,7 +33,7 @@ urlpatterns = [
     url(r'^accounts/', include('accounts.urls')),
     #My Apps
     url(r'^pay/',include('pay.urls')),
-    url(r'^codeqr/', include('codeqr.urls')),
+    url(r'^share/', include('share.urls')),
     url(r'^blog/', include('blog.urls')),
     # Aws
     url(r'^s3direct/', include('s3direct.urls')),
