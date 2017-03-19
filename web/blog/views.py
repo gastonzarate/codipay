@@ -8,8 +8,8 @@ from django.views.generic import TemplateView
 
 from accounts.models import _generate_code
 from blog.emails import email_verify_suscriptor, email_welcome_blog
-from blog.forms import SuscriptoForm
-from blog.models import CodeValidatorBlog, Suscripto
+from blog.forms import SubscriberForm
+from blog.models import CodeValidatorBlog, Subscriber
 
 
 class BlogView(TemplateView):
@@ -20,40 +20,40 @@ class AboutView(TemplateView):
 
 def PostAtraerView(request):
     template_name = 'blog_post_atraer.html'
-    suscripto = False
+    subscriber = False
     if request.method == 'POST':
-        form = SuscriptoForm(request.POST)
+        form = SubscriberForm(request.POST)
 
         if form.is_valid():
-            suscriptor = form.save(commit=False)
-            aux_subscriptor = Suscripto.objects.filter(email=suscriptor.email)
-            if len(aux_subscriptor) == 0:
-                suscriptor.save()
+            subscriber = form.save(commit=False)
+            aux_subscriber = Subscriber.objects.filter(email=subscriber.get_email())
+            if len(aux_subscriber) == 0:
+                subscriber.save()
             else:
-                suscriptor = aux_subscriptor[0]
-                if suscriptor.confirmed and suscriptor.subscribe_email:
+                subscriber = aux_subscriber[0]
+                if subscriber.confirmed and subscriber.subscribe_email:
                     form.add_error("email", "El email ya se encuentra registrado")
                     return render(request,template_name,{'form':form,'exist': True})
                 else:
-                    suscriptor.subscribe_email = True
-                    suscriptor.save()
-                    code = CodeValidatorBlog.objects.filter(susciptor=suscriptor)
+                    subscriber.subscribe_email = True
+                    subscriber.save()
+                    code = CodeValidatorBlog.objects.filter(subscriber=subscriber)
                     code.delete()
 
-            code = CodeValidatorBlog(code=_generate_code(), susciptor=suscriptor)
+            code = CodeValidatorBlog(code=_generate_code(), subscriber=subscriber)
             code.save()
 
-            email_verify_suscriptor(code, suscriptor)
-            suscripto = True
+            email_verify_suscriptor(code, subscriber)
+            subscriber = True
     else:
-        form = SuscriptoForm()
+        form = SubscriberForm()
 
-    return render(request,template_name,{'form':form,'suscripto':suscripto})
+    return render(request,template_name,{'form':form,'suscripto':subscriber})
 
 def BlogUnsubscribe(request):
     cod = request.GET.get('cod','')
-    subscriptors = Suscripto.objects.get(email=cod)
-    subscriptors.subscribe_email = False
+    subscriptors = Subscriber.objects.get(email=cod)
+    subscriptors.set_subscribe_email(False)
     subscriptors.save()
     return render(request, 'blog_unsubscribe.html', {'email': subscriptors.email})
 
@@ -68,7 +68,7 @@ def VerifyEmail(request):
 
     suscriptor = code_validator.first().susciptor.activate_email()
 
-    code = CodeValidatorBlog.objects.filter(susciptor=suscriptor)
+    code = CodeValidatorBlog.objects.filter(subscriber=suscriptor)
     code.delete()
 
     email_welcome_blog(suscriptor)

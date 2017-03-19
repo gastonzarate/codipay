@@ -145,11 +145,14 @@ class MyUser(AbstractBaseUser, PermissionsMixin):
         self.save(force_update=True,update_fields=['verify_email','is_active'])
         return self
 
-    def set_plan_prueba(self):
+    def set_plan_free(self):
         self.plan = Plan.objects.get(name="Prueba")
 
     def set_plan_premium(self):
         self.plan = Plan.objects.get(name="Crece")
+
+    def set_customer(self, customer):
+        self.customer = customer
 
 
 class CodeValidator(models.Model):

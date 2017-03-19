@@ -21,3 +21,13 @@ class Customer(models.Model):
 
     def __str__(self):
         return self.user.username if self.user!=None else 'Sin Usuario Asignado'
+
+    def get_user(self):
+        return self.user
+
+    def get_subscr_date(self):
+        return self.subscr_date
+
+    def get_days(self):
+        return self.days
+

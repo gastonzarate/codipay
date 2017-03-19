@@ -1,11 +1,11 @@
 from django.forms import ModelForm
 from django import forms
-from blog.models import Suscripto
+from blog.models import Subscriber
 
 
-class SuscriptoForm(ModelForm):
+class SubscriberForm(ModelForm):
     class Meta:
-        model = Suscripto
+        model = Subscriber
         fields = ['email']
         widgets = {
             'email': forms.TextInput(attrs={'placeholder': 'Tu Email', 'required': True,
