@@ -25,13 +25,13 @@
        
         <div class="error-desc">
             <h2 style="text-align: center;"><strong>Términos y Condiciones</strong></h2><p>&nbsp;</p>
-            <p><strong>INFORMACIÓN RELEVANTE DE {{promotion.commerce|upper}}</strong></p>
+            <p><strong>INFORMACIÓN RELEVANTE DE {{promotion.get_user_share|upper}}</strong></p>
             <p></p>
-            <p>{{promotion.promotion}}.</p>
-            {% if promotion.date_finish %}
-                <p>Válido hasta <strong>{{promotion.date_finish}}.</strong></p>
+            <p>{{offer.get_name}}.</p>
+            {% if offer.get_date_finish %}
+                <p>Válido hasta <strong>{{offer.get_date_finish}}.</strong></p>
             {% endif %}
-            <p>{{promotion.terms_and_conditions}}</p>
+            <p>{{offer.get_terms_and_conditions}}</p>
 
         </div>
     </div>

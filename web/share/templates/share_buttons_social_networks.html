@@ -27,7 +27,7 @@
     <div class="col-xs-6 col-sm-offset-3 col-sm-3 col-md-offset-4 col-md-2">
 
   <a class="btn btn-block btn-social btn-facebook center-block m-t-xs" style="max-width:140px;" target="popup" onClick="window.open(this.href, this.target, 'width=350,height=420'); return false;"
-       href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fwww.codipay.co%2F{{promotion.get_hex}}&amp;src=sdkpreparse">
+       href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fwww.codipay.co%2F{{offer.get_hex}}&amp;src=sdkpreparse">
     <span class="fa fa-facebook"></span> Compartir
   </a>
 
@@ -38,9 +38,9 @@
     <a class="btn btn-block btn-social btn-twitter center-block m-t-xs "
       style="max-width:140px;"
       {% if promotion.commerce.user.plan.isInicia %}
-        href="https://twitter.com/share?text={{promotion.promotion|replace_blank_get}}&hashtags={% if not promotion.hashtag_twitter %}{{promotion.commerce.name_commerce|trim}}{% else %}{{promotion.hashtag_twitter}}{% endif %}&url=https://www.codipay.co/{{promotion.get_hex}}&via=Codipay_co"
+        href="https://twitter.com/share?text={{offer.get_name|replace_blank_get}}&hashtags={% if not offer.get_hashtag_twitter %}{{offer.get_user_share.get_name|trim}}{% else %}{{offer.get_hashtag_twitter}}{% endif %}&url=https://www.codipay.co/{{offer.get_hex}}&via=Codipay_co"
        {% else %}
-       href="https://twitter.com/share?text={{promotion.promotion|replace_blank_get}}&hashtags={% if not promotion.hashtag_twitter %}{{promotion.commerce.name_commerce|trim}}{% else %}{{promotion.hashtag_twitter}}{% endif %}&url=https://www.codipay.co/{{promotion.get_hex}}"
+       href="https://twitter.com/share?text={{offer.get_name|replace_blank_get}}&hashtags={% if not offer.get_hashtag_twitter %}{{offer.get_user_share.get_name|trim}}{% else %}{{offer.get_hashtag_twitter}}{% endif %}&url=https://www.codipay.co/{{offer.get_hex}}"
       {% endif %}
       data-related="twitterapi,twitter"
        target="popup" onClick="window.open(this.href, this.target, 'width=350,height=420'); return false;"

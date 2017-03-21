@@ -1,8 +1,7 @@
-from django.conf import settings
 from django.forms import ModelForm
 from django import forms
 
-from share.models import UserShare,CouponPromotion,Promotion, ClientPromotion
+from share.models import UserShare,Offer, ClientOffer
 
 
 class UserShareForm(ModelForm):
@@ -19,16 +18,16 @@ class UserShareForm(ModelForm):
          }
 
 
-class PromotionForm(ModelForm):
+class OfferForm(ModelForm):
     class Meta:
-        model = Promotion
-        fields = ['promotion','description_promotion','background','logo','commerce','date_finish','max_coupons',
-                  'terms_and_conditions', 'hashtag_twitter','limit_for_person']
+        model = Offer
+        fields = ['name','description','social_networks','date_finish','background','user_share','max_coupons',
+                  'terms_and_conditions', 'hashtag_twitter','check_email','enter_data','limit_for_person']
         widgets = {
-             'promotion': forms.TextInput(attrs={'placeholder':'25% en pinturas para el hogar', 'required': True,
+             'name': forms.TextInput(attrs={'placeholder':'25% en pinturas para el hogar', 'required': True,
                                              'class': 'form-control', 'maxlength': '60'}),
-             'description_promotion': forms.TextInput(attrs={'placeholder':'Describe tu oferta', 'required': True, 'class':'form-control','autocomplete':'off', 'maxlength': '90'}),
-             'commerce': forms.Select(attrs={'class':'form-control m-b'}),
+             'description': forms.TextInput(attrs={'placeholder':'Describe tu oferta', 'required': True, 'class':'form-control','autocomplete':'off', 'maxlength': '90'}),
+             'user_share': forms.Select(attrs={'class':'form-control m-b'}),
              'date_finish': forms.DateInput(attrs={'class': 'form-control', 'type':'text','data-mask':"99/99/9999"}),
              'max_coupons': forms.TextInput(attrs={'placeholder': '50', 'class': 'form-control','type':'number' , 'maxlength': '9', 'min':'0'}),
              'limit_for_person': forms.TextInput(attrs={'placeholder': '3','class': 'form-control','type':'number', 'maxlength': '9', 'min':'0'}),
@@ -40,13 +39,13 @@ class PromotionForm(ModelForm):
         }
 
     def __init__(self, user=None, **kwargs):
-        super(PromotionForm, self).__init__(**kwargs)
+        super(OfferForm, self).__init__(**kwargs)
         if user:
-            self.fields['commerce'].queryset = Commerce.objects.filter(user=user)
+            self.fields['user_share'].queryset = UserShare.objects.filter(user=user)
 
 class CouponPromotiontForm(ModelForm):
     class Meta:
-        model = ClientPromotion
+        model = ClientOffer
         fields = ['email','name']
         widgets = {
             'email': forms.TextInput(attrs={'placeholder': 'Email', 'required': True,
@@ -56,14 +55,14 @@ class CouponPromotiontForm(ModelForm):
         }
 
 class PromotionCouponCheckForm(forms.Form):
-    commerce = forms.ModelChoiceField(queryset=Commerce.objects.all(),widget=forms.Select(attrs={
+    users_share = forms.ModelChoiceField(queryset=UserShare.objects.all(),widget=forms.Select(attrs={
         'class':'form-control m-b'}))
-    promotion = forms.ModelChoiceField(queryset=Promotion.objects.all(),widget=forms.Select(attrs={
+    offer = forms.ModelChoiceField(queryset=Offer.objects.all(),widget=forms.Select(attrs={
         'class':'form-control m-b'}))
     code = forms.CharField(widget=forms.TextInput(attrs={'class':'form-control','placeholder':'Código de Oferta'}))
 
     def __init__(self, user=None,*args, **kwargs):
         super(PromotionCouponCheckForm,self).__init__(*args,**kwargs)
-        self.fields['promotion'].choices = Promotion.objects.none()
+        self.fields['offer'].choices = Offer.objects.none()
         if user:
-            self.fields['commerce'].queryset = Commerce.objects.filter(user=user)
+            self.fields['user_share'].queryset = UserShare.objects.filter(user=user)

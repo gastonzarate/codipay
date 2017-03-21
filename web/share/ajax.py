@@ -1,17 +1,18 @@
 from django.http import JsonResponse
-from share.models import Promotion, Active
+from share.models import  Active, Offer
 
-def get_promotions(request):
-    commerce_id = request.GET.get('commerce_id','')
-    promotions =  Promotion.objects.none()
+
+def get_offers(request):
+    pk_user_share  = request.GET.get('pk_user_share','')
+    offers  =  Offer.objects.none()
     options = '<option value="" selected="selected">---------</option>'
-    if commerce_id:
-        promotions = Promotion.objects.filter(commerce_id=commerce_id, status=Active.objects.all().first())
+    if pk_user_share:
+        offers = Offer.objects.filter(user_share_id=pk_user_share, status=Active.objects.all().first())
 
-    for promotion in promotions:
-        options += '<option value="%s">%s</option>' %(promotion.pk, promotion)
+    for offer in offers:
+        options += '<option value="%s">%s</option>' %(offer._get_pk_val(), offer)
 
     reponse = {}
-    reponse['promotions'] = options
+    reponse['offers'] = options
 
     return JsonResponse(reponse)

@@ -1,4 +1,5 @@
 from django.conf import settings
+from django.core.urlresolvers import reverse
 from django.utils.timezone import now
 from s3direct.fields import S3DirectField
 from accounts.models import MyUser as User
@@ -46,12 +47,19 @@ class UserShare(models.Model):
     def get_youtube_channel(self):
         return self.youtube_channel
 
+    def set_user_share(self,user_share):
+        self.user_share.name = user_share.name
+        self.user_share.logo = user_share.logo
+        self.user_share.facebook_page = user_share.facebook_page
+        self.user_share.twitter_page = user_share.twitter_page
+        self.user_share.youtube_channel = user_share.youtube_channel
+        self.user_share.address = user_share.address
+
     def get_logo_url(self):
         if not self.logo:
             '''Default image logo'''
             return '/static/Images/Logo_Final_Codi.jpg'
         return self.logo
-
 
     def __str__(self):
         return self.name_commerce
@@ -85,6 +93,9 @@ class StateOffer(models.Model):
     def active(self,offer):
         pass
 
+    def add_coupon(self,offer):
+        pass
+
 class Active(StateOffer):
     def verify_date(self, offer):
         if not offer.is_date_valid():
@@ -97,6 +108,11 @@ class Active(StateOffer):
     def finished(self,offer):
         offer.set_status(Finished.objects.all().first())
         offer.save()
+
+    def add_coupon(self,offer):
+        if offer.max_coupons != None and offer.total_coupons >= offer.max_coupons:
+            offer.status = Finished.objects.all().first()
+
 
 class Finished(StateOffer):
 
@@ -112,7 +128,7 @@ class LimitCustomer(StateOffer):
         return True
 
 
-class StateCouponPromotion(models.Model):
+class StateCouponOffer(models.Model):
     name = models.CharField(max_length=50)
     description = models.CharField(max_length=254)
 
@@ -129,13 +145,13 @@ class StateCouponPromotion(models.Model):
         return self.name
 
 
-class Obtained(StateCouponPromotion):
+class Obtained(StateCouponOffer):
 
-    def isObtained(self):
+    def is_obtained(self):
         return True
 
-class Used(StateCouponPromotion):
-    def isUsed(self):
+class Used(StateCouponOffer):
+    def is_used(self):
         return True
 
 class SocialNetwork(models.Model):
@@ -156,6 +172,7 @@ class Promotion(models.Model):
     terms_and_conditions = models.TextField(max_length=5000,blank=True,null=True)
     hashtag_twitter = models.CharField(max_length=25, blank=True, null=True)
     check_email = models.BooleanField(default=False)
+    color_button = models.CharField(max_length=6, null=True, blank=True)
     #Images
     background = S3DirectField(dest='codipay', blank=True,null=True)
 
@@ -168,8 +185,17 @@ class Promotion(models.Model):
     def get_name(self):
         return self.name
 
+    def get_user_share(self):
+        return self.user_share
+
     def get_date_finish(self):
         return self.date_finish
+
+    def get_total_coupons(self):
+        return self.total_coupons
+
+    def set_total_coupons(self,total_coupons):
+        self.total_coupons= total_coupons
 
     def __str__(self):
         return self.name
@@ -192,6 +218,17 @@ class Promotion(models.Model):
 
     def verify_date(self):
         self.get_status().verify_date(self)
+
+    def get_url_relative(self):
+        return "/%s"  %self.get_hex()
+
+    def get_url_preview(self):
+        return reverse('share_offer_preview')+'/%i' % (self._get_pk_val)
+
+    def add_coupon(self):
+        aux = int(self.total_coupons) + 1
+        self.total_coupons = aux
+        self.status.add_coupon(self)
 
 
 class Offer(Promotion):
@@ -219,6 +256,21 @@ class Offer(Promotion):
     def get_limit_for_person(self):
         return self.limit_for_person
 
+    def set_offer(self,offer):
+        self.user_share = offer.user_share
+        self.name = offer.name
+        self.description = offer.description
+        self.social_networks = offer.social_networks
+        self.date_finish = offer.date_finish
+        self.max_coupons = offer.max_coupons
+        self.terms_and_conditions = offer.terms_and_conditions
+        self.hashtag_twitter = offer.hashtag_twitter
+        self.check_email = offer.check_email
+        self.background = offer.background
+        self.color_button = offer.color_button
+        self.limit_for_person = offer.limit_for_person
+        self.enter_data = offer.enter_data
+
 class File(Promotion):
     file = S3DirectField(dest='codipay', blank=True, null=True)
     file_url = models.URLField(blank=True,null=True)
@@ -234,12 +286,30 @@ class File(Promotion):
     def get_file_url(self):
         self.file_url
 
-class ClientPromotion(models.Model):
+class ClientOffer(models.Model):
     name = models.CharField(max_length=254,)
     email = models.EmailField(max_length=254)
     code = models.CharField(max_length=30)
     verified = models.NullBooleanField(default=False)
     subscribe_email = models.NullBooleanField(default=True)
+
+    def set_subscribe_email(self,subscribe_email):
+        self.subscribe_email = subscribe_email
+
+    def get_subscribe_email(self):
+        return self.subscribe_email
+
+    def get_verified(self):
+        return self.verified
+
+    def get_code(self):
+        return self.code
+
+    def get_name(self):
+        return self.email
+
+    def get_email(self):
+        return self.email
 
     def set_code(self):
         self.code = hex(self.id)[2:]
@@ -251,12 +321,24 @@ class ClientPromotion(models.Model):
         self.verified=True
         self.save()
 
-class CouponPromotion(models.Model):
-    client_promotion = models.ForeignKey(ClientPromotion,default=None,null=True,blank=True)
+class CouponOffer(models.Model):
+    client_offer = models.ForeignKey(ClientOffer,default=None,null=True,blank=True)
     date = models.DateField(auto_now_add=True, blank=True)
-    promotion = models.ForeignKey(Promotion)
-    status = models.ForeignKey(StateCouponPromotion)
+    offer = models.ForeignKey(Offer)
+    status = models.ForeignKey(StateCouponOffer)
     uses = models.IntegerField(default=0)
+
+    def get_date(self):
+        return self.date
+
+    def get_uses(self):
+        return self.uses
+
+    def get_client_offer(self):
+        return self.client_offer
+
+    def get_status(self):
+        return self.status
 
     def get_name_client(self):
         return  self.client_promotion.name
@@ -267,7 +349,10 @@ class CouponPromotion(models.Model):
     def __str__(self):
         return self.client_promotion.email
 
+    def add_uses(self):
+        self.uses = self.uses+1
 
-class CodeValidatorClientPromotion(models.Model):
+
+class CodeValidatorClientOffer(models.Model):
     code = models.CharField(max_length=40, primary_key=True)
-    client_promotion = models.ForeignKey(ClientPromotion)
+    client_offer = models.ForeignKey(ClientOffer)

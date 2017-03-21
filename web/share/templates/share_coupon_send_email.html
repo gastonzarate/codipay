@@ -1,7 +1,7 @@
-{% if user.isInicia %}
+{% if user.get_plan.is_inicia %}
     <a href="{% url 'pay_plans' %}">
 {% else %}
-        <a href="mailto:{% for coupon in coupons_used %}{{coupon.client_promotion.email}},{% endfor %}">
+        <a href="mailto:{% for coupon in coupons_used %}{{coupon.get_client_offer.get_email}},{% endfor %}">
 {% endif %}
 <span class="label label-primary">&nbsp;&nbsp;Usado&nbsp;&nbsp;</span> Enviar Email ( {{used}} )
 </a>
@@ -9,7 +9,7 @@
 {% if user.isInicia %}
     <a href="{% url 'pay_plans' %}">
 {% else %}
-    <a href="mailto:{% for coupon in coupons_obtained %}{{coupon.client_promotion.email}},{% endfor %}">
+    <a href="mailto:{% for coupon in coupons_obtained %}{{coupon.get_client_offer.get_email}},{% endfor %}">
 {% endif %}
     <span class="label label-warning">Obtenido</span> Enviar Email ( {{obtained}} )
     </a>
@@ -17,7 +17,7 @@
 {% if user.isInicia %}
     <a href="{% url 'pay_plans' %}">
 {% else %}
-    <a href="mailto:{% for coupon in coupons%}{{coupon.client_promotion.email}},{% endfor %}">
+    <a href="mailto:{% for coupon in coupons%}{{coupon.get_client_offer.get_email}},{% endfor %}">
 {% endif %}
     <span class="label label-success">&nbsp;&nbsp;Todos&nbsp;&nbsp;</span> Enviar Email ( {{coupons|length}} )
 </a>

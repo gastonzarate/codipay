@@ -1,0 +1,231 @@
+{% extends "home_index.html" %}
+
+{% load staticfiles %}
+
+
+{% block head %}
+
+{{ block.super }}
+    <script src="{% static 'js/jquery-3.1.1.js' %}"></script>
+{% endblock %}
+
+{% block metricas %}active{% endblock %}
+{% block metricas_in %}in{% endblock %}
+{% block metricas_promociones %}active{% endblock %}
+
+
+{% block contenido %}
+<div class="wrapper wrapper-content animated fadeIn">
+    <div class="p-w-md m-t-sm">
+        <div class="row">
+            <div class="col-sm-4">
+                <h1 class="m-b-xs">
+                    {{reg_month}}
+                </h1>
+                <small>
+                    Registros obtenidos en este mes
+                </small>
+                <div id="sparkline1" class="m-b-sm"></div>
+                <div class="row">
+                        <!--
+                        <div class="col-xs-4">
+                            <small class="stats-label">Pages / Visit</small>
+                            <h4>236 321.80</h4>
+                        </div>
+
+                        <div class="col-xs-4">
+                            <small class="stats-label">% New Visits</small>
+                            <h4>46.11%</h4>
+                        </div>
+                        <div class="col-xs-4">
+                            <small class="stats-label">Last week</small>
+                            <h4>432.021</h4>
+                        </div>
+                        -->
+                </div>
+            </div>
+            <div class="col-sm-4">
+                <h1 class="m-b-xs">
+                    {{sales_month}}
+                </h1>
+                <small>
+                    Codigos validados en este mes
+                </small>
+                <div id="sparkline2" class="m-b-sm"></div>
+                    <div class="row">
+                            <!--
+                                <div class="col-xs-4">
+                                    <small class="stats-label">Pages / Visit</small>
+                                    <h4>166 781.80</h4>
+                                </div>
+
+                                <div class="col-xs-4">
+                                    <small class="stats-label">% New Visits</small>
+                                    <h4>22.45%</h4>
+                                </div>
+                                <div class="col-xs-4">
+                                    <small class="stats-label">Last week</small>
+                                    <h4>862.044</h4>
+                                </div>
+                                -->
+                    </div>
+            </div>
+            <div class="col-sm-4">
+                <div class="row m-t-xs">
+                    <div class="col-xs-6">
+                        <h5 class="m-b-xs">Registros totales</h5>
+                        <h1 class="no-margins">{{reg_totals}}</h1>
+                        <div class="font-bold text-navy">100% <i class="fa fa-bolt"></i></div>
+                    </div>
+                    <div class="col-xs-6">
+                        <h5 class="m-b-xs">Ventas totales</h5>
+                        <h1 class="no-margins">{{sales_totals}}</h1>
+                        <div class="font-bold text-navy">{{sales_percent}}% <i class="fa fa-bolt"></i></div>
+                    </div>
+                </div>
+                <table class="table small m-t-sm">
+                <tbody>
+                    <tr>
+                        <td>
+                            <strong>{{users_share}}</strong> Comercios
+
+                        </td>
+                        <td>
+                            <strong>{{offers}}</strong> Ofertas
+                        </td>
+
+                    </tr>
+                    <tr>
+                        <td>
+                            <strong></strong>
+                        </td>
+                        <td>
+                            <strong>{{prom_actives}}</strong> Activas
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <strong></strong>
+                        </td>
+                        <td>
+                            <strong>{{prom_finished}}</strong> Finalizadas
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-lg-12">
+            <div class="small pull-left col-md-3 m-l-lg m-t-md">
+                <!-- <strong>Sales char</strong> have evolved over the years sometimes. -->
+            </div>
+            <div class="small pull-right col-md-3 m-t-md text-right">
+                <!-- <strong>There are many</strong> variations of passages of Lorem Ipsum available, but the majority have suffered. -->
+            </div>
+            <div class="flot-chart m-b-xl">
+                <div class="flot-chart-content" id="flot-dashboard5-chart"></div>
+            </div>
+        </div>
+        </div>
+    </div>
+</div>
+	
+<script src="{% static "Static_Full_Version/js/plugins/flot/jquery.flot.js" %}"></script>
+<script src="{% static "Static_Full_Version/js/plugins/flot/jquery.flot.tooltip.min.js" %}"></script>
+<script src="{% static "Static_Full_Version/js/plugins/flot/jquery.flot.spline.js" %}"></script>
+<script src="{% static "Static_Full_Version/js/plugins/flot/jquery.flot.resize.js" %}"></script>
+<script src="{% static "Static_Full_Version/js/plugins/flot/jquery.flot.pie.js" %}"></script>
+<script src="{% static "Static_Full_Version/js/plugins/flot/jquery.flot.symbol.js" %}"></script>
+<script src="{% static "Static_Full_Version/js/plugins/flot/jquery.flot.time.js" %}"></script>
+
+
+        <script>
+    $(document).ready(function() {
+
+        var sparklineCharts = function(){
+            $("#sparkline1").sparkline([34, 43, 43, 35, 44, 32, 44, 52], {
+                type: 'line',
+                width: '100%',
+                height: '50',
+                lineColor: '#1ab394',
+                fillColor: "transparent"
+            });
+
+            $("#sparkline2").sparkline([0, 12, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], {
+                type: 'line',
+                width: '100%',
+                height: '50',
+                lineColor: '#1ab394',
+                fillColor: "transparent"
+            });
+
+            $("#sparkline3").sparkline([34, 22, 24, 41, 10, 18, 16,8], {
+                type: 'line',
+                width: '100%',
+                height: '50',
+                lineColor: '#1C84C6',
+                fillColor: "transparent"
+            });
+        };
+
+        var sparkResize;
+
+        $(window).resize(function(e) {
+            clearTimeout(sparkResize);
+            sparkResize = setTimeout(sparklineCharts, 500);
+        });
+
+        sparklineCharts();
+
+
+
+
+        var data1 = [
+            [0,4],[1,8],[2,5],[3,10],[4,4],[5,16],[6,5],[7,11],[8,6],[9,11],[10,20],[11,10],[12,13]
+        ];
+        var data2 = [
+            [0,0],[1,2],[2,7],[3,4],[4,11],[5,4],[6,2],[7,5],[8,11],[9,5],[10,4],[11,1],[12,5]
+        ];
+
+        $("#flot-dashboard5-chart").length && $.plot($("#flot-dashboard5-chart"), [
+                    data1,  data2
+                ],
+                {
+                    series: {
+                        lines: {
+                            show: false,
+                            fill: true
+                        },
+                        splines: {
+                            show: true,
+                            tension: 0.4,
+                            lineWidth: 1,
+                            fill: 0.4
+                        },
+                        points: {
+                            radius: 0,
+                            show: true
+                        },
+                        shadowSize: 2
+                    },
+                    grid: {
+                        hoverable: true,
+                        clickable: true,
+
+                        borderWidth: 2,
+                        color: 'transparent'
+                    },
+                    colors: ["#1ab394", "#1C84C6"],
+                    xaxis:{
+                    },
+                    yaxis: {
+                    },
+                    tooltip: false
+                }
+        );
+
+    });
+</script>
+
+{% endblock %}

@@ -12,7 +12,7 @@
 
     <title>Descarga</title>
 
-    {% include 'codeqr_meta_social_networks.html' %}
+    {% include 'share_meta_social_networks.html' %}
 
     <link href="{% static 'Static_Full_Version/css/bootstrap.min.css' %}" rel="stylesheet">
     <link href="{% static 'Static_Full_Version/font-awesome/css/font-awesome.css' %}" rel="stylesheet">
@@ -22,35 +22,32 @@
 </head>
 
 <body class="gray-bg body-aguanta" style="background-size:100% 100%; background-image: url('{{promotion.get_background_url}}'); background-repeat: no-repeat;min-height:480px;">
-{% include 'codeqr_script_social_networks.html' %}
+{% include 'share_script_social_networks.html' %}
 
 <div class="container">
     <div class="text-center lockscreen animated fadeInDown" >
         <div class="" style="padding-top: 10%;">
             <div class="m-b-md">
-            <img alt="image" class="img-circle circle-border" src="{{promotion.get_logo_url}}" style="height: 128px; width: 128px; ">
+            <img alt="image" class="img-circle circle-border" src="{{offer.get_user_share.get_logo_url}}" style="height: 128px; width: 128px; ">
             </div>
-            <h2 class="text-white m-t-xl"><strong>{{promotion.promotion}}</strong></h2>
-            <h4 class="text-white ">{{promotion.description_promotion}}</h4>
+            <h2 class="text-white m-t-xl"><strong>{{offer.get_name}}</strong></h2>
+            <h4 class="text-white ">{{offer.description}}</h4>
             <p class="m-t-xl text-white">
             {% block instructions %}
-                TU CÓDIGO ES:</br></br><strong style="font-size:2rem;">{% if coupon.client_promotion %}
-                {{coupon.client_promotion.code|upper}}{% else %}ABC{% endif %}</strong></br></br>
-                {% if coupon.client_promotion.verified %}
-                    <small>YA PUEDES OBTENER TU OFERTA PRESENTANDOLO EN EL COMERCIO ADHERIDO.</br>{% if coupon.client_promotion.subscribe_email %} TE ENVIAMOS UN EMAIL CON EL CODIGO PARA QUE NO SE TE OLVIDE. {% endif %}</small>
+                TU CÓDIGO ES:</br></br><strong style="font-size:2rem;">{% if coupon.get_client_offer %}
+                {{coupon.get_client_offer.get_code|upper}}{% else %}ABC{% endif %}</strong></br></br>
+                {% if coupon.get_client_offer.get_verified %}
+                    <small>YA PUEDES OBTENER TU OFERTA PRESENTANDOLO EN EL COMERCIO ADHERIDO.</br>{% if coupon.get_client_offer.get_subscribe_email %} TE ENVIAMOS UN EMAIL CON EL CODIGO PARA QUE NO SE TE OLVIDE. {% endif %}</small>
                 {% else %}
                     ENVIAMOS UN EMAIL A TU CORREO PARA QUE VERIFIQUES TU CUENTA Y PUEDAS ACCEDER A LA OFERTA.
                 {% endif %}
             {% endblock %}
             </p>
-            {% block social_buttons %}
-                {% include 'codeqr_buttons_social_networks.html' %}
-            {% endblock %}
-            {% if promotion.commerce.user.plan.isInicia %}
+            {% if user.get_plan.is_inicia %}
 
             <div style="margin-top: 50px;">
                 <span class="label label-primary" style="font-weight: bold;">Creado con Codipay</span>
-               <a href="http://www.codipay.co" target="_blank"> <p style="color: #FFF; margin-top: 20px;">¿Te gusta? Crea uno, es facil y ¡Gratis!</p></a>
+               <a href="{{site_root}}" target="_blank"> <p style="color: #FFF; margin-top: 20px;">¿Te gusta? Crea uno, es facil y ¡Gratis!</p></a>
 
             </div>
             {% endif %}

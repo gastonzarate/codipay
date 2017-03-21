@@ -1,0 +1,10 @@
+{% extends 'share_coupon_obtained.html' %}
+
+{% block instructions %}
+{% if coupon.is_limit_uses %}
+    HAS ALCANZADO EL LIMITE DE USOS ESTABLECIDO PARA ESTA OFERTA.
+{% else %}
+    HAS OBTENIDO ESTA OFERTA {{coupon.get_uses}} VECES. TU CODIGO ES {{coupon.get_client.get_code|upper}}. RECUERDA QUE PUEDES UTILIZAR
+    {% if offer.get_limit_for_person %} {{offer.get_limit_for_person}} {% else %} ILIMITADAS {% endif %}VECES ESTE BENEFICIO.
+{% endif %}
+{% endblock %}

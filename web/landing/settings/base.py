@@ -97,7 +97,8 @@ TEMPLATES = [
                 'django.core.context_processors.media',
                 'django.core.context_processors.static',
                 'django.core.context_processors.request',
-                'home.context_processors',
+                'home.context_processors.dashboard',
+                'home.context_processors.site',
 
                 # Python Social Auth Context Processors
                 'social_django.context_processors.backends',

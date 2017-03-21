@@ -13,7 +13,7 @@
 
     <title>Beneficio</title>
 
-    {% include 'codeqr_meta_social_networks.html' %}
+    {% include 'share_meta_social_networks.html' %}
 
     <link href="{% static 'Static_Full_Version/css/bootstrap.min.css' %}" rel="stylesheet">
     <link href="{% static 'Static_Full_Version/font-awesome/css/font-awesome.css' %}" rel="stylesheet">
@@ -30,10 +30,10 @@
     <div class="text-center lockscreen animated fadeInDown ">
         <div>
             <div class="m-b-md">
-            <img alt="image" class="img-circle circle-border" src="{{promotion.get_logo_url}}" style="height: 128px; width: 128px; ">
+            <img alt="image" class="img-circle circle-border" src="{{offer.get_user_share.get_logo_url}}" style="height: 128px; width: 128px; ">
             </div>
-            <h3>{{promotion.promotion}}</h3>
-            <p>{{promotion.description_promotion}}</p>
+            <h3>{{offer.get_name}}</h3>
+            <p>{{offer.get_description}}</p>
 
             <div id="lock-my-div" style="display: none;">
 
@@ -54,8 +54,8 @@
             </div>
 
             </br>
-            {% if promotion.terms_and_conditions %}
-                <small >Al obtener esta promoción acepto los <a class="text-navy" href="{% url 'codeqr_promotion_tyc' id_promotion=promotion.id %}" target="_blank">Términos y condiciones</a></small>
+            {% if offer.get_terms_and_conditions %}
+                <small >Al obtener esta promoción acepto los <a class="text-navy" href="{% url 'share_offer_tyc' id_promotion=promotion.id %}" target="_blank">Términos y condiciones</a></small>
             {% endif %}
         </div>
     </div>

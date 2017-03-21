@@ -12,12 +12,12 @@
         <div class="col-sm-12">
             <div class="ibox">
                 <div class="ibox-content">
-                    <h2>Clientes de {{name_promotion}}</h2>
+                    <h2>Clientes de {{offer.get_name}}</h2>
                     <br>
                     <div class="ibox-tools">
-                        {% include 'codeqr_coupon_send_email.html' %}
+                        {% include 'share_coupon_send_email.html' %}
                         |
-                        <a href="{% url 'codeqr_promotion_csv' id_promotion=id_promotion %}" >
+                        <a href="{% url 'share_offer_csv' pk_offer=offer.get_pk_val %}" >
                             Descargar CSV <i class="fa fa-download"></i>
                         </a>
                     </div>
@@ -42,15 +42,15 @@
                                             <tbody>
                                             {% for coupon in coupons%}
                                             <tr>
-                                                <td><a data-toggle="tab" href="#company-2" class="client-link">{{coupon.client_promotion.email}}</a></td>
-                                                <td class="client-status">{{coupon.client_promotion.name}}</td>
-                                                <td class="client-status">{{coupon.date}}</td>
-                                                <td class="client-status">{{coupon.uses}}</td>
+                                                <td><a data-toggle="tab" href="#company-2" class="client-link">{{coupon.get_client_offer.get_email}}</a></td>
+                                                <td class="client-status">{{coupon.get_client_offer.get_name}}</td>
+                                                <td class="client-status">{{coupon.get_date}}</td>
+                                                <td class="client-status">{{coupon.get_uses}}</td>
                                                 <td class="client-status">
-                                                {% if coupon.status.isObtained %}
-                                                    <span class="label label-warning">{{coupon.status}}</span>
+                                                {% if coupon.get_status.is_obtained %}
+                                                    <span class="label label-warning">{{coupon.get_status}}</span>
                                                 {% else %}
-                                                    <span class="label label-primary">&nbsp;&nbsp;{{coupon.status}}&nbsp;&nbsp;</span>
+                                                    <span class="label label-primary">&nbsp;&nbsp;{{coupon.get_status}}&nbsp;&nbsp;</span>
                                                 {% endif %}
                                                 </td>
                                             </tr>
@@ -76,5 +76,4 @@
         </div>
     </div>
 </div>
-
 {% endblock %}

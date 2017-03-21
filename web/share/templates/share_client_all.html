@@ -1,0 +1,93 @@
+{% extends "home_index.html" %}
+
+{% block negocio %}active{% endblock %}
+{% block negocio_in %}in{% endblock %}
+{% block clientes %}active{% endblock %}
+
+
+{% block contenido %}
+
+<div class="wrapper wrapper-content  animated fadeInRight">
+    <div class="row">
+        <div class="col-sm-12">
+            <div class="ibox">
+                <div class="ibox-content">
+                <h2>Mis Clientes</h2>
+                <div class="ibox-tools">
+                {% include 'share_coupon_send_email.html' %}                     |
+                    <a href="{% url 'share_download_csv' %}" >
+                        Descargar CSV <i class="fa fa-download"></i>
+                    </a>
+                </div>
+                <div class="clients-list">
+                    <ul class="nav nav-tabs">
+                        <li class="active"><a data-toggle="tab" href="#tab-1"><i class="fa fa-user"></i> Clientes</a></li>
+                    </ul>
+                    <div class="tab-content">
+                        <div id="tab-1" class="tab-pane active">
+                            <div class="full-height-scroll">
+                                <div class="table-responsive">
+                                    <table class="table table-striped table-hover">
+                                    {% if coupons %}
+                                        <thead>
+                                            <th>Email</th>
+                                                <th>Nombre</th>
+                                                <th>Oferta</th>
+                                                <th>Usos</th>
+                                                <th>Negocio</th>
+                                                <th>Fecha Obtención</th>
+                                                <th>Estado</th>
+                                        </thead>
+                                        <tbody>
+                                            {% for coupon in coupons%}
+                                            <tr>
+                                                <td><a data-toggle="tab" href="#company-2" class="client-link">{{coupon.get_client_offer.get_email}}</a></td>
+                                                <td class="client-status">{{coupon.get_client_offer.get_name}}</td>
+                                                <td class="client-status">{{coupon.get_offer.get_name}}</td>
+                                                <td class="client-status">{{coupon.get_uses}}</td>
+                                                <td class="client-status">{{coupon.get_offer.get_user_share}}</td>
+                                                <td class="client-status">{{coupon.get_date}}</td>
+
+                                                <td class="client-status">
+                                                {% if coupon.get_status.is_obtained %}
+                                                    <span class="label label-warning">{{coupon.get_status}}</span>
+                                                {% else %}
+                                                    <span class="label label-primary">&nbsp;&nbsp;{{coupon.get_status}}&nbsp;&nbsp;</span>
+                                                {% endif %}
+                                                </td>
+                                            </tr>
+                                            {% endfor %}
+                                        </tbody>
+                                    {% else %}
+                                        {% if not users_share %}
+                                        <a href="{% url 'share_user_new' %}">
+                                            <span class="label label-primary">
+                                                    Crear Usuario
+                                            </span>
+                                        </a>
+                                        {% else %}
+                                        {% if not offers %}
+                                        <a href="{% url 'share_offer_new' %}">
+                                            <span class="label label-primary">
+                                                Crear Oferta
+                                            </span>
+                                        </a>
+                                        {% else %}
+                                        <a href="{% url 'user_offer_all' %}'">
+                                            <p>Aun no tienes clientes. Prueba ofreciendole promociones a tus clientes.</p>
+                                        </a>
+                                        {% endif %}
+                                        {% endif %}
+                                    {% endif %}
+                                      </table>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

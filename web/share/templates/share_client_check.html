@@ -26,11 +26,11 @@
                             <div id="principal">
                                 {% csrf_token %}
                                 <div class="form-group"><label class="col-sm-2 control-label">Negocio</label>
-                                    <div class="col-sm-10">{{form.commerce}}</div>
+                                    <div class="col-sm-10">{{form.user_share}}</div>
                                 </div>
                                 <div class="hr-line-dashed"></div>
                                 <div class="form-group"><label class="col-sm-2 control-label">Oferta</label>
-                                    <div class="col-sm-10">{{form.promotion}}</div>
+                                    <div class="col-sm-10">{{form.offer}}</div>
                                 </div>
                                 <div class="hr-line-dashed"></div>
                                 <div class="form-group"><label class="col-sm-2 control-label">Código</label>
@@ -84,31 +84,31 @@
 
 <script>
     $(document).ready(function() {
-        $("#id_commerce").on("change", getPromotions);
-        getPromotions();
+        $("#id_user_share").on("change", getOffers);
+        getOffers();
 
     });
 
-        function getPromotions() {
-            var commerceId = $("#id_commerce").val();
-            if (commerceId) {
+        function getOffers() {
+            var offerId = $("#id_user_share").val();
+            if (offerId) {
                 // Eliminamos las opciones anteriores del select
-                $("#id_promotion").html("");
+                $("#id_offer").html("");
                 var request = $.ajax({
                     type: "GET",
-                    url: "{% url 'get_promotions' %}",
+                    url: "{% url 'get_offers' %}",
                     data: {
-                        "commerce_id": commerceId,
+                        "user_share_id": offerId,
                     },
                 });
                 request.done(function(response) {
                     // Agregamos los resultados al select
-                    $("#id_promotion").html(response.promotions);
-                    $("#id_promotion").trigger("change");
+                    $("#id_offer").html(response.offers);
+                    $("#id_offer").trigger("change");
                 });
             } else {
-                $("#id_promotion").html("<option value='' selected='selected'>---------</option>");
-                $("#id_promotion").trigger("change");
+                $("#id_offer").html("<option value='' selected='selected'>---------</option>");
+                $("#id_offer").trigger("change");
             }
         }
 
