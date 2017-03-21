@@ -12,8 +12,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="description" content="Crece tu negocio usando la red social más grande del mundo. En este post aprenderás algunos tips prácticos que podrás usar para atraer más clientes.">
     <meta name="Keywords" content="atraer mas clientes">
+    <link rel="icon" type="image/png" href="{% static 'common/img/favicon.png' %}" />
 
-    <link rel="icon" type="image/png" href="https://drive.google.com/uc?export=view&id=0B-rEJIRjt7NRTTktU292MzBwVmM" />
 
     <title>Cómo atraer más clientes desde Facebook | Codipay</title>
 
@@ -24,13 +24,13 @@
     
 
     <!-- Bootstrap Core CSS -->
-    <link href="{% static 'vendor/bootstrap/css/bootstrap.min.css' %}" rel="stylesheet">
+    <link href="{% static 'common/css/bootstrap.min.css' %}" rel="stylesheet">
 
     <!-- Theme CSS -->
-    <link href="{% static 'css/clean-blog.min.css' %}" rel="stylesheet">
+    <link href="{% static 'blog/css/clean-blog.min.css' %}" rel="stylesheet">
 
     <!-- Custom Fonts -->
-    <link href="{% static 'vendor/font-awesome/css/font-awesome.min.css' %}" rel="stylesheet" type="text/css">
+    <link href="{% static 'common/font-awesome/css/font-awesome.min.css' %}" rel="stylesheet" type="text/css">
     <link href='https://fonts.googleapis.com/css?family=Lora:400,700,400italic,700italic' rel='stylesheet' type='text/css'>
     <link href='https://fonts.googleapis.com/css?family=Open+Sans:300italic,400italic,600italic,700italic,800italic,400,300,600,700,800' rel='stylesheet' type='text/css'>
 
@@ -42,10 +42,9 @@
     <![endif]-->
 
 
-    <link href="{% static 'css/bootstrap-social.css' %}" rel="stylesheet">
-    <link href="{% static 'css/font-awesome.css' %}" rel="stylesheet">
+    <link href="{% static 'common/css/bootstrap-social.css' %}" rel="stylesheet">
     <meta property="og:title" content="Cómo atraer más clientes desde Facebook" />
-    <meta property="og:image" content="https://www.codipay.co{% static 'img/Como_atraer_mas_clientes_a_traves_de_facebook_codipay_share.png' %}" />
+    <meta property="og:image" content="{{site_root}}{% static 'img/Como_atraer_mas_clientes_a_traves_de_facebook_codipay_share.png' %}" />
     <meta property="og:description" content="Crece tu negocio usando la red social más grande del mundo." />
     <meta property="og:url" content="https://www.codipay.co{% url 'blog_post_atraer' %}" />
 
