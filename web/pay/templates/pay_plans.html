@@ -44,7 +44,7 @@
                         <span class="icon-bar"></span>
                         <span class="icon-bar"></span>
                     </button>
-                    {% if plan_inicia %}
+                    {% if user.get_plan.is_free %}
                     <a class="navbar-brand" href="{% url 'codeqr_commerce' %}"><img src="https://drive.google.com/uc?export=view&id=0B6JU3-CWxKWxTC1FOW9iUEo4SkE" style="height: 16px; width: 36px;"></a>
                     {% else %}
                     <a class="navbar-brand" href="{% url 'codeqr_metrics' %}"><img src="https://drive.google.com/uc?export=view&id=0B6JU3-CWxKWxTC1FOW9iUEo4SkE" style="height: 16px; width: 36px;"></a>
@@ -54,7 +54,7 @@
                     <ul class="nav navbar-nav navbar-right">
                         <li><a class="page-scroll" href="{% url 'profile' %}">Perfil</a></li>
                         <li><a class="page-scroll" href="{% url 'codeqr_commerce' %}">Mis negocios</a></li>
-                    {% if plan_inicia %}
+                    {% if user.get_plan.is_free %}
                         <li><a class="page-scroll" href="{% url 'codeqr_commerce' %}">Panel de control</a></li>
                     {% else %}
                         <li><a class="page-scroll" href="{% url 'codeqr_metrics' %}">Panel de control</a></li>

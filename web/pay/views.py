@@ -13,13 +13,6 @@ import os
 class HomePayView(TemplateView):
     template_name = 'pay_plans.html'
 
-    def get_context_data(self, **kwargs):
-        context = super(HomePayView, self).get_context_data(**kwargs)
-        user = self.request.user
-        context = variablesDashboard(context, user)
-
-        return context
-
 
 def buy_my_item(request):
 
@@ -48,8 +41,8 @@ def buy_my_item(request):
             if payment['response']['status'] == 'approved':
                 customer = Customer(user=user)
                 customer.save()
-                user.plan = Plan.objects.get(name="Crece")
-                user.customer = customer
+                user.set_plan_premium()
+                user.set_customer(customer)
                 user.save()
                 return HttpResponseRedirect(reverse('pay_return_url_premium'))
             else:
