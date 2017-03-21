@@ -17,10 +17,10 @@
     <link href="{% static 'common/css/bootstrap.min.css' %}" rel="stylesheet">
 
     <!-- Theme CSS -->
-    <link href="{% static 'css/clean-blog.min.css' %}" rel="stylesheet">
+    <link href="{% static 'blog/css/clean-blog.min.css' %}" rel="stylesheet">
 
     <!-- Custom Fonts -->
-    <link href="{% static 'vendor/font-awesome/css/font-awesome.min.css' %}" rel="stylesheet" type="text/css">
+    <link href="{% static 'common/font-awesome/css/font-awesome.min.css' %}" rel="stylesheet" type="text/css">
     <link href='https://fonts.googleapis.com/css?family=Lora:400,700,400italic,700italic' rel='stylesheet' type='text/css'>
     <link href='https://fonts.googleapis.com/css?family=Open+Sans:300italic,400italic,600italic,700italic,800italic,400,300,600,700,800' rel='stylesheet' type='text/css'>
 
@@ -31,20 +31,19 @@
         <script src="https://oss.maxcdn.com/libs/respond.js/1.4.2/respond.min.js"></script>
     <![endif]-->
 
-    <link href="{% static 'css/bootstrap-social.css' %}" rel="stylesheet">
-    <link href="{% static 'css/font-awesome.css' %}" rel="stylesheet">
+    <link href="{% static 'common/css/bootstrap-social.css' %}" rel="stylesheet">
     
     <meta property="og:title" content="Aprende cómo conseguir más clientes en las redes sociales" />
     <meta property="og:description" content="Conseguir más clientes en las redes sociales, es un gran desafío que podría estar haciendo crecer tu negocio ahora mismo si lo haces correctamente." />
-    <meta property="og:image" content="https://www.codipay.co{% static 'img/Como_Conseguir_Mas_Clientes_Blog_Codipay_share_home.png' %}" />
-    <meta property="og:url" content="https://www.codipay.co{% url 'blog' %}" />
-    <link href="https://www.codipay.co{% static 'img/Como_atraer_mas_clientes_a_traves_de_facebook_codipay_share.png' %}" rel="image_src" />
+    <meta property="og:image" content="{{site_root}}{% static 'img/Como_Conseguir_Mas_Clientes_Blog_Codipay_share_home.png' %}" />
+    <meta property="og:url" content="{{site_root}}{% url 'blog' %}" />
+    <link href="{{site_root}}{% static 'img/Como_atraer_mas_clientes_a_traves_de_facebook_codipay_share.png' %}" rel="image_src" />
 
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:creator" content="@Codipay_co">
     <meta name="twitter:title" content="Aprende cómo conseguir más clientes en las redes sociales">
     <meta name="twitter:description" content="Conseguir más clientes en las redes sociales, es un gran desafío que podría estar haciendo crecer tu negocio ahora mismo si lo haces correctamente.">
-    <meta name="twitter:image" content="https://www.codipay.co{% static 'img/Como_Conseguir_Mas_Clientes_Blog_Codipay_share_home.png' %}">
+    <meta name="twitter:image" content="{{site_root}}{% static 'img/Como_Conseguir_Mas_Clientes_Blog_Codipay_share_home.png' %}">
 
 
 
@@ -56,7 +55,7 @@
     {% include 'blog_navbar.html' %}
     <!-- Page Header -->
     <!-- Set your background image for this header on the line below. -->
-    <header class="intro-header" style="background-image: url('{% static 'img/Como_Conseguir_Mas_Clientes_Blog_Codipay.jpg' %}')">
+    <header class="intro-header" style="background-image: url('{% static 'blog/img/Como_Conseguir_Mas_Clientes_Blog_Codipay.jpg' %}')">
         <div class="container">
             <div class="row">
                 <div class="col-lg-8 col-lg-offset-2 col-md-10 col-md-offset-1">
@@ -166,17 +165,17 @@
     </footer>
 
     <!-- jQuery -->
-    <script src="{% static 'vendor/jquery/jquery.min.js' %}"></script>
+    <script src="{% static 'common/js/jquery-3.0.0.min.js' %}"></script>
 
     <!-- Bootstrap Core JavaScript -->
-    <script src="{% static 'vendor/bootstrap/js/bootstrap.min.js' %}"></script>
+    <script src="{% static 'common/js/bootstrap.min.js' %}"></script>
 
     <!-- Contact Form JavaScript -->
-    <script src="{% static 'js/jqBootstrapValidation.js' %}"></script>
-    <script src="{% static 'js/contact_me.js' %}"></script>
+    <script src="{% static 'blog/js/jqBootstrapValidation.js' %}"></script>
+    <script src="{% static 'blog/js/contact_me.js' %}"></script>
 
     <!-- Theme JavaScript -->
-    <script src="{% static 'js/clean-blog.min.js' %}"></script>
+    <script src="{% static 'blog/js/clean-blog.min.js' %}"></script>
     <script type="text/javascript" src="//s7.addthis.com/js/300/addthis_widget.js#pubid=ra-58b1fceccb0e64c7"></script>
     
 {% piwik %}
