@@ -4,5 +4,4 @@ from django.contrib.auth import get_user_model
 from accounts.models import Plan,CodeValidator
 
 admin.site.register(get_user_model())
-admin.site.register(Plan)
 admin.site.register(CodeValidator)

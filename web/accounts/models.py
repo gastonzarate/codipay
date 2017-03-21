@@ -8,7 +8,7 @@ from django.db import models
 from django.contrib.auth.models import PermissionsMixin
 from django.utils import timezone
 from s3direct.fields import S3DirectField
-
+from model_utils.managers import InheritanceManager
 from home.emails import email_welcome
 from pay.models import Customer
 
@@ -20,8 +20,7 @@ class Plan(models.Model):
     name = models.CharField(max_length=30)
     description = models.CharField(max_length=254)
 
-    class Meta:
-        abstract = True
+    objects = InheritanceManager()
 
     def __str__(self):
         return self.name
@@ -39,8 +38,6 @@ class Premium(Plan):
 
 class UserManager(BaseUserManager):
     def _create_user(self, username, email, password, is_staff, is_superuser,plan=None, **extra_fields):
-        if plan== None:
-            plan  = Plan.objects.get(name="Prueba")
         now = timezone.now()
         if not username:
             raise ValueError(_('El email es necesario'))

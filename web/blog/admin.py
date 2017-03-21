@@ -1,10 +1,10 @@
 from django.contrib import admin
 
 # Register your models here.
-from blog.models import Suscripto
+from blog.models import Subscriber
 
 
 class AdminDefault(admin.ModelAdmin):
     pass
 
-admin.site.register(Suscripto,AdminDefault)
+admin.site.register(Subscriber,AdminDefault)

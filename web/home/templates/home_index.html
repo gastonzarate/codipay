@@ -34,13 +34,13 @@
                 <li class="nav-header">
                     <div class="dropdown profile-element">
                         <span>
-                             <img alt="Perfil" class="img-circle" src="{{foto}}" style="height: 48px; width: 48px" />
+                             <img alt="Perfil" class="img-circle" src="{{photo}}" style="height: 48px; width: 48px" />
                         </span>
 
                         <a data-toggle="dropdown" class="dropdown-toggle" href="#">
                             <span class="clear">
                                 <span class="block m-t-xs">
-                                    <strong class="font-bold">{{nombre_completo}}</strong>
+                                    <strong class="font-bold">{{full_name}}</strong>
                                 </span>
                                  <span class="text-muted text-xs block">{{plan}}<b class="caret"></b></span>
                             </span>
@@ -114,7 +114,7 @@
                     </li>
                     {% endif %}
                     <li>
-                        <span class="m-r-sm text-muted welcome-message">  Bienvenido {{nombre}}!</span>
+                        <span class="m-r-sm text-muted welcome-message">  Bienvenido {{name}}!</span>
                     </li>
                     <li>
                         <a href="{% url 'logout_page' %}">

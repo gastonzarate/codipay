@@ -4,7 +4,7 @@ from django.utils.timezone import now
 from s3direct.fields import S3DirectField
 from accounts.models import MyUser as User
 from django.db import models
-
+from model_utils.managers import InheritanceManager
 
 class UserShare(models.Model):
     #User
@@ -68,9 +68,7 @@ class UserShare(models.Model):
 class StateOffer(models.Model):
     name = models.CharField(max_length=50)
     description = models.CharField(max_length=254)
-
-    class Meta:
-        abstract=True
+    objects = InheritanceManager()
 
     def __str__(self):
         return self.name
@@ -131,9 +129,7 @@ class LimitCustomer(StateOffer):
 class StateCouponOffer(models.Model):
     name = models.CharField(max_length=50)
     description = models.CharField(max_length=254)
-
-    class Meta:
-        abstract = True
+    objects = InheritanceManager()
 
     def is_obtained(self):
         return False
@@ -164,7 +160,7 @@ class Promotion(models.Model):
     name= models.CharField(max_length=60)
     description = models.CharField(max_length=90, blank=True,null=True)
     #List social networks
-    social_networks = models.ManyToManyRel(SocialNetwork)
+    social_networks = models.ManyToManyField(SocialNetwork)
     #Advanced options
     date_finish = models.DateField(settings.DATE_INPUT_FORMATS,blank=True,null=True)
     total_coupons = models.PositiveIntegerField(default=0)

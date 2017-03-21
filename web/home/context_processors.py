@@ -1,3 +1,4 @@
+from django.contrib.auth.models import AnonymousUser
 from django.contrib.sites.shortcuts import get_current_site
 from django.utils.functional import SimpleLazyObject
 
@@ -5,12 +6,12 @@ from django.utils.functional import SimpleLazyObject
 def dashboard(request):
     user = request.user
 
-    if user.is_autenticathed:
+    if  not user.is_anonymous() and user.is_autenticathed:
 
         return {
-            'nombre_completo': user.get_full_name(),
-            'nombre' : user.get_first_name(),
-            'foto': user.photo_url(),
+            'full_name': user.get_full_name(),
+            'name' : user.get_first_name(),
+            'photo': user.photo_url(),
             'plan': user.get_name_plan(),
             'plan_inicia': (user.plan != None and user.plan.isInicia())
         }

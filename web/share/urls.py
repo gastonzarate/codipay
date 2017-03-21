@@ -1,7 +1,7 @@
-from django.conf.urls import include, url
+from django.conf.urls import  url
 from share.views import *
 from django.contrib.auth.decorators import login_required
-from share.ajax import get_promotions
+from share.ajax import get_offers
 
 urlpatterns = [
     #Logout URL
@@ -15,21 +15,21 @@ urlpatterns = [
     url(r'^offer/active/(?P<pk_offer>\d{1,1000000})$', login_required(OfferActive), name='share_offer_active'),
     url(r'^offer/finished/(?P<pk_offer>\d{1,1000000})$', login_required(OfferFinished), name='share_offer_finished'),
     url(r'^offer/deleted/(?P<pk_offer>\d{1,1000000})$', login_required(OfferDeleted), name='share_offer_deleted'),
-
-
-    url(r'^promotion/(\d{1,1000000})/(\d{1,1000000})', PromotionCouponObtained, name='share_promotion_obtained'),
-    url(r'^promotion/check', login_required(PromotionCouponCheck), name='share_promotion_check'),
-    url(r'^promotion/all/$', login_required(PromotionAllView.as_view()), name='share_promotion_all'),
-    url(r'^promotion/terms/and/conditions/(?P<id_promotion>\d{1,1000000})$', TermsAndConditionsPromotion, name='share_promotion_tyc'),
-    url(r'^promotion/preview/(?P<id_promotion>\d{1,1000000})$', login_required(ShowPreviewPromotionView), name='share_promotion__show_preview'),
-    url(r'^promotion/preview/$', login_required(PreviewPromotionView.as_view()), name='share_promotion_preview'),
-    url(r'^commerce/deleted/$', login_required(CommerceDeleted), name='share_user_deleted'),
+    url(r'^offer/(?P<pk_offer>\d{1,1000000})', OfferCouponObtained, name='share_offer_obtained'),
+    url(r'^offer/check', login_required(PromotionCouponCheck), name='share_offer_check'),
+    url(r'^offer/all/$', login_required(OfferAll.as_view()), name='share_offer_all'),
+    url(r'^offer/terms/and/conditions/(?P<id_promotion>\d{1,1000000})$', TermsAndConditionsPromotion,
+        name='share_offer_tyc'),
+    url(r'^offer/preview/(?P<id_promotion>\d{1,1000000})$', login_required(ShowPreviewOffer),
+        name='share_offer_show_preview'),
+    url(r'^offer/preview/$', login_required(OfferPreview.as_view()), name='share_offer_preview'),
+    url(r'^user/deleted/(?P<pk_user>\d{1,1000000})$', login_required(UserShareDeleted), name='share_user_deleted'),
     url(r'^client/unsubscribe/', ClientUnsubscribe, name='share_client_unsubscribe'),
     url(r'^client/verify/email/$', ClientVerifyEmail, name='share_client_verify_email'),
     url(r'^client/all/csv/$', login_required(ClientsDownloadCsv), name='share_download_csv'),
-    url(r'^client/all/$', login_required(CouponAllView.as_view()), name='share_coupon_all'),
-    url(r'^client/csv/(?P<id_promotion>\d{1,1000000})$', login_required(ClientsPromotionDownloadCsv), name='share_promotion_csv'),
-    url(r'^client/$', login_required(CouponView.as_view()), name='share_coupon'),
+    url(r'^client/all/$', login_required(CouponAll.as_view()), name='share_coupon_all'),
+    url(r'^client/csv/(?P<pk_offer>\d{1,1000000})$', login_required(ClientsOfferDownloadCsv), name='share_offer_csv'),
+    url(r'^client/$', login_required(CouponOffer.as_view()), name='share_coupon'),
     url(r'^metrics/$', login_required(MetricasView.as_view()), name='share_metrics'),
-    url(r'^ajax/get_promotions/$', get_promotions, name='get_promotions'),
+    url(r'^ajax/get_offers/$', get_offers, name='get_offers'),
 ]
