@@ -1,5 +1,5 @@
 {% load staticfiles %}
-{% load piwik %}
+{% load google_analytics %}
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -10,18 +10,18 @@
     <meta name="description" content="Identifica y enamora a tus mejores clientes. Conviértelos en embajadores de tu marca con nuestra herramienta de fidelización de clientes y marketing social">
     <meta name="Keywords" content="fidelización de clientes, marketing social">
     <!-- Add Your favicon here -->
-    <link rel="icon" type="image/png" href="https://drive.google.com/uc?export=view&id=0B-rEJIRjt7NRTTktU292MzBwVmM" />
+    <link rel="icon" type="image/png" href="{% static 'common/img/favicon.png' %}" />
 
     <title>Herramienta de fidelización de clientes y marketing social | CODIPAY</title>
 
 
     <!-- Bootstrap core CSS -->
-    <link href="{% static "land/css/bootstrap.min.css" %}" rel="stylesheet">
+    <link href="{% static "common/css/bootstrap.min.css" %}" rel="stylesheet">
 
     <!-- Animation CSS -->
-    <link href="{% static "land/css/animate.min.css" %}" rel="stylesheet">
+    <link href="{% static "inspinia/css/animate.css" %}" rel="stylesheet">
 
-    <link href="{% static "land/font-awesome/css/font-awesome.min.css" %}" rel="stylesheet">
+    <link href="{% static "common/font-awesome/css/font-awesome.min.css" %}" rel="stylesheet">
 
 
     <!-- HTML5 shim and Respond.js for IE8 support of HTML5 elements and media queries -->
@@ -31,7 +31,8 @@
     <![endif]-->
 
     <!-- Custom styles for this template -->
-    <link href="{% static "land/css/style.css" %}" rel="stylesheet">
+    <link href="{% static "inspinia/css/style.css" %}" rel="stylesheet">
+    {% google_analytics %}
 </head>
 <body>
 <div class="navbar-wrapper">
@@ -221,14 +222,13 @@
         </div>
 
     <!-- Mainly scripts -->
-    <script src="{% static "land/js/jquery-2.1.1.js" %}"></script>
-    <script src="{% static "land/js/bootstrap.min.js" %}"></script>
+    <script src="{% static 'common/js/jquery-3.0.0.min.js' %}"></script>
+    <script src="{% static 'common/js/bootstrap.min.js' %}"></script>
 
     <!-- Custom and plugin javascript -->
-    <script src="{% static "land/js/inspinia.js" %}"></script>
-    <script src="{% static "land/js/pace.min.js" %}"></script>
-    <script src="{% static "land/js/wow.min.js" %}"></script>
+    <script src="{% static 'inspinia/js/inspinia.js' %}"></script>
+    <script src="{% static 'inspinia/js/pace.min.js' %}"></script>
+    <script src="{% static 'inspinia/js/wow.min.js' %}"></script>
 
-{% piwik %}
 </body>
 </html>
