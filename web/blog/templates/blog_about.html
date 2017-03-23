@@ -1,5 +1,5 @@
 {% load staticfiles %}
-{% load piwik %}
+{% load google_analytics %}
 
 <!DOCTYPE html>
 <html lang="en">
@@ -39,7 +39,7 @@
         <script src="https://oss.maxcdn.com/libs/html5shiv/3.7.0/html5shiv.js"></script>
         <script src="https://oss.maxcdn.com/libs/respond.js/1.4.2/respond.min.js"></script>
     <![endif]-->
-
+{% google_analytics %}
 </head>
 
 <body>
@@ -145,7 +145,6 @@
 
     <!-- Theme JavaScript -->
     <script src="{% static 'blog/js/clean-blog.min.js' %}"></script>
-{% piwik %}
 </body>
 
 </html>
