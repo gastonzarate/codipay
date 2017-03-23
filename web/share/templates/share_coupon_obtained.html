@@ -1,11 +1,13 @@
 {% load staticfiles %}
-{% load piwik %}
+{% load google_analytics %}
 
 <!DOCTYPE html>
 <html prefix="og: http://ogp.me/ns#">
 
 <head>
-    <link rel="icon" type="image/png" href="https://drive.google.com/uc?export=view&id=0B-rEJIRjt7NRTTktU292MzBwVmM" />
+    <!--Favicon-->
+    <link rel="icon" type="image/png" href="{% static 'common/img/favicon.png' %}" />
+
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
@@ -14,11 +16,11 @@
 
     {% include 'share_meta_social_networks.html' %}
 
-    <link href="{% static 'Static_Full_Version/css/bootstrap.min.css' %}" rel="stylesheet">
-    <link href="{% static 'Static_Full_Version/font-awesome/css/font-awesome.css' %}" rel="stylesheet">
-    <link href="{% static 'Static_Full_Version/css/animate.css' %}" rel="stylesheet">
-    <link href="{% static 'Static_Full_Version/css/style.css' %}" rel="stylesheet">
-
+    <link href="{% static 'common/css/bootstrap.min.css' %}" rel="stylesheet">
+    <link href="{% static 'common/font-awesome/css/font-awesome.css' %}" rel="stylesheet">
+    <link href="{% static 'inspinia/css/animate.css' %}" rel="stylesheet">
+    <link href="{% static 'inspinia/css/style.css' %}" rel="stylesheet">
+    {% google_analytics %}
 </head>
 
 <body class="gray-bg body-aguanta" style="background-size:100% 100%; background-image: url('{{promotion.get_background_url}}'); background-repeat: no-repeat;min-height:480px;">
@@ -57,9 +59,8 @@
 </div>
 </div>
     <!-- Mainly scripts -->
-    <script src="{% static "Static_Full_Version/js/jquery-2.1.1.js" %}"></script>
-    <script src="{% static "Static_Full_Version/js/bootstrap.min.js" %}"></script>
-    {% piwik %}
+    <script src="{% static 'inspinia/js/jquery-2.1.1.js' %}"></script>
+    <script src="{% static 'common/js/bootstrap.min.js' %}"></script>
 </body>
 
 </html>

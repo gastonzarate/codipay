@@ -9,7 +9,6 @@ from django.contrib.auth.forms import PasswordResetForm
 admin.autodiscover()
 
 urlpatterns = [
-    url(r'^test',TemplateView.as_view(template_name="home_support.html")),
     url(r'^unsubscribe/$', login_required(Unsubscribe), name="unsubscribe"),
     url(r'^support/$', login_required(Support),  name="support"),
     url(r'^logout/$', logout, {'next_page': '/'}, name="logout_page"),
@@ -22,7 +21,6 @@ urlpatterns = [
     url(r'^signup/verify/not/$', SignupNotVerified.as_view(), name='signup_not_verified_page'),
     url(r'^signup/verify/$', SignupVerifyView.as_view(), name='signup_verify'),
     url(r'^accounts/login/$', LoginView.as_view(), name='login_page'),
-    #url(r'^logout/$', 'django.contrib.auth.views.logout',  {'next_page': '/successfully_logged_out/'}),
     url(r'^password/reset/$', password_reset,{'template_name':'home_password_reset.html',
                                               'email_template_name':'email/home_reset_password.txt',
                                               'html_email_template_name':'email/home_reset_password.html',
@@ -36,5 +34,4 @@ urlpatterns = [
     url(r'^password/reset/complete/$', password_reset_complete, {'template_name': 'home_password_reset_success.html'},
         name='password_reset_complete'),
     url(r'', include('social_django.urls', namespace='social')),
-
 ]

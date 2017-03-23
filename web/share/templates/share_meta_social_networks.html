@@ -1,9 +1,9 @@
 {% load staticfiles %}
-<link href="{% static 'css/bootstrap-social.css' %}" rel="stylesheet">
-<link href="{% static 'css/font-awesome.css' %}" rel="stylesheet">
+<link href="{% static 'common/css/bootstrap-social.css' %}" rel="stylesheet">
+<link href="{% static 'common/font-awesome/css/font-awesome.min.css' %}" rel="stylesheet">
 <meta property="og:title" content="{{offer.get_name}}" />
 <meta property="og:description" content="{{offer.get_description}}" />
-<meta property="og:url" content="https://www.codipay.co{{offer.get_hex}}" />
+<meta property="og:url" content="{{site_root}}{{offer.get_hex}}" />
 {% if offer.get_background %}
     <meta property="og:image" content="{{offer.get_background_url}}" />
     <link href="{{offer.get_background_url}}" rel="image_src" />

@@ -6,7 +6,7 @@
 {% block head %}
 
 {{ block.super }}
-    <script src="{% static 'js/jquery-3.1.1.js' %}"></script>
+    <script src="{% static 'common/js/jquery-3.0.0.js' %}"></script>
 {% endblock %}
 
 {% block metricas %}active{% endblock %}
@@ -131,18 +131,17 @@
     </div>
 </div>
 	
-<script src="{% static "Static_Full_Version/js/plugins/flot/jquery.flot.js" %}"></script>
-<script src="{% static "Static_Full_Version/js/plugins/flot/jquery.flot.tooltip.min.js" %}"></script>
-<script src="{% static "Static_Full_Version/js/plugins/flot/jquery.flot.spline.js" %}"></script>
-<script src="{% static "Static_Full_Version/js/plugins/flot/jquery.flot.resize.js" %}"></script>
-<script src="{% static "Static_Full_Version/js/plugins/flot/jquery.flot.pie.js" %}"></script>
-<script src="{% static "Static_Full_Version/js/plugins/flot/jquery.flot.symbol.js" %}"></script>
-<script src="{% static "Static_Full_Version/js/plugins/flot/jquery.flot.time.js" %}"></script>
+<script src="{% static 'inspinia/js/plugins/flot/jquery.flot.js' %}"></script>
+<script src="{% static 'inspinia/js/plugins/flot/jquery.flot.tooltip.min.js' %}"></script>
+<script src="{% static 'inspinia/js/plugins/flot/jquery.flot.spline.js' %}"></script>
+<script src="{% static 'inspinia/js/plugins/flot/jquery.flot.resize.js' %}"></script>
+<script src="{% static 'inspinia/js/plugins/flot/jquery.flot.pie.js' %}"></script>
+<script src="{% static 'inspinia/js/plugins/flot/jquery.flot.symbol.js' %}"></script>
+<script src="{% static 'inspinia/js/plugins/flot/jquery.flot.time.js' %}"></script>
 
 
-        <script>
+<script>
     $(document).ready(function() {
-
         var sparklineCharts = function(){
             $("#sparkline1").sparkline([34, 43, 43, 35, 44, 32, 44, 52], {
                 type: 'line',
