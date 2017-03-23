@@ -1,5 +1,5 @@
 {% load staticfiles %}
-{% load piwik %}
+{% load google_analytics %}
 <!DOCTYPE html>
 <html lang="en">
 
@@ -47,7 +47,7 @@
 
 
 
-
+{% google_analytics %}
 </head>
 
 <body>
@@ -178,7 +178,7 @@
     <script src="{% static 'blog/js/clean-blog.min.js' %}"></script>
     <script type="text/javascript" src="//s7.addthis.com/js/300/addthis_widget.js#pubid=ra-58b1fceccb0e64c7"></script>
     
-{% piwik %}
+
 </body>
 
 </html>
