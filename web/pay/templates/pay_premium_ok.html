@@ -1,5 +1,5 @@
 {% load staticfiles %}
-{% load piwik %}
+{% load google_analytics %}
 <!DOCTYPE html>
 <html>
 
@@ -9,15 +9,15 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta charset="utf-8">
     <title>¡Felicidades!</title>
-    <link rel="icon" type="image/png" href="https://drive.google.com/uc?export=view&id=0B-rEJIRjt7NRTTktU292MzBwVmM" />
+    <link rel="icon" type="image/png" href="{% static 'common/img/favicon.png' %}" />
 
 
-    <link href="{% static "Static_Full_Version/css/bootstrap.min.css" %}" rel="stylesheet">
-    <link href="{% static "Static_Full_Version/font-awesome/css/font-awesome.css" %}" rel="stylesheet">
+    <link href="{% static "common/css/bootstrap.min.css" %}" rel="stylesheet">
+    <link href="{% static "common/font-awesome/css/font-awesome.css" %}" rel="stylesheet">
 
-    <link href="{% static "Static_Full_Version/css/animate.css" %}" rel="stylesheet">
-    <link href="{% static "Static_Full_Version/css/style.css" %}" rel="stylesheet">
-
+    <link href="{% static "inspinia/css/animate.css" %}" rel="stylesheet">
+    <link href="{% static "inspinia/css/style.css" %}" rel="stylesheet">
+{% google_analytics %}
 </head>
 
 <body class="gray-bg">
@@ -47,9 +47,8 @@
     </div>
 
     <!-- Mainly scripts -->
-    <script src="{% static "Static_Full_Version/js/jquery-2.1.1.js" %}"></script>
-    <script src="{% static "Static_Full_Version/js/bootstrap.min.js" %}"></script>
-    {% piwik %}
+    <script src="{% static 'common/js/jquery-3.0.0.min.js' %}"></script>
+    <script src="{% static 'common/js/bootstrap.min.js' %}"></script>
 </body>
 
 </html>

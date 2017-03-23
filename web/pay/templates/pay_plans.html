@@ -46,9 +46,9 @@
                         <span class="icon-bar"></span>
                     </button>
                     {% if user.get_plan.is_free %}
-                    <a class="navbar-brand" href="{% url 'codeqr_commerce' %}"><img src="https://drive.google.com/uc?export=view&id=0B6JU3-CWxKWxTC1FOW9iUEo4SkE" style="height: 16px; width: 36px;"></a>
+                    <a class="navbar-brand" href="{% url 'codeqr_commerce' %}"><img src="{% static 'common/img/logo.png' %}" style="height: 16px; width: 36px;"></a>
                     {% else %}
-                    <a class="navbar-brand" href="{% url 'codeqr_metrics' %}"><img src="https://drive.google.com/uc?export=view&id=0B6JU3-CWxKWxTC1FOW9iUEo4SkE" style="height: 16px; width: 36px;"></a>
+                    <a class="navbar-brand" href="{% url 'codeqr_metrics' %}"><img src="{% static 'common/img/logo.png' %}" style="height: 16px; width: 36px;"></a>
                     {% endif %}
                 </div>
                 <div id="navbar" class="navbar-collapse collapse">
@@ -227,8 +227,8 @@
 
     <!-- Custom and plugin javascript -->
     <script src="{% static 'inspinia/js/inspinia.js' %}"></script>
-    <script src="{% static 'inspinia/js/pace.min.js' %}"></script>
-    <script src="{% static 'inspinia/js/wow.min.js' %}"></script>
+    <script src="{% static 'inspinia/js/plugins/pace/pace.min.js' %}"></script>
+    <script src="{% static 'inspinia/js/plugins/wow/wow.min.js' %}"></script>
 
 </body>
 </html>

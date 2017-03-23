@@ -51,9 +51,9 @@
                         <span class="icon-bar"></span>
                     </button>
                     {% if user.get_plan.is_free %}
-                    <a class="navbar-brand" href="{% url 'codeqr_commerce' %}"><img src="https://drive.google.com/uc?export=view&id=0B6JU3-CWxKWxTC1FOW9iUEo4SkE" style="height: 16px; width: 36px;"></a>
+                    <a class="navbar-brand" href="{% url 'codeqr_commerce' %}"><img src="{% static 'common/img/logo.png' %}" style="height: 16px; width: 36px;"></a>
                     {% else %}
-                    <a class="navbar-brand" href="{% url 'codeqr_metrics' %}"><img src="https://drive.google.com/uc?export=view&id=0B6JU3-CWxKWxTC1FOW9iUEo4SkE" style="height: 16px; width: 36px;"></a>
+                    <a class="navbar-brand" href="{% url 'codeqr_metrics' %}"><img src="{% static 'common/img/logo.png' %}" style="height: 16px; width: 36px;"></a>
                     {% endif %}
                 </div>
                 <div id="navbar" class="navbar-collapse collapse">
@@ -230,7 +230,7 @@
                                                                 <button class="btn btn-primary" type="submit"><i class="fa fa-lock"></i> COMPRAR</button>
                                                             </div>
                                                             <div class="col-xs-5 col-sm-9 col-md-9">
-                                                                <img src="{% static 'Images/pay_protegida.png' %}" alt="Compra Protegida"  style="width: 42px; height:42px;">
+                                                                <img src="{% static 'pay/img/pay_protegida.png' %}" alt="Compra Protegida"  style="width: 42px; height:42px;">
                                                                 <small>Pago protegido con mercado pago</small>
                                                             </div>
                                                         </div>
@@ -260,8 +260,8 @@
 
     <!-- Custom and plugin javascript -->
     <script src="{% static 'inspinia/js/inspinia.js' %}"></script>
-    <script src="{% static 'inspinia/js/pace.min.js' %}"></script>
-    <script src="{% static 'inspinia/js/wow.min.js' %}"></script>
+    <script src="{% static 'inspinia/js/plugins/pace/pace.min.js' %}"></script>
+    <script src="{% static 'inspinia/js/plugins/wow/wow.min.js' %}"></script>
 
     <!--Mercado Pago-->
     <script src="https://secure.mlstatic.com/sdk/javascript/v1/mercadopago.js"></script>
