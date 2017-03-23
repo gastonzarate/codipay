@@ -3,10 +3,8 @@
    
 {% block head %}
     {{block.super}}
-   
-    <script src="{% static 'js/jquery-3.1.1.js' %}"></script>
+    <script src="{% static 'common/js/jquery-3.0.0.js' %}"></script>
     {{form.media}}
-
 {% endblock %}
 
 {% block soporte %}active{% endblock %}
@@ -45,30 +43,23 @@
                                 <div class="hr-line-dashed"></div>
 
                                  <div class="form-group">
-
-                                            <label class="col-sm-2 control-label">Imagen</label>
-
-
-                                            <div class="col-sm-10" >
-                                                {{form.image}}
-                                            </div>
-
-
+                                    <label class="col-sm-2 control-label">Imagen</label>
+                                    <div class="col-sm-10" >
+                                        {{form.image}}
                                     </div>
-
+                                </div>
                               {% include "home_form_errors.html" %}
-
                             <div class="hr-line-dashed"></div>
                         </div>
-                            <div class="form-group">
-                                <div class="col-sm-4 col-sm-offset-6">
-                                    <button class="btn btn-primary" type="submit">Enviar</button>
-                                </div>
+                        <div class="form-group">
+                            <div class="col-sm-4 col-sm-offset-6">
+                                <button class="btn btn-primary" type="submit">Enviar</button>
                             </div>
-                        </form>
-                    </div>
+                        </div>
+                    </form>
                 </div>
             </div>
         </div>
+    </div>
 </div>
 {% endblock %}

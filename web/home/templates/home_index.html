@@ -1,29 +1,27 @@
 {% load staticfiles %}
-{% load piwik %}
+{% load google_analytics %}
 <!DOCTYPE html>
 <html>
-
-<head>  
-
+<head>
     {% block head %}
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <title> Codipay | Dashboard</title>
 
-    <link rel="icon" type="image/png" href="https://drive.google.com/uc?export=view&id=0B-rEJIRjt7NRTTktU292MzBwVmM" /> 
-    <link href="{% static "Static_Full_Version/css/bootstrap.min.css" %}" rel="stylesheet">
-    <link href="{% static "Static_Full_Version/font-awesome/css/font-awesome.css" %}" rel="stylesheet">
-    <link href="{% static "Static_Full_Version/css/animate.css" %}" rel="stylesheet">
-    <link href="{% static "Static_Full_Version/css/style.css" %}" rel="stylesheet">
-    <link href="{% static "Static_Full_Version/css/plugins/dropzone/basic.css" %}" rel="stylesheet">
-    <link href="{% static "Static_Full_Version/css/plugins/dropzone/dropzone.css" %}" rel="stylesheet">
-    <link href="{% static "Static_Full_Version/css/plugins/jasny/jasny-bootstrap.min.css" %}" rel="stylesheet">
-    <link href="{% static "Static_Full_Version/css/plugins/codemirror/codemirror.css" %}" rel="stylesheet">
-
-    
+    <link href="{% static 'common/css/bootstrap.min.css' %}" rel="stylesheet">
+    <link href="{% static 'common/font-awesome/css/font-awesome.css' %}" rel="stylesheet">
+    <link href="{% static 'inspinia/css/animate.css' %}" rel="stylesheet">
+    <link href="{% static 'inspinia/css/style.css' %}" rel="stylesheet">
+    <link href="{% static 'inspinia/css/plugins/dropzone/basic.css' %}" rel="stylesheet">
+    <link href="{% static 'Static_Full_Version/css/plugins/dropzone/dropzone.css' %}" rel="stylesheet">
+    <link href="{% static 'Static_Full_Version/css/plugins/jasny/jasny-bootstrap.min.css' %}" rel="stylesheet">
+    <link href="{% static 'Static_Full_Version/css/plugins/codemirror/codemirror.css' %}" rel="stylesheet">
+    <!--Favicon-->
+    <link rel="icon" type="image/png" href="{% static 'common/img/favicon.png' %}" />
 
     {% endblock %}
+    {% google_analytics %}
 </head>
 
 <body id="body" class="fixed-sidebar">
@@ -257,7 +255,6 @@
     <script src="{% static "Static_Full_Version/js/plugins/slimscroll/jquery.slimscroll.min.js" %}"></script>
 
     {% block javascript_custom %}{% endblock %}
-    {% piwik %}
 
 </body>
 </html>

@@ -12,7 +12,7 @@
 {% block error_form %}
 	{% if form.errors %}
 	    {% include "home_form_errors.html" %}
-		{% endif %}
+	{% endif %}
 {% endblock %}
 
 {% block form %}
@@ -35,6 +35,6 @@
 
 		</div>
 		<button type="submit" value="Submit" class="login-btn" onclick="javascript:_paq.push(['usuario', 'registrado']);">Registrarse</button>
-		<p style="padding-top: 5px; font-size: 1.2rem;">¿Ya tienes cuenta en CodiPay? <a href="{% url 'login_page' %}">Inicia sesión</a></p>
+		<p style="padding-top: 5px; font-size: 1.2rem;">¿Ya tienes cuenta en Codipay? <a href="{% url 'login_page' %}">Inicia sesión</a></p>
 	</form>
 {% endblock %}

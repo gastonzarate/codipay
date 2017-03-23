@@ -1,5 +1,5 @@
 {% load staticfiles %}
-{% load piwik %}
+{% load google_analytics %}
 <!DOCTYPE html>
 <html>
 
@@ -10,17 +10,14 @@
 
     <title>Codipay | Error 500</title>
 
-    <link href="{% static "Static_Full_Version/css/bootstrap.min.css" %}" rel="stylesheet">
-    <link href="{% static "Static_Full_Version/font-awesome/css/font-awesome.css" %}" rel="stylesheet">
-
-    <link href="{% static "Static_Full_Version/css/animate.css" %}" rel="stylesheet">
-    <link href="{% static "Static_Full_Version/css/style.css" %}" rel="stylesheet">
-
+    <link href="{% static 'common/css/bootstrap.min.css' %}" rel="stylesheet">
+    <link href="{% static 'common/font-awesome/css/font-awesome.css' %}" rel="stylesheet">
+    <link href="{% static 'inspinia/css/animate.css' %}" rel="stylesheet">
+    <link href="{% static 'inspinia/css/style.css' %}" rel="stylesheet">
+    {% google_analytics %}
 </head>
 
 <body class="gray-bg">
-
-
     <div class="middle-box text-center animated fadeInDown">
         <h1>500</h1>
         <h3 class="font-bold">Error Interno</h3>
@@ -32,9 +29,9 @@
     </div>
 
     <!-- Mainly scripts -->
-    <script src="{% static "Static_Full_Version/js/jquery-2.1.1.js" %}"></script>
-    <script src="{% static "Static_Full_Version/js/bootstrap.min.js" %}"></script>
-    {% piwik %}
+    <script src="{% static 'common/js/jquery-3.0.0.js' %}"></script>
+    <script src="{% static 'common/js/bootstrap.min.js' %}"></script>
+    {% load google_analytics %}
 </body>
 
 </html>

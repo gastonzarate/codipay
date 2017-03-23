@@ -9,7 +9,7 @@ from django.contrib.auth.forms import PasswordResetForm
 admin.autodiscover()
 
 urlpatterns = [
-
+    url(r'^test',TemplateView.as_view(template_name="home_support.html")),
     url(r'^unsubscribe/$', login_required(Unsubscribe), name="unsubscribe"),
     url(r'^support/$', login_required(Support),  name="support"),
     url(r'^logout/$', logout, {'next_page': '/'}, name="logout_page"),
