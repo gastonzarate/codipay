@@ -27,3 +27,8 @@ def site(request):
         'site': site,
         'site_root': SimpleLazyObject(lambda: "{0}://{1}".format(protocol, site.domain)),
     }
+
+def company(request):
+    return {
+        'company': 'Codipay'
+    }
