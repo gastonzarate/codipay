@@ -47,7 +47,7 @@
                 <div class="ibox-content">
                     <div class="text-center">
                         <p>Vista previa de tu oferta</p></br>
-                        <a href="{% url 'share_offer_edit' pk_offer=offer.get_pk_val %}" >
+                        <a href="{% url 'share_offer_edit' pk_offer=offer.id %}" >
                             <button class="btn btn-success">Editar Oferta</button>
                         </a>
                         <a href="{{offer.get_url_preview}}" target="_blank">

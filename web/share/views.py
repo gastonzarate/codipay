@@ -162,7 +162,7 @@ class OfferNew(FormView):
 
         offer.set_active()
         offer.save(force_insert=True)
-        self.request.session['pk_offer'] = offer._get_pk_val
+        self.request.session['pk_offer'] = offer.id
         return super(OfferNew, self).form_valid(form)
 
     def get_success_url(self):
@@ -218,7 +218,7 @@ class OfferPreview(TemplateView):
             url = (r.json()["id"])
             context['url_complet'] = url
         else:
-            context['url_complet'] = get_current_site(request=request)+'%s' % offer.get_hex()
+            context['url_complet'] = get_current_site(request=request).domain+'/%s' % offer.get_hex()
 
         return context
 

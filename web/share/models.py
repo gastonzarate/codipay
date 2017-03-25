@@ -225,7 +225,7 @@ class Promotion(models.Model):
         return "/%s"  %self.get_hex()
 
     def get_url_preview(self):
-        return reverse('share_offer_preview')+'/%i' % (self._get_pk_val)
+        return reverse('share_offer_preview')+'/%i' % (self.id)
 
     def add_coupon(self):
         aux = int(self.total_coupons) + 1
