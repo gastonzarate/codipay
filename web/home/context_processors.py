@@ -6,7 +6,7 @@ from django.utils.functional import SimpleLazyObject
 def dashboard(request):
     user = request.user
 
-    if  not user.is_anonymous() and user.is_autenticathed:
+    if  not user.is_anonymous() and user.is_authenticated():
 
         return {
             'full_name': user.get_full_name(),

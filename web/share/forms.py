@@ -65,4 +65,4 @@ class PromotionCouponCheckForm(forms.Form):
         super(PromotionCouponCheckForm,self).__init__(*args,**kwargs)
         self.fields['offer'].choices = Offer.objects.none()
         if user:
-            self.fields['user_share'].queryset = UserShare.objects.filter(user=user)
+            self.fields['users_share'].queryset = UserShare.objects.filter(user=user)

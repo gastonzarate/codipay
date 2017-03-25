@@ -1,12 +1,15 @@
+from django.contrib.sites.models import Site
 from django.core.urlresolvers import reverse
 from django.template.loader import get_template
 from django.core.mail import send_mail
 from django.conf import settings
 
+import home
+
 
 def email_notify_change_password(user):
     context = {'name': user.get_first_name(),
-                 'url': 'https://www.codipay.co' + reverse('signup_page')}
+                 'url':  Site.objects.get_current().domain + reverse('signup_page'), 'company':'Codipay'}
     mensaje = get_template("email/home_confirm_password.html").render(context)
     asunto = "Confirmación Cambio de Contraseña"
 
@@ -14,8 +17,8 @@ def email_notify_change_password(user):
 
 
 def email_verify_password(code,user):
-    url = 'http://www.codipay.co' + reverse('signup_verify') + '?code=' + str(code.code)
-    context = {'name': user.get_first_name(),'url': url}
+    url =  Site.objects.get_current().domain + reverse('signup_verify') + '?code=' + str(code.code)
+    context = {'name': user.get_first_name(),'url': url, 'company':"Codipay"}
 
     message_html = get_template("email/home_signup.html").render(context)
     subject = "Hola " + user.get_first_name() + ". Por favor confirma tu correo electrónico."
@@ -25,8 +28,8 @@ def email_verify_password(code,user):
 
 
 def email_welcome(user):
-    context = {'name': user.get_first_name(),'url_panel': 'http://www.codipay.co' + reverse('codeqr_commerce'),
-                'url_program': 'http://www.codipay.co' + reverse('codeqr_commerce_new')}
+    context = {'name': user.get_first_name(),'url_panel':  Site.objects.get_current().domain + reverse('share_user_all'),
+                'url_program':  Site.objects.get_current().domain + reverse('share_user_new'), 'company':'Codipay'}
 
     message_html = get_template("email/home_welcome.html").render(context)
     subject = "Hola " + user.get_first_name() + ". Te damos la bienvenida a Codipay."

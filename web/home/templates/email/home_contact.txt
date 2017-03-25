@@ -1,5 +1,7 @@
-{{contact.title}}
+{{contact.get_title}}
 
-{{contact.description}}
+{{contact.get_motive}}
 
-<img src="http://www.codipay.co{{contact.image_url}}">
+{{contact.get_description}}
+
+<img src="{{contact.get_image_url}}">

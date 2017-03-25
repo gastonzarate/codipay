@@ -62,9 +62,9 @@ class SignupTrialView(FormView):
         user = request.user
         if user.is_authenticated():
             if user.plan == None or user.plan.isInicia():
-                return HttpResponseRedirect(reverse('codeqr_commerce'))
+                return HttpResponseRedirect(reverse('share_user_all'))
             else:
-                return HttpResponseRedirect(reverse('codeqr_metrics'))
+                return HttpResponseRedirect(reverse('share_metrics'))
         return render(request,self.template_name,context)
 
     def form_valid(self, form):
@@ -119,7 +119,7 @@ def TrialSocial(request):
         user.customer = customer
         user.save()
 
-    return HttpResponseRedirect(reverse('codeqr_metrics'))
+    return HttpResponseRedirect(reverse('share_metrics'))
 
 
 class SignupEmailSentView(TemplateView):
@@ -165,9 +165,9 @@ class LoginView(FormView):
         if user.is_authenticated():
 
             if user.plan == None or  user.plan.isInicia():
-                return HttpResponseRedirect(reverse('codeqr_commerce'))
+                return HttpResponseRedirect(reverse('share_user_all'))
             else:
-                return HttpResponseRedirect(reverse('codeqr_metrics'))
+                return HttpResponseRedirect(reverse('share_metrics'))
 
         return render(request,self.template_name,{'form':LoginForm()})
 
@@ -190,7 +190,7 @@ class LoginView(FormView):
         return super(LoginView, self).form_valid(form)
 
     def get_success_url(self):
-        return reverse('codeqr_commerce')
+        return reverse('share_user_all')
 
 
 class LogoutView(View):
@@ -234,8 +234,3 @@ def Unsubscribe(request):
     user.save()
 
     return render(request,'home_unsubscribe.html',{})
-
-
-def handler404(request):
-    return render(request, '404.html')
-

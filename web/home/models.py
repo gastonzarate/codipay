@@ -19,11 +19,20 @@ class Contact(models.Model):
     image = S3DirectField(dest='codipay', blank=True, null=True)
     motive = models.ForeignKey(Motive)
 
+    def get_title(self):
+        return self.title
+
+    def get_description(self):
+        return  self.description
+
     def __str__(self):
         return self.title
 
-    def image_url(self):
+    def get_image_url(self):
         if not self.image:
             '''You need to add a default photo'''
             return ''
         return self.image
+
+    def get_motive(self):
+        return self.motive

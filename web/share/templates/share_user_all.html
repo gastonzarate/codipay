@@ -1,5 +1,5 @@
 {% extends "home_index.html" %}
-
+{% load staticfiles %}
 
 {% block negocio %}active{% endblock %}
 {% block negocio_in %}in{% endblock %}
@@ -42,7 +42,7 @@
                                             {% for us in users_share %}
                                                 <tr>
                                                     <td>
-                                                        <a href="{% url 'share_user_edit' user_pk={{us.get_pk}} %}" class="client-link">
+                                                        <a href="{% url 'share_user_edit' user_pk=us.get_pk_val %}" class="client-link">
                                                             {{us.get_name}}
                                                         </a>
                                                     </td>
@@ -84,21 +84,21 @@
                                                     </td>
                                                     <td class="client-status">{{us.get_address}}</td>
                                                     <td class="client-status">
-                                                        <a href="{% url 'share_offer_list' user_share_pk={{us.get_pk}} %}">
+                                                        <a href="{% url 'share_offer_list' user_share_pk=us.get_pk_val %}">
                                                             <span class="label label-primary">
                                                                 Ver Ofertas
                                                             </span>
                                                         </a>
                                                     </td>
                                                     <td class="client-status">
-                                                        <a href="{% url 'share_file_list' user_share_pk={{us.get_pk}} %}">
+                                                        <a href="{% url 'share_file_list' user_share_pk=us.get_pk_val %}">
                                                             <span class="label label-primary">
                                                                 Ver Campañas
                                                             </span>
                                                         </a>
                                                     </td>
                                                     <td>
-                                                        <a href="{% url 'share_user_deleted' id_user={{us.get_pk}} %}" class="delete">
+                                                        <a href="{% url 'share_user_deleted' id_user=us.get_pk_val %}" class="delete">
                                                             <i class="fa fa-times-circle" ></i>
                                                         </a>
                                                     </td>

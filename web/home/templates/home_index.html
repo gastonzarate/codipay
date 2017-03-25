@@ -10,7 +10,7 @@
     <title> Codipay | Dashboard</title>
 
     <link href="{% static 'common/css/bootstrap.min.css' %}" rel="stylesheet">
-    <link href="{% static 'common/font-awesome/css/font-awesome.css' %}" rel="stylesheet">
+    <link href="{% static 'common/font-awesome/css/font-awesome.min.css' %}" rel="stylesheet">
     <link href="{% static 'inspinia/css/animate.css' %}" rel="stylesheet">
     <link href="{% static 'inspinia/css/style.css' %}" rel="stylesheet">
     <link href="{% static 'inspinia/css/plugins/dropzone/basic.css' %}" rel="stylesheet">
@@ -62,10 +62,10 @@
                             <span class="fa arrow"></span>
                         </a>
                         <ul class="nav nav-second-level collapse {% block negocio_in %} {% endblock %}">
-                            <li class="{% block validar_codigo %} {% endblock %}"><a href="{% url 'codeqr_promotion_check' %}">Validar Código Oferta</a></li>
-                            <li class="{% block comercios %} {% endblock %}"><a href="{% url 'codeqr_commerce' %}">Mis Comercios</a></li>
-                            <li class="{% block promociones %} {% endblock %}"><a href="{% url 'codeqr_promotion_all' %}">Mis Ofertas</a></li>
-                            <li class="{% block clientes %} {% endblock %}"><a href="{% url 'codeqr_coupon_all' %}">Mis Clientes</a></li>
+                            <li class="{% block validar_codigo %} {% endblock %}"><a href="{% url 'share_offer_check' %}">Validar Código Oferta</a></li>
+                            <li class="{% block comercios %} {% endblock %}"><a href="{% url 'share_user_all' %}">Mis Comercios</a></li>
+                            <li class="{% block promociones %} {% endblock %}"><a href="{% url 'share_offer_all' %}">Mis Ofertas</a></li>
+                            <li class="{% block clientes %} {% endblock %}"><a href="{% url 'share_coupon_all' %}">Mis Clientes</a></li>
                         </ul>
                     </li>
                     <li class="{% block metricas %} {% endblock %}">
@@ -75,7 +75,7 @@
                             <span class="fa arrow"></span>
                         </a>
                         <ul class="nav nav-second-level collapse {% block metricas_in %} {% endblock %}">
-                            <li class="{% block metricas_promociones %} {% endblock %}"><a href="{% url 'codeqr_metrics' %}">Métricas ofertas</a></li>
+                            <li class="{% block metricas_promociones %} {% endblock %}"><a href="{% url 'share_metrics' %}">Métricas ofertas</a></li>
                         </ul>
                     </li>
                     <li class="{% block soporte %} {% endblock %}">
@@ -235,6 +235,9 @@
 
 <!--Slimscroll-->
 <script src="{% static 'inspinia/js/plugins/slimscroll/jquery.slimscroll.min.js' %}"></script>
+
+<!--Wow-->
+<script src="{% static 'inspinia/js/plugins/wow/wow.min.js' %}"></script>
 
 {% block javascript_custom %}
 {% endblock %}

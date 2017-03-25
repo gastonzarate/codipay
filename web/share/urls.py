@@ -9,7 +9,6 @@ urlpatterns = [
     url(r'^user/all$', login_required(UserShareAll.as_view()), name='share_user_all'),
     url(r'^user/new/$', login_required(UserShareNew.as_view()), name='share_user_new'),
     url(r'^user/edit/$', login_required(UserShareEdit.as_view()), name='share_user_edit'),
-    url(r'^offer/$', OfferAll.as_view(), name='share_offer'),
     url(r'^promotion/new/(?P<pk_offer>\d{1,1000000})/', login_required(OfferEdit), name='share_offer_edit'),
     url(r'^offer/new/$', login_required(OfferNew.as_view()), name='share_offer_new'),
     url(r'^offer/active/(?P<pk_offer>\d{1,1000000})$', login_required(OfferActive), name='share_offer_active'),

@@ -114,7 +114,7 @@ class MyUser(AbstractBaseUser, PermissionsMixin):
     def photo_url(self):
         if not self.photo:
             '''You need to add a default photo'''
-            return '/static/Images/default_photo.png'
+            return '/static/common/img/default_photo.png'
         return self.photo
 
     def email_user(self, subject, message, from_email=None):
@@ -150,6 +150,9 @@ class MyUser(AbstractBaseUser, PermissionsMixin):
 
     def set_customer(self, customer):
         self.customer = customer
+
+    def is_authenticated(self):
+        return True
 
 
 class CodeValidator(models.Model):
