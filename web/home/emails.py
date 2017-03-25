@@ -86,10 +86,10 @@ def send_email_felicidad(email, subject,message, message_html,user=None):
 
 def send_email(email,subject,message,message_html,from_email,auth_user,auth_password,user=None):
     if user == None or (user != None and user.subscribe_email):
-        # if settings.PRODUCTION:
-        #     send_mail(subject=subject,message=message, from_email=auth_user,auth_user=auth_user,auth_password=auth_password,
-        #               recipient_list=[email] ,fail_silently=True,html_message=message_html)
-        # else:
-        send_mail(subject=subject, message=message, from_email=auth_user, auth_user=settings.EMAIL_HOST_USER_DEBUG,
-                  auth_password=settings.EMAIL_HOST_PASSWORD_DEBUG,
-                  recipient_list=[email], fail_silently=True, html_message=message_html)
+        if not settings.DEBUG:
+            send_mail(subject=subject,message=message, from_email=auth_user,auth_user=auth_user,auth_password=auth_password,
+                      recipient_list=[email] ,fail_silently=True,html_message=message_html)
+        else:
+            send_mail(subject=subject, message=message, from_email=auth_user, auth_user=auth_user,
+                      auth_password=auth_password,
+                      recipient_list=[email], fail_silently=False, html_message=message_html)

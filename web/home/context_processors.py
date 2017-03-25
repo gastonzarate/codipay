@@ -12,8 +12,7 @@ def dashboard(request):
             'full_name': user.get_full_name(),
             'name' : user.get_first_name(),
             'photo': user.photo_url(),
-            'plan': user.get_name_plan(),
-            'plan_inicia': (user.plan != None and user.plan.isInicia())
+            'plan': user.get_name_plan()
         }
     else :
         return {}

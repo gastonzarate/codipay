@@ -28,6 +28,12 @@ class Plan(models.Model):
     def is_free(self):
         return False
 
+    def is_premium(self):
+        return False
+
+    def get_name(self):
+        return self.name
+
 class Free(Plan):
     def is_free(self):
         return True
@@ -39,6 +45,10 @@ class Premium(Plan):
 class UserManager(BaseUserManager):
     def _create_user(self, username, email, password, is_staff, is_superuser,plan=None, **extra_fields):
         now = timezone.now()
+
+        if plan==None:
+            plan = Free.objects.all().first()
+
         if not username:
             raise ValueError(_('El email es necesario'))
         email = self.normalize_email(email)
@@ -128,13 +138,13 @@ class MyUser(AbstractBaseUser, PermissionsMixin):
         return self.last_name if self.last_name != None else ""
 
     def get_name_plan(self):
-        if self.plan ==None or self.plan.isInicia():
+        if self.get_plan().is_free():
             return "Cuenta Gratuita"
         else:
             return "Cuenta Premium"
 
     def get_plan(self):
-        return self.plan
+        return Plan.objects.get_subclass(name=self.plan.get_name())
 
     def activate_email(self):
         self.verify_email = True
@@ -143,10 +153,10 @@ class MyUser(AbstractBaseUser, PermissionsMixin):
         return self
 
     def set_plan_free(self):
-        self.plan = Plan.objects.get(name="Prueba")
+        self.plan = Free.objects.all().first()
 
     def set_plan_premium(self):
-        self.plan = Plan.objects.get(name="Crece")
+        self.plan = Premium.objects.all().first()
 
     def set_customer(self, customer):
         self.customer = customer
@@ -154,6 +164,13 @@ class MyUser(AbstractBaseUser, PermissionsMixin):
     def is_authenticated(self):
         return True
 
+    def _get_pk_val(self, meta=None):
+        if not meta:
+            meta = self._meta
+        try:
+            return getattr(self, meta.pk.attname)
+        except AttributeError:
+            return None
 
 class CodeValidator(models.Model):
     code = models.CharField(max_length=40, primary_key=True)

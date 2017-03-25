@@ -22,7 +22,7 @@ class OfferForm(ModelForm):
     class Meta:
         model = Offer
         fields = ['name','description','social_networks','date_finish','background','user_share','max_coupons',
-                  'terms_and_conditions', 'hashtag_twitter','check_email','enter_data','limit_for_person']
+                  'terms_and_conditions', 'hashtag_twitter','check_email','enter_data','limit_for_person','color_button']
         widgets = {
              'name': forms.TextInput(attrs={'placeholder':'25% en pinturas para el hogar', 'required': True,
                                              'class': 'form-control', 'maxlength': '60'}),
@@ -35,7 +35,9 @@ class OfferForm(ModelForm):
              'hashtag_twitter': forms.TextInput(
                 attrs={'placeholder': 'Ingresa aqui tu Hashtag. Por defecto es #TuComercio.', 'class': 'form-control', 'maxlength': '25',
                        'pattern' : '|^[a-zA-ZñÑ]*$|', 'title':'Ingrese solo caracteres permitidos'}),
-
+             'social_networks': forms.CheckboxSelectMultiple(),
+             'color_button': forms.TextInput(attrs={'placeholder':'000000','value':"#1ab394",  'class':'form-control','autocomplete':'off',
+                                                    'maxlength': '7','type':'color'}),
         }
 
     def __init__(self, user=None, **kwargs):

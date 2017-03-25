@@ -21,7 +21,6 @@
                     <h5>Creación de la oferta</small></h5>
                 </div>
                 <div class="ibox-content">
-                    {% if exist_user_share %}
                     <form method="post" class="form-horizontal" action="
                     {% if edit %}
                         {% url 'share_offer_edit' %}
@@ -57,7 +56,7 @@
                                 <label class="col-sm-2 control-label">Imagen de fondo</label>
                                 <div class="col-sm-10">
                                     <div class="ibox float-e-margins">
-                                    {% if not user.get_plan.is_inicia %}
+                                    {% if not user.get_plan.is_free %}
                                         {{form.background}}
                                     {% else %}
                                         <div class="bg-success p-xs b-r-sm"> Exclusivo para cuentas premium</div>
@@ -83,7 +82,7 @@
                                 <div class="form-group">
                                     <label class="col-sm-2 control-label">Pedir nombre y email</label>
                                     <div class="col-sm-10">
-                                        {{form.enter_date}}
+                                        {{form.enter_data}}
                                         <small class="text-navy">(Opcional)</small>
                                     </div>
                                 </div>
@@ -134,13 +133,7 @@
                             </div>
                         </div>
                     </form>
-                    {% else %}
-                    <a href="{% url 'share_user_new' %}">
-                        <span class="label label-primary">
-                            Crear Usuario
-                        </span>
-                    </a>
-                    {% endif %}
+
                 </div>
             </div>
         </div>

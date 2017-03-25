@@ -5,7 +5,7 @@
         <i class="fa fa-download"></i>
     </a>
 </td>
-<td class="client-status"><a href="{% url 'shere_offer_show_preview' pk_offer=offer.get_pk %}" >Ver</a></td>
+<td class="client-status"><a href="{% url 'shere_offer_show_preview' pk_offer=offer.id %}" >Ver</a></td>
 {% else %}
     <td>-</td>
     <td>-</td>
@@ -21,7 +21,7 @@
     <td>Sin Limite</td>
 {% endif %}
 <td>
-    <a href="{% url 'share_coupon' pk_offer=offer.get_pk %}">
+    <a href="{% url 'share_coupon' pk_offer=offer.id %}">
         <span class="label label-primary">
             Ver Mis Clientes
         </span>
@@ -29,13 +29,13 @@
 </td>
 <td>
     {% if offer.get_status.is_active %}
-    <a href="{% url 'share_offer_finished' pk_offer=offer.get_pk %}" >
+    <a href="{% url 'share_offer_finished' pk_offer=offer.id %}" >
             <span class="label label-danger">
                 Finalizar
             </span>
     </a>
     {% else %}
-    <a href="{% url 'share_offer_active' pk_offer=offer.get_pk %}" >
+    <a href="{% url 'share_offer_active' pk_offer=offer.id %}" >
             <span class="label label-success">
                 Activar
             </span>
@@ -43,7 +43,7 @@
     {% endif %}
 </td>
 <td>
-    <a href="{% url 'share_offer_deleted' pk_offer=offer.get_pk %}" class="eliminar">
+    <a href="{% url 'share_offer_deleted' pk_offer=offer.id %}" class="eliminar">
         <i class="fa fa-times-circle"></i>
     </a>
 </td>

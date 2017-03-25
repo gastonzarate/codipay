@@ -40,15 +40,30 @@
                             <div class="hr-line-dashed"></div>
                             <div class="form-group">
                                 <label class="col-sm-2 control-label">Página de Facebook</label>
-                                <div class="col-sm-10">{{form.facebook_page}}</div>
+                                <div class="col-sm-10">
+                                    <div class="input-group">
+                                        <span class="input-group-addon">@</span>
+                                        {{form.facebook_page}}
+                                    </div>
+                                </div>
                             </div>
                             <div class="form-group">
                                 <label class="col-sm-2 control-label">Página de Twitter</label>
-                                <div class="col-sm-10">{{form.twitter_page}}</div>
+                                <div class="col-sm-10">
+                                    <div class="input-group">
+                                        <span class="input-group-addon">@</span>
+                                        {{form.twitter_page}}
+                                    </div>
+                                </div>
                             </div>
                             <div class="form-group">
                                 <label class="col-sm-2 control-label">Canal de Youtube</label>
-                                <div class="col-sm-10">{{form.youtube_channel}}</div>
+                                <div class="col-sm-10">
+                                    <div class="input-group">
+                                        <span class="input-group-addon">https://www.youtube.com/channel/</span>
+                                        {{form.youtube_channel}}
+                                    </div>
+                                </div>
                             </div>
                             <div class="hr-line-dashed"></div>
                             <div class="form-group">
@@ -58,17 +73,18 @@
                             <div class="hr-line-dashed"></div>
                             <div class="form-group">
                                 <label class="col-sm-2 control-label">Logo de tu empresa</label>
-                            </div>
-                            <div class="col-sm-10" >
-                                <div class="ibox float-e-margins">
-                                    {% if not user.get_plan.is_free %}
-                                        {{form.logo}}
-                                    {% else %}
-                                        <div class="bg-success p-xs b-r-sm"> Exclusivo para cuentas premium</div>
-                                    {% endif %}
-                                    <small class="text-navy">Tamaño recomendado 128x128px</small>
+                                <div class="col-sm-10" >
+                                    <div class="ibox float-e-margins">
+                                        {% if not user.get_plan.is_free %}
+                                            {{form.logo}}
+                                        {% else %}
+                                            <div class="bg-success p-xs b-r-sm"> Exclusivo para cuentas premium</div>
+                                        {% endif %}
+                                        <small class="text-navy">Tamaño recomendado 128x128px</small>
+                                    </div>
                                 </div>
                             </div>
+
                             {% include "home_form_errors.html" %}
                             <div class="hr-line-dashed"></div>
                         </div>

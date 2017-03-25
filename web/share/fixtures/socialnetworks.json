@@ -1,0 +1,66 @@
+[
+    {
+        "model": "share.socialnetwork",
+        "fields": {
+            "name": "FacebookLike",
+            "description": "Me gusta en Facebook"
+        },
+        "pk": 1
+    },
+    {
+        "model": "share.socialnetwork",
+        "fields": {
+            "name": "FacebookShare",
+            "description": "Compartir en Facebook"
+        },
+        "pk": 2
+    },
+    {
+        "model": "share.socialnetwork",
+        "fields": {
+            "name": "TwitterFollow",
+            "description": "Seguir en Twitter"
+        },
+        "pk": 3
+    },
+    {
+        "model": "share.socialnetwork",
+        "fields": {
+            "name": "TwitterTweet",
+            "description": "Tweet en Twitter"
+        },
+        "pk": 4
+    },
+    {
+        "model": "share.socialnetwork",
+        "fields": {
+            "name": "LinkedInShare",
+            "description": "Compartir en LinkedIn"
+        },
+        "pk": 5
+    },
+    {
+        "model": "share.socialnetwork",
+        "fields": {
+            "name": "Google+1",
+            "description": "+1 en Google"
+        },
+        "pk": 6
+    },
+    {
+        "model": "share.socialnetwork",
+        "fields": {
+            "name": "GoogleShare",
+            "description": "Compartir en Google"
+        },
+        "pk": 7
+    },
+    {
+        "model": "share.socialnetwork",
+        "fields": {
+            "name": "YoutubeSubscribe",
+            "description": "Suscribirse en Youtube"
+        },
+        "pk": 8
+    }
+]

@@ -62,12 +62,13 @@ class UserShare(models.Model):
         return self.logo
 
     def __str__(self):
-        return self.name_commerce
+        return self.name
 
 
 class StateOffer(models.Model):
     name = models.CharField(max_length=50)
     description = models.CharField(max_length=254)
+
     objects = InheritanceManager()
 
     def __str__(self):
@@ -120,6 +121,7 @@ class Finished(StateOffer):
     def active(self,offer):
         offer.set_status(Active.objects.all().first())
 
+
 class LimitCustomer(StateOffer):
 
     def is_limit_customer(self):
@@ -129,6 +131,7 @@ class LimitCustomer(StateOffer):
 class StateCouponOffer(models.Model):
     name = models.CharField(max_length=50)
     description = models.CharField(max_length=254)
+
     objects = InheritanceManager()
 
     def is_obtained(self):
@@ -154,6 +157,9 @@ class SocialNetwork(models.Model):
     name = models.CharField(max_length=50)
     description = models.CharField(max_length=254)
 
+    def __str__(self):
+        return self.name
+
 class Promotion(models.Model):
     #Description
     user_share = models.ForeignKey(UserShare)
@@ -168,7 +174,7 @@ class Promotion(models.Model):
     terms_and_conditions = models.TextField(max_length=5000,blank=True,null=True)
     hashtag_twitter = models.CharField(max_length=25, blank=True, null=True)
     check_email = models.BooleanField(default=False)
-    color_button = models.CharField(max_length=6, null=True, blank=True)
+    color_button = models.CharField(max_length=7, null=True, blank=True)
     #Images
     background = S3DirectField(dest='codipay', blank=True,null=True)
 
@@ -236,6 +242,9 @@ class Offer(Promotion):
 
     def active(self):
         self.status.active(self)
+
+    def set_active(self):
+        self.status = Active.objects.all().first()
 
     def finished(self):
         self.status.finished(self)

@@ -1,9 +1,10 @@
+from django.contrib.sites.models import Site
 from django.core.urlresolvers import reverse
 from django.template.loader import get_template
 from home.emails import send_email_hola
 
 def email_confirm_email(coupon,commerce,code):
-    url = 'https://www.codipay.co' + reverse('codeqr_client_verify_email') + '?code=' + str(code.code)
+    url = Site.objects.get_current().domain + reverse('share_client_verify_email') + '?code=' + str(code.code)
 
     context = {'name':coupon.client_promotion.name, 'commerce_name': commerce.name_commerce, 'url':url,'cod':coupon.client_promotion.email}
 

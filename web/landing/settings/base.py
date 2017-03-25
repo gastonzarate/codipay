@@ -152,9 +152,6 @@ EMAIL_USE_SSL = os.environ.get('EMAIL_USE_SSL')=="True"
 SERVER_EMAIL = os.environ.get('SERVER_EMAIL')
 EMAIL_BACKEND='django.core.mail.backends.smtp.EmailBackend'
 
-#Email default hola@codipay.co
-EMAIL_HOST_USER = os.environ.get('EMAIL_HOST_USER')
-EMAIL_HOST_PASSWORD = os.environ.get('EMAIL_HOST_PASSWORD')
 
 #Email samir.angulo@codipay.co
 EMAIL_HOST_USER_SAMIR_ANGULO = os.environ.get('EMAIL_HOST_USER_SAMIR_ANGULO')

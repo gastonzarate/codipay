@@ -1,37 +1,73 @@
 [
-{
-    "model": "codeqr.active",
-    "fields": {
-        "name": "Activa"
+    {
+        "model": "share.stateoffer",
+        "fields": {
+            "name": "Activa",
+            "description": "La oferta esta publicada."
+        },
+        "pk": 1
     },
-    "pk": 1
-},
-{
-    "model": "codeqr.finished",
-    "fields": {
-        "name": "Finalizada"
+    {
+        "model": "share.active",
+        "fields": {
+        },
+        "pk": 1
     },
-    "pk": 2
-},
-{
-    "model": "codeqr.limitcustomer",
-    "fields": {
-        "name": "Limite Clientes"
+    {
+        "model": "share.stateoffer",
+        "fields": {
+            "name": "Finalizada",
+            "description": "La oferta no esta publicada."
+        },
+        "pk": 2
     },
-    "pk": 3
-},
-{
-    "model": "codeqr.obtained",
-    "fields": {
-        "name": "Obtenido"
+    {
+        "model": "share.finished",
+        "fields": {
+        },
+        "pk": 2
     },
-    "pk": 1
-},
-{
-    "model": "codeqr.used",
-    "fields": {
-        "name": "Usado"
+    {
+        "model": "share.stateoffer",
+        "fields": {
+            "name": "Limite de Clientes",
+            "description": "La oferta ha alcanzado el limite de clientes para su plan."
+        },
+        "pk": 3
     },
-    "pk": 2
-}
+    {
+        "model": "share.limitcustomer",
+        "fields": {
+        },
+        "pk": 3
+    },
+    {
+        "model": "share.statecouponoffer",
+        "fields": {
+            "name": "Obtenido",
+            "description": "El beneficio ha sido obtenido, pero no utilizado."
+
+        },
+        "pk": 1
+    },
+    {
+        "model": "share.obtained",
+        "fields": {
+        },
+        "pk": 1
+    },
+    {
+        "model": "share.statecouponoffer",
+        "fields": {
+            "name": "Usado",
+            "description": "EL beneficio ya fue utilizado."
+        },
+        "pk": 2
+    },
+    {
+        "model": "share.used",
+        "fields": {
+        },
+        "pk": 2
+    }
 ]

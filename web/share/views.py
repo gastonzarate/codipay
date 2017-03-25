@@ -30,7 +30,7 @@ class UserShareAll(TemplateView):
 
 class UserShareNew(FormView):
     template_name = 'share_user_new.html'
-    form_class = UserShare
+    form_class = UserShareForm
 
     def get(self, request, **kwargs):
         context = super(UserShareNew, self).get_context_data(**kwargs)
@@ -38,9 +38,9 @@ class UserShareNew(FormView):
 
         users_share = UserShare.objects.filter(user=user)
 
-        if user.get_plan.is_free() and len(users_share)==1:
+        if user.get_plan().is_free() and len(users_share)==1:
             return HttpResponseRedirect(reverse('pay_plans'))
-        elif user.get_plan.is_premium() and len(users_share)==100:
+        elif user.get_plan().is_premium() and len(users_share)==100:
             context['limit_commerce'] = True
 
         return render(request,self.template_name,context)
@@ -82,8 +82,8 @@ class UserShareEdit(FormView):
 
 
 
-def UserShareDeleted(request,pk_user):
-    user_share = UserShare.objects.get(id=pk_user)
+def UserShareDeleted(request,pk_user_share):
+    user_share = UserShare.objects.get(id=pk_user_share)
     if request.user != user_share.get_user():
         raise Http404
 
@@ -92,23 +92,46 @@ def UserShareDeleted(request,pk_user):
 
 
 class OfferAll(TemplateView):
-    template_name = 'share_offer_offer_all.html'
+    template_name = 'share_offer_all.html'
 
-    def get_context_data(self, pk_user_share, **kwargs):
+    def get_context_data(self, **kwargs):
         context = super(OfferAll, self).get_context_data(**kwargs)
         user = self.request.user
-        user_share = UserShare.objects.get(id=pk_user_share)
+        users_share = UserShare.objects.get(id=user)
 
-        if user != user_share.get_user():
+        if user != users_share.first().get_user():
             raise Http404
 
-        offers = Offer.objects.filter(user_share=user_share).order_by('-name')
+        offers = []
+        for user_share in users_share:
+            offers+= Offer.objects.filter(user_share=user_share).order_by('-name')
+
         for o in offers:
             o.verify_date()
 
         context['offers'] = offers
 
         return context
+
+
+def OfferList(request, pk_user_share):
+    template_name = 'share_offer_list.html'
+
+    user = request.user
+    user_share = UserShare.objects.get(id=pk_user_share)
+
+    if user != user_share.get_user():
+        raise Http404
+
+    offers = Offer.objects.filter(user_share=user_share).order_by('-name')
+    for o in offers:
+        o.verify_date()
+
+    context = {}
+    context['offers'] = offers
+
+    return render(request=request,template_name=template_name, context=context)
+
 
 class OfferNew(FormView):
     template_name = 'share_offer_new.html'
@@ -121,7 +144,7 @@ class OfferNew(FormView):
         users_share = UserShare.objects.filter(user=user)
         context['exist_user_share'] = (len(users_share)>0)
 
-        if user.get_plan.is_free():
+        if user.get_plan().is_free():
             offer = []
             for us in users_share:
                 offer += Offer.objects.filter(user_share=us)
@@ -137,9 +160,8 @@ class OfferNew(FormView):
             form.add_error("date_finish", "La fecha debe ser posterior a la actual")
             return super(OfferNew, self).form_invalid(form)
 
-        offer.active()
+        offer.set_active()
         offer.save(force_insert=True)
-        email_promotion_new(offer)
         self.request.session['pk_offer'] = offer._get_pk_val
         return super(OfferNew, self).form_valid(form)
 

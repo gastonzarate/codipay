@@ -145,5 +145,6 @@ S3DIRECT_DESTINATIONS = {
     },
 }
 
-EMAIL_HOST_USER_DEBUG = os.environ.get('EMAIL_HOST_USER_DEBUG')
-EMAIL_HOST_PASSWORD_DEBUG = os.environ.get('EMAIL_HOST_PASSWORD_DEBUG')
+#Email default hola@codipay.co
+EMAIL_HOST_USER = os.environ.get('EMAIL_HOST_USER')
+EMAIL_HOST_PASSWORD = os.environ.get('EMAIL_HOST_PASSWORD')
