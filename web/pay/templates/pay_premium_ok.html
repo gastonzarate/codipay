@@ -12,11 +12,11 @@
     <link rel="icon" type="image/png" href="{% static 'common/img/favicon.png' %}" />
 
 
-    <link href="{% static "common/css/bootstrap.min.css" %}" rel="stylesheet">
-    <link href="{% static "common/font-awesome/css/font-awesome.css" %}" rel="stylesheet">
+    <link href="{% static 'common/css/bootstrap.min.css' %}" rel="stylesheet">
+    <link href="{% static 'common/font-awesome/css/font-awesome.css' %}" rel="stylesheet">
 
-    <link href="{% static "inspinia/css/animate.css" %}" rel="stylesheet">
-    <link href="{% static "inspinia/css/style.css" %}" rel="stylesheet">
+    <link href="{% static 'inspinia/css/animate.css' %}" rel="stylesheet">
+    <link href="{% static 'inspinia/css/style.css' %}" rel="stylesheet">
 {% google_analytics %}
 </head>
 
@@ -33,13 +33,13 @@
 
         <div class="error-desc">
             Ahora ya puedes empezar a disfrutar de todas las funcionalidades de Codipay </br>
-            <a href="{% url 'codeqr_commerce' %}" class="btn btn-primary m-t">Ingresar</a>
+            <a href="{% url 'share_user_all' %}" class="btn btn-primary m-t">Ingresar</a>
         </div>
 
         {% else %}
             
         <div class="error-desc">
-            Verifica tu correo electronico para confirmar tu cuenta y asi poder disfrutar de todas las funcionalidades de Codipay </br>
+            Verifica tu correo electronico para confirmar tu cuenta y asi poder disfrutar de todas las funcionalidades de {{company}}.</br>
             <a href="{% url 'login_page' %}" class="btn btn-primary m-t">Ingresar</a>
         </div>
         {% endif %}
