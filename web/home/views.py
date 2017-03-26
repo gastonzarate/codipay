@@ -4,7 +4,7 @@ from django.contrib.auth import authenticate, login, logout
 from django.shortcuts import render, resolve_url
 from django.utils.timezone import now
 
-from accounts.models import MyUser, CodeValidator, _generate_code, Plan
+from accounts.models import MyUser, CodeValidator, _generate_code, Plan, Premium
 from django.core.urlresolvers import reverse
 from django.http import HttpResponseRedirect
 from django.views.generic import TemplateView
@@ -28,7 +28,6 @@ class SignupView(FormView):
         password = form.cleaned_data['password']
 
         user = MyUser.objects.filter(email=email)
-        code = 0
         if len(user)==0:
             user = MyUser.objects.create_user(email=email,password=password,first_name=first_name,username=email,
                                               verify_email= False)
@@ -61,7 +60,7 @@ class SignupTrialView(FormView):
 
         user = request.user
         if user.is_authenticated():
-            if user.plan == None or user.plan.isInicia():
+            if user.get_plan().is_free():
                 return HttpResponseRedirect(reverse('share_user_all'))
             else:
                 return HttpResponseRedirect(reverse('share_metrics'))
@@ -73,12 +72,12 @@ class SignupTrialView(FormView):
         password = form.cleaned_data['password']
 
         user = MyUser.objects.filter(email=email)
-        code = 0
         if len(user)==0:
+            #Client premium for 14 days
             customer = Customer(days=14)
             customer.save()
             user = MyUser.objects.create_user(email=email,password=password,first_name=first_name,username=email,
-                                              verify_email= False,plan=Plan.objects.get(name="Crece"),customer=customer)
+                                              verify_email= False,plan=Premium.objects.all().first(),customer=customer)
             customer.user=user
             customer.save()
         else:
@@ -105,7 +104,7 @@ def TrialSocial(request):
     user = request.user
 
     today = now()
-    date_joined = user.date_joined
+    date_joined = user.get_date_joined()
 
     y = date_joined.year
     m = date_joined.month
@@ -164,7 +163,7 @@ class LoginView(FormView):
         user = request.user
         if user.is_authenticated():
 
-            if user.plan == None or  user.plan.isInicia():
+            if user.get_plan().is_free():
                 return HttpResponseRedirect(reverse('share_user_all'))
             else:
                 return HttpResponseRedirect(reverse('share_metrics'))
