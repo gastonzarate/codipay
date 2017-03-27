@@ -8,54 +8,17 @@ from django.db import models
 from django.contrib.auth.models import PermissionsMixin
 from django.utils import timezone
 from s3direct.fields import S3DirectField
-from model_utils.managers import InheritanceManager
 from home.emails import email_welcome
-from pay.models import Customer
+from pay.models import Customer, Free
 
 
 def _generate_code():
     return binascii.hexlify(os.urandom(20))
 
-class Plan(models.Model):
-    name = models.CharField(max_length=30)
-    description = models.CharField(max_length=254)
-
-    objects = InheritanceManager()
-
-    def __str__(self):
-        return self.name
-
-    def is_free(self):
-        return False
-
-    def is_premium(self):
-        return False
-
-    def get_name(self):
-        return self.name
-
-class Free(Plan):
-    def is_free(self):
-        return True
-
-    def is_premium(self):
-        return False
-
-
-class Premium(Plan):
-    def is_premium(self):
-        return True
-
-    def is_free(self):
-        return False
-
 
 class UserManager(BaseUserManager):
-    def _create_user(self, username, email, password, is_staff, is_superuser,plan=None, **extra_fields):
+    def _create_user(self, username, email, password, is_staff, is_superuser, **extra_fields):
         now = timezone.now()
-
-        if plan==None:
-            plan = Free.objects.all().first()
 
         if not username:
             raise ValueError(_('El email es necesario'))
@@ -63,7 +26,6 @@ class UserManager(BaseUserManager):
         user = self.model(username=username, email=email,
                           is_staff=is_staff, is_active=True,
                           is_superuser=is_superuser, last_login=now,
-                          plan=plan,
                           date_joined=now, **extra_fields)
         user.set_password(password)
         user.save(using=self._db)
@@ -161,7 +123,7 @@ class MyUser(AbstractBaseUser, PermissionsMixin):
             return "Cuenta Premium"
 
     def get_plan(self):
-        return (Premium.objects.all().first() if self.get_customer() != None  else Free.objects.all().first())
+        return (self.get_customer().get_plan() if self.get_customer() != None  else Free.objects.all().first())
 
 
     def get_email(self):
@@ -170,6 +132,9 @@ class MyUser(AbstractBaseUser, PermissionsMixin):
     def get_customer(self):
         return self.customer
 
+    def set_customer(self,customer):
+        self.customer = customer
+
     def activate_email(self):
         self.verify_email = True
         self.is_active = True
@@ -177,10 +142,7 @@ class MyUser(AbstractBaseUser, PermissionsMixin):
         return self
 
     def set_plan_free(self):
-        self.plan = Free.objects.all().first()
-
-    def set_plan_premium(self):
-        self.plan = Premium.objects.all().first()
+        self.set_customer(None)
 
     def set_customer(self, customer):
         self.customer = customer
