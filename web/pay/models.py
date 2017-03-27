@@ -42,7 +42,7 @@ class Customer(models.Model):
     user = models.ForeignKey(settings.AUTH_USER_MODEL,related_name="user_customer", blank=True,null=True)
     subscr_date = models.DateField(auto_now_add=True)
     days = models.IntegerField(default=365)
-    plan = models.ForeignKey(Plan, default=Premium.objects.all.first())
+    plan = models.ForeignKey(Plan,blank=True,null=True)
 
     def get_plan(self):
         return Plan.objects.get_subclass(id=self.plan.id)

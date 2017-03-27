@@ -1,10 +1,10 @@
 from __future__ import absolute_import
 
 from django.contrib.auth import authenticate, login, logout
-from django.shortcuts import render, resolve_url
+from django.shortcuts import render
 from django.utils.timezone import now
 
-from accounts.models import MyUser, CodeValidator, _generate_code, Plan, Premium
+from accounts.models import MyUser, CodeValidator, _generate_code
 from django.core.urlresolvers import reverse
 from django.http import HttpResponseRedirect
 from django.views.generic import TemplateView
@@ -12,7 +12,6 @@ from django.views.generic.base import View
 from django.views.generic.edit import FormView
 from home.emails import email_verify_password, email_welcome, email_contact_technical, \
     email_contact_commercial
-from home.functions import variablesDashboard
 from pay.models import Customer
 from .forms import SignupForm, LoginForm, SupportForm
 
@@ -77,7 +76,7 @@ class SignupTrialView(FormView):
             customer = Customer(days=14)
             customer.save()
             user = MyUser.objects.create_user(email=email,password=password,first_name=first_name,username=email,
-                                              verify_email= False,plan=Premium.objects.all().first(),customer=customer)
+                                              verify_email= False,customer=customer)
             customer.user=user
             customer.save()
         else:
@@ -114,7 +113,6 @@ def TrialSocial(request):
     if y == y2 and m == m2:
         customer = Customer(days=14,user=user)
         customer.save()
-        user.set_plan_premium()
         user.set_customer(customer)
         user.save()
 

@@ -5,7 +5,7 @@ from django.views.decorators.csrf import csrf_exempt
 from django.views.generic import TemplateView
 import mercadopago
 import json
-from pay.models import Customer
+from pay.models import Customer, Premium
 import os
 
 class HomePayView(TemplateView):
@@ -37,7 +37,7 @@ def buy_my_item(request):
 
         if payment['status'] == 201:
             if payment['response']['status'] == 'approved':
-                customer = Customer(user=user)
+                customer = Customer(user=user,plan=Premium.objects.all().first())
                 customer.save()
                 user.set_customer(customer)
                 user.save()

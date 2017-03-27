@@ -464,49 +464,50 @@ def PromotionCouponForm(request,id_promotion_hex):
     offer.verify_date()
 
     if offer.get_status().is_active():
-        if request.method == 'POST':
-            form = CouponPromotiontForm(request.POST)
-            if form.is_valid():
-                client = form.save(commit=False)
-                client_aux = ClientOffer.objects.filter(email=client.email)
-                if len(client_aux)==0:
-                    client.save()
-                    client.set_code()
-                    client.save()
-                else:
-                    client = client_aux.first()
+        if offer.get_enter_data():
+            if request.method == 'POST':
+                form = CouponPromotiontForm(request.POST)
+                if form.is_valid():
+                    client = form.save(commit=False)
+                    client_aux = ClientOffer.objects.filter(email=client.email)
+                    if len(client_aux)==0:
+                        client.save()
+                        client.set_code()
+                        client.save()
+                    else:
+                        client = client_aux.first()
 
-                coup_aux = CouponOffer.objects.filter(client_promotion=client,offer=offer)
-                if len(coup_aux)==0 or coup_aux.first().status.isObtained():
-                    if len(coup_aux)==0:
-                        coupon = CouponOffer(offer=offer,status = Obtained.objects.all().first(),client_offer=client)
-                        coupon.save()
+                    coup_aux = CouponOffer.objects.filter(client_promotion=client,offer=offer)
+                    if len(coup_aux)==0 or coup_aux.first().status.isObtained():
+                        if len(coup_aux)==0:
+                            coupon = CouponOffer(offer=offer,status = Obtained.objects.all().first(),client_offer=client)
+                            coupon.save()
 
-                        offer.add_coupon()
-                        offer.save()
+                            offer.add_coupon()
+                            offer.save()
+
+                        else:
+                            coupon = coup_aux.first()
+
+                        if not coupon.get_client_offer().get_verified():
+                            code = CodeValidatorClientOffer.objects.filter(client_offer=client)
+                            if len(code)>0:
+                                code.delete()
+
+                            code = CodeValidatorClientOffer(code=_generate_code(), client_offer=client)
+                            code.save()
+                            email_confirm_email(coupon,user_share,code)
+
+                        if client.get_subscribe_email():
+                            if user_share().get_user().get_plan().is_inicia():
+                                email_free(coupon,user_share)
+                            else:
+                                email_premium(coupon,user_share)
+
+                        return render(request,'share_coupon_obtained.html',{'offer':offer,'coupon':coupon})
 
                     else:
-                        coupon = coup_aux.first()
-
-                    if not coupon.get_client_offer().get_verified():
-                        code = CodeValidatorClientOffer.objects.filter(client_offer=client)
-                        if len(code)>0:
-                            code.delete()
-
-                        code = CodeValidatorClientOffer(code=_generate_code(), client_offer=client)
-                        code.save()
-                        email_confirm_email(coupon,user_share,code)
-
-                    if client.get_subscribe_email():
-                        if user_share().get_user().get_plan().is_inicia():
-                            email_free(coupon,user_share)
-                        else:
-                            email_premium(coupon,user_share)
-
-                    return render(request,'share_coupon_obtained.html',{'offer':offer,'coupon':coupon})
-
-                else:
-                    return render(request,'share_coupon_used.html',{'offer':offer,'coupon':coup_aux.first()})
+                        return render(request,'share_coupon_used.html',{'offer':offer,'coupon':coup_aux.first()})
         else:
             form = CouponPromotiontForm()
         return render(request,'share_coupon.html',{'form':form,'offer':offer})

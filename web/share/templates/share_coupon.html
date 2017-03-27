@@ -38,7 +38,8 @@
             <h3>{{offer.get_name}}</h3>
             <p>{{offer.get_description}}</p>
 
-            <div id="lock-my-div" style="display: none;">
+            <div>
+            <!--<div id="lock-my-div" style="display: none;">-->
 
                 <form method="post" class="m-t " role="form" action=".">
                     {% csrf_token %}
