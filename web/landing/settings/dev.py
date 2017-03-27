@@ -21,7 +21,6 @@ SOCIAL_AUTH_LINKEDIN_EXTRA_DATA = [('firstName', 'first_name'),
 
 # Allow all host headers
 ALLOWED_HOSTS = ['*']
-INTERNAL_IPS=['0.0.0.0','localhost','127.0.0.1']
 
 STATIC_ROOT = os.path.join(BASE_DIR, 'staticfiles')
 STATIC_URL = '/static/'

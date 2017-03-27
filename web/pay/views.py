@@ -3,8 +3,6 @@ from django.http import HttpResponseRedirect
 from django.shortcuts import render
 from django.views.decorators.csrf import csrf_exempt
 from django.views.generic import TemplateView
-from home.functions import variablesDashboard
-from accounts.models import Plan
 import mercadopago
 import json
 from pay.models import Customer
@@ -41,7 +39,6 @@ def buy_my_item(request):
             if payment['response']['status'] == 'approved':
                 customer = Customer(user=user)
                 customer.save()
-                user.set_plan_premium()
                 user.set_customer(customer)
                 user.save()
                 return HttpResponseRedirect(reverse('pay_return_url_premium'))
