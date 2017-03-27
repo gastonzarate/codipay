@@ -29,7 +29,7 @@ urlpatterns = [
     url(r'^client/all/csv/$', login_required(ClientsDownloadCsv), name='share_download_csv'),
     url(r'^client/all/$', login_required(CouponAll.as_view()), name='share_coupon_all'),
     url(r'^client/csv/(?P<pk_offer>\d{1,1000000})/$', login_required(ClientsOfferDownloadCsv), name='share_offer_csv'),
-    url(r'^client/(?P<pk_offer>\d{1,1000000})/$', login_required(CouponOffer.as_view()), name='share_coupon'),
+    url(r'^client/(?P<pk_offer>\d{1,1000000})/$', login_required(CouponsOffer.as_view()), name='share_coupon'),
     url(r'^metrics/$', login_required(MetricasView.as_view()), name='share_metrics'),
     url(r'^ajax/get_offers/$', get_offers, name='get_offers'),
 ]

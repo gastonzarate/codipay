@@ -16,7 +16,7 @@ from accounts.models import _generate_code
 from share.emails import email_premium, email_free, email_promotion_new, email_confirm_email
 from share.forms import *
 from share.models import UserShare,Obtained,Used,LimitCustomer, \
-    CodeValidatorClientOffer, Offer, ClientOffer, CodeValidatorClientOffer
+    CouponOffer, Offer, ClientOffer, CodeValidatorClientOffer
 
 
 class UserShareAll(TemplateView):
@@ -261,24 +261,24 @@ def OfferActive(request,pk_offer):
     if request.user != offer.user_share.user:
         raise Http404
 
-    if offer.get_status.is_limit_customer():
+    if offer.get_status().is_limit_customer():
         return HttpResponseRedirect(reverse('pay_plans'))
 
     offer.active()
     offer.verify_date()
 
-    return HttpResponseRedirect(reverse('offer_all'))
+    return HttpResponseRedirect(reverse('share_offer_all'))
 
 def ShowPreviewOffer(request,pk_offer):
     request.session['pk_offer'] = pk_offer
     return HttpResponseRedirect(reverse('share_offer_preview'))
 
 
-class CouponOffer(TemplateView):
+class CouponsOffer(TemplateView):
     template_name = 'share_client.html'
 
     def get_context_data(self,pk_offer, **kwargs):
-        context = super(CouponOffer, self).get_context_data(**kwargs)
+        context = super(CouponsOffer, self).get_context_data(**kwargs)
         user = self.request.user
 
         offer = Offer.objects.get(id=pk_offer)
@@ -463,7 +463,7 @@ def PromotionCouponForm(request,id_promotion_hex):
 
     offer.verify_date()
 
-    if offer.get_status.is_active():
+    if offer.get_status().is_active():
         if request.method == 'POST':
             form = CouponPromotiontForm(request.POST)
             if form.is_valid():

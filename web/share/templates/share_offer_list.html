@@ -12,11 +12,11 @@
         <div class="col-sm-12">
             <div class="ibox">
                 <div class="ibox-content">
-                    {% with promotions|first as p %}
-                    <h2>Ofertas de {{p.get_user.get_name}}</h2>
+                    {% with offers|first as p %}
+                    <h2>Ofertas de {{p.get_user_share.get_name}}</h2>
                     {% endwith %}
                     <div class="ibox-tools">
-                        <a href="{% url 'codeqr_promotion_new' %}" style="{max-width:50px;}">
+                        <a href="{% url 'share_offer_new' %}" style="{max-width:50px;}">
                             <button type="button" class="btn btn-primary m-r-sm"><i class="fa fa-plus"></i></button>
                         </a>
                     </div>
@@ -44,8 +44,8 @@
                                             <tbody>
                                                 {% for offer in offers %}
                                                 <tr>
-                                                   {% include 'codeqr_promotion_list_column.html' %}
-                                                   {% include 'codeqr_promotion_list_column_2.html' %}
+                                                   {% include 'share_offer_list_column.html' %}
+                                                   {% include 'share_offer_list_column_2.html' %}
                                                 </tr>
                                                 {% endfor %}
                                             {% else %}

@@ -38,9 +38,17 @@ class Free(Plan):
     def is_free(self):
         return True
 
+    def is_premium(self):
+        return False
+
+
 class Premium(Plan):
     def is_premium(self):
         return True
+
+    def is_free(self):
+        return False
+
 
 class UserManager(BaseUserManager):
     def _create_user(self, username, email, password, is_staff, is_superuser,plan=None, **extra_fields):
@@ -100,9 +108,7 @@ class MyUser(AbstractBaseUser, PermissionsMixin):
                                         'Designates whether this user should be treated as active. Unselect this instead of deleting accounts.'))
     date_joined = models.DateTimeField(_('date joined'), default=timezone.now)
     receive_newsletter = models.BooleanField(_('receive newsletter'), default=False)
-    company = models.CharField(max_length=254, blank=True,null=True)
     photo = S3DirectField(dest='codipay', blank=True,null=True)
-    plan = models.ForeignKey(Plan, null=True, blank=True)
     verify_email = models.NullBooleanField(default=True,blank=True,null=True)
     customer = models.OneToOneField(Customer,blank=True,null=True)
     subscribe_email = models.NullBooleanField(default=True,blank=True,null=True)
@@ -113,6 +119,15 @@ class MyUser(AbstractBaseUser, PermissionsMixin):
     class Meta:
         verbose_name = _('user')
         verbose_name_plural = _('users')
+
+    def get_date_joined(self):
+        return self.date_joined
+
+    def set_customer(self):
+        return self.customer
+
+    def get_is_active(self):
+        return self.is_active
 
     def get_full_name(self):
         full_name = '%s %s' % (self.get_first_name(), self.get_last_name())
@@ -130,12 +145,14 @@ class MyUser(AbstractBaseUser, PermissionsMixin):
     def email_user(self, subject, message, from_email=None):
         send_mail(subject, message, from_email, [self.email],fail_silently=False)
 
-
     def get_first_name(self):
         return self.first_name if self.first_name != None else ""
 
     def get_last_name(self):
         return self.last_name if self.last_name != None else ""
+
+    def set_is_active(self,is_active):
+        self.is_active = is_active
 
     def get_name_plan(self):
         if self.get_plan().is_free():
@@ -144,7 +161,14 @@ class MyUser(AbstractBaseUser, PermissionsMixin):
             return "Cuenta Premium"
 
     def get_plan(self):
-        return Plan.objects.get_subclass(name=self.plan.get_name())
+        return (Premium.objects.all().first() if self.get_customer() != None  else Free.objects.all().first())
+
+
+    def get_email(self):
+        return self.email
+
+    def get_customer(self):
+        return self.customer
 
     def activate_email(self):
         self.verify_email = True
@@ -164,6 +188,9 @@ class MyUser(AbstractBaseUser, PermissionsMixin):
     def is_authenticated(self):
         return True
 
+    def set_subscribe_email(self,subscribe_email):
+        self.subscribe_email = subscribe_email
+
     def _get_pk_val(self, meta=None):
         if not meta:
             meta = self._meta
@@ -171,6 +198,17 @@ class MyUser(AbstractBaseUser, PermissionsMixin):
             return getattr(self, meta.pk.attname)
         except AttributeError:
             return None
+
+    def set_datos(self,first_name,last_name,photo):
+        self.first_name = first_name
+        self.last_name = last_name
+        self.photo = photo
+
+    def set_email(self,email):
+        self.email = email
+
+    def set_verify_email(self,verify_email):
+        self.verify_email = verify_email
 
 class CodeValidator(models.Model):
     code = models.CharField(max_length=40, primary_key=True)

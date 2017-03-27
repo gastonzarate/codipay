@@ -97,12 +97,12 @@
             facebook:{
 
                like:{
-                  url: 'https://www.facebook.com/{{promotion.facebook_page}}',
+                  url: 'https://www.facebook.com/{{offer.get_user_share.get_facebook_page}}',
                   title: 'Me gusta',
                   theConfirmIssue: true
                },
                share:{
-                  url: 'https://www.codipay.co/{{promotion.get_hex}}',
+                  url: '{{site_root}}/{{offer.get_hex}}',
                   title: 'Compartir'
                },
                appId: '1788142668104874',
@@ -110,37 +110,38 @@
             },
             google:{
                plus:{
-                  url: '{{promotion.google_page}}',
+                  url: '{{offer.get_user_share.get_google_page}}',
                   title: '+1 '
                },
                share:{
-                  url: 'https://www.codipay.co/{{promotion.get_hex}}',
+                  url: '{{site_root}}/{{offer.get_hex}}',
                   title: 'Compartir'
                },
                lang: 'es'
             },
             twitter:{
                tweet:{
-                  url: 'https://www.codipay.co/{{promotion.get_hex}}',
-                  text: '{{promotion.promotion}} #{% if not promotion.hashtag_twitter %}{{promotion.commerce.name_commerce|trim}}{% else %}{{promotion.hashtag_twitter}}{% endif %}',
-                  via: '{{promotion.twitter_via}}',
+                  url: '{{site_root}}/{{offer.get_hex}}',
+                  text: '{{offer.get_name}} #{% if not offer.get_hashtag_twitter %}{{offer.get_user_share.get_name|trim}}{% else %}
+                  {{offer.get_hashtag_twitter}}{% endif %}',
+                  via: '{{offer.get_user_share.get_twitter_page}}',
                   title: 'Tweet'
                },
                follow:{
-                  url: '{{promotion.twitter_page}}',
+                  url: '{{offer.get_user_share.get_twitter_page}}',
                   title: 'Seguir'
                },
                lang: 'es'
             },
             linkedin:{
                share:{
-                  url: 'https://www.codipay.co/{{promotion.get_hex}}',
+                  url: '{{site_root}}/{{offer.get_hex}}',
                   title: 'Compartir'
                }
             },
             youtube:{
                subscribe:{
-                  channelId: '{{promotion.youtube_channel}}',
+                  channelId: '{{offer.get_user_share.get_youtube_channel}}',
                   clientId: ' 869307717555-k22pd0b9uvo9hbvh86pp3i3e3cl3219b.apps.googleusercontent.com',
                   title: 'Suscribirse'
                }

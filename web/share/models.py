@@ -58,7 +58,7 @@ class UserShare(models.Model):
     def get_logo_url(self):
         if not self.logo:
             '''Default image logo'''
-            return '/static/Images/Logo_Final_Codi.jpg'
+            return '/static/share/img/logo_default.jpg'
         return self.logo
 
     def __str__(self):
@@ -96,17 +96,27 @@ class StateOffer(models.Model):
         pass
 
 class Active(StateOffer):
+
+    def is_active(self):
+        return True
+
+    def is_finished(self):
+        return False
+
+    def is_limit_customer(self):
+        return False
+
     def verify_date(self, offer):
         if not offer.is_date_valid():
             offer.set_status(Finished.objects.all().first())
             offer.save()
 
-    def is_active(self):
-        return True
-
     def finished(self,offer):
         offer.set_status(Finished.objects.all().first())
         offer.save()
+
+    def active(self,offer):
+        pass
 
     def add_coupon(self,offer):
         if offer.max_coupons != None and offer.total_coupons >= offer.max_coupons:
@@ -115,17 +125,49 @@ class Active(StateOffer):
 
 class Finished(StateOffer):
 
+    def is_active(self):
+        return False
+
     def is_finished(self):
         return True
+
+    def is_limit_customer(self):
+        return False
+
+    def verify_date(self, offer):
+        pass
+
+    def finished(self, offer):
+        pass
 
     def active(self,offer):
         offer.set_status(Active.objects.all().first())
 
+    def add_coupon(self, offer):
+        pass
 
 class LimitCustomer(StateOffer):
 
+    def is_active(self):
+        return False
+
+    def is_finished(self):
+        return False
+
     def is_limit_customer(self):
         return True
+
+    def verify_date(self,offer):
+        pass
+
+    def finished(self,offer):
+        pass
+
+    def active(self,offer):
+        pass
+
+    def add_coupon(self,offer):
+        pass
 
 
 class StateCouponOffer(models.Model):
@@ -187,6 +229,9 @@ class Promotion(models.Model):
     def get_name(self):
         return self.name
 
+    def get_hashtag_twitter(self):
+        return self.hashtag_twitter
+
     def get_user_share(self):
         return self.user_share
 
@@ -241,16 +286,16 @@ class Offer(Promotion):
     status = models.ForeignKey(StateOffer)
 
     def active(self):
-        self.status.active(self)
+        self.get_status().active(self)
 
     def set_active(self):
         self.status = Active.objects.all().first()
 
     def finished(self):
-        self.status.finished(self)
+        self.get_status().finished(self)
 
     def get_status(self):
-        return self.status
+        return StateOffer.objects.get_subclass(id=self.status.id)
 
     def set_status(self,status):
         self.status=status

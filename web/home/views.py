@@ -115,7 +115,7 @@ def TrialSocial(request):
         customer = Customer(days=14,user=user)
         customer.save()
         user.set_plan_premium()
-        user.customer = customer
+        user.set_customer(customer)
         user.save()
 
     return HttpResponseRedirect(reverse('share_metrics'))
@@ -132,7 +132,7 @@ class PremiumOkView(TemplateView):
         context = super(PremiumOkView, self).get_context_data(**kwargs)
         user = self.request.user
         #Code custom here
-        context['isactive'] = user.is_active
+        context['isactive'] = user.get_is_active()
         return context
 
 
@@ -177,7 +177,7 @@ class LoginView(FormView):
         user = authenticate(username=email, password=password)
         if user is not None and user.verify_email:
             if not user.is_active:
-                user.is_active = True
+                user.set_is_active(True)
                 user.save()
             login(self.request, user)
 
@@ -203,13 +203,12 @@ class TermsAndPrivacityView(TemplateView):
 def Support(request):
     consult_send = False
     context = {}
-    context = variablesDashboard(context,request.user)
     if request.method == 'POST':
         form = SupportForm(request.POST,request.FILES)
 
         if form.is_valid():
             contact = form.save()
-            if contact.motive.is_technical():
+            if contact.get_motive().is_technical():
                 email_contact_technical(contact)
             else:
                 email_contact_commercial(contact)
@@ -229,7 +228,7 @@ class SignupVerified(TemplateView):
 
 def Unsubscribe(request):
     user = request.user
-    user.subscribe_email = False
+    user.set_subscribe_email(False)
     user.save()
 
     return render(request,'home_unsubscribe.html',{})

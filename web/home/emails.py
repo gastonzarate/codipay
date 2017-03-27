@@ -4,9 +4,6 @@ from django.template.loader import get_template
 from django.core.mail import send_mail
 from django.conf import settings
 
-import home
-
-
 def email_notify_change_password(user):
     context = {'name': user.get_first_name(),
                  'url':  Site.objects.get_current().domain + reverse('signup_page'), 'company':'Codipay'}
@@ -37,6 +34,7 @@ def email_welcome(user):
 
     send_email_hola(email=user.email, subject=subject,message=message, message_html=message_html)
 
+
 def email_contact_technical(contact):
     context = {'contact': contact}
 
@@ -44,7 +42,7 @@ def email_contact_technical(contact):
     subject = "Soporte Tecnico"
     message = get_template("email/home_contact.txt").render(context)
 
-    send_email_soporte(email=settings.EMAIL_HOST_USER_SOPORTE, subject=subject, message=message, message_html=message_html)
+    send_email_soporte(email=settings.EMAIL_HOST_USER, subject=subject, message=message, message_html=message_html)
 
 def email_contact_commercial(contact):
     context = {'contact': contact}
@@ -53,7 +51,7 @@ def email_contact_commercial(contact):
     subject = "Soporte Comercial"
     message = get_template("email/home_contact.txt").render(context)
 
-    send_email_felicidad(email=settings.EMAIL_HOST_USER_FELICIDAD, subject=subject, message=message, message_html=message_html)
+    send_email_felicidad(email=settings.EMAIL_HOST_USER, subject=subject, message=message, message_html=message_html)
 
 
 def send_email_hola(email, subject,message, message_html,from_email="Codipay",user=None):
@@ -90,6 +88,6 @@ def send_email(email,subject,message,message_html,from_email,auth_user,auth_pass
             send_mail(subject=subject,message=message, from_email=auth_user,auth_user=auth_user,auth_password=auth_password,
                       recipient_list=[email] ,fail_silently=True,html_message=message_html)
         else:
-            send_mail(subject=subject, message=message, from_email=auth_user, auth_user=auth_user,
-                      auth_password=auth_password,
+            send_mail(subject=subject, message=message, from_email=settings.EMAIL_HOST_USER, auth_user=settings.EMAIL_HOST_USER,
+                      auth_password=settings.EMAIL_HOST_PASSWORD,
                       recipient_list=[email], fail_silently=False, html_message=message_html)

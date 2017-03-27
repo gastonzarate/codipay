@@ -17,7 +17,7 @@
                     <div class="ibox-tools">
                         {% include 'share_coupon_send_email.html' %}
                         |
-                        <a href="{% url 'share_offer_csv' pk_offer=offer.get_pk_val %}" >
+                        <a href="{% url 'share_offer_csv' pk_offer=offer.id %}" >
                             Descargar CSV <i class="fa fa-download"></i>
                         </a>
                     </div>

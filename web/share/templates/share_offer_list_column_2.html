@@ -5,7 +5,7 @@
         <i class="fa fa-download"></i>
     </a>
 </td>
-<td class="client-status"><a href="{% url 'shere_offer_show_preview' pk_offer=offer.id %}" >Ver</a></td>
+<td class="client-status"><a href="{% url 'share_offer_show_preview' pk_offer=offer.id %}" >Ver</a></td>
 {% else %}
     <td>-</td>
     <td>-</td>
@@ -16,7 +16,7 @@
     <td>Sin Fecha</td>
 {% endif %}
 {% if offer.get_max_coupons %}
-    <td>{{pro.get_max_coupons}}</td>
+    <td>{{offer.get_max_coupons}}</td>
 {% else %}
     <td>Sin Limite</td>
 {% endif %}
