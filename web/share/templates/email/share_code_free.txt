@@ -2,8 +2,8 @@
 
 Hola, {{user_name}}:
 
-Gracias por regístrarte en {{commerce_name}} a través del servicio de Codipay.
-Ya puedes acceder a "{{promotion}}" presentando el siguiente código en {{commerce_name}}:
+Gracias por regístrarte en {{user_share_name}} a través del servicio de Codipay.
+Ya puedes acceder a "{{promotion}}" presentando el siguiente código en {{user_share_name}}:
 {{code}}
 Éste código es personal,único e intransferible.
 
@@ -12,5 +12,5 @@ Equipo de Felicidad de Codipay.
 
 PD: Creado con Codipay, una poderosa herramienta para vender a través de las redes sociales. Convierte completos desconocidos en clientes frecuentes y clientes en verdaderos fans.<a href="www.codipay.co">Saber más</a>
 
-{% include 'email/codeqr_client_footer_unsubscribe.txt' %}
+{% include 'email/share_client_footer_unsubscribe.txt' %}
 

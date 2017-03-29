@@ -13,7 +13,7 @@ from datetime import *
 from pip._vendor import requests
 
 from accounts.models import _generate_code
-from share.emails import email_premium, email_free, email_promotion_new, email_confirm_email
+from share.emails import email_premium, email_free, email_confirm_email
 from share.forms import *
 from share.models import UserShare,Obtained,Used,LimitCustomer, \
     CouponOffer, Offer, ClientOffer, CodeValidatorClientOffer
@@ -55,31 +55,26 @@ class UserShareNew(FormView):
         return reverse('share_offer_all')
 
 
-class UserShareEdit(FormView):
+def UserShareEdit(request,pk_user_share):
     template_name = 'share_user_new.html'
-    form_class = UserShareForm
+    user = request.user
+    context={}
+    user_share = UserShare.objects.get(pk=pk_user_share)
 
-    def get_context_data(self,pk_user_share=None, **kwargs):
-        context = super(UserShareForm, self).get_context_data(**kwargs)
-        user = self.request.user
-
-        if pk_user_share!=None:
-            user_share = UserShare.objects.get(pk=pk_user_share)
-            if user == user_share.get_user():
-                context['form'] = UserShareForm(instance=user_share)
-                context['edit'] = True
-                return context
-        raise Http404
-
-    def form_valid(self, form, pk_user_share):
-        user_share = UserShare.objects.get(id=pk_user_share)
-        user_share.setUserShare(form.save(commit=False))
-        user_share.save()
-        return super(UserShareEdit, self).form_valid(form)
-
-    def get_success_url(self):
-        return reverse('share_user_all')
-
+    if user == user_share.get_user():
+        if request.method == 'POST':
+            form = UserShareForm(request.POST)
+            if form.is_valid():
+                user_share = UserShare.objects.get(id=pk_user_share)
+                user_share.setUserShare(form.save(commit=False))
+                user_share.save()
+                return reverse('share_user_all')
+        else:
+            context['form'] = UserShareForm(instance=user_share)
+            context['us_id'] = user_share.id
+            context['edit'] = True
+            return render(request=request,template_name=template_name,context=context)
+    raise Http404
 
 
 def UserShareDeleted(request,pk_user_share):
@@ -178,7 +173,7 @@ def OfferEdit(request, pk_offer):
     if request.method == 'POST':
         form = OfferForm(data=request.POST,files=request.FILES)
         if form.is_valid():
-            offer.set_offer(form.save(commit=False))
+            offer.set_offer(form.save(commit=False),form.cleaned_data['social_networks'])
             offer.active()
 
             if offer.is_date_valid():
@@ -190,7 +185,7 @@ def OfferEdit(request, pk_offer):
     else:
         form = OfferForm(instance=offer,user=request.user)
 
-    context = {'form':form, 'exist_user_share':True,'edit':True,}
+    context = {'form':form, 'exist_user_share':True,'edit':True,'offer':offer}
     return render(request,'share_offer_new.html',context)
 
 
@@ -456,58 +451,76 @@ class OfferAll(TemplateView):
         return context
 
 
+def PromotionCouponFormWithoutData(request, offer):
+        offer.verify_date()
+
+        if offer.get_status().is_active() and not offer.get_enter_data():
+            coupon = CouponOffer(client_offer=None,offer=offer,status = Obtained.objects.all().first())
+            coupon.save()
+            return render(request, 'share_coupon_obtained.html', {'offer': offer, 'coupon': coupon})
+        else:
+            return render(request, 'share_coupon_finish.html', {'offer': offer, })
+
+
 def PromotionCouponForm(request,id_promotion_hex):
+    #Obtiene la oferta
     id_promotion = int("0x%s"%id_promotion_hex, 16)-1000
     offer = Offer.objects.get(id=id_promotion)
+
+    #Obtiene el usuario de la oferta
     user_share = offer.get_user_share()
-
+    #Verifica que no alla caducado
     offer.verify_date()
-
+    #Verifica que esta activa
     if offer.get_status().is_active():
-        if offer.get_enter_data():
-            if request.method == 'POST':
-                form = CouponPromotiontForm(request.POST)
-                if form.is_valid():
-                    client = form.save(commit=False)
-                    client_aux = ClientOffer.objects.filter(email=client.email)
-                    if len(client_aux)==0:
-                        client.save()
-                        client.set_code()
-                        client.save()
+        if request.method == 'POST':
+
+            if not offer.get_enter_data():
+                return PromotionCouponFormWithoutData(request, offer)
+
+            form = CouponPromotiontForm(request.POST)
+            if form.is_valid():
+                #Verifica que no exista ya el cliente
+                client = form.save(commit=False)
+                client_aux = ClientOffer.objects.filter(email=client.email)
+                if len(client_aux)==0:
+                    client.save()
+                    client.set_code()
+                    client.save()
+                else:
+                    client = client_aux.first()
+                #Crea el coupon
+                coup_aux = CouponOffer.objects.filter(client_offer=client,offer=offer)
+                if len(coup_aux)==0 or coup_aux.first().get_status().is_obtained():
+                    if len(coup_aux)==0:
+                        coupon = CouponOffer(offer=offer,status = Obtained.objects.all().first(),client_offer=client)
+                        coupon.save()
+
+                        offer.add_coupon()
+                        offer.save()
+
                     else:
-                        client = client_aux.first()
+                        coupon = coup_aux.first()
 
-                    coup_aux = CouponOffer.objects.filter(client_promotion=client,offer=offer)
-                    if len(coup_aux)==0 or coup_aux.first().status.isObtained():
-                        if len(coup_aux)==0:
-                            coupon = CouponOffer(offer=offer,status = Obtained.objects.all().first(),client_offer=client)
-                            coupon.save()
+                    if offer.get_check_email() and  not coupon.get_client_offer().get_verified():
+                        code = CodeValidatorClientOffer.objects.filter(client_offer=client)
+                        if len(code)>0:
+                            code.delete()
 
-                            offer.add_coupon()
-                            offer.save()
+                        code = CodeValidatorClientOffer(code=_generate_code(), client_offer=client)
+                        code.save()
+                        email_confirm_email(coupon,user_share,code)
 
+                    if client.get_subscribe_email():
+                        if user_share.get_user().get_plan().is_free():
+                            email_free(coupon,user_share)
                         else:
-                            coupon = coup_aux.first()
+                            email_premium(coupon,user_share)
 
-                        if not coupon.get_client_offer().get_verified():
-                            code = CodeValidatorClientOffer.objects.filter(client_offer=client)
-                            if len(code)>0:
-                                code.delete()
+                    return render(request,'share_coupon_obtained.html',{'offer':offer,'coupon':coupon})
 
-                            code = CodeValidatorClientOffer(code=_generate_code(), client_offer=client)
-                            code.save()
-                            email_confirm_email(coupon,user_share,code)
-
-                        if client.get_subscribe_email():
-                            if user_share().get_user().get_plan().is_inicia():
-                                email_free(coupon,user_share)
-                            else:
-                                email_premium(coupon,user_share)
-
-                        return render(request,'share_coupon_obtained.html',{'offer':offer,'coupon':coupon})
-
-                    else:
-                        return render(request,'share_coupon_used.html',{'offer':offer,'coupon':coup_aux.first()})
+                else:
+                    return render(request,'share_coupon_used.html',{'offer':offer,'coupon':coup_aux.first()})
         else:
             form = CouponPromotiontForm()
         return render(request,'share_coupon.html',{'form':form,'offer':offer})
@@ -530,7 +543,7 @@ class MetricasView(TemplateView):
         users_share= UserShare.objects.filter(user=user)
         offers = []
         for us in users_share:
-            offers += Offer.objects.filter(users_share=us)
+            offers += Offer.objects.filter(user_share=us)
 
         coupons = []
         coupons_month = []
@@ -539,9 +552,9 @@ class MetricasView(TemplateView):
         for offer in offers:
             coupons += CouponOffer.objects.filter(offer=offer)
             coupons_month += CouponOffer.objects.filter(offer=offer,date__month=datetime.now().month)
-            if offer.get_status.is_active():
+            if offer.get_status().is_active():
                 prom_actives += 1
-            elif offer.get_status.is_finished():
+            elif offer.get_status().is_finished():
                 prom_finished += 1
 
         sales_totals = 0

@@ -1,12 +1,5 @@
 {% extends "home_index.html" %}
 {% load staticfiles %}    
-   
-{% block head %}
-    {{block.super}}
-   
-    <script src="{% static 'common/js/jquery-3.0.0.js' %}"></script>
-
-{% endblock %}
 
 {% block negocio %}active{% endblock %}
 {% block negocio_in %}in{% endblock %}
@@ -28,7 +21,7 @@
                         {% if not edit %}
                             {% url 'share_user_new' %}
                         {% else %}
-                            {% url 'share_user_edit' pk_user_share=user.get_pk %}
+                            {% url 'share_user_edit' pk_user_share=us_id %}
                         {% endif %}
                             ">
                         <div id="principal">

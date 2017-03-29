@@ -23,7 +23,7 @@
                 <div class="ibox-content">
                     <form method="post" class="form-horizontal" action="
                     {% if edit %}
-                        {% url 'share_offer_edit' %}
+                        {% url 'share_offer_edit' pk_offer=offer.id %}
                     {% else %}
                         {% url 'share_offer_new' %}
                     {% endif %}

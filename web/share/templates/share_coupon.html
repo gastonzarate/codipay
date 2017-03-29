@@ -40,10 +40,10 @@
 
             <div>
             <!--<div id="lock-my-div" style="display: none;">-->
-
                 <form method="post" class="m-t " role="form" action=".">
                     {% csrf_token %}
                      {% include "home_form_errors.html" %}
+                     {% if offer.get_enter_data %}
 
                         <div class="form-group center-block" style="max-width:300px;">
                             {{form.name}}
@@ -52,9 +52,16 @@
                         <div class="form-group center-block" style="max-width:300px;">
                             {{form.email}}
                         </div>
-                        <button type="submit" class="btn btn-primary block full-width center-block" style="max-width:300px;">OBTENER AHORA</button>
+                        <button type="submit" class="btn btn-primary block full-width center-block" style="max-width:300px; background-color:{{offer.get_color_button}}">OBTENER AHORA</button>
 
+                    {% else %}
+                        <button type="submit" class="btn btn-primary block full-width center-block"
+                                style="max-width:300px; margin-top: 25px; padding: 20px; background-color:{{offer.get_color_button}}">
+                            OBTENER AHORA
+                        </button>
+                    {% endif %}
                 </form>
+
             </div>
 
             </br>

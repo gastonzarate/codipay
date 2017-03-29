@@ -8,7 +8,7 @@ urlpatterns = [
     # url(r'^client/verified/email/$', TemplateView.as_view(template_name='share_client_confirm_email.html'), name='codeqr_client_verified'),
     url(r'^user/all$', login_required(UserShareAll.as_view()), name='share_user_all'),
     url(r'^user/new/$', login_required(UserShareNew.as_view()), name='share_user_new'),
-    url(r'^user/edit/(?P<pk_user_share>\d{1,1000000})/$', login_required(UserShareEdit.as_view()),name='share_user_edit'),
+    url(r'^user/edit/(?P<pk_user_share>\d{1,1000000})/$', login_required(UserShareEdit),name='share_user_edit'),
     url(r'^user/deleted/(?P<pk_user_share>\d{1,1000000})$', login_required(UserShareDeleted), name='share_user_deleted'),
 
     url(r'^offer/list/(?P<pk_user_share>\d{1,1000000})/$', login_required(OfferList), name='share_offer_list'),

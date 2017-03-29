@@ -229,8 +229,14 @@ class Promotion(models.Model):
     def get_name(self):
         return self.name
 
+    def get_check_email(self):
+        return self.check_email
+
     def get_hashtag_twitter(self):
         return self.hashtag_twitter
+
+    def get_color_button(self):
+        return self.color_button
 
     def get_user_share(self):
         return self.user_share
@@ -250,7 +256,7 @@ class Promotion(models.Model):
     def get_background_url(self):
         if not self.background:
             '''Default image background'''
-            return '/static/Images/background_example3.jpg'
+            return '/static/share/img/background_default.jpg'
         return self.background
 
     def get_hex(self):
@@ -270,12 +276,15 @@ class Promotion(models.Model):
         return "/%s"  %self.get_hex()
 
     def get_url_preview(self):
-        return reverse('share_offer_preview')+'/%i' % (self.id)
+        return reverse('share_offer_obtained',kwargs={'pk_offer':self.id})
 
     def add_coupon(self):
         aux = int(self.total_coupons) + 1
         self.total_coupons = aux
         self.status.add_coupon(self)
+
+    def get_description(self):
+        return self.description
 
 
 class Offer(Promotion):
@@ -306,11 +315,10 @@ class Offer(Promotion):
     def get_limit_for_person(self):
         return self.limit_for_person
 
-    def set_offer(self,offer):
+    def set_offer(self,offer,social_networks):
         self.user_share = offer.user_share
         self.name = offer.name
         self.description = offer.description
-        self.social_networks = offer.social_networks
         self.date_finish = offer.date_finish
         self.max_coupons = offer.max_coupons
         self.terms_and_conditions = offer.terms_and_conditions
@@ -320,6 +328,10 @@ class Offer(Promotion):
         self.color_button = offer.color_button
         self.limit_for_person = offer.limit_for_person
         self.enter_data = offer.enter_data
+        self.social_networks.clear()
+        for net in social_networks:
+            self.social_networks.add(net)
+
 
 class File(Promotion):
     file = S3DirectField(dest='codipay', blank=True, null=True)
@@ -362,7 +374,7 @@ class ClientOffer(models.Model):
         return self.email
 
     def set_code(self):
-        self.code = hex(self.id)[2:]
+        self.code = hex(self.id+1000)[2:]
 
     def __str__(self):
         return self.email
@@ -380,6 +392,9 @@ class CouponOffer(models.Model):
 
     def get_date(self):
         return self.date
+
+    def get_hex(self):
+        return hex(self.id + 1000)[2:]
 
     def get_uses(self):
         return self.uses

@@ -23,7 +23,7 @@
     {% google_analytics %}
 </head>
 
-<body class="gray-bg body-aguanta" style="background-size:100% 100%; background-image: url('{{promotion.get_background_url}}'); background-repeat: no-repeat;min-height:480px;">
+<body class="gray-bg body-aguanta" style="background-size:100% 100%; background-image: url('{{offer.get_background_url}}'); background-repeat: no-repeat;min-height:480px;">
 {% include 'share_script_social_networks.html' %}
 
 <div class="container">
@@ -37,11 +37,16 @@
             <p class="m-t-xl text-white">
             {% block instructions %}
                 TU CÓDIGO ES:</br></br><strong style="font-size:2rem;">{% if coupon.get_client_offer %}
-                {{coupon.get_client_offer.get_code|upper}}{% else %}ABC{% endif %}</strong></br></br>
-                {% if coupon.get_client_offer.get_verified %}
+                {{coupon.get_client_offer.get_code|upper}}{% else %}{% if not coupon.get_offer.get_enter_data and coupon.id %}
+                {{coupon.get_hex|upper}}{%else%}ABC{% endif %}{% endif %}</strong></br></br>
+                {% if coupon.get_client_offer.get_verified or offer.get_check_email %}
                     <small>YA PUEDES OBTENER TU OFERTA PRESENTANDOLO EN EL COMERCIO ADHERIDO.</br>{% if coupon.get_client_offer.get_subscribe_email %} TE ENVIAMOS UN EMAIL CON EL CODIGO PARA QUE NO SE TE OLVIDE. {% endif %}</small>
                 {% else %}
-                    ENVIAMOS UN EMAIL A TU CORREO PARA QUE VERIFIQUES TU CUENTA Y PUEDAS ACCEDER A LA OFERTA.
+                    {% if not coupon.get_offer.get_enter_data %}
+                        YA PUEDES OBTENER TU BENEFICIO PRESENTANDOLO EN EL COMERCIO ADHERIDO.
+                    {% else %}
+                        ENVIAMOS UN EMAIL A TU CORREO PARA QUE VERIFIQUES TU CUENTA Y PUEDAS ACCEDER A LA OFERTA.
+                    {% endif%}
                 {% endif %}
             {% endblock %}
             </p>

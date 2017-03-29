@@ -1,13 +1,5 @@
 {% extends "home_index.html" %}
-
 {% load staticfiles %}
-
-
-{% block head %}
-
-{{ block.super }}
-    <script src="{% static 'common/js/jquery-3.0.0.js' %}"></script>
-{% endblock %}
 
 {% block metricas %}active{% endblock %}
 {% block metricas_in %}in{% endblock %}
@@ -130,7 +122,10 @@
         </div>
     </div>
 </div>
-	
+{% endblock %}
+
+
+{% block javascript_custom %}
 <script src="{% static 'inspinia/js/plugins/flot/jquery.flot.js' %}"></script>
 <script src="{% static 'inspinia/js/plugins/flot/jquery.flot.tooltip.min.js' %}"></script>
 <script src="{% static 'inspinia/js/plugins/flot/jquery.flot.spline.js' %}"></script>
@@ -226,5 +221,4 @@
 
     });
 </script>
-
 {% endblock %}
