@@ -1,5 +1,5 @@
 {% load staticfiles %}
-{% load piwik %}
+{% load google_analytics  %}
 <!DOCTYPE html>
 <html>
 
@@ -10,12 +10,12 @@
 
     <title>Terminos y Privacidad</title>
 
-    <link href="{% static "Static_Full_Version/css/bootstrap.min.css" %}" rel="stylesheet">
-    <link href="{% static "Static_Full_Version/font-awesome/css/font-awesome.css" %}" rel="stylesheet">
+    <link href="{% static 'inspinia2/css/bootstrap.min.css' %}" rel="stylesheet">
+    <link href="{% static 'inspinia2/font-awesome/css/font-awesome.css' %}" rel="stylesheet">
 
-    <link href="{% static "Static_Full_Version/css/animate.css" %}" rel="stylesheet">
-    <link href="{% static "Static_Full_Version/css/style.css" %}" rel="stylesheet">
-
+    <link href="{% static 'inspinia2/css/animate.css' %}" rel="stylesheet">
+    <link href="{% static 'inspinia2/css/style.css' %}" rel="stylesheet">
+    {% google_analytics  %}
 </head>
 
 <body class="gray-bg">
@@ -25,7 +25,7 @@
        
         <div class="error-desc">
             <h2 style="text-align: center;"><strong>Términos y Condiciones</strong></h2><p>&nbsp;</p>
-            <p><strong>INFORMACIÓN RELEVANTE DE {{promotion.get_user_share|upper}}</strong></p>
+            <p><strong>INFORMACIÓN RELEVANTE DE {{offer.get_user_share|upper}}</strong></p>
             <p></p>
             <p>{{offer.get_name}}.</p>
             {% if offer.get_date_finish %}
@@ -37,9 +37,9 @@
     </div>
 
     <!-- Mainly scripts -->
-    <script src="{% static "Static_Full_Version/js/jquery-2.1.1.js" %}"></script>
-    <script src="{% static "Static_Full_Version/js/bootstrap.min.js" %}"></script>
-{% piwik %}
+    <script src="{% static 'inspinia2/js/jquery-2.1.1.js' %}"></script>
+    <script src="{% static 'inspinia2/js/bootstrap.min.js' %}"></script>
+
 </body>
 
 </html>
