@@ -138,7 +138,6 @@ USE_L10N = True
 USE_TZ = True
 
 
-
 #Email configuration default
 DEFAULT_EMAIL_FROM = os.environ.get('DEFAULT_EMAIL_FROM')
 DEFAULT_EMAIL_BCC = ''
@@ -177,5 +176,3 @@ EMAIL_HOST_PASSWORD_FELICIDAD = os.environ.get('EMAIL_HOST_PASSWORD_FELICIDAD')
 
 DATE_INPUT_FORMATS=['%d/%m/%Y',
                     ]
-
-USE_L10N = False
